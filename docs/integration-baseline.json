@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "80f6b2e1c250e798386e8411a87f4501a6294ff8",
+      "revision": "0c80e77ffa2c6cbcf0a69b42893f66dfce72b5c4",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"

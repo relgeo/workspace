@@ -27,7 +27,7 @@
   "submodules": [
     {
       "path": "relgeo.github.io",
-      "revision": "f85007a0a36e764dc362a6f3085367098e60f609",
+      "revision": "38ba57c12cb3421c06860c0e86e3a772cd2d8476",
       "package": {
         "name": "relgeo-docs-site",
         "version": "0.5.0"

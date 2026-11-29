@@ -33,7 +33,9 @@ concurrency:
       (github.event.action == 'flutter_ci_succeeded' && 'flutter') ||
       inputs.submodule || 'manual'
     }}
-  cancel-in-progress: true
+  # Let the active sync finish; GitHub retains only the newest pending run per
+  # child, and stale successful child runs are rejected below.
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -141,6 +143,30 @@ jobs:
               return;
             }
 
+            const { data: recentRuns } = await github.rest.actions.listWorkflowRuns({
+              owner: 'relgeo',
+              repo: process.env.SOURCE_REPOSITORY,
+              workflow_id: process.env.SOURCE_WORKFLOW,
+              branch: 'main',
+              status: 'completed',
+              per_page: 100,
+            });
+            const newerSuccess = recentRuns.workflow_runs
+              .filter(candidate => candidate.event === 'push' &&
+                candidate.head_branch === 'main' &&
+                candidate.conclusion === 'success' &&
+                candidate.head_sha !== process.env.SUBMODULE_SHA &&
+                candidate.run_number > run.run_number)
+              .sort((a, b) => b.run_number - a.run_number)[0];
+            if (newerSuccess) {
+              core.setFailed(
+                `Stale ${process.env.SUBMODULE} CI event for ${process.env.SUBMODULE_SHA}; ` +
+                `newer successful main run #${newerSuccess.run_number} validates ${newerSuccess.head_sha}. ` +
+                'The newer successful event must update the workspace baseline.'
+              );
+              return;
+            }
+
             core.setOutput('run_url', run.html_url);
             core.info(`Validated ${process.env.SUBMODULE} ${process.env.SUBMODULE_SHA} from ${run.html_url} with ${process.env.REQUIRED_TOKEN_PERMISSION}.`);
 
@@ -181,8 +207,22 @@ jobs:
             exit 0
           fi
 
+          if [ "$(git -C "$SUBMODULE_PATH" rev-parse --is-shallow-repository)" = "true" ]; then
+            git -C "$SUBMODULE_PATH" fetch --no-tags --unshallow origin main
+          else
+            git -C "$SUBMODULE_PATH" fetch --no-tags origin main
+          fi
+          main_sha="$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)"
           git -C "$SUBMODULE_PATH" fetch --no-tags origin "$SUBMODULE_SHA"
           test "$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)" = "$SUBMODULE_SHA"
+          if ! git -C "$SUBMODULE_PATH" merge-base --is-ancestor "$current_sha" "$SUBMODULE_SHA"; then
+            echo "Rejected stale or divergent $SUBMODULE_PATH revision $SUBMODULE_SHA; accepted revision $current_sha must be its ancestor." >&2
+            exit 1
+          fi
+          if ! git -C "$SUBMODULE_PATH" merge-base --is-ancestor "$SUBMODULE_SHA" "$main_sha"; then
+            echo "Rejected $SUBMODULE_PATH revision $SUBMODULE_SHA because it is no longer reachable from origin/main ($main_sha)." >&2
+            exit 1
+          fi
           git -C "$SUBMODULE_PATH" checkout --detach "$SUBMODULE_SHA"
           test -z "$(git -C "$SUBMODULE_PATH" status --porcelain)"
           test "$(git -C "$SUBMODULE_PATH" rev-parse HEAD)" = "$SUBMODULE_SHA"
@@ -311,6 +351,40 @@ jobs:
           repositories: workspace
           permission-contents: write
           permission-pull-requests: write
+
+      - name: Close superseded synchronization PRs for this child
+        if: steps.stage.outputs.changed == 'true'
+        uses: actions/github-script@v8
+        env:
+          SUBMODULE: ${{ steps.metadata.outputs.submodule }}
+          SYNC_BRANCH: ${{ steps.metadata.outputs.sync_branch }}
+        with:
+          github-token: ${{ steps.root-write-token.outputs.token }}
+          script: |
+            const prefix = `automation/submodule-ci-${process.env.SUBMODULE}-`;
+            const { data: openPulls } = await github.rest.pulls.list({
+              owner: 'relgeo',
+              repo: 'workspace',
+              state: 'open',
+              per_page: 100,
+            });
+            const superseded = openPulls.filter(pr =>
+              pr.head.repo?.full_name === 'relgeo/workspace' &&
+              pr.head.ref.startsWith(prefix) &&
+              pr.head.ref !== process.env.SYNC_BRANCH
+            );
+            for (const pr of superseded) {
+              await github.rest.pulls.update({
+                owner: 'relgeo',
+                repo: 'workspace',
+                pull_number: pr.number,
+                state: 'closed',
+              });
+              core.info(`Closed superseded ${process.env.SUBMODULE} sync PR #${pr.number} (${pr.head.ref}).`);
+            }
+            if (superseded.length === 0) {
+              core.info(`No superseded open synchronization PRs for ${process.env.SUBMODULE}.`);
+            }
 
       - name: Open synchronization PR
         if: steps.stage.outputs.changed == 'true'

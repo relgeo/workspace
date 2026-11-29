@@ -97,8 +97,8 @@ pilihan maintainer.
 | --- | --- | --- | --- |
 | 0 — Baseline dan graph | **Sebagian** | Registry/checker ada; empat child gitlink dan manifest diterima melalui PR #7–#10; final Integration run #46285732547 lulus. | Rekonsiliasi bersih seluruh 12 repo, disposition tiap repo, dan validasi seluruh edge/consumer masih harus ditutup. |
 | 1 — Evidence child | **Sebagian** | CI sukses dan notifier provider terbukti untuk Flutter, Playground, MCP, dan website. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest) serta bukti untuk child eligible lainnya. |
-| 2 — Root sync | **Sebagian** | Sync PR #7–#10 dibuat otomatis oleh App dan merge setelah checks. Workflow lokal meminta auto-merge setelah required checks root lulus; `Allow auto-merge` workspace sudah diaktifkan pada 2026-11-30. | Workflow baru belum dijalankan provider; duplicate/stale/retry belum diuji dan allowlist belum lengkap. |
-| 3 — Root gates dan fan-out | **Sebagian** | Integration #46285732547 dan Pages deployment #46286000234 lulus pada baseline gabungan. Gate `verify` kini membangun Playground + doc-site kandidat dan menguji provenance/artifact. | Perubahan lokal belum mendapat bukti provider; impact closure semua consumer, downstream lockfile PR, status semua stage, dan provenance deploy durable belum ada. |
+| 2 — Root sync | **Sebagian** | Sync PR #7–#10 dibuat otomatis oleh App; `Allow auto-merge` aktif. PR implementasi #14 ter-merge otomatis setelah enam required checks lulus. | Pemanggilan auto-merge dari workflow child-sync belum diuji pada event child baru; duplicate/stale/retry belum diuji dan allowlist belum lengkap. |
+| 3 — Root gates dan fan-out | **Sebagian** | PR #14 lulus candidate Playground/doc-site; post-merge Integration #46298976767 dan Pages deploy/smoke #46299252850 sukses untuk root `256d225` + Playground `776eac`. | Impact closure semua consumer, downstream lockfile PR, status semua stage, dan provenance deploy durable belum ada. |
 | 4 — Evidence ledger | **Belum** | Report dan CI artifacts saat ini tersedia. | Storage/retention durable, digest/proof ID, supersession, serta replay lintas alur. |
 | 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
@@ -120,7 +120,7 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 | Validasi event dan child run | **Terverifikasi di provider untuk empat child** — root intake memverifikasi repository, workflow, branch, conclusion, run ID, dan SHA checkout via GitHub App pada Flutter, Playground, MCP, dan website. | Dispatch belum membawa artifact manifest untuk memvalidasi digest. Perluasan ke child eligible lain masih perlu bukti provider. |
 | Root synchronization PR | **Terbukti di provider untuk empat child** — App memverifikasi run, menulis provenance, dan membuat PR #7–#10; keempatnya lulus checks lalu diterima. | Policy idempotency, stale/duplicate/retry, dan cakupan semua child masih perlu dibuktikan. PR trigger menjadi pemicu Integration tanpa dispatch duplikat. |
 | Root integration | **Sudah ada** — strict/compatibility/conformance, local integration, public registry integration, serta Flutter Linux/macOS/Windows berada di job terpisah. | `public` bergantung pada `verify`, sehingga tidak berjalan mandiri bila `verify` gagal. Job yang tidak applicable belum memiliki satu status summary `not_applicable` lintas seluruh boundary. |
-| Website/Pages | **Terbukti di provider pada baseline empat child terbaru** — final Integration run #46285732547 memicu Pages workflow_dispatch; deployment #46286000234 sukses dengan revision dari accepted workspace baseline. Workflow lokal kini juga memasukkan candidate build Playground + website ke required `verify`; Pages dipicu setelah gate ini pada exact root SHA. | Candidate gate dan auto-merge belum terbukti pada provider. Belum ada ledger deploy durable. |
+| Website/Pages | **Terbukti di provider** — PR #14 candidate gate lulus; post-merge root run #46298976767 memicu Pages run #46299252850; build, provenance, deploy, dan public smoke sukses pada root `256d225` dan Playground `776eac`. | Belum ada ledger deploy durable; child-sync workflow belum dibuktikan memicu auto-merge pada event child baru. |
 | Evidence | **Parsial** — schema report, evidence joiner, class/freshness checks, dan CI artifacts ada. | Artifact CI utama memiliki retention tujuh hari; belum ada ledger append-only tahan lama dengan digest, proof ID, dan `supersedes` untuk seluruh alur. |
 | Capability-map | **Parsial** — katalog, audit, reconciliation, matrix, backlog, dan closure checks ada. | Dokumen/status masih dipelihara dan direkonsiliasi; belum ada proposal diff yang dihitung dari evidence ledger. |
 | Retry/failure handling | **Sudah ada pada kontrak root** — blocker taxonomy dan retry terbatas diuji. | Pengelolaan task SuClos berada di luar gate CI; tidak ada adapter SuClos yang dibutuhkan untuk menjalankan atau melanjutkan workflow repository. |
@@ -166,10 +166,21 @@ Phase 0 sudah dimulai secara lokal:
   dibuat setelah CI child terverifikasi; GitHub baru menggabungkannya setelah
   seluruh required root checks lulus. Setting `allow_auto_merge` pada repo
   `workspace` sudah diaktifkan pada GitHub Settings;
-- perubahan source workflow untuk gate candidate + auto-merge sudah ada di
-  working tree pada 2026-11-30; belum ada provider run untuk membuktikan
-  perubahan tersebut. `gh auth status` di shell lokal saat ini melaporkan
-  token GitHub tidak valid; setting auto-merge diaktifkan melalui GitHub web UI.
+- PR [#14](https://github.com/relgeo/workspace/pull/14) memvalidasi perubahan
+  workflow dan di-auto-merge setelah enam required checks lulus. Run PR
+  [#46298362256](https://github.com/relgeo/workspace/actions/runs/46298362256)
+  membuktikan candidate Playground + doc-site; `verify` lulus dalam 2m43s.
+- post-merge Integration
+  [#46298976767](https://github.com/relgeo/workspace/actions/runs/46298976767)
+  sukses untuk root `256d225f6e496482f13bc8f77dfb7a16e11993dd`; Pages refresh
+  didispatch dalam 7 detik setelah `verify`. Pages run
+  [#46299252850](https://github.com/relgeo/relgeo.github.io/actions/runs/46299252850)
+  membangun dalam 30 detik, deploy dalam 15 detik, dan public smoke lulus.
+  Log provenance mencatat root `256d225f6e496482f13bc8f77dfb7a16e11993dd`
+  dan Playground `776eac12cf54f77ddb4982d9af426d211c2f62fd`.
+- PR #14 menguji auto-merge umum setelah checks melalui GitHub. Pemanggilan
+  `enablePullRequestAutoMerge` oleh workflow child-sync belum dipicu oleh event
+  child baru, sehingga bagian itu belum diklaim terverifikasi provider.
 - PR [#4](https://github.com/relgeo/workspace/pull/4) yang memperbaiki pembacaan staged gitlink telah merge ke `main` sebagai
   `d7e73bf8229dc1451cfe1e56ebde9257496ef304`;
 - provider run [#21](https://github.com/relgeo/workspace/actions/runs/46272332728) sukses dalam 44 detik. Run ini memakai Flutter
@@ -565,17 +576,16 @@ minim langkah manual tanpa menghapus audit trail:
   terautentikasi, bukan dari teks commit author atau payload bebas;
 - berlaku hanya pada repository dan aksi yang eksplisit berada dalam owner
   allowlist. PR child/downstream tetap mengikuti owner repository target;
-- auto-merge hanya berlaku bagi PR sync yang dibuat workflow dan tidak
-  melewati required checks; force-push dan penghapusan branch `main` tetap
-  dibatasi oleh aturan repository.
+- admin repo dapat bypass ruleset required-check untuk direct push; GitHub App
+  sync PR tidak memiliki bypass sehingga tetap wajib lulus checks. Force-push
+  dan penghapusan branch `main` tetap dibatasi oleh ruleset terpisah.
 
 Aturan branch harus mengikuti kebutuhan tiap repository; menambah PR wajib
 secara global bukan prasyarat otomasi dan dapat memperlambat maintainer tunggal.
-Pada `workspace`, owner boleh push langsung ke `main`; force-push dan
-penghapusan `main` dibatasi. Required checks tetap berlaku untuk merge PR,
-termasuk sync PR otomatis. Auto-merge repo perlu diaktifkan agar GitHub dapat
-mengantrekan merge sync PR setelah checks lulus. Tidak ada bypass checks yang
-digunakan.
+Pada `workspace`, admin repo boleh push langsung ke `main` dengan bypass
+required-check; force-push dan penghapusan `main` tetap dilarang. GitHub App
+sync PR tidak mendapat bypass, sehingga enam required checks harus lulus
+sebelum auto-merge.
 
 ### 6.4 Root gate orchestrator
 
@@ -707,8 +717,9 @@ itu tetap perlu dibuktikan oleh workflow provider sebelum dianggap operasional:
    menaruh nilai credential dalam dokumen atau log. **Status:** owner
    melaporkan App dan Actions variable/secret sudah disiapkan; provider pilot
    membuktikan credential dapat memverifikasi child run dan membuka PR root.
-   Protection rules, `Allow auto-merge` pada workspace, dan scope instalasi
-   lintas repo tetap perlu audit/aktivasi.
+   Branch rules workspace dan `Allow auto-merge` sudah disiapkan; owner/admin
+   bypass hanya ruleset status-check, sementara force-push/delete tetap
+   diblokir. Scope instalasi lintas repo masih perlu audit.
    Input `app-id` masih berfungsi dan terbukti di pilot. Membaca Client ID dan
    mengganti ke `client-id` memerlukan re-authentication, tetapi hanya untuk
    menghapus warning deprecation dan bukan prasyarat rollout.
@@ -802,10 +813,10 @@ owner dan disposition yang tercatat.
 | Provider path child → root → accepted root | **Selesai untuk empat child pilot** | Root intake runs sukses; PR #7–#10 merged; final Integration [#46285732547](https://github.com/relgeo/workspace/actions/runs/46285732547) dan Pages deployment [#46286000234](https://github.com/relgeo/relgeo.github.io/actions/runs/46286000234) sukses. |
 | Event duplikat/stale, retry, dua SHA bersamaan | **Belum terbukti pada provider** | Jalankan failure/duplicate cases dan catat run/hasil; local policy checks bukan bukti provider boundary. |
 | Trigger Integration tunggal dan dedup run | **Sebagian** | PR trigger digunakan; deduplikasi graph yang sama dan jalur manual/dispatch perlu diverifikasi. |
-| App permission, installation scope, branch rules, owner fast path | **Sebagian** | Token berhasil pada pilot; `workspace:main` mengizinkan push langsung owner, melarang force-push/penghapusan, dan mewajibkan checks untuk merge PR. `Allow auto-merge` aktif; scope App masih perlu audit. |
+| App permission, installation scope, branch rules, owner fast path | **Sebagian** | Token berhasil pada pilot; admin `workspace` dapat direct-push melewati status checks, sementara App sync PR tetap wajib checks. Force-push/delete tetap dilarang; scope App masih perlu audit. |
 | PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5 dan #7–#10** | Keempat sync PR hanya mengubah gitlink, baseline, dan provenance yang diizinkan; cakupan duplicate/retry masih perlu diuji. |
 | Version action yang diperbarui | **Selesai untuk lima repo pilot** | Workspace #6 dan child #2 pada Flutter, Playground, MCP, website sudah merge. Required PR checks, child main CI, final root Integration, dan Pages deployment lulus; repo lain belum diaudit. |
-| Auto-merge sync PR setelah gate | **Diimplementasikan lokal; setting aktif; belum terbukti** | Sync workflow meminta GitHub mengaktifkan auto-merge pada PR hasil validasi. `Allow auto-merge` sudah aktif di repo `workspace`; provider run belum membuktikan end-to-end. |
+| Auto-merge sync PR setelah gate | **Setting provider aktif; fitur workflow belum terbukti pada event child baru** | PR #14 auto-merge setelah required checks lewat tindakan owner. Sync workflow memiliki pemanggilan `enablePullRequestAutoMerge`, tetapi belum ada child-sync event baru yang menjalankannya. |
 
 - pertahankan sync workflow dan sync PR yang sudah ada;
 - pastikan setiap registered submodule dapat masuk ke jalur sync yang sama;
@@ -835,20 +846,18 @@ owner dan disposition yang tercatat.
   #2 sudah merge. CI main empat child dan final root Integration berhasil;
   Flutter CI dan desktop release menyelaraskan `actions/checkout` v4 ke v7
   melalui Flutter #2;
-- izinkan auto-merge hanya untuk sync PR yang dibuat workflow, dengan scope PR
-  terbatas dan seluruh required root checks tetap aktif; jangan memberi token
-  bypass;
-- pengaturan repository `Allow auto-merge` telah diaktifkan pada
-  `relgeo/workspace` pada 2026-11-30 dan terkonfirmasi tetap aktif setelah
-  reload GitHub Settings; provider run masih harus membuktikan workflow dapat
-  mengantrekan sync PR;
-- setelah child CI sukses, candidate `verify` harus membangun ulang Playground,
-  memasukkannya ke doc-site candidate, lalu lulus site test, provenance, dan
-  Pages artifact sebelum PR dapat auto-merge;
-- root `push` ke `main` memicu Pages setelah `verify` lulus pada exact graph;
-  sync PR yang menghasilkan push itu sudah menunggu seluruh required checks,
-  sedangkan direct push owner tetap mendapat site/build/provenance gate tanpa
-  menunggu ulang gate yang tidak terkait website.
+- auto-merge hanya pada sync PR yang dibuat workflow setelah seluruh required
+  root checks lulus; GitHub App token tidak memiliki bypass;
+- `Allow auto-merge` workspace aktif dan terkonfirmasi setelah reload.
+  Required-check ruleset memiliki bypass `Repository Admin`; guardrail
+  force-push/delete terpisah tetap tanpa bypass;
+- candidate `verify` sudah lulus pada PR #14 dan membuktikan build Playground,
+  doc-site, provenance, serta Pages artifact;
+- root `push` ke `main` memicu Pages setelah `verify` lulus pada exact graph.
+  Post-merge #46298976767 mengirim dispatch dalam 7 detik; Pages #46299252850
+  membuktikan build/deploy/smoke pada root dan Playground revision yang tepat;
+- sync workflow sudah meminta auto-merge, tetapi perlu event child baru untuk
+  membuktikan mutation GraphQL tersebut pada provider.
 
 **Exit:** satu event/revision menghasilkan satu PR dengan perubahan terbatas;
 event yang sama tidak menggandakan side effect; event stale/failed ditolak;
@@ -866,9 +875,9 @@ failure downstream.
 | Transitive impact closure dan alasan fan-out per edge | **Belum** | Registry/checker ada, tetapi coordinator belum menghasilkan/menjalankan closure lintas semua consumer. |
 | Stage status `not_applicable` / unavailable / fail / pass | **Sebagian** | Classification/evidence helpers ada; belum ada status summary menyeluruh di setiap boundary. |
 | Public gate tetap mengumpulkan hasil bila `verify` gagal | **Belum diputuskan/diubah** | Workflow saat ini memakai dependency `public.needs: verify`; evaluasi teknis dan keputusan masih perlu. |
-| Candidate Playground + doc-site sebelum menerima root gitlink | **Diimplementasikan lokal; belum terbukti** | Required job `verify` membangun Playground dan website dari submodule pada graph PR, menjalankan output/provenance/Pages artifact assertions. Menunggu provider run. |
-| Auto-merge sync PR setelah seluruh required checks | **Diimplementasikan lokal; setting aktif; menunggu bukti provider** | Sync workflow memanggil `enablePullRequestAutoMerge`; `Allow auto-merge` telah diaktifkan pada `workspace`. Tidak ada bypass required checks. |
-| Accepted root → Pages refresh dan deployment | **Selesai untuk baseline empat child** | Final Integration #46285732547 memicu Pages; deployment [#46286000234](https://github.com/relgeo/relgeo.github.io/actions/runs/46286000234) sukses. Candidate gate/auto-merge yang baru belum memperoleh bukti provider. |
+| Candidate Playground + doc-site sebelum menerima root gitlink | **Selesai untuk PR #14** | `verify` membangun Playground + doc-site, lalu provenance dan Pages artifact lulus pada PR run #46298362256 dan post-merge run #46298976767. |
+| Auto-merge sync PR setelah seluruh required checks | **Sebagian terbukti** | Allow auto-merge aktif dan PR #14 auto-merge setelah checks; langkah GraphQL di child-sync workflow belum dijalankan oleh event child baru. Tidak ada bypass required checks. |
+| Accepted root → Pages refresh dan deployment | **Selesai untuk root `256d225`** | Integration #46298976767 memicu Pages run #46299252850; root/Playground revision exact diverifikasi di log provenance, build/deploy/smoke sukses. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi di source; provider parsial** | Workflow resolver sudah ada; provider pilot membuktikan Pages baseline, tetapi bukan seluruh kombinasi Playground/spec/MCP dan Flutter standalone. |
 | Downstream lockfile PRs dan refresh seluruh consumer | **Belum** | Belum ada coordinator yang membuka/memantau PR per consumer terdampak. |
 | Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
@@ -1197,8 +1206,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
    Audit baca-saja 2026-11-30 menemukan seluruh 13 branch `main` semula tidak
    protected dan tidak memiliki repository ruleset. Workspace sekarang
-   mengizinkan push langsung owner, membatasi force-push/penghapusan, dan
-   mewajibkan enam CI checks untuk merge PR; 12 repo lain belum diubah.
+   mengizinkan admin direct-push dengan bypass status-check, membatasi
+   force-push/penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR;
+   12 repo lain belum diubah.
    Scope instalasi App masih perlu ditutup; `Allow auto-merge` pada workspace
    telah diaktifkan pada 2026-11-30.
 4. **Perbarui workflow/gate — Selesai untuk lima repo pilot.** Workspace #6 dan
@@ -1234,13 +1244,13 @@ Workspace pilot sudah aktif:
 | Ruleset | Cakupan | Aturan | Bypass |
 | --- | --- | --- | --- |
 | [RelGeo main guardrails (PR optional)](https://github.com/relgeo/workspace/rules/28343759) | `workspace:main` | PR opsional; larang deletion dan force-push. | Tidak ada bypass. |
-| [RelGeo main requires CI checks](https://github.com/relgeo/workspace/rules/28343761) | `workspace:main` | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows`; semua dari GitHub Actions. | Tidak ada bypass. |
+| [RelGeo main requires CI checks](https://github.com/relgeo/workspace/rules/28343761) | `workspace:main` | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows`; semua dari GitHub Actions. | Repository Admin dapat bypass status checks; GitHub App sync PR tidak. |
 
 Matriks setting yang perlu dipakai saat rollout lanjutan:
 
 | Repository | Status `main` setelah audit | Checks yang sudah teridentifikasi | Setting target |
 | --- | --- | --- | --- |
-| `workspace` | **Rulesets aktif; pilot** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | Owner boleh push langsung; enam checks wajib untuk merge PR; no approval; auto-merge sync PR aktif, tetap menunggu checks. |
+| `workspace` | **Rulesets aktif; pilot** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | Admin boleh direct-push dengan bypass checks; sync PR App tetap wajib lulus enam checks dan auto-merge; force-push/delete tetap diblokir. |
 | `flutter` | Belum protected | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | Terapkan PR dan checks; jangan mewajibkan approval. |
 | `playground` | Belum protected | `Lint, build, and test` | Terapkan PR dan check; jangan mewajibkan approval. |
 | `mcp` | Belum protected | `Format, analyze, test, and protocol conformance` | Terapkan PR dan check; jangan mewajibkan approval. |

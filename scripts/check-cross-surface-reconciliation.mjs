@@ -27,6 +27,19 @@ function git(args, cwd = root) {
   }).trim();
 }
 
+function isAncestor(revision, descendant) {
+  if (!/^[0-9a-f]{40}$/.test(revision ?? "")) return false;
+  try {
+    execFileSync("git", ["merge-base", "--is-ancestor", revision, descendant], {
+      cwd: root,
+      stdio: "ignore",
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function check(id, passed, detail) {
   const result = { id, passed, detail };
   checks.push(result);
@@ -87,7 +100,11 @@ const stalePointers = [];
 
 check("root: current revision readable", /^[0-9a-f]{40}$/.test(rootRevision), rootRevision);
 check(".gitmodules: registered child count", gitmodules.length === 12, `${gitmodules.length} registered child repositories`);
-check("baseline: root revision", baseline.rootRevision === rootRevision, `${baseline.rootRevision ?? "missing"} != ${rootRevision}`);
+check(
+  "baseline: preparation revision is ancestor",
+  isAncestor(baseline.rootRevision, rootRevision),
+  `${baseline.rootRevision ?? "missing"} is not an ancestor of ${rootRevision}`,
+);
 
 for (const entry of gitmodules) {
   const pointer = gitlinkRevision(entry.path);

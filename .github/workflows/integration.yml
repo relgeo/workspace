@@ -340,6 +340,9 @@ jobs:
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
 
+      - name: Check repository dependency graph
+        run: pnpm run dependency:graph:check
+
       - name: Check offline Flutter spec snapshot
         run: pnpm run spec:snapshot:check
 
@@ -450,3 +453,35 @@ jobs:
             echo "- Workspace revision: $(git rev-parse HEAD)"
             echo "- Consumer dependencies: npm registry"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  refresh-pages:
+    name: Refresh Pages from accepted baseline
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create app token for Pages workflow dispatch
+        id: pages-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: relgeo.github.io
+          permission-actions: write
+
+      - name: Dispatch Pages build for the accepted root revision
+        uses: actions/github-script@v7
+        env:
+          ROOT_REVISION: ${{ github.sha }}
+        with:
+          github-token: ${{ steps.pages-token.outputs.token }}
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: 'relgeo',
+              repo: 'relgeo.github.io',
+              workflow_id: 'pages.yml',
+              ref: 'main',
+              inputs: { root_revision: process.env.ROOT_REVISION },
+            });
+            core.info(`Dispatched Pages for accepted root revision ${process.env.ROOT_REVISION}.`);

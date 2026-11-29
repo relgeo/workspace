@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "contract": "relgeo-repository-dependency-graph-v1",
+  "compatibilityLine": "0.5",
+  "nodes": [
+    { "id": "workspace", "path": ".", "repository": "relgeo/workspace", "kind": "coordinator" },
+    { "id": "spec", "path": "spec", "repository": "relgeo/spec", "kind": "contract" },
+    { "id": "geometry", "path": "geometry", "repository": "relgeo/geometry", "kind": "package" },
+    { "id": "core", "path": "core", "repository": "relgeo/core", "kind": "package" },
+    { "id": "renderer-svg", "path": "renderer-svg", "repository": "relgeo/renderer-svg", "kind": "package" },
+    { "id": "language-service", "path": "language-service", "repository": "relgeo/language-service", "kind": "package" },
+    { "id": "remark-relgeo", "path": "remark-relgeo", "repository": "relgeo/remark-relgeo", "kind": "package" },
+    { "id": "remark-relgeo-hl", "path": "remark-relgeo-hl", "repository": "relgeo/remark-relgeo-hl", "kind": "package" },
+    { "id": "cli", "path": "cli", "repository": "relgeo/cli", "kind": "package" },
+    { "id": "playground", "path": "playground", "repository": "relgeo/playground", "kind": "application" },
+    { "id": "relgeo.github.io", "path": "relgeo.github.io", "repository": "relgeo/relgeo.github.io", "kind": "website" },
+    { "id": "mcp", "path": "mcp", "repository": "relgeo/mcp", "kind": "dart-package" },
+    { "id": "flutter", "path": "flutter", "repository": "relgeo/flutter", "kind": "application" }
+  ],
+  "edges": [
+    {
+      "from": "geometry", "to": "core", "type": "npm-runtime",
+      "manifest": { "repository": "core", "field": "dependencies", "package": "@relgeo/geometry" },
+      "evidence": [{ "repository": "core", "path": "package.json" }],
+      "onChange": ["consumer-validation", "package-release-readiness"]
+    },
+    {
+      "from": "geometry", "to": "renderer-svg", "type": "npm-runtime",
+      "manifest": { "repository": "renderer-svg", "field": "dependencies", "package": "@relgeo/geometry" },
+      "evidence": [{ "repository": "renderer-svg", "path": "package.json" }],
+      "onChange": ["consumer-validation", "package-release-readiness"]
+    },
+    {
+      "from": "core", "to": "language-service", "type": "npm-peer",
+      "manifest": { "repository": "language-service", "field": "peerDependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "language-service", "path": "package.json" }],
+      "onChange": ["peer-compatibility", "consumer-validation"]
+    },
+    {
+      "from": "core", "to": "language-service", "type": "npm-dev",
+      "manifest": { "repository": "language-service", "field": "devDependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "language-service", "path": "package.json" }],
+      "onChange": ["package-tests"]
+    },
+    {
+      "from": "core", "to": "renderer-svg", "type": "npm-dev",
+      "manifest": { "repository": "core", "field": "devDependencies", "package": "@relgeo/renderer-svg" },
+      "evidence": [{ "repository": "core", "path": "package.json" }],
+      "onChange": ["package-tests"]
+    },
+    {
+      "from": "renderer-svg", "to": "core", "type": "npm-dev",
+      "manifest": { "repository": "renderer-svg", "field": "devDependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "renderer-svg", "path": "package.json" }],
+      "onChange": ["package-tests"]
+    },
+    {
+      "from": "core", "to": "cli", "type": "npm-runtime",
+      "manifest": { "repository": "cli", "field": "dependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "cli", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish"]
+    },
+    {
+      "from": "renderer-svg", "to": "cli", "type": "npm-runtime",
+      "manifest": { "repository": "cli", "field": "dependencies", "package": "@relgeo/renderer-svg" },
+      "evidence": [{ "repository": "cli", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish"]
+    },
+    {
+      "from": "core", "to": "remark-relgeo", "type": "npm-runtime",
+      "manifest": { "repository": "remark-relgeo", "field": "dependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "remark-relgeo", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish"]
+    },
+    {
+      "from": "renderer-svg", "to": "remark-relgeo", "type": "npm-runtime",
+      "manifest": { "repository": "remark-relgeo", "field": "dependencies", "package": "@relgeo/renderer-svg" },
+      "evidence": [{ "repository": "remark-relgeo", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish"]
+    },
+    {
+      "from": "language-service", "to": "remark-relgeo-hl", "type": "npm-peer",
+      "manifest": { "repository": "remark-relgeo-hl", "field": "peerDependencies", "package": "@relgeo/language-service" },
+      "evidence": [{ "repository": "remark-relgeo-hl", "path": "package.json" }],
+      "onChange": ["peer-compatibility", "consumer-validation", "lockfile-refresh-after-publish"]
+    },
+    {
+      "from": "language-service", "to": "remark-relgeo-hl", "type": "npm-dev",
+      "manifest": { "repository": "remark-relgeo-hl", "field": "devDependencies", "package": "@relgeo/language-service" },
+      "evidence": [{ "repository": "remark-relgeo-hl", "path": "package.json" }],
+      "onChange": ["package-tests"]
+    },
+    {
+      "from": "core", "to": "playground", "type": "npm-runtime",
+      "manifest": { "repository": "playground", "field": "dependencies", "package": "@relgeo/core" },
+      "evidence": [{ "repository": "playground", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish", "pages-refresh-if-accepted"]
+    },
+    {
+      "from": "language-service", "to": "playground", "type": "npm-runtime",
+      "manifest": { "repository": "playground", "field": "dependencies", "package": "@relgeo/language-service" },
+      "evidence": [{ "repository": "playground", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish", "pages-refresh-if-accepted"]
+    },
+    {
+      "from": "renderer-svg", "to": "playground", "type": "npm-runtime",
+      "manifest": { "repository": "playground", "field": "dependencies", "package": "@relgeo/renderer-svg" },
+      "evidence": [{ "repository": "playground", "path": "package.json" }],
+      "onChange": ["consumer-validation", "lockfile-refresh-after-publish", "pages-refresh-if-accepted"]
+    },
+    {
+      "from": "remark-relgeo", "to": "relgeo.github.io", "type": "npm-runtime",
+      "manifest": { "repository": "relgeo.github.io", "field": "dependencies", "package": "@relgeo/remark-relgeo" },
+      "evidence": [{ "repository": "relgeo.github.io", "path": "package.json" }],
+      "onChange": ["site-build", "lockfile-refresh-after-publish", "pages-deployment"]
+    },
+    {
+      "from": "remark-relgeo-hl", "to": "relgeo.github.io", "type": "npm-runtime",
+      "manifest": { "repository": "relgeo.github.io", "field": "dependencies", "package": "@relgeo/remark-relgeo-hl" },
+      "evidence": [{ "repository": "relgeo.github.io", "path": "package.json" }],
+      "onChange": ["site-build", "lockfile-refresh-after-publish", "pages-deployment"]
+    },
+    {
+      "from": "playground", "to": "relgeo.github.io", "type": "pages-artifact",
+      "evidence": [{ "repository": "relgeo.github.io", "path": ".github/workflows/pages.yml" }],
+      "onChange": ["playground-build", "site-artifact-check", "pages-deployment", "public-smoke"]
+    },
+    {
+      "from": "spec", "to": "relgeo.github.io", "type": "documentation-input",
+      "evidence": [{ "repository": "relgeo.github.io", "path": ".github/workflows/pages.yml" }],
+      "onChange": ["site-build", "pages-deployment", "public-smoke"]
+    },
+    {
+      "from": "spec", "to": "flutter", "type": "offline-snapshot",
+      "evidence": [
+        { "repository": "workspace", "path": "scripts/sync-flutter-spec-snapshot.mjs" },
+        { "repository": "flutter", "path": "pubspec.yaml" }
+      ],
+      "onChange": ["snapshot-sync", "flutter-conformance", "flutter-platform-gates"]
+    },
+    {
+      "from": "mcp", "to": "flutter", "type": "dart-path",
+      "evidence": [{ "repository": "flutter", "path": "pubspec.yaml" }],
+      "onChange": ["flutter-host-bridge", "flutter-conformance", "flutter-platform-gates"]
+    },
+    {
+      "from": "workspace", "to": "flutter", "type": "shared-fixtures",
+      "evidence": [
+        { "repository": "workspace", "path": "scripts/run-flutter-conformance.mjs" },
+        { "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }
+      ],
+      "onChange": ["flutter-conformance", "typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "core", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "renderer-svg", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "language-service", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "remark-relgeo", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "remark-relgeo-hl", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "cli", "type": "shared-fixtures",
+      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "spec", "to": "core", "type": "normative-contract",
+      "evidence": [{ "repository": "workspace", "path": "docs/compatibility-matrix.json" }],
+      "onChange": ["language-spec-check", "package-conformance"]
+    },
+    {
+      "from": "spec", "to": "geometry", "type": "normative-contract",
+      "evidence": [{ "repository": "workspace", "path": "docs/compatibility-matrix.json" }],
+      "onChange": ["language-spec-check", "package-conformance"]
+    },
+    {
+      "from": "spec", "to": "language-service", "type": "normative-contract",
+      "evidence": [{ "repository": "workspace", "path": "docs/compatibility-matrix.json" }],
+      "onChange": ["language-spec-check", "package-conformance"]
+    },
+    {
+      "from": "workspace", "to": "cli", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "core", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "geometry", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "language-service", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "playground", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "relgeo.github.io", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "remark-relgeo", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "remark-relgeo-hl", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "renderer-svg", "type": "pnpm-workspace-member",
+      "evidence": [{ "repository": "workspace", "path": "pnpm-workspace.yaml" }],
+      "onChange": ["workspace-install-build"]
+    },
+    {
+      "from": "workspace", "to": "playground", "type": "accepted-baseline-selector",
+      "evidence": [{ "repository": "workspace", "path": "docs/integration-baseline.json" }],
+      "onChange": ["playground-validation", "pages-refresh-if-accepted"]
+    },
+    {
+      "from": "workspace", "to": "relgeo.github.io", "type": "accepted-baseline-selector",
+      "evidence": [{ "repository": "relgeo.github.io", "path": ".github/workflows/pages.yml" }],
+      "onChange": ["resolve-playground-and-spec", "pages-deployment", "public-smoke"]
+    },
+    {
+      "from": "workspace", "to": "flutter", "type": "accepted-baseline-selector",
+      "evidence": [
+        { "repository": "workspace", "path": "docs/integration-baseline.json" },
+        { "repository": "flutter", "path": ".github/workflows/flutter-ci.yml" },
+        { "repository": "flutter", "path": ".github/workflows/desktop-release.yml" }
+      ],
+      "onChange": ["resolve-mcp-revision", "flutter-platform-gates", "desktop-release-validation"]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ const SPECS = Object.freeze({
   flutter: Object.freeze({ repository: 'flutter', path: 'flutter', workflow: '.github/workflows/flutter-ci.yml' }),
   playground: Object.freeze({ repository: 'playground', path: 'playground', workflow: '.github/workflows/playground-ci.yml' }),
   mcp: Object.freeze({ repository: 'mcp', path: 'mcp', workflow: '.github/workflows/mcp-ci.yml' }),
+  'relgeo.github.io': Object.freeze({ repository: 'relgeo.github.io', path: 'relgeo.github.io', workflow: '.github/workflows/pages.yml' }),
 });
 
 function validateDispatchMetadata(input) {
@@ -54,7 +55,8 @@ function validateWorkflowRun({ run, expectedSha, expectedWorkflow, sourceReposit
   if (run?.status !== 'completed') failures.push(`status is ${run?.status || '<empty>'}`);
   if (run?.conclusion !== 'success') failures.push(`conclusion is ${run?.conclusion || run?.status || '<empty>'}`);
   if (run?.event !== 'push' || run?.head_branch !== 'main') failures.push(`run source is ${run?.event || '<empty>'}/${run?.head_branch || '<empty>'}, expected push/main`);
-  if (run?.path !== expectedWorkflow) failures.push(`workflow path is ${run?.path || '<empty>'}, expected ${expectedWorkflow}`);
+  const actualWorkflowPath = String(run?.path || '').split('@', 1)[0];
+  if (actualWorkflowPath !== expectedWorkflow) failures.push(`workflow path is ${run?.path || '<empty>'}, expected ${expectedWorkflow}`);
   if (run?.head_repository?.full_name !== `relgeo/${sourceRepository}`) {
     failures.push(`run repository is ${run?.head_repository?.full_name || '<empty>'}`);
   }

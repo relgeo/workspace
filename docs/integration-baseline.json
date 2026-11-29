@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-11-28",
-  "rootRevision": "492c19a875196140fd4a5f86e760153706704e9c",
+  "capturedAt": "2026-11-29",
+  "rootRevision": "388d7fa43937b89cb9fe1ccd340b462de20caf7d",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -19,7 +19,7 @@
   },
   "provenance": {
     "generatedBy": "scripts/verify-baseline.mjs --write",
-    "rootRevisionSource": "git rev-parse HEAD",
+    "rootRevisionSource": "git rev-parse HEAD immediately before writing the manifest; records the preparation base, not the commit containing the manifest",
     "childRevisionSource": "git rev-parse HEAD in each registered submodule checkout",
     "gitlinkRevisionSource": "git ls-files -s from the current root index",
     "cleanCheckoutRequired": true
@@ -27,7 +27,7 @@
   "submodules": [
     {
       "path": "relgeo.github.io",
-      "revision": "38ba57c12cb3421c06860c0e86e3a772cd2d8476",
+      "revision": "f5af58390b7033c0232a09521cc15a2d4e7f8376",
       "package": {
         "name": "relgeo-docs-site",
         "version": "0.5.0"

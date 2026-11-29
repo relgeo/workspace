@@ -16,7 +16,11 @@ const policy = fs.readFileSync(path.join(root, "scripts", "child-ci-sync-policy.
 assert.match(syncWorkflow, /repository_dispatch:\s*\n\s*types: \[submodule_ci_succeeded, flutter_ci_succeeded\]/);
 assert.match(syncWorkflow, /workflow_dispatch:\s*\n\s*inputs:/);
 assert.match(syncWorkflow, /concurrency:[\s\S]*?cancel-in-progress: true/);
-assert.match(syncWorkflow, /contents: write[\s\S]*?pull-requests: write[\s\S]*?actions: read/);
+assert.match(syncWorkflow, /permission-actions: read/);
+assert.match(syncWorkflow, /permission-contents: write/);
+assert.match(syncWorkflow, /permission-pull-requests: write/);
+assert.match(syncWorkflow, /RELGeo_AUTOMATION_APP_ID/);
+assert.match(syncWorkflow, /RELGeo_AUTOMATION_PRIVATE_KEY/);
 assert.match(syncWorkflow, /child-ci-sync-policy\.cjs/);
 assert.match(syncWorkflow, /PAYLOAD_BRANCH/);
 const checkoutIndex = syncWorkflow.indexOf("uses: actions/checkout@v7");
@@ -32,7 +36,7 @@ assert.match(policy, /run\?\.head_sha !== expectedSha/);
 assert.match(policy, /run\?\.conclusion !== 'success'/);
 assert.match(policy, /run\?\.status !== 'completed'/);
 assert.match(policy, /run\?\.event !== 'push' \|\| run\?\.head_branch !== 'main'/);
-assert.match(policy, /run\?\.path !== expectedWorkflow/);
+assert.match(policy, /split\('@', 1\)\[0\]/);
 assert.match(policy, /run\?\.head_repository\?\.full_name/);
 assert.match(syncWorkflow, /git -C "\$SUBMODULE_PATH" fetch --no-tags origin "\$SUBMODULE_SHA"/);
 assert.match(syncWorkflow, /git -C "\$SUBMODULE_PATH" checkout --detach "\$SUBMODULE_SHA"/);
@@ -53,7 +57,6 @@ assert.match(syncWorkflow, /gitlinkRevision/);
 assert.match(syncWorkflow, /execFileSync\('git', \['ls-files', '-s'/);
 assert.match(syncWorkflow, /actions\/upload-artifact@v6/);
 assert.match(syncWorkflow, /peter-evans\/create-pull-request@v7/);
-assert.match(syncWorkflow, /workflow_id: 'integration\.yml'/);
 assert.match(syncWorkflow, /persist-credentials: false/);
 
 const childWorkflows = [
@@ -65,16 +68,22 @@ for (const [submodule, relativePath] of childWorkflows) {
   const workflow = fs.readFileSync(path.join(root, relativePath), "utf8");
   assert.match(workflow, /permissions:\s*\n\s*contents: read/);
   assert.match(workflow, /concurrency:[\s\S]*?cancel-in-progress: true/);
-  assert.match(workflow, /needs\.quality\.result == 'success'/);
-  assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
-  assert.match(workflow, /event_type: 'submodule_ci_succeeded'/);
-  assert.match(workflow, new RegExp(`submodule: '${submodule}'`));
-  assert.match(workflow, new RegExp(`repository: 'relgeo/${submodule}'`));
-  assert.match(workflow, new RegExp(`path: '${submodule}'`));
-  assert.match(workflow, /sha: context\.sha/);
-  assert.match(workflow, /run_id: String\(context\.runId\)/);
-  assert.match(workflow, /workflow: '\.github\/workflows\/[a-z-]+-ci\.yml'/);
-  assert.match(workflow, /WORKSPACE_DISPATCH_TOKEN/);
+  assert.doesNotMatch(workflow, /notify-workspace:/);
+  const notifier = fs.readFileSync(
+    path.join(root, submodule, ".github", "workflows", "notify-workspace.yml"),
+    "utf8",
+  );
+  assert.match(notifier, /workflow_run:/);
+  assert.match(notifier, /types: \[completed\]/);
+  assert.match(notifier, /workflow_run\.conclusion == 'success'/);
+  assert.match(notifier, /workflow_run\.event == 'push'/);
+  assert.match(notifier, /event_type: 'submodule_ci_succeeded'/);
+  assert.match(notifier, new RegExp(`submodule: '${submodule}'`));
+  assert.match(notifier, new RegExp(`repository: 'relgeo/${submodule}'`));
+  assert.match(notifier, new RegExp(`path: '${submodule}'`));
+  assert.match(notifier, /sha: run\.head_sha/);
+  assert.match(notifier, /run_id: String\(run\.id\)/);
+  assert.match(notifier, /RELGeo_AUTOMATION_PRIVATE_KEY/);
 }
 
 const flutterWorkflow = fs.readFileSync(
@@ -82,7 +91,9 @@ const flutterWorkflow = fs.readFileSync(
   "utf8",
 );
 const mcpBaselineRevision = baseline.submodules.find((entry) => entry.path === "mcp")?.revision;
-assert.match(flutterWorkflow, new RegExp(`repository: relgeo/mcp[\\s\\S]*?ref: ${mcpBaselineRevision}`));
+assert.match(flutterWorkflow, /repository: relgeo\/workspace[\s\S]*?ref: main/);
+assert.match(flutterWorkflow, /repository: relgeo\/mcp[\s\S]*?ref: \$\{\{ steps\.mcp\.outputs\.revision \}\}/);
+assert.doesNotMatch(flutterWorkflow, new RegExp(mcpBaselineRevision));
 
 const verifier = fs.readFileSync(path.join(root, "scripts", "verify-baseline.mjs"), "utf8");
 assert.match(verifier, /function buildManifest/);

@@ -693,7 +693,7 @@ Workflow CI standalone pada `relgeo/flutter`, `relgeo/playground`, dan
 di branch `main`. Payload membawa nama submodule, repository, SHA, run ID, dan
 workflow path. Root
 `.github/workflows/sync-validated-submodule-after-ci.yml` memetakan payload ke
-allowlist path yang tetap (`flutter`, `playground`, `mcp`), memverifikasi ulang
+allowlist path yang tetap (`flutter`, `playground`, `mcp`, dan website), memverifikasi ulang
 run melalui GitHub API, mencocokkan `head_sha`, repository, branch, conclusion,
 dan workflow path, lalu mengambil commit child yang persis sama.
 
@@ -705,19 +705,18 @@ biasa. Event lama `flutter_ci_succeeded` masih diterima sebagai kompatibilitas
 transisi, tetapi workflow Flutter baru memakai payload generik yang sama dengan
 Playground dan MCP.
 
-Pengaturan yang tetap membutuhkan operator:
+Kredensial lintas-repo kini direncanakan melalui GitHub App khusus automation,
+dengan organization Actions variable `RELGeo_AUTOMATION_APP_ID` dan secret
+`RELGeo_AUTOMATION_PRIVATE_KEY` yang dibatasi ke repository terkait. Workflow
+child membuat installation token pendek yang hanya dapat mengirim dispatch ke
+`relgeo/workspace`; root membuat token terpisah untuk membaca Actions run pada
+repo sumber dan token lain untuk membuka sync PR. Credential legacy
+`WORKSPACE_DISPATCH_TOKEN` dan `SUBMODULE_CI_VERIFY_TOKEN` bukan jalur default.
 
-1. buat secret `WORKSPACE_DISPATCH_TOKEN` pada `relgeo/flutter`,
-   `relgeo/playground`, dan `relgeo/mcp`, masing-masing dengan izin minimum
-   `Contents: write` hanya untuk `relgeo/workspace` (GitHub App token lebih baik
-   untuk jangka panjang; fine-grained PAT dapat dipakai sebagai bootstrap);
-2. bila repository kelak private atau API lintas-repo tidak dapat dibaca oleh
-   token default, tambahkan `SUBMODULE_CI_VERIFY_TOKEN` pada `relgeo/workspace`
-   dengan izin Actions read terhadap repository child terkait;
-3. pastikan branch protection mewajibkan job `Integration` pada PR otomatis.
-   Workflow sinkronisasi juga mengirim `workflow_dispatch` ke `Integration`
-   pada branch PR secara eksplisit, karena event yang berasal dari
-   `GITHUB_TOKEN` dapat ditahan untuk mencegah loop.
+Masih perlu operator memastikan branch protection mewajibkan job `Integration`
+pada PR otomatis dan membuktikan workflow dengan provider run. App token yang
+membuka PR digunakan agar event `pull_request` memicu workflow Integration;
+workflow sync tidak lagi mengirim dispatch Integration duplikat.
 
 Dispatch atau workflow manual yang membawa SHA berbeda dari `head_sha`, run
 yang bukan `push` ke `main`, run yang belum `success`, repository/path yang

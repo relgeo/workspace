@@ -65,7 +65,7 @@ for (const edge of edges) {
     const pkg = manifestFile && fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : null;
     const dependency = pkg && pkg[edge.manifest.field] && pkg[edge.manifest.field][edge.manifest.package];
     check(edge.from + "->" + edge.to + ": declared package edge", Boolean(dependency), edge.manifest.repository + "/" + edge.manifest.field + "/" + edge.manifest.package);
-    check(edge.from + "->" + edge.to + ": package identity", nodePackageNames.get(edge.manifest.package) === edge.to, edge.manifest.package + " maps to " + (nodePackageNames.get(edge.manifest.package) || "no registered repository"));
+    check(edge.from + "->" + edge.to + ": package identity", nodePackageNames.get(edge.manifest.package) === (edge.from === edge.manifest.repository ? edge.to : edge.from), edge.manifest.package + " maps to " + (nodePackageNames.get(edge.manifest.package) || "no registered repository"));
     declaredNpmEdges.add(edge.manifest.repository + "\0" + edge.manifest.package);
   }
 }

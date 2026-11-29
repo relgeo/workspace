@@ -1268,13 +1268,16 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    token berumur pendek digunakan; PAT fallback tidak dipakai.
 3. **Siapkan setting repo — Sebagian.** Owner melaporkan App serta Actions
    variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
-   Audit baca-saja 2026-11-30 menemukan seluruh 13 branch `main` semula tidak
-   protected dan tidak memiliki repository ruleset. Workspace sekarang
-   mengizinkan admin direct-push dengan bypass status-check, membatasi
-   force-push/penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR;
-   12 repo lain belum diubah.
-   Scope instalasi App masih perlu ditutup; `Allow auto-merge` pada workspace
-   telah diaktifkan pada 2026-11-30.
+   Audit awal baca-saja 2026-11-30 menemukan seluruh 13 branch `main` tidak
+   protected dan tidak memiliki repository ruleset. Setelah audit, satu
+   guardrail `PR optional` aktif diterapkan pada 12 child: hanya mencegah
+   deletion dan force-push pada `main`, tanpa mewajibkan PR, approval, atau
+   checks. Push fast-forward biasa tetap diperbolehkan. Workspace mengizinkan
+   admin direct-push dengan bypass status-check, membatasi force-push/
+   penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR.
+   Scope instalasi App masih belum dapat diaudit lewat token user; empat child
+   pilot membuktikan jalur credential yang dipakai berjalan. `Allow auto-merge`
+   pada workspace telah diaktifkan pada 2026-11-30.
 4. **Perbarui workflow/gate — Selesai untuk lima repo pilot.** Workspace #6 dan
    child #2 di Flutter, Playground, MCP, website merge; CI main keempat child,
    sync PR #7–#10, dan final Integration #46285732547 sukses. Playground
@@ -1300,11 +1303,12 @@ otomatis pada capability-map.
 ### Audit setting branch dan aturan target
 
 Audit GitHub pada 2026-11-30 memakai akun `agusmade` dengan hak admin pada 13
-repo. Sebelum pilot, semua `main` melaporkan `protected=false`; endpoint repo
-rulesets tidak menemukan ruleset aktif. API organization rulesets tidak dapat
-dibaca oleh token saat ini karena scope `admin:org` tidak tersedia, jadi
-kesimpulan ini hanya mencakup branch protection dan ruleset yang tampak per
-repository.
+repo. Kondisi awal semua `main` melaporkan `protected=false` dan endpoint repo
+rulesets tidak menemukan ruleset aktif. Setelah itu, aturan per-repo di bawah
+dibuat dan diverifikasi aktif pada setiap `main`. API organization rulesets
+tidak dapat dibaca oleh token saat ini karena scope `admin:org` tidak tersedia;
+karena itu, audit ini mencatat konfigurasi tingkat repository yang bisa
+diverifikasi dan tidak menyimpulkan ketiadaan aturan tingkat organisasi.
 
 Workspace pilot sudah aktif:
 
@@ -1313,16 +1317,36 @@ Workspace pilot sudah aktif:
 | [RelGeo main guardrails (PR optional)](https://github.com/relgeo/workspace/rules/28343759) | `workspace:main` | PR opsional; larang deletion dan force-push. | Tidak ada bypass. |
 | [RelGeo main requires CI checks](https://github.com/relgeo/workspace/rules/28343761) | `workspace:main` | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows`; semua dari GitHub Actions. | Repository Admin dapat bypass status checks; GitHub App sync PR tidak. |
 
+Guardrail child berikut diverifikasi lewat endpoint rulesets masing-masing pada
+2026-11-30. Semua aktif untuk `refs/heads/main`, tanpa bypass actor, dan hanya
+memuat `deletion` serta `non_fast_forward`; aturan ini tidak mewajibkan PR,
+approval, atau status check.
+
+| Repository | Ruleset aktif |
+| --- | --- |
+| `flutter` | [28353138](https://github.com/relgeo/flutter/rules/28353138) |
+| `playground` | [28353140](https://github.com/relgeo/playground/rules/28353140) |
+| `mcp` | [28353142](https://github.com/relgeo/mcp/rules/28353142) |
+| `relgeo.github.io` | [28353144](https://github.com/relgeo/relgeo.github.io/rules/28353144) |
+| `spec` | [28353147](https://github.com/relgeo/spec/rules/28353147) |
+| `geometry` | [28353149](https://github.com/relgeo/geometry/rules/28353149) |
+| `core` | [28353151](https://github.com/relgeo/core/rules/28353151) |
+| `renderer-svg` | [28353152](https://github.com/relgeo/renderer-svg/rules/28353152) |
+| `language-service` | [28353154](https://github.com/relgeo/language-service/rules/28353154) |
+| `remark-relgeo` | [28353158](https://github.com/relgeo/remark-relgeo/rules/28353158) |
+| `remark-relgeo-hl` | [28353161](https://github.com/relgeo/remark-relgeo-hl/rules/28353161) |
+| `cli` | [28353162](https://github.com/relgeo/cli/rules/28353162) |
+
 Matriks setting yang perlu dipakai saat rollout lanjutan:
 
 | Repository | Status `main` setelah audit | Checks yang sudah teridentifikasi | Setting target |
 | --- | --- | --- | --- |
 | `workspace` | **Rulesets aktif; pilot** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | Admin boleh direct-push dengan bypass checks; sync PR App tetap wajib lulus enam checks dan auto-merge; force-push/delete tetap diblokir. |
-| `flutter` | Belum protected | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | Terapkan PR dan checks; jangan mewajibkan approval. |
-| `playground` | Belum protected | `Lint, build, and test` | Terapkan PR dan check; jangan mewajibkan approval. |
-| `mcp` | Belum protected | `Format, analyze, test, and protocol conformance` | Terapkan PR dan check; jangan mewajibkan approval. |
-| `relgeo.github.io` | Belum protected | `build` (deploy diskip untuk PR) | Terapkan PR dan build check; jangan mewajibkan approval. |
-| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | Belum protected; Actions workflow belum ditemukan | Belum ada check context stabil yang dapat diwajibkan | Terapkan PR saja untuk sementara; tambah checks setelah CI/disposition ditetapkan, tanpa approval wajib. |
+| `flutter` | **Guardrail aktif; push normal diizinkan** | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | PR/check tidak wajib. CI memberi bukti setelah push; sync PR otomatis tetap dinilai oleh checks root. |
+| `playground` | **Guardrail aktif; push normal diizinkan** | `Lint, build, and test` | PR/check tidak wajib. CI memberi bukti setelah push; sinkronisasi valid ke website mengikuti root graph terbaru. |
+| `mcp` | **Guardrail aktif; push normal diizinkan** | `Format, analyze, test, and protocol conformance` | PR/check tidak wajib. CI memberi bukti setelah push; sync PR otomatis tetap dinilai oleh checks root. |
+| `relgeo.github.io` | **Guardrail aktif; push normal diizinkan** | `build` (deploy diskip untuk PR) | PR/check tidak wajib. Build/deploy mengikuti graph root yang diterima. |
+| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | **Guardrail aktif; push normal diizinkan**; Actions workflow belum ditemukan | Belum ada check context stabil yang dapat diwajibkan | Tidak mewajibkan PR/check/approval; tambah CI hanya bersama disposition dan check nyata. |
 
 Target untuk maintainer tunggal adalah tidak menambah merge ceremony yang tidak
 diperlukan: owner boleh meneruskan perubahan produk langsung ke `main`, dan CI

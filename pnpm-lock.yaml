@@ -196,10 +196,10 @@ importers:
   relgeo.github.io:
     dependencies:
       '@relgeo/remark-relgeo':
-        specifier: workspace:^
+        specifier: ^0.5.0
         version: link:../remark-relgeo
       '@relgeo/remark-relgeo-hl':
-        specifier: workspace:^
+        specifier: ^0.5.0
         version: link:../remark-relgeo-hl
       astro:
         specifier: ^5.18.0

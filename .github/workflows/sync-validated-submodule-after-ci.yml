@@ -105,7 +105,7 @@ jobs:
         id: source-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
           private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
           owner: relgeo
           repositories: ${{ steps.metadata.outputs.repository }}
@@ -345,7 +345,7 @@ jobs:
         id: root-write-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
           private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
           owner: relgeo
           repositories: workspace

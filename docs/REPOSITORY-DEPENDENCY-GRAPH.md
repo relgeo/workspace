@@ -18,18 +18,21 @@ aligned with that registry.
 ## Dependency revision policy
 
 Every consumer should use the **latest accepted dependency graph**. “Latest”
-means the newest graph promoted through the required validation and review
-gates, not the newest commit on a child repository's `main` branch. A consumer
+means the newest graph promoted after its required validation gates pass, not
+the newest commit on a child repository's `main` branch. Generated root sync
+PRs may auto-merge after those required checks pass; human approval is not a
+separate gate for this solo-maintainer workflow. A consumer
 must not keep a manually maintained child SHA in its workflow or silently
 resolve a floating branch during a release/deployment build.
 
 The intended revision flow is:
 
 1. a child CI reports a candidate revision;
-2. root sync proposes that revision in a clean, reviewable root baseline change;
-3. root and affected consumer gates validate the candidate graph;
-4. after the baseline is accepted, downstream builds resolve their exact child
-   revisions and package versions from that accepted baseline;
+2. root sync proposes that revision in a clean, reviewable root baseline PR;
+3. root gates, including affected consumer candidate builds, validate the graph;
+4. after required checks pass, the root baseline is accepted automatically and
+   downstream builds resolve their exact child revisions and package versions
+   from that accepted baseline;
 5. build provenance records the root baseline SHA, every resolved repository
    SHA, package versions, and artifact digests actually consumed.
 

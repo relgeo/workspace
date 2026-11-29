@@ -56,7 +56,7 @@ jobs:
 
       - name: Read and validate dispatch metadata
         id: metadata
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           EVENT_TYPE: ${{ github.event.action }}
           PAYLOAD_SUBMODULE: ${{ github.event.client_payload.submodule }}
@@ -111,7 +111,7 @@ jobs:
 
       - name: Verify the successful child CI run
         id: verify-run
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           SUBMODULE: ${{ steps.metadata.outputs.submodule }}
           SOURCE_REPOSITORY: ${{ steps.metadata.outputs.repository }}

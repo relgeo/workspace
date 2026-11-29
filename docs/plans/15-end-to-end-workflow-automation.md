@@ -1148,10 +1148,12 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    branch protection, dan disposition seluruh 12 repo.
 2. **Pilih autentikasi — Selesai untuk pilot.** GitHub App dan installation
    token berumur pendek digunakan; PAT fallback tidak dipakai.
-3. **Siapkan setting repo — Selesai untuk pilot, audit menyeluruh tertunda.**
-   Owner melaporkan App serta Actions variable/secret sudah dibuat dan token
-   terbukti bekerja pada Flutter → root. Audit scope instalasi, secret access,
-   required checks, protection, dan owner fast path masih diperlukan.
+3. **Siapkan setting repo — Sebagian.** Owner melaporkan App serta Actions
+   variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
+   Audit baca-saja 2026-11-30 menemukan seluruh 13 branch `main` semula tidak
+   protected dan tidak memiliki repository ruleset. Workspace kini memiliki
+   pilot ruleset PR/review dan required checks; 12 repo lain belum diubah.
+   Scope instalasi App dan konfigurasi per-repo tetap perlu ditutup.
 4. **Perbarui workflow/gate — Selesai untuk lima repo pilot.** Workspace #6 dan
    child #2 di Flutter, Playground, MCP, website merge; CI main keempat child,
    sync PR #7–#10, final Integration #46285732547, dan Pages deployment
@@ -1170,4 +1172,38 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
 Goal, commit, push, publish, dan perubahan status capability memiliki lifecycle
 terpisah. Status di dokumen ini menunjukkan progress rencana dan bukan promosi
 otomatis pada capability-map.
+
+### Audit setting branch dan aturan target
+
+Audit GitHub pada 2026-11-30 memakai akun `agusmade` dengan hak admin pada 13
+repo. Sebelum pilot, semua `main` melaporkan `protected=false`; endpoint repo
+rulesets tidak menemukan ruleset aktif. API organization rulesets tidak dapat
+dibaca oleh token saat ini karena scope `admin:org` tidak tersedia, jadi
+kesimpulan ini hanya mencakup branch protection dan ruleset yang tampak per
+repository.
+
+Workspace pilot sudah aktif:
+
+| Ruleset | Cakupan | Aturan | Bypass |
+| --- | --- | --- | --- |
+| [RelGeo main requires reviewed PR](https://github.com/relgeo/workspace/rules/28343759) | `workspace:main` | PR wajib, satu approval, thread review diselesaikan, larang deletion dan force-push. | Hanya akun `agusmade`, hanya saat merge lewat PR. |
+| [RelGeo main requires CI checks](https://github.com/relgeo/workspace/rules/28343761) | `workspace:main` | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows`; semua dari GitHub Actions. | Tidak ada bypass. |
+
+Matriks setting yang perlu dipakai saat rollout lanjutan:
+
+| Repository | Status `main` setelah audit | Checks yang sudah teridentifikasi | Setting target |
+| --- | --- | --- | --- |
+| `workspace` | **Protected; pilot aktif** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | Sudah diterapkan; bypass owner hanya untuk aturan review melalui PR, bukan CI. |
+| `flutter` | Belum protected | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | Terapkan aturan PR/review dan checks terpisah tanpa bypass. |
+| `playground` | Belum protected | `Lint, build, and test` | Terapkan aturan PR/review dan check tanpa bypass. |
+| `mcp` | Belum protected | `Format, analyze, test, and protocol conformance` | Terapkan aturan PR/review dan check tanpa bypass. |
+| `relgeo.github.io` | Belum protected | `build` (deploy diskip untuk PR) | Terapkan aturan PR/review dan build check tanpa bypass. |
+| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | Belum protected; Actions workflow belum ditemukan | Belum ada check context stabil yang dapat diwajibkan | Terapkan aturan PR/review saja; tambah required checks setelah CI dan disposition tiap repo ditetapkan. |
+
+Aturan review target memakai satu approval untuk contributor/App PR. Bypass
+`agusmade` tetap mengharuskan PR, dan ditempatkan pada ruleset terpisah dari
+required checks agar owner tidak dapat melewati CI. Aturan untuk 12 repository
+tersisa belum diterapkan; pengaktifan perlu dilakukan bertahap setelah setiap
+target dan check context ditinjau, karena Ruleset aktif langsung mengubah
+kemampuan merge ke `main`.
 

@@ -72,6 +72,15 @@ dijalankan dan dilanjutkan secara mandiri. Dispatch dan sync PR sudah ada untuk
 Flutter, Playground, MCP, dan website; sync PR #7–#10 sudah merge. Ledger
 durable serta generator proposal capability belum ada.
 
+**Prioritas operasi saat ini adalah mengejar kelengkapan kapabilitas RelGeo
+sebagai maintainer tunggal.** Otomasi harus mengurangi pekerjaan berulang,
+bukan menjadi proyek prasyarat yang menahan implementasi kapabilitas baru.
+Gunakan PR dan CI yang sudah tersedia untuk menjaga revision serta hasil
+validasi; jangan mewajibkan approval manusia tambahan saat belum ada
+kontributor luar. Repo yang belum memiliki CI tidak diberi required check
+fiktif. Full impact closure, evidence ledger, dan konektor SuClos dapat
+berjalan bertahap sambil temuan kapabilitas baru diprioritaskan dan dikerjakan.
+
 ### Status fase saat ini
 
 Status di bawah memisahkan implementasi/source yang sudah tersedia dari bukti
@@ -550,6 +559,12 @@ opsi bypass untuk administrator. Lihat [GitHub ruleset bypass
 configuration](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
 dan [protected branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 
+Untuk operasi solo saat ini, workspace memakai bentuk yang lebih sederhana:
+PR tetap wajib, approval tidak diwajibkan, dan CI required dipisah pada ruleset
+tanpa bypass. Dengan begitu owner dapat merge PR setelah checks lulus tanpa
+memakai pengecualian review; push langsung ke `main` tetap tertutup. Auto-merge
+untuk PR owner atau PR mekanis belum diaktifkan.
+
 ### 6.4 Root gate orchestrator
 
 Workflow Integration yang ada sudah menjalankan gate pada PR root, termasuk
@@ -774,7 +789,7 @@ owner dan disposition yang tercatat.
 | Provider path child → root → accepted root | **Selesai untuk empat child pilot** | Root intake runs sukses; PR #7–#10 merged; final Integration [#46285732547](https://github.com/relgeo/workspace/actions/runs/46285732547) dan Pages deployment [#46286000234](https://github.com/relgeo/relgeo.github.io/actions/runs/46286000234) sukses. |
 | Event duplikat/stale, retry, dua SHA bersamaan | **Belum terbukti pada provider** | Jalankan failure/duplicate cases dan catat run/hasil; local policy checks bukan bukti provider boundary. |
 | Trigger Integration tunggal dan dedup run | **Sebagian** | PR trigger digunakan; deduplikasi graph yang sama dan jalur manual/dispatch perlu diverifikasi. |
-| App permission, installation scope, branch protection, owner fast path | **Sebagian** | Token berhasil pada pilot; scope semua target dan aturan repo belum diaudit. Fast path owner harus diatur per repo tanpa melewati required checks. |
+| App permission, installation scope, branch protection, owner fast path | **Sebagian** | Token berhasil pada pilot; `workspace:main` mewajibkan PR tanpa approval dan checks terpisah tanpa bypass. Scope App serta setting lainnya belum diaudit/diterapkan. |
 | PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5 dan #7–#10** | Keempat sync PR hanya mengubah gitlink, baseline, dan provenance yang diizinkan; cakupan duplicate/retry masih perlu diuji. |
 | Version action yang diperbarui | **Selesai untuk lima repo pilot** | Workspace #6 dan child #2 pada Flutter, Playground, MCP, website sudah merge. Required PR checks, child main CI, final root Integration, dan Pages deployment lulus; repo lain belum diaudit. |
 | Auto-merge tidak aktif pada fase awal | **Selesai sebagai kebijakan** | Dikunci oleh batasan §3 dan §6.3.2; auto-merge belum menjadi bagian pilot. |
@@ -1109,10 +1124,10 @@ atau baru dibutuhkan pada fase berikutnya.
     variable/secret sudah dikonfigurasi dan token berhasil dipakai provider.
     Pastikan daftar repository yang dapat mengakses secret sesuai allowlist
     dispatcher; jangan memasukkan nilainya ke dokumen.
-12. **Preferensi owner sudah ditetapkan; setting provider belum diverifikasi.**
-    Jalur owner berarti tidak meminta approval manusia kedua setelah required
-    checks lulus. Tentukan cakupan repository dan terapkan aturan PR/auto-merge
-    per repo; tidak ada bypass required checks pada jalur normal.
+12. **Preferensi solo-owner sudah ditetapkan; rollout parsial.** `workspace`
+    memakai PR wajib tanpa approval serta required checks yang tidak dapat
+    dibypass. Terapkan pola ringan itu ke target lain hanya saat workflow
+    masing-masing siap; auto-merge tetap pilihan terpisah.
 
 Keputusan manual npm dan prasyarat dua siklus release sudah tercatat pada
 [Decision 07](../decisions/07-cross-repo-open-decisions.md),
@@ -1151,8 +1166,8 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
 3. **Siapkan setting repo — Sebagian.** Owner melaporkan App serta Actions
    variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
    Audit baca-saja 2026-11-30 menemukan seluruh 13 branch `main` semula tidak
-   protected dan tidak memiliki repository ruleset. Workspace kini memiliki
-   pilot ruleset PR/review dan required checks; 12 repo lain belum diubah.
+   protected dan tidak memiliki repository ruleset. Workspace kini mewajibkan
+   PR dan enam CI checks tanpa mewajibkan approval; 12 repo lain belum diubah.
    Scope instalasi App dan konfigurasi per-repo tetap perlu ditutup.
 4. **Perbarui workflow/gate — Selesai untuk lima repo pilot.** Workspace #6 dan
    child #2 di Flutter, Playground, MCP, website merge; CI main keempat child,
@@ -1186,24 +1201,24 @@ Workspace pilot sudah aktif:
 
 | Ruleset | Cakupan | Aturan | Bypass |
 | --- | --- | --- | --- |
-| [RelGeo main requires reviewed PR](https://github.com/relgeo/workspace/rules/28343759) | `workspace:main` | PR wajib, satu approval, thread review diselesaikan, larang deletion dan force-push. | Hanya akun `agusmade`, hanya saat merge lewat PR. |
+| [RelGeo main requires PR](https://github.com/relgeo/workspace/rules/28343759) | `workspace:main` | PR wajib, tanpa syarat approval, larang deletion dan force-push. | Tidak ada bypass; aturan tidak meminta approval. |
 | [RelGeo main requires CI checks](https://github.com/relgeo/workspace/rules/28343761) | `workspace:main` | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows`; semua dari GitHub Actions. | Tidak ada bypass. |
 
 Matriks setting yang perlu dipakai saat rollout lanjutan:
 
 | Repository | Status `main` setelah audit | Checks yang sudah teridentifikasi | Setting target |
 | --- | --- | --- | --- |
-| `workspace` | **Protected; pilot aktif** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | Sudah diterapkan; bypass owner hanya untuk aturan review melalui PR, bukan CI. |
-| `flutter` | Belum protected | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | Terapkan aturan PR/review dan checks terpisah tanpa bypass. |
-| `playground` | Belum protected | `Lint, build, and test` | Terapkan aturan PR/review dan check tanpa bypass. |
-| `mcp` | Belum protected | `Format, analyze, test, and protocol conformance` | Terapkan aturan PR/review dan check tanpa bypass. |
-| `relgeo.github.io` | Belum protected | `build` (deploy diskip untuk PR) | Terapkan aturan PR/review dan build check tanpa bypass. |
-| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | Belum protected; Actions workflow belum ditemukan | Belum ada check context stabil yang dapat diwajibkan | Terapkan aturan PR/review saja; tambah required checks setelah CI dan disposition tiap repo ditetapkan. |
+| `workspace` | **Protected; pilot aktif** | `verify`, `public`, `flutter`, `flutter-linux`, `flutter-macos`, `flutter-windows` | PR wajib tanpa approval; enam checks wajib dan tidak dapat dibypass. |
+| `flutter` | Belum protected | `Format, analyze, and test`; `Test and build Windows`; `Test and build Linux`; `Test and build macOS` | Terapkan PR dan checks; jangan mewajibkan approval. |
+| `playground` | Belum protected | `Lint, build, and test` | Terapkan PR dan check; jangan mewajibkan approval. |
+| `mcp` | Belum protected | `Format, analyze, test, and protocol conformance` | Terapkan PR dan check; jangan mewajibkan approval. |
+| `relgeo.github.io` | Belum protected | `build` (deploy diskip untuk PR) | Terapkan PR dan build check; jangan mewajibkan approval. |
+| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | Belum protected; Actions workflow belum ditemukan | Belum ada check context stabil yang dapat diwajibkan | Terapkan PR saja untuk sementara; tambah checks setelah CI/disposition ditetapkan, tanpa approval wajib. |
 
-Aturan review target memakai satu approval untuk contributor/App PR. Bypass
-`agusmade` tetap mengharuskan PR, dan ditempatkan pada ruleset terpisah dari
-required checks agar owner tidak dapat melewati CI. Aturan untuk 12 repository
-tersisa belum diterapkan; pengaktifan perlu dilakukan bertahap setelah setiap
-target dan check context ditinjau, karena Ruleset aktif langsung mengubah
-kemampuan merge ke `main`.
+Target aturan ringan untuk maintainer tunggal adalah menjaga perubahan masuk
+melalui PR tanpa approval wajib. Empat child dengan CI aktif juga harus lulus
+checks yang sudah terbukti; delapan repo tanpa CI belum memperoleh required
+checks fiktif yang berisiko menahan merge. Auto-merge tetap keputusan terpisah
+dan belum diaktifkan. Aturan untuk 12 repository tersisa belum diterapkan;
+pengaktifan dilakukan bertahap setelah target dan check context ditinjau.
 

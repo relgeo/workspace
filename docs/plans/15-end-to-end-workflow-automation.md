@@ -10,10 +10,11 @@ end-to-end pada provider. Coverage repo lain dan rollout 12 repo belum selesai.
 capability-map, deployment readiness, release readiness, serta opsional tautan
 evidence ke SuClos.
 **Tinjauan implementasi:** 2026-11-30, root main
-`e20a3f3f32f8db6f6db82148fbddf37971ba0b58` (PR #4–#17 merged; stale sync
+`e18b1b0f4624566387e477b792dc6eada9371816` (PR #4–#17 merged; stale sync
 PR #1–#2 ditutup); Playground `99be27c085432d62363d6329872a6fd178d02a0f`.
-Integration #46306367265 meluluskan seluruh job; Pages deployment
-[#46306638597](https://github.com/relgeo/relgeo.github.io/actions/runs/46306638597)
+Integration [#46306979792](https://github.com/relgeo/workspace/actions/runs/46306979792)
+meluluskan seluruh job setelah input token GitHub App dimigrasikan ke
+`client-id`; Pages [#46307312724](https://github.com/relgeo/relgeo.github.io/actions/runs/46307312724)
 berhasil build, memverifikasi provenance, deploy, dan public smoke untuk graph
 accepted yang sama.
 **Graph dependency:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md).
@@ -937,7 +938,7 @@ failure downstream.
 | Public gate tetap mengumpulkan hasil bila `verify` gagal | **Belum diputuskan/diubah** | Workflow saat ini memakai dependency `public.needs: verify`; evaluasi teknis dan keputusan masih perlu. |
 | Candidate Playground + doc-site sebelum menerima root gitlink | **Terbukti pada PR #14, #15, dan #17** | `verify` membangun Playground + doc-site dari graph kandidat dan provenance/artifact lulus pada #46298362256, #46301165407, dan #46305148319. |
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
-| Accepted root → Pages refresh dan deployment | **Selesai untuk root `256d225`, `8a8af45`, dan `fbb697e`** | Baseline sebelumnya terverifikasi pada #46298976767/#46299252850, #46301647009/#46301891887, dan #46305673646/#46305929322; root #46306367265 memicu Pages #46306638597, yang membangun, deploy, dan smoke-test sukses. |
+| Accepted root → Pages refresh dan deployment | **Selesai untuk root `256d225`, `8a8af45`, dan `fbb697e`** | Baseline sebelumnya terverifikasi pada #46298976767/#46299252850, #46301647009/#46301891887, dan #46305673646/#46305929322; root #46306367265 memicu Pages #46306638597; sesudah migrasi input ke `client-id`, Integration #46306979792 dan Pages #46307312724 juga sukses. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi di source; provider parsial** | Workflow resolver sudah ada; provider pilot membuktikan Pages baseline, tetapi bukan seluruh kombinasi Playground/spec/MCP dan Flutter standalone. |
 | Downstream lockfile PRs dan refresh seluruh consumer | **Belum** | Belum ada coordinator yang membuka/memantau PR per consumer terdampak. |
 | Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
@@ -1162,7 +1163,7 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA, perubahan terbatas, replay duplicate no-op, dan penolakan stale terbukti pada PR #7–#10/#15/#17 serta runs #46303131337/#46304567340; retry/concurrency belum dibuktikan. |
 | Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Seluruh job root lulus pada Integration #46301647009; summary status terpadu dan independensi `public` dari `verify` belum lengkap. |
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
-| Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Root PR checks #46305148319 lulus; Pages #46306638597 sukses setelah Integration #46306367265; konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
+| Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Root PR checks #46305148319 lulus; Pages #46307312724 sukses setelah Integration #46306979792; konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
 | Perubahan package/spec/MCP/Playground mencapai semua consumer | **Belum** | Pages tercapai pada satu pilot; consumer lain belum mendapat refresh/PR atau disposition lengkap. |
 | Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Registry/checker ada; closure transitive dan report edge→gate→consumer belum ada. |
 | PR downstream dengan provenance dan gate consumer | **Belum** | Consumer refresh coordinator serta status PR/check/deploy per target belum dibuat. |

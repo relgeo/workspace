@@ -99,7 +99,7 @@ pilihan maintainer.
 | --- | --- | --- | --- |
 | 0 — Baseline dan graph | **Sebagian** | Registry/checker ada; empat child gitlink dan manifest diterima melalui PR #7–#10; final Integration run #46285732547 lulus. | Rekonsiliasi bersih seluruh 12 repo, disposition tiap repo, dan validasi seluruh edge/consumer masih harus ditutup. |
 | 1 — Evidence child | **Sebagian** | CI Playground `508be96…` dan notifier selesai sukses; intake root memverifikasi run `push/main`, workflow, serta SHA exact. Bukti child awal Flutter, MCP, dan website juga tersedia. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest) serta bukti untuk child eligible lainnya. |
-| 2 — Root sync | **Sebagian** | Child-sync membuat workspace PR #15 dan `enablePullRequestAutoMerge` mengaktifkan auto-merge melalui App; enam required checks lulus lalu GitHub merge PR #15 otomatis. | Duplicate/stale/retry belum diuji dan allowlist belum lengkap; cakupan eligible child lain belum ditutup. |
+| 2 — Root sync | **Sebagian** | Child-sync membuat workspace PR #15 dan `enablePullRequestAutoMerge` mengaktifkan auto-merge melalui App; enam checks lulus lalu GitHub merge PR #15 otomatis. Replay event yang sama (#46303131337) diverifikasi no-op tanpa PR duplikat. | Event stale, retry, dua SHA bersamaan, allowlist, dan cakupan eligible child lain belum ditutup. |
 | 3 — Root gates dan fan-out | **Sebagian** | Root Integration #46301647009 lulus seluruh job (verify, public, Flutter lintas platform); Pages build/provenance/deploy/public smoke #46301891887 sukses untuk Playground `508be96…`. | Impact closure semua consumer, downstream lockfile PR, status semua stage untuk semua boundary, dan provenance deploy durable belum ada. |
 | 4 — Evidence ledger | **Belum** | Report dan CI artifacts saat ini tersedia. | Storage/retention durable, digest/proof ID, supersession, serta replay lintas alur. |
 | 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
@@ -202,10 +202,11 @@ Phase 0 sudah dimulai secara lokal:
   membangun dalam 30 detik, deploy dalam 15 detik, dan public smoke lulus.
   Log provenance mencatat root `256d225f6e496482f13bc8f77dfb7a16e11993dd`
   dan Playground `776eac12cf54f77ddb4982d9af426d211c2f62fd`.
-- Child-sync PR #15 sekarang membuktikan pemanggilan
-  `enablePullRequestAutoMerge` oleh workflow App pada event Playground baru.
-  Pengujian duplicate/stale/retry dan perluasan ke semua eligible child tetap
-  belum dilakukan.
+- Child-sync PR #15 membuktikan pemanggilan `enablePullRequestAutoMerge` oleh
+  workflow App pada event Playground baru. Replay event yang sama pada run
+  [#46303131337](https://github.com/relgeo/workspace/actions/runs/46303131337)
+  sukses dan berhenti saat mendeteksi gitlink yang sudah cocok; tidak membuka
+  PR duplikat. Event stale, retry, dan dua SHA bersamaan masih belum diuji.
 - PR [#4](https://github.com/relgeo/workspace/pull/4) yang memperbaiki pembacaan staged gitlink telah merge ke `main` sebagai
   `d7e73bf8229dc1451cfe1e56ebde9257496ef304`;
 - provider run [#21](https://github.com/relgeo/workspace/actions/runs/46272332728) sukses dalam 44 detik. Run ini memakai Flutter
@@ -838,7 +839,8 @@ owner dan disposition yang tercatat.
 | --- | --- | --- |
 | Sync gitlink + baseline melalui PR reviewable | **Selesai untuk empat child pilot** | PR [#7](https://github.com/relgeo/workspace/pull/7), [#8](https://github.com/relgeo/workspace/pull/8), [#9](https://github.com/relgeo/workspace/pull/9), dan [#10](https://github.com/relgeo/workspace/pull/10) dibuat oleh App, lulus required checks, lalu merge. |
 | Provider path child → root → accepted root | **Terbukti untuk empat child awal; diuji ulang end-to-end untuk Playground** | Root intake PR #7–#10 merged; Playground CI/notifier `508be96…` menghasilkan sync PR #15, yang auto-merge setelah checks; post-merge Integration dan Pages sukses. |
-| Event duplikat/stale, retry, dua SHA bersamaan | **Belum terbukti pada provider** | Jalankan failure/duplicate cases dan catat run/hasil; local policy checks bukan bukti provider boundary. |
+| Replay event duplikat | **Terbukti no-op pada provider** | Replay event Playground `508be96…` pada run #46303131337 memverifikasi CI, mengenali gitlink sudah sama, melewati penulisan baseline/provenance/PR, dan menghasilkan nol PR terbuka baru. |
+| Event stale, retry, dua SHA bersamaan | **Belum terbukti pada provider** | Jalankan failure/stale/retry/concurrency cases dan catat run/hasil; local policy checks bukan bukti provider boundary. |
 | Trigger Integration tunggal dan dedup run | **Sebagian** | PR trigger digunakan; deduplikasi graph yang sama dan jalur manual/dispatch perlu diverifikasi. |
 | App permission, installation scope, branch rules, owner fast path | **Sebagian** | Token berhasil pada pilot; admin `workspace` dapat direct-push melewati status checks, sementara App sync PR tetap wajib checks. Force-push/delete tetap dilarang; scope App masih perlu audit. |
 | PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5, #7–#10, dan #15** | Sync PR hanya mengubah gitlink, baseline, dan provenance yang diizinkan; cakupan duplicate/retry masih perlu diuji. |
@@ -1127,7 +1129,7 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | --- | --- | --- |
 | Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Sebagian** | PR #7–#10 lalu #15 dan Integration #46301647009 membuktikan baseline terbaru untuk child terpilih; ulangi clean-checkout seluruh 12 repo dan pastikan semua status `current` memakai tuple yang sama. |
 | Evidence contract dan disposition seluruh child | **Sebagian** | Empat child terbukti; lengkapi schema scope/toolchain/artifact serta owner/disposition 12 child. |
-| Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA dan perubahan terbatas terbukti pada PR #7–#10 dan #15; provider duplicate/stale/retry belum dibuktikan. |
+| Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA, perubahan terbatas, dan replay duplicate no-op terbukti pada PR #7–#10/#15 dan run #46303131337; stale/retry/concurrency belum dibuktikan. |
 | Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Seluruh job root lulus pada Integration #46301647009; summary status terpadu dan independensi `public` dari `verify` belum lengkap. |
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
 | Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Job terpisah lulus pada root #46301647009 dan Pages #46301891887 untuk root `8a8af45` + Playground `508be96`; konsolidasi summary dengan revision/scope yang sama belum tuntas. |
@@ -1245,10 +1247,10 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    #3 lalu memicu child CI/notifier, workspace sync PR #15 yang auto-merge
    setelah checks, dan Pages deploy/smoke #46301891887 untuk root
    `8a8af452…` + Playground `508be96…`.
-5. **Perluas validasi provider — Sebagian.** Jalur lengkap child→root→Pages dan
-   mutation auto-merge kini terbukti untuk Playground; ulangi mutation untuk
-   child eligible lain, lalu uji downstream consumer, permission failure,
-   stale/duplicate event, retry, dan beberapa SHA bersamaan.
+5. **Perluas validasi provider — Sebagian.** Jalur lengkap child→root→Pages,
+   mutation auto-merge, dan duplicate replay no-op kini terbukti untuk
+   Playground; ulangi mutation untuk child eligible lain, lalu uji downstream
+   consumer, permission failure, stale event, retry, dan beberapa SHA bersamaan.
 6. **Bangun evidence ledger — Belum dimulai.** Pilih storage/retention setelah
    keputusan Phase 4; ledger menjadi prasyarat generator capability proposal.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat

@@ -35,6 +35,19 @@ function git(args, cwd = root) {
   }).trim();
 }
 
+function isAncestor(revision, descendant) {
+  if (!/^[0-9a-f]{40}$/.test(revision ?? "")) return false;
+  try {
+    execFileSync("git", ["merge-base", "--is-ancestor", revision, descendant], {
+      cwd: root,
+      stdio: "ignore",
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function check(id, passed, detail) {
   const result = { id, passed, detail };
   checks.push(result);
@@ -102,7 +115,11 @@ try {
 let rootRevision = "unknown";
 try {
   rootRevision = git(["rev-parse", "HEAD"]);
-  check("root: baseline revision", baseline.rootRevision === rootRevision, `${baseline.rootRevision ?? "missing"} != ${rootRevision}`);
+  check(
+    "root: baseline preparation revision is ancestor",
+    isAncestor(baseline.rootRevision, rootRevision),
+    `${baseline.rootRevision ?? "missing"} is not an ancestor of ${rootRevision}`,
+  );
 } catch (error) {
   check("root: Git repository", false, error.message);
 }

@@ -41,8 +41,11 @@ berbeda menghasilkan step toolchain yang actionable, outcome
 `node scripts/check-baseline-synchronization.mjs` is a read-only promotion
 gate. It compares `.gitmodules`, root gitlinks, recursive child `HEAD` and
 clean-state observations, `docs/integration-baseline.json`, and
-`docs/compatibility-matrix.json`. It emits `baseline-synchronization-v1`
-with exact root/child provenance and exits non-zero when any pointer,
+`docs/compatibility-matrix.json`. The manifest `rootRevision` records the root
+preparation base used immediately before generation; the checker requires it
+to be an ancestor of the checked-out root. Exact containing/tested root SHA is
+recorded by post-commit CI evidence. It emits `baseline-synchronization-v1`
+with exact current root/child provenance and exits non-zero when any pointer,
 manifest, package, compatibility, or provenance field is stale. Use
 `--json` for CI evidence and `--baseline=<path>` for isolated failure
 injection; a failed check always sets `promotion.eligible` to `false`.
@@ -63,6 +66,17 @@ revision, and child worktree; it refuses to write when one is uninitialized,
 out-of-date, or dirty. The read-only checker never writes a manifest or
 silently promotes a stale pointer, and `--report=PATH` stores its exact
 root/child provenance without shell redirection.
+
+### Repository dependency graph
+
+`docs/repository-dependency-graph.json` is the machine-readable cross-repository
+edge registry. `pnpm run dependency:graph:check` checks its repository nodes
+against `.gitmodules`, verifies declared `@relgeo/*` package edges against
+consumer manifests, and ensures every edge has an existing evidence path and
+impact action. Use `node scripts/check-repository-dependency-graph.mjs
+--changed=<repo-id> --json` to produce the current declared transitive impact
+closure for a repository change; repository IDs match their root submodule
+paths, with `workspace` for root-owned changes.
 
 Semua report memakai `schemaVersion: 1` pada envelope evidence dan field wajib
 berikut: `evidenceClass`, `evidenceState`, `capturedAt`, `workspaceRevision`,

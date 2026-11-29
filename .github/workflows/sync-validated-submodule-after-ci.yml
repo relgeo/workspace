@@ -10,6 +10,7 @@ on:
         required: true
         type: choice
         options:
+          - relgeo.github.io
           - flutter
           - playground
           - mcp
@@ -23,9 +24,7 @@ on:
         type: string
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: read
+  contents: read
 
 concurrency:
   group: >-
@@ -100,6 +99,16 @@ jobs:
               sync_branch: result.syncBranch,
             })) core.setOutput(key, value);
 
+      - name: Create app token to verify child run
+        id: source-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: ${{ steps.metadata.outputs.repository }}
+          permission-actions: read
+
       - name: Verify the successful child CI run
         id: verify-run
         uses: actions/github-script@v7
@@ -111,7 +120,7 @@ jobs:
           SUBMODULE_RUN_ID: ${{ steps.metadata.outputs.run_id }}
           REQUIRED_TOKEN_PERMISSION: actions:read
         with:
-          github-token: ${{ secrets.SUBMODULE_CI_VERIFY_TOKEN || secrets.FLUTTER_CI_VERIFY_TOKEN || github.token }}
+          github-token: ${{ steps.source-token.outputs.token }}
           script: |
             const { validateWorkflowRun } = require('./scripts/child-ci-sync-policy.cjs');
             const runId = Number(process.env.SUBMODULE_RUN_ID);
@@ -271,11 +280,23 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Create app token for root synchronization PR
+        if: steps.stage.outputs.changed == 'true'
+        id: root-write-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Open synchronization PR
         if: steps.stage.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.root-write-token.outputs.token }}
           base: main
           branch: ${{ steps.metadata.outputs.sync_branch }}
           delete-branch: true
@@ -294,18 +315,3 @@ jobs:
             The root gitlink and integration baseline were regenerated only after
             the exact SHA and successful `push`/`main` workflow run were verified.
             The normal `Integration` workflow must pass on this PR before merge.
-
-      - name: Dispatch Integration for the synchronization PR
-        if: steps.stage.outputs.changed == 'true'
-        uses: actions/github-script@v7
-        env:
-          SYNC_BRANCH: ${{ steps.metadata.outputs.sync_branch }}
-        with:
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: 'relgeo',
-              repo: 'workspace',
-              workflow_id: 'integration.yml',
-              ref: process.env.SYNC_BRANCH,
-            });
-            core.info(`Dispatched Integration for ${process.env.SYNC_BRANCH}.`);

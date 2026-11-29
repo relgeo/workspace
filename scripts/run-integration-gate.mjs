@@ -615,7 +615,7 @@ function runPublicConsumer(packageName, repositoryPath, scripts, options = {}) {
     fs.copyFileSync(path.join(root, "docs", "compatibility-matrix.json"), compatibilityTarget);
     environment = {
       ...process.env,
-      RELGEO_SPEC_PATH: path.join(specTarget, "id"),
+      RELGEO_SPEC_PATH: path.join(specTarget, "id"), RELGEO_INTEGRATION_BASELINE: path.join(root, "docs", "integration-baseline.json"),
       RELGEO_SPEC_ROOT: path.join(root, "spec"),
       RELGEO_PLAYGROUND_ROOT: path.join(root, "playground"),
       RELGEO_WEBSITE_REVISION: websiteRevision,

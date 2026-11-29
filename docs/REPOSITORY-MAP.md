@@ -19,6 +19,14 @@ Peta ini menjelaskan boundary publik dan ownership pada root workspace.
 
 Root `docs/` dan `scripts/` bukan submodule. Keduanya menjadi bagian dari repository `relgeo/workspace`.
 
+Graph gabungan dependency runtime, peer/dev, kontrak, fixture,
+build/deployment, release, dan orchestration ada di
+[RelGeo Repository Dependency Graph](./REPOSITORY-DEPENDENCY-GRAPH.md). Dokumen
+tersebut adalah view lintas-repository; registry machine-readable ada di
+[`repository-dependency-graph.json`](./repository-dependency-graph.json) dan
+divalidasi dalam Integration CI. Manifest package, workflow, lockfile, gitlink,
+dan baseline tetap menjadi sumber bukti edge masing-masing.
+
 ## Current orchestration evidence boundary — 2026-11-14
 
 For the current Cross-Repository Orchestration review, the root revision is

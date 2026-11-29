@@ -118,7 +118,7 @@ function buildManifest(previous = {}) {
     },
     provenance: {
       generatedBy: "scripts/verify-baseline.mjs --write",
-      rootRevisionSource: "git rev-parse HEAD",
+      rootRevisionSource: "git rev-parse HEAD immediately before writing the manifest; records the preparation base, not the commit containing the manifest",
       childRevisionSource: "git rev-parse HEAD in each registered submodule checkout",
       gitlinkRevisionSource: "git ls-files -s from the current root index",
       cleanCheckoutRequired: true,

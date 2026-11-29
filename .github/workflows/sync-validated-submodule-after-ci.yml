@@ -206,10 +206,30 @@ jobs:
       - name: Capture reproducible bootstrap and synchronization reports
         if: steps.stage.outputs.changed == 'true'
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p .local
           node scripts/bootstrap.mjs --skip-submodules --skip-install --report=.local/bootstrap-report.json
+          bootstrap_status=$?
           node scripts/check-baseline-synchronization.mjs --json --report=.local/baseline-synchronization-report.json
+          synchronization_status=$?
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const [label, path] of [
+            ['bootstrap', '.local/bootstrap-report.json'],
+            ['baseline synchronization', '.local/baseline-synchronization-report.json'],
+          ]) {
+            if (!fs.existsSync(path)) continue;
+            const report = JSON.parse(fs.readFileSync(path, 'utf8'));
+            const failures = report.failures ?? (report.steps ?? [])
+              .filter((step) => !step.passed && !step.allowFailure)
+              .map((step) => ({ label: step.id, detail: step.limitation ?? step.blocker?.remediation ?? step.command }));
+            for (const failure of failures) {
+              console.error(`[${label}] ${failure.label}: ${failure.detail}`);
+            }
+          }
+          NODE
+          test "$bootstrap_status" -eq 0
+          test "$synchronization_status" -eq 0
 
       - name: Write validated child CI provenance
         if: steps.stage.outputs.changed == 'true'
@@ -269,7 +289,7 @@ jobs:
           NODE
 
       - name: Upload validated child CI provenance
-        if: steps.stage.outputs.changed == 'true'
+        if: always() && steps.stage.outputs.changed == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: validated-submodule-ci-provenance-${{ steps.metadata.outputs.submodule }}-${{ steps.metadata.outputs.sha }}
@@ -277,7 +297,7 @@ jobs:
             .local/validated-submodule-ci-provenance.json
             .local/bootstrap-report.json
             .local/baseline-synchronization-report.json
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Create app token for root synchronization PR

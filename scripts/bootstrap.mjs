@@ -78,12 +78,15 @@ function readBaseline() {
 
 function readGitlinkRevision(submodulePath) {
   try {
-    const line = execFileSync("git", ["ls-tree", "HEAD", "--", submodulePath], {
+    // The synchronization workflow validates a staged candidate before it
+    // creates the PR commit. In that context, HEAD still points at the old
+    // child revision while the index contains the candidate gitlink.
+    const line = execFileSync("git", ["ls-files", "-s", "--", submodulePath], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    return line.match(/^160000 commit ([0-9a-f]{40})\t/)?.[1] ?? null;
+    return line.match(/^160000\s+([0-9a-f]{40})\s+\d\t/)?.[1] ?? null;
   } catch {
     return null;
   }

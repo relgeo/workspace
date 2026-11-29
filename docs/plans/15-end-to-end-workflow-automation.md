@@ -95,10 +95,11 @@ Pembaruan workflow action sedang menunggu validasi provider. Perubahan pada
 empat dispatcher child sudah diajukan sebagai PR: [Flutter #2](https://github.com/relgeo/flutter/pull/2),
 [Playground #2](https://github.com/relgeo/playground/pull/2), [MCP #2](https://github.com/relgeo/mcp/pull/2),
 dan [website #2](https://github.com/relgeo/relgeo.github.io/pull/2). Pembaruan
-`github-script@v8` pada workflow root masih menunggu PR root. `checkout@v7`
-pada Flutter CI/desktop release berada di Flutter #2. PR dan perubahan action
-ini belum dihitung sebagai fase selesai sampai checks provider membuktikannya.
-Rincian status per workstream dan bukti ada di §8.
+`github-script@v8` pada workflow root diajukan melalui
+[workspace #6](https://github.com/relgeo/workspace/pull/6). `checkout@v7`
+pada Flutter CI/desktop release berada di Flutter #2. Required PR checks untuk
+kelima PR lulus pada commit yang diajukan; merge dan validasi post-merge masih
+menunggu owner. Rincian status per workstream dan bukti ada di §8.
 
 ## 1.1 Inventaris implementasi yang ditinjau
 
@@ -166,8 +167,17 @@ Phase 0 sudah dimulai secara lokal:
   diajukan di [PR child Flutter #2](https://github.com/relgeo/flutter/pull/2),
   [Playground #2](https://github.com/relgeo/playground/pull/2),
   [MCP #2](https://github.com/relgeo/mcp/pull/2), dan
-  [website #2](https://github.com/relgeo/relgeo.github.io/pull/2). Perubahan
-  root masih menunggu PR tersendiri; semua checks provider masih tertunda.
+  [website #2](https://github.com/relgeo/relgeo.github.io/pull/2) serta
+  [workspace #6](https://github.com/relgeo/workspace/pull/6). Required PR checks
+  lulus pada head commit yang diajukan; merge dan pemeriksaan post-merge masih
+  diperlukan untuk membuktikan runtime dari main.
+- bukti PR action: [workspace Integration run](https://github.com/relgeo/workspace/actions/runs/46281390492),
+  [Flutter CI run](https://github.com/relgeo/flutter/actions/runs/46281303636),
+  [Playground run](https://github.com/relgeo/playground/actions/runs/46281273312),
+  [MCP run](https://github.com/relgeo/mcp/actions/runs/46281272751), dan
+  [website build run](https://github.com/relgeo/relgeo.github.io/actions/runs/46281272570)
+  berhasil. Check deploy pada PR website diskip sesuai konfigurasi; deployment
+  dipicu setelah perubahan diterima pada branch website.
 - seluruh `actions/checkout` pada Flutter CI dan desktop release telah
   diselaraskan dari v4 ke v7 agar sama dengan workflow root/current child.
   Perubahan ini diajukan bersama di Flutter #2; provider Flutter tetap harus
@@ -749,7 +759,7 @@ owner dan disposition yang tercatat.
 | Trigger Integration tunggal dan dedup run | **Sebagian** | PR trigger digunakan; deduplikasi graph yang sama dan jalur manual/dispatch perlu diverifikasi. |
 | App permission, installation scope, branch protection, owner fast path | **Sebagian** | Token berhasil pada pilot; scope semua target dan aturan repo belum diaudit. Fast path owner harus diatur per repo tanpa melewati required checks. |
 | PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5** | Diff PR #5 adalah bukti untuk pilot; validasi tetap perlu berlaku pada semua child/retry. |
-| Version action yang diperbarui | **Lokal, menunggu provider** | Root `github-script@v8`; empat dispatcher `github-script@v8`; [Flutter CI](../../flutter/.github/workflows/flutter-ci.yml) dan [desktop release](../../flutter/.github/workflows/desktop-release.yml) `checkout@v7`. Perubahan lokal belum dihitung sebagai provider sukses. |
+| Version action yang diperbarui | **PR checks lulus; belum merge** | [Workspace #6](https://github.com/relgeo/workspace/pull/6), [Flutter #2](https://github.com/relgeo/flutter/pull/2), [Playground #2](https://github.com/relgeo/playground/pull/2), [MCP #2](https://github.com/relgeo/mcp/pull/2), dan [website #2](https://github.com/relgeo/relgeo.github.io/pull/2). Semua required PR checks lulus pada head yang diajukan; validasi post-merge setiap workflow masih diperlukan. |
 | Auto-merge tidak aktif pada fase awal | **Selesai sebagai kebijakan** | Dikunci oleh batasan §3 dan §6.3.2; auto-merge belum menjadi bagian pilot. |
 
 - pertahankan sync workflow dan sync PR yang sudah ada;
@@ -1125,9 +1135,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    terbukti bekerja pada Flutter → root. Audit scope instalasi, secret access,
    required checks, protection, dan owner fast path masih diperlukan.
 4. **Perbarui workflow/gate — Berjalan.** Alur Flutter → root sync PR →
-   accepted root → Pages sudah terbukti. Pembaruan action terbaru pada root dan
-   empat child dispatcher sudah diajukan lewat PR child #2; PR root masih harus
-   dibuat. Seluruh PR action menunggu provider checks.
+   accepted root → Pages sudah terbukti. Pembaruan action diajukan melalui
+   Workspace #6 dan PR #2 di empat child; seluruh required PR checks lulus.
+   Merge dan validasi post-merge masih diperlukan.
 5. **Perluas validasi provider — Belum selesai.** Ulangi path untuk child
    eligible, downstream consumer, permission failure, stale/duplicate event,
    dan deployment terkait; tautkan semua bukti.

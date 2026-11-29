@@ -314,6 +314,7 @@ jobs:
 
       - name: Open synchronization PR
         if: steps.stage.outputs.changed == 'true'
+        id: sync-pr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.root-write-token.outputs.token }}
@@ -334,4 +335,52 @@ jobs:
 
             The root gitlink and integration baseline were regenerated only after
             the exact SHA and successful `push`/`main` workflow run were verified.
-            The normal `Integration` workflow must pass on this PR before merge.
+            The normal `Integration` workflow, including the candidate doc-site and
+            embedded Playground build, must pass before GitHub auto-merges this PR.
+
+      - name: Enable auto-merge after all required root checks pass
+        if: >-
+          ${{
+            steps.stage.outputs.changed == 'true' &&
+            steps.sync-pr.outputs.pull-request-number != ''
+          }}
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.sync-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.root-write-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            if (!Number.isInteger(number) || number < 1) {
+              throw new Error(`Invalid synchronization PR number: ${process.env.PR_NUMBER}`);
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: 'relgeo',
+              repo: 'workspace',
+              pull_number: number,
+            });
+            if (pr.state !== 'open' || pr.draft) {
+              throw new Error(`Synchronization PR #${number} is not open and ready for auto-merge.`);
+            }
+            const query = `query($id: ID!) {
+              node(id: $id) {
+                ... on PullRequest {
+                  id
+                  autoMergeRequest { enabledAt mergeMethod }
+                }
+              }
+            }`;
+            const { node } = await github.graphql(query, { id: pr.node_id });
+            if (node.autoMergeRequest) {
+              core.info(`Auto-merge is already enabled for synchronization PR #${number}.`);
+              return;
+            }
+            await github.graphql(
+              `mutation($id: ID!) {
+                enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) {
+                  pullRequest { number }
+                }
+              }`,
+              { id: node.id },
+            );
+            core.info(`Enabled auto-merge for synchronization PR #${number}; GitHub will merge it after required checks pass.`);

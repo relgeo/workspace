@@ -1,7 +1,7 @@
 # RelGeo Repository Dependency Graph
 
 **Status:** canonical architecture map for repository-level dependencies  
-**Reviewed:** 2026-11-29  
+**Reviewed:** 2026-11-30
 **Compatibility line:** RelGeo DSL `0.5.x`  
 **Scope:** root workspace and its 12 child repositories
 
@@ -229,11 +229,11 @@ not a promise that provider-side execution has recently passed.
 | `cli` | CLI package tests, release order, registry verification, and root baseline. No deployed web consumer is declared. | **Manual root propagation.** No CLI child workflow/dispatch exists. |
 | `remark-relgeo` | Website Markdown preview build/content assertions and website lockfile; package release and root baseline. | **Manual root propagation.** No remark plugin child workflow/dispatch exists. Website CI runs only when the website repository changes or is manually dispatched. |
 | `remark-relgeo-hl` | Website highlighting build/content assertions and website lockfile; peer `language-service` compatibility. | **Manual root propagation.** No remark plugin child workflow/dispatch exists. |
-| `playground` | Root gitlink/baseline, root integration/browser checks, Playground's package lock when dependencies change, then website `dist/playground`, Pages deployment, and public smoke. | **Pilot automation in working tree.** Completed Playground CI dispatches to root; root proposes the gitlink PR; an accepted root update triggers Pages with Playground from that baseline. Provider run remains unverified. |
-| `relgeo.github.io` | Site build, content/artifact/provenance checks, Pages deploy, public URL smoke. | **Pilot automation in working tree.** Push/PR validates a site candidate without deploying; completed successful main CI dispatches the site SHA to root. Deployment follows accepted root baseline and successful root gate. Provider run remains unverified. |
-| `mcp` | Root gitlink/baseline, root Flutter integration, Flutter `relgeo_mcp` path consumer and desktop host bridge. | **Pilot automation in working tree.** Completed MCP CI dispatches to root; Flutter CI and desktop-release resolve MCP from accepted root baseline instead of literal workflow SHA. Provider run remains unverified. |
-| `flutter` | Root gitlink/baseline, shared fixture conformance, Linux/macOS/Windows checks, and desktop release workflow when its release trigger applies. | **Partial automation.** Flutter CI dispatches to root; root sync can propose the gitlink update. Provider and artifact evidence remain separate from local contract tests. |
-| `workspace` | Compatibility/baseline validation, all submodule integration jobs, public consumer gate, Pages compatibility input, and evidence/capability reports. | **Root CI runs on root PR/push.** Successful `verify` after a root main push dispatches Pages with the exact accepted root SHA. The new path is local-only until merged and run on GitHub Actions. |
+| `playground` | Root gitlink/baseline, root integration/browser checks, Playground's package lock when dependencies change, then website `dist/playground`, Pages deployment, and public smoke. | **Provider proven.** Playground CI/notifier updates the root candidate; sync PR #18 merged after checks. Latest accepted root `63565d0` deployed Playground `8a50d2c` through Pages #46309821439 with exact provenance and smoke success. |
+| `relgeo.github.io` | Site build, content/artifact/provenance checks, Pages deploy, public URL smoke. | **Provider proven.** Successful website main validation dispatched SHA `7a147c…`; sync PR #20 merged after checks. Latest Pages #46309821439 built and deployed that exact site plus the accepted Playground/spec revisions, then passed public smoke. |
+| `mcp` | Root gitlink/baseline, root Flutter integration, Flutter `relgeo_mcp` path consumer and desktop host bridge. | **Provider proven.** MCP CI/notifier dispatched SHA `1d7700e…`; sync PR #19 merged after root checks. Root `63565d0` and the final Integration #46309520010 passed; Flutter consumes the accepted MCP path revision. |
+| `flutter` | Root gitlink/baseline, shared fixture conformance, Linux/macOS/Windows checks, and desktop release workflow when its release trigger applies. | **Provider proven for child-to-root acceptance.** Flutter CI/notifier dispatched SHA `cb58f9c…`; sync PR #21 merged after all root checks. Integration #46309520010 then passed all Flutter gates on accepted root `63565d0`. |
+| `workspace` | Compatibility/baseline validation, all submodule integration jobs, public consumer gate, Pages compatibility input, and evidence/capability reports. | **Provider proven for the latest four-child graph.** Root `63565d0` passed Integration #46309520010; Pages #46309821439 used that exact workspace revision and matching child provenance, then deployed and passed public smoke. |
 
 ### Consumer lockfiles are revision pins too
 

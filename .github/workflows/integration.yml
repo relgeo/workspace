@@ -14,7 +14,70 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Classify changed paths
+    runs-on: ubuntu-24.04
+    outputs:
+      run_full: ${{ steps.detect.outputs.run_full }}
+    steps:
+      - name: Checkout workspace history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+
+      - name: Detect whether full integration gates apply
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          run_full=true
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "Manual Integration runs always execute the full gate."
+          else
+            base="$BASE_SHA"
+            if ! [[ "$base" =~ ^[0-9a-f]{40}$ ]] ||
+                ! [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Could not resolve an exact base/head revision; keeping the full gate."
+            else
+              mapfile -t changed_paths < <(git diff --name-only "$base" "$HEAD_SHA")
+              if [ "${#changed_paths[@]}" -eq 0 ]; then
+                echo "No changed paths were resolved; keeping the full gate."
+              else
+                run_full=false
+                for path in "${changed_paths[@]}"; do
+                  case "$path" in
+                    docs/evidence/ledger/schema-v*.json)
+                      run_full=true
+                      break
+                      ;;
+                    docs/evidence/ledger/*.json)
+                      ;;
+                    *)
+                      run_full=true
+                      break
+                      ;;
+                  esac
+                done
+              fi
+            fi
+          fi
+
+          echo "run_full=$run_full" >> "$GITHUB_OUTPUT"
+          if [ "$run_full" = "true" ]; then
+            echo "Full Integration gates will run."
+          else
+            echo "Only append-only evidence JSON changed; heavy Integration gates will be skipped."
+          fi
+
   flutter:
+    needs: scope
+    if: needs.scope.outputs.run_full == 'true'
     # Keep the canonical Linux image stable; do not follow the mutable latest label.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -72,6 +135,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   flutter-macos:
+    needs: scope
+    if: needs.scope.outputs.run_full == 'true'
     # Explicit Apple Silicon image for reproducible macOS desktop evidence.
     runs-on: macos-15
     timeout-minutes: 45
@@ -143,6 +208,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   flutter-linux:
+    needs: scope
+    if: needs.scope.outputs.run_full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -220,6 +287,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   flutter-windows:
+    needs: scope
+    if: needs.scope.outputs.run_full == 'true'
     # Pin the Windows image used for desktop artifact evidence.
     runs-on: windows-2022
     timeout-minutes: 45
@@ -298,6 +367,7 @@ jobs:
           ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
 
   verify:
+    needs: scope
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -373,10 +443,11 @@ jobs:
         run: pnpm run evidence:ledger:immutability:check
 
       - name: Run local-workspace integration gate
+        if: needs.scope.outputs.run_full == 'true'
         run: pnpm run integration:gate -- --local --report=.local/integration-gate.json
 
       - name: Join current local integration evidence
-        if: always()
+        if: always() && needs.scope.outputs.run_full == 'true'
         run: |
           node scripts/join-integration-evidence.mjs \
             --report=.local/integration-gate.json \
@@ -392,13 +463,16 @@ jobs:
         run: pnpm run release:audit
 
       - name: Install workspace dependencies for the Pages candidate
+        if: needs.scope.outputs.run_full == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Build Playground for Pages candidate
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: playground
         run: pnpm build
 
       - name: Build doc-site with the candidate workspace graph
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: relgeo.github.io
         run: pnpm build
         env:
@@ -408,10 +482,12 @@ jobs:
           RELGEO_DOCS_REQUIRE_PUBLIC_URL: '1'
 
       - name: Include the candidate Playground in the Pages output
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: relgeo.github.io
         run: mkdir -p dist/playground && cp -R ../playground/dist/. dist/playground/
 
       - name: Verify candidate doc-site output
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: relgeo.github.io
         run: pnpm test
         env:
@@ -420,6 +496,7 @@ jobs:
           RELGEO_DOCS_BASE: /
 
       - name: Verify candidate Pages provenance
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: relgeo.github.io
         run: pnpm run provenance:pages
         env:
@@ -433,11 +510,12 @@ jobs:
           RELGEO_DOCS_REQUIRE_PUBLIC_URL: '1'
 
       - name: Verify candidate Pages artifact
+        if: needs.scope.outputs.run_full == 'true'
         working-directory: relgeo.github.io
         run: pnpm run test:pages-artifact
 
       - name: Upload integration gate report
-        if: always()
+        if: always() && needs.scope.outputs.run_full == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: relgeo-integration-gate-report
@@ -455,11 +533,13 @@ jobs:
             echo "### RelGeo local-workspace integration"
             echo "- Compatibility line: 0.5"
             echo "- Workspace revision: $(git rev-parse HEAD)"
+            echo "- Full integration scope: ${{ needs.scope.outputs.run_full }}"
             echo "- Baseline manifest: docs/integration-baseline.json"
           } >> "$GITHUB_STEP_SUMMARY"
 
   public:
-    needs: verify
+    needs: [scope, verify]
+    if: needs.scope.outputs.run_full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

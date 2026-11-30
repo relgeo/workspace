@@ -68,6 +68,16 @@
     },
     "scope": { "type": "string", "minLength": 1 },
     "evidenceClass": { "enum": ["canonical-ci", "public", "deployment", "manual-owner", "unavailable", "deferred"] },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "url", "publicSmoke"],
+      "properties": {
+        "environment": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "publicSmoke": { "const": "passed" }
+      }
+    },
     "artifacts": {
       "type": "array",
       "items": {

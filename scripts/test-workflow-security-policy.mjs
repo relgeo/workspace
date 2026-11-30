@@ -12,6 +12,7 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .sort();
 
 assert.deepEqual(workflowNames, [
+  "ingest-pages-deployment-evidence.yml",
   "ingest-root-integration-evidence.yml",
   "integration.yml",
   "refresh-published-consumer-lockfiles.yml",
@@ -20,7 +21,7 @@ assert.deepEqual(workflowNames, [
 
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
-  if (name === "refresh-published-consumer-lockfiles.yml" || name === "ingest-root-integration-evidence.yml") {
+  if (name === "refresh-published-consumer-lockfiles.yml" || name === "ingest-root-integration-evidence.yml" || name === "ingest-pages-deployment-evidence.yml") {
     assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*false/,
       `${name} must keep an active cross-repository side effect running`);
   } else {
@@ -74,5 +75,33 @@ assert.match(evidenceIngestion, /peter-evans\/create-pull-request@v7/);
 assert.match(evidenceIngestion, /enablePullRequestAutoMerge/);
 assert.match(evidenceIngestion, /git diff --name-only "\$\{SOURCE_SHA\}\^1" "\$SOURCE_SHA" -- docs\/evidence\/ledger \| grep -Eq '\\\.json\$'/);
 assert.match(evidenceIngestion, /persist-credentials: false/);
+
+const pagesEvidenceIngestion = fs.readFileSync(
+  path.join(workflowRoot, "ingest-pages-deployment-evidence.yml"),
+  "utf8",
+);
+assert.match(pagesEvidenceIngestion, /repository_dispatch:[\s\S]*?types: \[pages_deployment_succeeded\]/);
+assert.match(pagesEvidenceIngestion, /repositories: relgeo\.github\.io[\s\S]*?permission-actions: read/);
+assert.match(pagesEvidenceIngestion, /actions\/download-artifact@v8/);
+assert.match(pagesEvidenceIngestion, /digest-mismatch: error/);
+assert.match(pagesEvidenceIngestion, /record-pages-deployment-evidence\.mjs/);
+assert.match(pagesEvidenceIngestion, /repositories: workspace[\s\S]*?permission-contents: write[\s\S]*?permission-pull-requests: write/);
+assert.match(pagesEvidenceIngestion, /enablePullRequestAutoMerge/);
+assert.match(pagesEvidenceIngestion, /persist-credentials: false/);
+
+const pagesWorkflow = fs.readFileSync(
+  path.join(root, "relgeo.github.io", ".github", "workflows", "pages.yml"),
+  "utf8",
+);
+const pagesNotifier = fs.readFileSync(
+  path.join(root, "relgeo.github.io", ".github", "workflows", "notify-workspace.yml"),
+  "utf8",
+);
+assert.match(pagesWorkflow, /Prepare deployment evidence artifact[\s\S]*?publicSmoke: 'passed'/);
+assert.match(pagesWorkflow, /Upload deployment evidence artifact[\s\S]*?retention-days: 90/);
+assert.match(pagesNotifier, /github\.event\.workflow_run\.event == 'workflow_dispatch'/);
+assert.match(pagesNotifier, /pages_deployment_succeeded/);
+assert.match(pagesNotifier, /permission-actions: read/);
+assert.match(pagesNotifier, /actions\/download-artifact@v8[\s\S]*?digest-mismatch: error/);
 
 console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");

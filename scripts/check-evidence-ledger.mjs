@@ -69,7 +69,7 @@ try {
     }
 
     const localFailures = failures.length;
-    onlyKeys(file, record, new Set(["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "artifacts", "supersedes", "claimLimit"]), "record");
+    onlyKeys(file, record, new Set(["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "deployment", "artifacts", "supersedes", "claimLimit"]), "record");
     const sensitivePath = findSensitiveText(record);
     if (sensitivePath) fail(file, `credential-like value is prohibited at ${sensitivePath}`);
     const identity = record.proofIdentity;
@@ -104,6 +104,13 @@ try {
     if (!isSha(record.acceptedRootRevision)) fail(file, "acceptedRootRevision must be a full lowercase SHA");
     if (typeof record.scope !== "string" || record.scope.trim() === "") fail(file, "scope is required");
     if (!evidenceClasses.has(record.evidenceClass)) fail(file, "evidenceClass is invalid");
+    if (record.deployment !== undefined) {
+      onlyKeys(file, record.deployment, new Set(["environment", "url", "publicSmoke"]), "deployment");
+      if (typeof record.deployment.environment !== "string" || !record.deployment.environment.trim() ||
+          !/^https:\/\//.test(record.deployment.url ?? "") || record.deployment.publicSmoke !== "passed") {
+        fail(file, "deployment must contain an environment, HTTPS URL, and passed public smoke result");
+      }
+    }
     if (!Array.isArray(record.relatedRevisions)) fail(file, "relatedRevisions must be an array");
     else for (const [index, item] of record.relatedRevisions.entries()) {
       onlyKeys(file, item, new Set(["repository", "revision", "role"]), `relatedRevisions[${index}]`);

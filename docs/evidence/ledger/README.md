@@ -42,18 +42,19 @@ triggered ingestion run
 [#46407242381](https://github.com/relgeo/workspace/actions/runs/46407242381).
 The guard detected the new ledger JSON and skipped record creation and PR
 opening. This
-first provider connector covers
-root Integration only; child CI, Pages deployment/public smoke, and cross-stage
-replay are still separate work.
+first provider connector covers root Integration only; Pages deployment
+ingestion has implementation in progress and still requires provider proof.
+Child CI ingestion and cross-stage replay remain separate work.
 
 ## Current limitations
 
 - Root Integration checks record shape, deterministic proof IDs, duplicate IDs,
   valid `supersedes` references, and rejects modification or deletion of
   existing ledger JSON records.
-- Automated ingestion currently covers successful Root Integration push runs
-  on `main`; it does not yet cover child CI, Pages deployment/public smoke, or
-  release stages.
+- Automated ingestion is provider-verified for successful Root Integration
+  push runs on `main`. Pages deployment/public smoke ingestion is implemented
+  in the current rollout but is not provider-verified yet; child CI and release
+  stage ingestion are still open.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.
 - Root and Pages workflow artifact retention are set to 90 days and confirmed

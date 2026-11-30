@@ -1027,15 +1027,16 @@ conformance yang relevan.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Report dan CI artifact | **Sebagian tersedia** | Workflow mengunggah report/artifact; retention saat ini terbatas (tujuh hari pada workflow yang ditinjau). |
-| Storage/retention ledger durable | **Belum** | Belum dipilih dan diimplementasikan sebagai source of truth jangka panjang. |
-| Proof ID, digest, correlation, `supersedes`, replay | **Belum** | Perlu schema/storage serta migrasi dari provenance/evidence envelope saat ini. |
-| Record sensitif/credential di luar artifact publik | **Sudah menjadi guardrail** | Secret tidak dibaca/ditampilkan; validasi retention dan redaction menyeluruh tetap perlu dalam implementasi ledger. |
+| Report dan CI artifact | **Sebagian tersedia** | Workflow mengunggah report/artifact; retention yang diperiksa: tujuh hari pada root Integration dan satu hari pada Pages. |
+| Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Retention aktual yang diperiksa: root 7 hari, Pages artifact 1 hari; target 90 hari belum diterapkan. |
+| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar tersedia; belum menyeluruh** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim. Belum ada append-only enforcement, provider ingestion, cross-stage replay, atau pemeriksaan digest artifact terhadap provider. |
+| Record sensitif/credential di luar artifact publik | **Guardrail terdokumentasi; belum ada redaction audit menyeluruh** | Skema membatasi data yang dicatat dan tidak menyediakan tempat bagi secret. Redaction otomatis serta validasi data sensitif tetap perlu. |
 
-- pilih storage serta retention untuk bukti provider dan artifact, menggantikan
-  asumsi bahwa retention tujuh hari cukup;
-- tetapkan proof ID, digest content, correlation ID, `supersedes`, owner, scope,
-  dan freshness rules dengan kompatibilitas terhadap envelope yang ada;
+- perluas storage/retention dari implementasi awal di
+  [Decision 10](../decisions/10-evidence-ledger.md): terapkan target retention
+  pada workflow root dan Pages, lalu tautkan artifact expiry secara otomatis;
+- lengkapi proof ID, artifact content digest, correlation ID, `supersedes`,
+  owner, scope, dan freshness rules dari kontrak yang ditetapkan;
 - hubungkan child run, sync PR, root run, Pages deployment/public smoke,
   release record, dan limitation;
 - tolak duplicate proof ID, digest mismatch, revision yatim, serta klaim
@@ -1230,8 +1231,11 @@ saat ini; belum ada kebutuhan terverifikasi untuk adapter provider kedua.
 Status pada setiap butir menunjukkan apakah hal itu menghalangi fase saat ini
 atau baru dibutuhkan pada fase berikutnya.
 
-1. **Belum diputuskan (Phase 4).** Berapa retention untuk workflow artifact dan evidence ledger, dan storage
-   mana yang menjadi source of truth setelah retention CI berakhir?
+1. **Diputuskan untuk implementasi Phase 4.** Decision 10 menetapkan root
+   repository sebagai ledger summary versioned yang tahan lama dan target
+   retention 90 hari. Konfigurasi aktual yang diperiksa masih tujuh hari pada
+   root Integration dan satu hari pada Pages. Checker ledger sudah ada;
+   provider ingestion masih menjadi pekerjaan Phase 4.
 2. **Perlu keputusan maintainer sebelum Phase 5.** Apakah capability-map proposal selalu berupa PR review maintainer? Draft ini
    merekomendasikan PR; auto-merge/auto-promotion tetap di luar scope.
 3. **Belum diputuskan untuk seluruh provider path.** Apa TTL dan retry budget provider untuk child event dan root gate, serta
@@ -1342,8 +1346,12 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    merge dengan head recheck ditambahkan pada `de2b794`. Masih perlu retry,
    beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
    dan bukti coordinated `spec` change.
-6. **Bangun evidence ledger — Belum dimulai.** Pilih storage/retention setelah
-   keputusan Phase 4; ledger menjadi prasyarat generator capability proposal.
+6. **Bangun evidence ledger — Implementasi awal.** Schema, checker dasar,
+   root-Integration gate, dan proof terbatas untuk release 0.5.2 ada di
+   [`docs/evidence/ledger/`](../evidence/ledger/). Lihat
+   [Decision 10](../decisions/10-evidence-ledger.md) untuk batas yang belum
+   selesai: append-only enforcement, ingestion otomatis, artifact retention,
+   dan replay lengkap child→root→Pages.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
    merekonstruksi proof dan revision dengan stabil.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;

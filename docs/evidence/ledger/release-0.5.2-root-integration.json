@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-workflow-evidence/v1",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46379010761",
+    "headSha": "4554246a6815bc70d76482e75beb91e9554e4d78",
+    "scope": "automation-integration:release-0.5.2"
+  },
+  "proofId": "sha256:5eb502e18a5a58eb9f0eb48a257a38e86789039d0c944a283a8237909a3b28c9",
+  "correlationId": "relgeo-release-0.5.2",
+  "recordedAt": "2026-11-30T08:33:00Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46379010761",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/46379010761",
+    "event": "push",
+    "branch": "main",
+    "headSha": "4554246a6815bc70d76482e75beb91e9554e4d78",
+    "conclusion": "success"
+  },
+  "acceptedRootRevision": "4554246a6815bc70d76482e75beb91e9554e4d78",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/playground",
+      "revision": "ccfdc333c29f7fc3ebec6af8477f3c2cd19dfe10",
+      "role": "consumer-merge"
+    },
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "revision": "b77eb356441e0f1fce45b0f63b56f920cbdb5c23",
+      "role": "consumer-merge"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "revision": "caf0b720eb77a9608bd411573073d0c021086cf1",
+      "role": "playground-gitlink-sync"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "revision": "bd6eebebc02fb46592181074c5884f73150d24bb",
+      "role": "docs-site-gitlink-sync"
+    }
+  ],
+  "scope": "Root Integration after consumer refresh automation changes for release 0.5.2.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46379010761",
+      "artifactId": "15357637683",
+      "name": "relgeo-integration-gate-report",
+      "digest": "sha256:cedabe667c2179ee12e33ade1d0ab6686b7fba6ed56e65c5f8950eea4d28ffde",
+      "expiresAt": "2026-12-07T08:10:41Z"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this root Integration run passed at the accepted root revision and records related consumer merge revisions. It does not prove npm publication by this run, the consumer CI run details, the later Pages deployment, or current artifact availability."
+}

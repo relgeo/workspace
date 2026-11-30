@@ -128,7 +128,7 @@ jobs:
           name: relgeo-flutter-macos-${{ runner.arch }}-${{ github.sha }}
           path: ${{ env.RELGEO_MACOS_ARCHIVE }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
       - name: Record macOS build summary
         if: always()
@@ -205,7 +205,7 @@ jobs:
           name: relgeo-flutter-linux-x64-${{ github.sha }}
           path: ${{ env.RELGEO_LINUX_ARCHIVE }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
       - name: Record Linux build summary
         if: always()
@@ -282,7 +282,7 @@ jobs:
           name: relgeo-flutter-windows-x64-${{ github.sha }}
           path: ${{ steps.windows-archive.outputs.archive }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
       - name: Record Windows build summary
         if: always()
@@ -438,7 +438,7 @@ jobs:
             .local/integration-gate-joined-evidence.json
             .local/repository-impact-report.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 90
 
       - name: Record integration summary
         if: always()
@@ -497,7 +497,7 @@ jobs:
             .local/integration-public.json
             .local/integration-public-joined-evidence.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 90
 
       - name: Record public integration summary
         if: always()

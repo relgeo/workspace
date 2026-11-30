@@ -1027,8 +1027,8 @@ conformance yang relevan.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Report dan CI artifact | **Sebagian tersedia** | Workflow mengunggah report/artifact; retention yang diperiksa: tujuh hari pada root Integration dan satu hari pada Pages. |
-| Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Retention aktual yang diperiksa: root 7 hari, Pages artifact 1 hari; target 90 hari belum diterapkan. |
+| Report dan CI artifact | **Sebagian tersedia** | Workflow mengunggah report/artifact; root Integration masih 7 hari. Pages artifact sudah 90 hari, dibuktikan artifact `15360708172` dari run [#46387134843](https://github.com/relgeo/relgeo.github.io/actions/runs/46387134843), yang berakhir `2027-02-28T09:04:22Z`. |
+| Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Pages retention 90 hari sudah diterapkan dan terbukti; perubahan root artifact 90 hari sedang disiapkan. |
 | Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar tersedia; belum menyeluruh** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim. Belum ada append-only enforcement, provider ingestion, cross-stage replay, atau pemeriksaan digest artifact terhadap provider. |
 | Record sensitif/credential di luar artifact publik | **Guardrail terdokumentasi; belum ada redaction audit menyeluruh** | Skema membatasi data yang dicatat dan tidak menyediakan tempat bagi secret. Redaction otomatis serta validasi data sensitif tetap perlu. |
 
@@ -1347,11 +1347,12 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
    dan bukti coordinated `spec` change.
 6. **Bangun evidence ledger — Implementasi awal.** Schema, checker dasar,
-   root-Integration gate, dan proof terbatas untuk release 0.5.2 ada di
+   root-Integration gate, proof terbatas untuk release 0.5.2, dan bukti Pages
+   deployment/retention 90 hari ada di
    [`docs/evidence/ledger/`](../evidence/ledger/). Lihat
    [Decision 10](../decisions/10-evidence-ledger.md) untuk batas yang belum
-   selesai: append-only enforcement, ingestion otomatis, artifact retention,
-   dan replay lengkap child→root→Pages.
+   selesai: append-only enforcement, ingestion otomatis, root artifact
+   retention 90 hari, dan replay lengkap child→root→Pages.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
    merekonstruksi proof dan revision dengan stabil.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;

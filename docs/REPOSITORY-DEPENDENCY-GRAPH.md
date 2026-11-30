@@ -265,8 +265,11 @@ App-authored PR per consumer and updates only that lockfile. The coordinator
 waits for the consumer's pull-request workflows before requesting auto-merge;
 GitHub still enforces that repository's required checks and review rules. Its
 branch key is stable for a release, consumer, and package-version set, so a
-manual rerun updates the same PR instead of opening another one. Release record
-`0.5.2` is still planned, so this path has not yet opened a provider PR.
+manual rerun updates the same PR instead of opening another one. Release
+`0.5.2` is now recorded as completed after owner approval, successful CI and
+public smoke, and verification that the already-published npm versions match
+the recorded source revisions. Completion triggers the provider refresh; see
+Sub-plan 15 for the run and consumer PR outcomes.
 
 ## 5.2 Accepted graph propagation contract
 

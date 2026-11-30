@@ -18,6 +18,10 @@ until each stage receives its own ledger record.
 Pages build and deployment after enabling 90-day Pages artifact retention.
 The provider reported expiry at `2027-02-28T09:04:22Z`.
 
+[`root-retention-90d.json`](./root-retention-90d.json) records the first
+post-merge root Integration with the updated workflow retention. Provider
+metadata showed all five root artifacts expiring at `2027-02-28T09:18:41Z`.
+
 ## Current limitations
 
 - Records are checked for shape, deterministic proof ID, duplicate IDs, and
@@ -25,9 +29,8 @@ The provider reported expiry at `2027-02-28T09:04:22Z`.
 - Provider workflows do not yet ingest records automatically.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.
-- Pages artifact retention is now set to 90 days and confirmed by the provider.
-  Root workflow artifacts were still set to seven days at the time of the
-  accepted Pages deployment; their 90-day update is pending.
+- Root and Pages workflow artifact retention are set to 90 days and confirmed
+  by provider metadata in the two retention proof records above.
 - A passing ledger check validates the record format and joins only. It does
   not promote release, deployment, or capability status.
 

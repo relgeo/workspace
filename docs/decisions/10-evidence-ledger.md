@@ -14,11 +14,10 @@ Store one sanitized JSON record per accepted workflow stage under
 will reject edits to existing proof records. Corrections and newer proof use a
 new record with an explicit `supersedes` reference.
 
-Target 90-day retention for raw GitHub Actions logs and large build artifacts,
-subject to each repository's Actions setting and provider limit. This is not
-yet the state across every repository: root workflows still set seven days.
-The Pages workflow now sets 90 days, confirmed by a provider artifact expiry
-date 90 days after upload. The ledger records each
+Use 90-day retention for raw GitHub Actions logs and large build artifacts,
+subject to each repository's Actions setting and provider limit. Root and
+Pages workflows now set 90 days, confirmed by provider artifact expiry dates
+90 days after upload. The ledger records each
 artifact's repository, run ID, artifact ID/name, digest, and expiry date. It
 must clearly mark evidence as expired when GitHub no longer retains the raw
 artifact; a run URL or digest alone is not represented as a permanent copy.
@@ -69,9 +68,9 @@ then add child-to-root sync and root gate records. Preserve the existing
 availability: repository history, GitHub Actions, PRs, and the documented
 manual path remain usable independently.
 
-The initial record contract, a real root-Integration proof, and a Pages
-deployment/retention proof are checked in under `docs/evidence/ledger/`. The
+The initial record contract, root-Integration proof, and root/Pages
+deployment-retention proofs are checked in under `docs/evidence/ledger/`. The
 local ledger checker is wired into root Integration. Append-only enforcement,
-automated provider ingestion, complete cross-stage replay, and the root
-retention-setting change remain unimplemented. These records do not promote
-any capability status by themselves.
+automated provider ingestion, and complete cross-stage replay remain
+unimplemented. These records do not promote any capability status by
+themselves.

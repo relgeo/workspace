@@ -1,0 +1,114 @@
+name: Validate Release Record
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/releases/*.json"
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Completed release version to validate (for example 0.5.2)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-release-record-${{ github.sha }}-${{ inputs.release_version || 'push' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout accepted workspace revision
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Resolve release record
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.release_version || '' }}
+          BEFORE_REVISION: ${{ github.event.before || '' }}
+          HEAD_REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            version="$INPUT_VERSION"
+          else
+            files="$(git diff --name-only "$BEFORE_REVISION" "$HEAD_REVISION" -- 'docs/releases/*.json')"
+            count="$(printf '%s\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')"
+            if [ "$count" -ne 1 ]; then
+              echo "Expected one changed release JSON, found $count." >&2
+              exit 1
+            fi
+            version="$(basename "$files" .json)"
+          fi
+          case "$version" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "Invalid release version: $version" >&2; exit 1 ;;
+          esac
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Invalid release version: $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "record=docs/releases/$version.json" >> "$GITHUB_OUTPUT"
+
+      - name: Validate completed release record
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: node scripts/check-release-record.mjs "$RELEASE_VERSION"
+
+      - name: Verify registry versions and resolve affected consumers
+        env:
+          RELEASE_RECORD: ${{ steps.release.outputs.record }}
+          HEAD_REVISION: ${{ github.sha }}
+          ALLOW_PREVIEW: "false"
+        run: node scripts/plan-consumer-lockfile-refresh.mjs --output=.local/release-validation-plan.json
+
+      - name: Require completed release and successful registry check
+        env:
+          RELEASE_RECORD: ${{ steps.release.outputs.record }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          HEAD_REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const plan = JSON.parse(readFileSync('.local/release-validation-plan.json', 'utf8'));
+          const record = JSON.parse(readFileSync(process.env.RELEASE_RECORD, 'utf8'));
+          if (plan.state !== 'ready' && plan.state !== 'no_lockfile_changes') {
+            throw new Error(`Release ${process.env.RELEASE_VERSION} is not ready for evidence: ${plan.state}`);
+          }
+          if (plan.rootRevision !== process.env.HEAD_REVISION ||
+              plan.releaseVersion !== process.env.RELEASE_VERSION ||
+              plan.releaseRecord !== process.env.RELEASE_RECORD ||
+              record.status !== 'completed' || record.publicationMode !== 'manual-2fa') {
+            throw new Error('Release record and registry plan do not match this accepted revision.');
+          }
+          NODE
+
+      - name: Prepare release record artifact
+        run: cp "${{ steps.release.outputs.record }}" .local/release-record.json
+
+      - name: Upload validation inputs
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-release-validation-${{ github.run_id }}
+          path: |
+            .local/release-validation-plan.json
+            .local/release-record.json
+          if-no-files-found: error
+          retention-days: 90

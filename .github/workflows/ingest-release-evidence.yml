@@ -1,0 +1,130 @@
+name: Ingest Release Evidence
+
+on:
+  workflow_run:
+    workflows: [Validate Release Record]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ingest-release-evidence-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      ${{
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+      }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout workspace main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Create app token for evidence intake
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-actions: read
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Fetch exact run, jobs, artifacts, and accepted commit metadata
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p .local/release-input
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID" > .local/workflow-run.json
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID/artifacts?per_page=100" > .local/artifacts.json
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID/jobs?per_page=100" > .local/jobs.json
+          gh api "repos/relgeo/workspace/commits/$HEAD_SHA" > .local/workflow-commit.json
+
+      - name: Download validation candidate from exact run
+        uses: actions/download-artifact@v6
+        with:
+          name: relgeo-release-validation-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          repository: relgeo/workspace
+          github-token: ${{ steps.app-token.outputs.token }}
+          path: .local/release-input
+
+      - name: Write append-only release evidence record
+        id: record
+        run: >-
+          node scripts/record-release-evidence.mjs
+          .local/workflow-run.json .local/artifacts.json .local/jobs.json
+          .local/workflow-commit.json .local/release-input/release-validation-plan.json
+          .local/release-input/release-record.json
+          docs/evidence/ledger
+
+      - name: Create app token for ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open release evidence ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: evidence-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-release-${{ github.event.workflow_run.id }}
+          delete-branch: true
+          title: "chore: record release validation ${{ github.event.workflow_run.id }} evidence"
+          commit-message: "chore: record release validation evidence"
+          body: |
+            Automatically records a successful release-record and npm-registry validation run.
+
+            - Run: [${{ github.event.workflow_run.id }}](${{ github.event.workflow_run.html_url }})
+            - Accepted revision: `${{ github.event.workflow_run.head_sha }}`
+            - Record: `docs/evidence/ledger/release-${{ github.event.workflow_run.id }}.json`
+
+            This evidence proves validation of the completed release record and registry availability only. It does not claim that automation published packages or replace release, consumer CI, deployment, or public smoke evidence.
+
+      - name: Enable auto-merge after root checks pass
+        if: steps.evidence-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.pr-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft) throw new Error(`Release evidence PR #${number} is not open and ready for auto-merge.`);
+            const { node } = await github.graphql(`query($id: ID!) { node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt } } } }`, { id: pr.node_id });
+            if (!node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) { pullRequest { number } } }`, { id: node.id });
+            }
+            core.info(`Release evidence PR #${number} will merge when required root checks pass.`);

@@ -224,15 +224,49 @@
         "Diagnostic fixture reaches READY",
         "Preview is available and the Errors panel shows the expected result"
       ]
+    },
+    "downstreamRefresh": {
+      "status": "completed",
+      "coordinatorRun": 46377086889,
+      "automationIntegrationRun": 46379010761,
+      "consumers": [
+        {
+          "repository": "relgeo/playground",
+          "pullRequest": 5,
+          "pullRequestUrl": "https://github.com/relgeo/playground/pull/5",
+          "ciRun": 46376879357,
+          "mergeCommit": "ccfdc333c29f7fc3ebec6af8477f3c2cd19dfe10"
+        },
+        {
+          "repository": "relgeo/relgeo.github.io",
+          "pullRequest": 3,
+          "pullRequestUrl": "https://github.com/relgeo/relgeo.github.io/pull/3",
+          "ciRun": 46376879901,
+          "mergeCommit": "b77eb356441e0f1fce45b0f63b56f920cbdb5c23",
+          "deploymentRun": 46379482289,
+          "deploymentStatus": "passed",
+          "publicSmokeStatus": "passed",
+          "publicUrl": "https://relgeo.github.io/playground/"
+        }
+      ],
+      "workspaceBaselineSync": [
+        {
+          "pullRequest": 33,
+          "mergeCommit": "caf0b720eb77a9608bd411573073d0c021086cf1"
+        },
+        {
+          "pullRequest": 32,
+          "mergeCommit": "bd6eebebc02fb46592181074c5884f73150d24bb"
+        }
+      ],
+      "acceptedRootRevision": "4554246a6815bc70d76482e75beb91e9554e4d78"
     }
   },
   "followUp": {
     "automatedPublishing": "not-enabled",
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "openGates": [
-      "Downstream package lockfile refresh is triggered by completion of this record; follow the Playground and website PRs through their CI and deployment."
-    ]
+    "openGates": []
   },
   "matrixSnapshot": {
     "compatibilityLine": "0.5",

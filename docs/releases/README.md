@@ -18,12 +18,12 @@ Record tidak mengaktifkan publish otomatis. Ia menjadi bukti keputusan dan ledge
 - [`0.5.0.md`](./0.5.0.md) — baseline publik `0.5.0`, dipublish manual dan diverifikasi setelah publish.
 - [`0.5.0.json`](./0.5.0.json) — snapshot machine-readable yang divalidasi oleh `release:record:check`.
 - [`0.5.1.json`](./0.5.1.json) dan [`0.5.1.md`](./0.5.1.md) — patch release selesai; `core` dan `language-service` tersedia sebagai `0.5.1`, seluruh gate registry/CI dicatat, dan snapshot matrix disimpan untuk audit historis.
-- [`0.5.2.json`](./0.5.2.json) dan [`0.5.2.md`](./0.5.2.md) — completed patch release; tujuh versi package tersedia di npm dan `gitHead` cocok dengan source revision yang dicatat. Owner menyetujui release dan smoke Playground lulus pada 2026-11-30. Record ini memicu refresh lockfile consumer; package tidak dipublish ulang.
+- [`0.5.2.json`](./0.5.2.json) dan [`0.5.2.md`](./0.5.2.md) — completed patch release; tujuh versi package tersedia di npm dan `gitHead` cocok dengan source revision yang dicatat. Owner menyetujui release, smoke Playground lulus, kedua consumer lockfile PR tergabung, gitlink root tersinkron, dan Pages deployment/public smoke lulus pada 2026-11-30. Package tidak dipublish ulang.
 
 Status terkini pada 2026-11-30: release `0.5.2` adalah **1 dari 2** siklus
 manual tambahan yang disyaratkan sebelum evaluasi automated publishing/OIDC.
-Publishing tetap manual; lockfile consumer dan deployment mengikuti coordinator
-setelah record release selesai.
+Publishing tetap manual; untuk siklus 0.5.2 lockfile consumer, gitlink root,
+dan deployment mengikuti coordinator setelah record release selesai.
 
 ## Evaluasi automation gate — 2026-10-08
 

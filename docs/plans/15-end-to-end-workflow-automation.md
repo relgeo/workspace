@@ -981,7 +981,7 @@ failure downstream.
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
 | Accepted root → Pages refresh dan deployment | **Terbukti** | Integration #46359553216 memicu Pages [#46359864456](https://github.com/relgeo/relgeo.github.io/actions/runs/46359864456) dengan root SHA exact `db909361672c6e9acdf1ebdf1ad196f07a986a55`; build, provenance, deploy, dan public smoke sukses. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi pada graph terakhir; kombinasi lain masih parsial** | Pages #46356974499 membangun website `7a147c…`, Playground `8a50d2…`, spec `ad96e32…` dari root `d34c975`; Integration #46356636638 menguji Flutter pada root yang sama. Belum semua trigger/perubahan child dicakup provider. |
-| Downstream lockfile PRs dan refresh consumer | **Source dan preview provider lulus; fan-out nyata sedang dipicu** | Preview provider [#46368967651](https://github.com/relgeo/workspace/actions/runs/46368967651) menghasilkan target Playground dan doc-site dari graph; enam consumer tanpa lockfile dilewati. Release record `0.5.2` kini completed setelah owner approval, CI/public evidence, registry/source revision match, dan smoke manual. Push record completed memicu coordinator provider; tautan PR, CI, dan deployment ditambahkan setelah hasil tersedia. |
+| Downstream lockfile PRs dan refresh consumer | **Selesai untuk release 0.5.2; cakupan umum masih parsial** | Preview [#46368967651](https://github.com/relgeo/workspace/actions/runs/46368967651) dan fan-out [#46377086889](https://github.com/relgeo/workspace/actions/runs/46377086889) menghasilkan target Playground dan doc-site. [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3) lulus CI dan tergabung; root sync PR #32/#33 juga lulus checks. [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) lulus build, deployment, dan public smoke. Enam consumer tanpa lockfile tetap dilewati oleh desain. |
 | Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
 
 - pertahankan integration gate, local/public gate, serta Flutter Linux/macOS/
@@ -1205,9 +1205,9 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Seluruh job root terbaru lulus pada Integration #46356636638; summary status terpadu dan independensi `public` dari `verify` belum lengkap. |
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
 | Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Integration #46356636638 dan Pages #46356974499 sukses pada accepted graph `d34c975`; konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
-| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground terbukti mencapai Pages; tujuh package child mencapai root tetapi consumer lockfile/release belum dikoordinasi. Relay `spec` terbukti sampai Pages melalui replay; trigger content alami belum diuji. |
-| Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration #46359553216 mengunggah report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge penyebabnya, dengan 287/287 checks lulus. Rehearsal lokal atas root diff `d915d36…`→`d34c975…` juga memetakan perubahan `spec`/Flutter dengan benar. Coordinator belum memicu downstream refresh PR/gate. |
-| PR downstream dengan provenance dan gate consumer | **Belum** | Consumer refresh coordinator serta status PR/check/deploy per target belum dibuat. |
+| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Sync child→root dan Pages juga lulus; relay alami `spec`, MCP, dan semua kombinasi capability masih perlu diperluas. |
+| Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration #46359553216 mengunggah report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge penyebabnya, dengan 287/287 checks lulus. Release 0.5.2 membuktikan closure graph memetakan target lockfile consumer Playground dan doc-site. |
+| PR downstream dengan provenance dan gate consumer | **Selesai untuk release 0.5.2** | Coordinator #46377086889 membuat [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3); CI keduanya lulus dan PR tergabung. Root gitlink tersinkron lewat [PR #33](https://github.com/relgeo/workspace/pull/33) dan [PR #32](https://github.com/relgeo/workspace/pull/32). [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) memakai root `4554246` dan build, deploy, serta smoke test publik lulus. |
 | Pages/Flutter memilih exact revision dari accepted graph | **Sebagian** | Pages #46356974499 memverifikasi root `d34c975` dan website/Playground/spec yang sama persis; Integration #46356636638 menguji Flutter pada root tersebut. Validasi semua trigger dan consumer lain masih perlu. |
 | Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian** | Org variable/secret terlingkup pada 13 repo dan App token berhasil di jalur provider; installation permission audit dan jalur handoff seluruh target belum dilakukan. |
 | Tidak ada pin SHA/package set manual di consumer | **Sebagian** | Workflow Pages dan Flutter memakai resolver baseline; inventaris semua consumer dan provenance run belum ditutup. |
@@ -1248,12 +1248,15 @@ atau baru dibutuhkan pada fase berikutnya.
    dan repository mana yang boleh dipasang? Rencana merekomendasikan App
    berumur pendek dan scope per target; audit scope dan aturan tiap repo masih
    perlu dilakukan.
-8. **Sebagian.** Jalur App PR untuk consumer ber-lockfile sudah diimplementasikan
-   dengan scope satu repo, CI sebelum auto-merge, dan fallback PR terbuka jika
-   auto-merge tidak tersedia. `Allow auto-merge` aktif pada Playground dan
-   doc-site. Preview provider lulus; fan-out nyata dipicu oleh release record
-   completed dan hasil PR/CI sedang dikumpulkan. Aturan branch/required check
-   target tetap tidak diubah oleh coordinator.
+8. **Selesai untuk fan-out release 0.5.2; rollout umum sebagian.** Jalur App PR
+   consumer ber-lockfile berjalan dengan scope satu repo. PR Playground/doc-site
+   lulus CI dan ter-merge; doc-site deployment/public smoke lulus. GitHub
+   menolak permintaan auto-merge ketika PR sudah `clean`, sehingga workflow kini
+   mencoba merge hanya setelah CI sukses dan head PR dicek ulang. Perubahan ini
+   lulus root Integration [#46379010761](https://github.com/relgeo/workspace/actions/runs/46379010761);
+   fallback tersebut belum dieksekusi oleh fan-out consumer provider. Aturan
+   branch/required check target tetap ditegakkan GitHub dan tidak diubah
+   coordinator.
 9. **Sebagian.** Pages menerima exact root SHA pada run #49 dan memeriksa
    konsistensi baseline/gitlink di revision itu. Namun workflow belum secara
    independen membuktikan bahwa revision yang diberikan pemanggil adalah root
@@ -1324,17 +1327,21 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    Fitur yang sama kini aktif pada `playground` dan `relgeo.github.io`;
    coordinator lockfile menunggu semua check PR berhasil sebelum meminta
    auto-merge. Scope App token setiap job dibatasi ke satu repo consumer.
-4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root.**
+4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan satu siklus package-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge
    setelah required checks; coordinator `spec` juga melewati replay provider,
    lalu PR #31 dan Pages #46356974499 berhasil pada graph terbaru. Trigger
-   alami edit konten spec masih menunggu bukti. Release record `0.5.2` kini
-   completed dan menjalankan refresh lockfile consumer di provider.
-5. **Perluas validasi provider — Sebagian.** Jalur lengkap child→root→Pages,
-   mutation auto-merge, duplicate no-op, dan stale-event rejection terbukti;
-   masih perlu retry, beberapa SHA bersamaan untuk child yang sama, hasil akhir
-   downstream consumer, dan bukti coordinated `spec` change.
+   alami edit konten spec masih menunggu bukti. Release 0.5.2 membuktikan fan-out
+   lockfile ke Playground dan doc-site, sync gitlink root, serta deployment Pages
+   dengan public smoke sukses.
+5. **Perluas validasi provider — Sebagian.** Jalur child→root→Pages,
+   duplicate no-op, stale-event rejection, dan package release→consumer lockfile
+   PR→CI→merge→deployment terbukti. GitHub menolak auto-merge consumer ketika PR
+   sudah `clean`; owner menyelesaikan dua PR setelah CI hijau, lalu fallback
+   merge dengan head recheck ditambahkan pada `de2b794`. Masih perlu retry,
+   beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
+   dan bukti coordinated `spec` change.
 6. **Bangun evidence ledger — Belum dimulai.** Pilih storage/retention setelah
    keputusan Phase 4; ledger menjadi prasyarat generator capability proposal.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat

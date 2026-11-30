@@ -54,33 +54,45 @@ jobs:
               else
                 only_ledger_records=true
                 only_pages_surfaces=true
+                only_plan_docs=true
                 saw_pages_surface=false
                 for path in "${changed_paths[@]}"; do
                   case "$path" in
                     docs/evidence/ledger/schema-v*.json)
                       only_ledger_records=false
                       only_pages_surfaces=false
+                      only_plan_docs=false
                       break
                       ;;
                     docs/evidence/ledger/*.json)
                       only_pages_surfaces=false
+                      only_plan_docs=false
                       ;;
                     docs/integration-baseline.json)
                       only_ledger_records=false
+                      only_plan_docs=false
                       ;;
                     playground|relgeo.github.io)
                       only_ledger_records=false
+                      only_plan_docs=false
                       saw_pages_surface=true
+                      ;;
+                    docs/plans/*.md)
+                      only_ledger_records=false
+                      only_pages_surfaces=false
                       ;;
                     *)
                       only_ledger_records=false
                       only_pages_surfaces=false
+                      only_plan_docs=false
                       break
                       ;;
                   esac
                 done
                 if [ "$only_ledger_records" = "true" ]; then
                   integration_scope=evidence
+                elif [ "$only_plan_docs" = "true" ]; then
+                  integration_scope=planning
                 elif [ "$only_pages_surfaces" = "true" ] && [ "$saw_pages_surface" = "true" ]; then
                   integration_scope=pages
                 fi
@@ -480,7 +492,7 @@ jobs:
         run: pnpm run release:audit
 
       - name: Install workspace dependencies for the Pages candidate
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         run: pnpm install --frozen-lockfile
 
       - name: Build package outputs needed by the Pages candidate
@@ -498,7 +510,7 @@ jobs:
           done
 
       - name: Build Playground for Pages candidate
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: playground
         run: pnpm build
 
@@ -513,7 +525,7 @@ jobs:
         run: pnpm run test:e2e
 
       - name: Build doc-site with the candidate workspace graph
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm build
         env:
@@ -523,12 +535,12 @@ jobs:
           RELGEO_DOCS_REQUIRE_PUBLIC_URL: '1'
 
       - name: Include the candidate Playground in the Pages output
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: mkdir -p dist/playground && cp -R ../playground/dist/. dist/playground/
 
       - name: Verify candidate doc-site output
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm test
         env:
@@ -537,7 +549,7 @@ jobs:
           RELGEO_DOCS_BASE: /
 
       - name: Verify candidate Pages provenance
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm run provenance:pages
         env:
@@ -551,7 +563,7 @@ jobs:
           RELGEO_DOCS_REQUIRE_PUBLIC_URL: '1'
 
       - name: Verify candidate Pages artifact
-        if: needs.scope.outputs.integration_scope != 'evidence'
+        if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm run test:pages-artifact
 
@@ -655,7 +667,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - name: Skip Pages dispatch for ledger-only updates
+      - name: Skip Pages dispatch when public surfaces are unchanged
         id: pages-change
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -666,9 +678,9 @@ jobs:
             exit 1
           fi
           changed_files="$(git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA")"
-          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^docs/evidence/ledger/[^/]+\.json$'; then
+          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/plans/[^/]+\.md)$'; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
-            echo 'Accepted commit changes only evidence ledger JSON; Pages output is unchanged, so deployment is skipped.'
+            echo 'Accepted commit changes only evidence ledger records or workflow planning documents; Pages output is unchanged, so deployment is skipped.'
           else
             echo 'skip=false' >> "$GITHUB_OUTPUT"
           fi

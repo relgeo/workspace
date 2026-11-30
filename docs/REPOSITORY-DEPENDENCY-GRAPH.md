@@ -221,19 +221,19 @@ not a promise that provider-side execution has recently passed.
 
 | Change starts in | Downstream surfaces to refresh/revalidate | Current propagation |
 | --- | --- | --- |
-| `spec` | Language-contract checks and fixtures; Flutter's bundled `spec/id` snapshot; website language-spec pages; root spec gitlink, compatibility matrix, and baseline. | **Partial.** No spec child CI dispatch exists, so root integration still detects/validates its update after the root pointer is changed. Accepted root pushes trigger a Pages rebuild using the exact spec revision in the baseline. |
-| `geometry` | `core` and `renderer-svg`; then their CLI, Markdown, Playground, and Flutter conformance consumers as applicable; registry release and affected consumer lockfiles. | **Manual root propagation.** No geometry child workflow/dispatch exists. Workspace-local gates use source links, while public consumers require the published package version and refreshed lockfiles. |
-| `core` | `language-service` peer contract, CLI, `remark-relgeo`, Playground; Flutter behavioral parity through shared fixtures; affected consumer lockfiles and release records. | **Manual root propagation.** No Core child workflow/dispatch exists. Root integration covers it after gitlink refresh; Flutter does not import Core directly. |
-| `renderer-svg` | CLI, `remark-relgeo`, Playground; website through the remark plugin dependency tree; Flutter parity only where shared fixture semantics cover the change. | **Manual root propagation.** No renderer child workflow/dispatch exists. Website/Playground lockfiles can retain older renderer and geometry package versions. |
-| `language-service` | Playground and `remark-relgeo-hl`; website through the highlighting plugin; peer compatibility and affected lockfiles. | **Manual root propagation.** No language-service child workflow/dispatch exists. |
-| `cli` | CLI package tests, release order, registry verification, and root baseline. No deployed web consumer is declared. | **Manual root propagation.** No CLI child workflow/dispatch exists. |
-| `remark-relgeo` | Website Markdown preview build/content assertions and website lockfile; package release and root baseline. | **Manual root propagation.** No remark plugin child workflow/dispatch exists. Website CI runs only when the website repository changes or is manually dispatched. |
-| `remark-relgeo-hl` | Website highlighting build/content assertions and website lockfile; peer `language-service` compatibility. | **Manual root propagation.** No remark plugin child workflow/dispatch exists. |
-| `playground` | Root gitlink/baseline, root integration/browser checks, Playground's package lock when dependencies change, then website `dist/playground`, Pages deployment, and public smoke. | **Provider proven.** Playground CI/notifier updates the root candidate; sync PR #18 merged after checks. Latest accepted root `63565d0` deployed Playground `8a50d2c` through Pages #46309821439 with exact provenance and smoke success. |
-| `relgeo.github.io` | Site build, content/artifact/provenance checks, Pages deploy, public URL smoke. | **Provider proven.** Successful website main validation dispatched SHA `7a147c…`; sync PR #20 merged after checks. Latest Pages #46309821439 built and deployed that exact site plus the accepted Playground/spec revisions, then passed public smoke. |
-| `mcp` | Root gitlink/baseline, root Flutter integration, Flutter `relgeo_mcp` path consumer and desktop host bridge. | **Provider proven.** MCP CI/notifier dispatched SHA `1d7700e…`; sync PR #19 merged after root checks. Root `63565d0` and the final Integration #46309520010 passed; Flutter consumes the accepted MCP path revision. |
-| `flutter` | Root gitlink/baseline, shared fixture conformance, Linux/macOS/Windows checks, and desktop release workflow when its release trigger applies. | **Provider proven for child-to-root acceptance.** Flutter CI/notifier dispatched SHA `cb58f9c…`; sync PR #21 merged after all root checks. Integration #46309520010 then passed all Flutter gates on accepted root `63565d0`. |
-| `workspace` | Compatibility/baseline validation, all submodule integration jobs, public consumer gate, Pages compatibility input, and evidence/capability reports. | **Provider proven for the latest four-child graph.** Root `63565d0` passed Integration #46309520010; Pages #46309821439 used that exact workspace revision and matching child provenance, then deployed and passed public smoke. |
+| `spec` | Language-contract checks and fixtures; Flutter's bundled `spec/id` snapshot; website language-spec pages; root spec gitlink, compatibility matrix, and baseline. | **Partial; CI/notifier installed.** Workflow-only changes are filtered from root dispatch. A content change still needs an automated coordinator to update compatibility matrix and Flutter snapshot atomically with the gitlink; direct single-child sync is expected to fail closed until then. |
+| `geometry` | `core` and `renderer-svg`; then their CLI, Markdown, Playground, and Flutter conformance consumers as applicable; registry release and affected consumer lockfiles. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #24 auto-merged. Consumer package publication/lockfile refresh remains separate and incomplete. |
+| `core` | `language-service` peer contract, CLI, `remark-relgeo`, Playground; Flutter behavioral parity through shared fixtures; affected consumer lockfiles and release records. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #30 auto-merged. Transitive consumer refresh remains incomplete. |
+| `renderer-svg` | CLI, `remark-relgeo`, Playground; website through the remark plugin dependency tree; Flutter parity only where shared fixture semantics cover the change. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #25 auto-merged. Website/Playground lockfiles may still select older published packages. |
+| `language-service` | Playground and `remark-relgeo-hl`; website through the highlighting plugin; peer compatibility and affected lockfiles. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #27 auto-merged. Transitive consumer refresh remains incomplete. |
+| `cli` | CLI package tests, release order, registry verification, and root baseline. No deployed web consumer is declared. | **Child-to-root provider path proven.** CI checks available lint/build scripts and sync PR #26 auto-merged; package release remains a separate manual boundary. |
+| `remark-relgeo` | Website Markdown preview build/content assertions and website lockfile; package release and root baseline. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #28 auto-merged. Website package lockfile refresh/release remains incomplete. |
+| `remark-relgeo-hl` | Website highlighting build/content assertions and website lockfile; peer `language-service` compatibility. | **Child-to-root provider path proven.** CI runs lint/build, notifier dispatches the validated main SHA, and sync PR #29 auto-merged. Website package lockfile refresh/release remains incomplete. |
+| `playground` | Root gitlink/baseline, root integration/browser checks, Playground's package lock when dependencies change, then website `dist/playground`, Pages deployment, and public smoke. | **Provider proven.** Playground CI/notifier updates the root candidate; accepted root `6e4f17a` caused Pages #46352338477 to build/deploy the exact accepted Playground SHA, with matching provenance and public smoke success. |
+| `relgeo.github.io` | Site build, content/artifact/provenance checks, Pages deploy, public URL smoke. | **Provider proven.** Successful website main validation dispatched its SHA and root sync accepted it. Pages #46352338477 built/deployed that exact site plus accepted Playground/spec revisions, then passed public smoke. |
+| `mcp` | Root gitlink/baseline, root Flutter integration, Flutter `relgeo_mcp` path consumer and desktop host bridge. | **Provider proven.** MCP CI/notifier and sync PR #19 accepted its revision; Integration #46351959148 passed Flutter integration on root `6e4f17a`. |
+| `flutter` | Root gitlink/baseline, shared fixture conformance, Linux/macOS/Windows checks, and desktop release workflow when its release trigger applies. | **Provider proven.** Flutter CI/notifier and sync PR #21 accepted its revision; Integration #46351959148 passed all Flutter gates on root `6e4f17a`. |
+| `workspace` | Compatibility/baseline validation, all submodule integration jobs, public consumer gate, Pages compatibility input, and evidence/capability reports. | **Provider proven for the latest accepted graph.** Root `6e4f17a` passed Integration #46351959148; Pages #46352338477 used that exact root revision and matching website/Playground/spec provenance, then deployed and passed public smoke. |
 
 ### Consumer lockfiles are revision pins too
 
@@ -343,12 +343,16 @@ flowchart LR
   public --> capability
 ```
 
-At the reviewed checkout, only Flutter, Playground, and MCP child CI send the
-root sync dispatch. Root integration has local/public and Flutter platform
-jobs. Website Pages uses explicit checkouts of Playground, spec, and workspace
-compatibility input. The sync workflow also dispatches Integration explicitly
-while the PR itself triggers Integration; choose one authoritative trigger or
-deduplicate the two runs before using run counts or status as automation
+At the reviewed checkout, the four existing pilot children and seven package
+children send root sync dispatches after successful main CI (11 source paths).
+`spec` also has CI/notifier but filters workflow-only commits; its content-change
+path is not yet end-to-end because the compatibility matrix and Flutter asset
+snapshot must be updated in the same candidate graph. Root integration has
+local/public and Flutter platform jobs. Website Pages uses explicit checkouts
+of Playground, spec, and workspace compatibility input. The sync workflow also
+dispatches Integration explicitly while the PR itself triggers Integration;
+choose one authoritative trigger or deduplicate the two runs before using run
+counts or status as automation
 signals. The public integration job currently depends on `verify`, so it does
 not provide independent evidence after a failed `verify` job.
 

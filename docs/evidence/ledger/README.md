@@ -88,6 +88,12 @@ jobs:
   append-only history. Platform builds, integration builds, public registry,
   and Pages candidate checks are skipped. On `main`, the Refresh Pages job
   exits at its ledger-only guard without creating a token or dispatching Pages.
+- **Planning-doc-only:** when every changed path is a Markdown file directly
+  under `docs/plans/`, `verify` still checks the static compatibility, graph,
+  baseline, release-record, and ledger contracts. Product builds, public
+  registry integration, and Pages candidate checks are skipped. A push to
+  `main` also skips Pages dispatch because these plans are not part of the
+  published site graph.
 - **Pages-surface-only:** when the changed paths are limited to the root
   `playground` and/or `relgeo.github.io` submodule pointers, plus the generated
   `docs/integration-baseline.json` that may accompany those pointer updates,
@@ -105,14 +111,17 @@ jobs:
 The evidence-only path is provider-verified by evidence PRs [#64](https://github.com/relgeo/workspace/pull/64),
 [#65](https://github.com/relgeo/workspace/pull/65), and [#69](https://github.com/relgeo/workspace/pull/69):
 each passed `verify` and skipped platform/public/Pages jobs. The Pages-surface-only
-classifier is newly implemented; its first natural Playground/doc-site sync PR
-will provide provider proof. The full run
+and planning-doc classifiers are newly implemented; post-merge runs will
+provide their first provider proof. The Pages-surface classifier still awaits
+the next natural Playground/doc-site sync PR. The full run
 [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
-also completed successfully while a Pages evidence merge arrived. Its next
-ledger-only run [#46455831520](https://github.com/relgeo/workspace/actions/runs/46455831520)
-queued and passed static verification, showing that main pushes no longer
-cancel an active full integration run. PR updates still cancel superseded runs
-on that PR to avoid wasting runner time.
+also completed successfully while a Pages evidence merge arrived. Later, the
+shared concurrency group allowed a queued macOS job to be cancelled when another
+main push arrived. PR [#75](https://github.com/relgeo/workspace/pull/75) gives
+each non-PR run its own group; full main run
+[#46469435073](https://github.com/relgeo/workspace/actions/runs/46469435073)
+passed while a prior legacy run was still queued. PR updates still cancel
+superseded runs on that PR to avoid wasting runner time.
 
 ## Current limitations
 

@@ -600,9 +600,11 @@ jobs:
           const impact = report.graphCheck?.impact;
           console.log('');
           console.log('### Dependency impact plan');
+          console.log(`- Impact scope: ${report.impactScope ?? 'unspecified'}`);
           console.log(`- Changed nodes: ${(report.changedNodes ?? []).join(', ') || 'none reported'}`);
           console.log(`- Impacted repositories: ${(impact?.impactedRepositories ?? []).join(', ') || 'none'}`);
           console.log(`- Declared graph actions: ${(impact?.actions ?? []).join(', ') || 'none'}`);
+          console.log(`- Non-product root paths: ${(report.metadataPaths ?? []).map((entry) => `${entry.path} (${entry.kind})`).join(', ') || 'none'}`);
           console.log(`- Full-graph fallback: ${report.usedFullGraphFallback ? 'yes' : 'no'}`);
           console.log('- These are graph-derived follow-up actions; this list does not claim that deferred release or downstream consumer stages have run.');
           NODE

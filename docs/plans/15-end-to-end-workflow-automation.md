@@ -16,6 +16,19 @@ root intake [#46439000043](https://github.com/relgeo/workspace/actions/runs/4643
 dan ledger [PR #60](https://github.com/relgeo/workspace/pull/60) sukses. Ini
 membuktikan event alami workflow-only; event dari perubahan normatif `spec` dan
 event alami child lainnya masih perlu dibuktikan.
+Root Integration kini memiliki tiga scope: record ledger saja, pointer
+Playground/doc-site saja (beserta baseline hasil regenerasi yang menyertai
+perubahan pointer), dan full. Scope ledger sudah terverifikasi provider
+melalui PR evidence #64, #65, dan #69; implementasi scope Playground/doc-site
+mempertahankan build dan provenance kandidat Pages sambil melewati Flutter
+lintas platform, suite integrasi luas, audit tarball, serta registry publik.
+Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
+browser checks Playground, dan memeriksa build, provenance, serta artifact
+Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
+full.
+Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
+provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
+produk; workflow PR sendiri tetap menjalankan scope full.
 Coordinator refresh lockfile Playground/doc-site kini tersedia di source. Ia
 hanya berjalan setelah release record completed dan versi tepat terverifikasi
 di npm. Owner menyetujui record `0.5.2`; ketujuh versi target sudah tersedia di
@@ -854,8 +867,8 @@ goal selesai.
 | Root gates | `relgeo/workspace` | **Sebagian** — final Integration #46285732547 dan seluruh boundary applicable lulus. | Rekonsiliasi freshness/impact closure untuk semua consumer dan status independent stages. |
 | Flutter jobs | `relgeo/flutter` + root workflow | **Provider terverifikasi untuk update action dan baseline MCP** — checkout v7/dispatcher v8 lulus CI main; root conformance/build lintas platform lulus. | Validasi kombinasi child/consumer lain dan release workflow yang tidak tercakup di pilot. |
 | Website/Pages | `relgeo.github.io` + root | **Provider terverifikasi pada baseline empat child** — Pages deployment #46286000234 sukses. | Tautkan hasil ke evidence ledger dan uji kombinasi dependency lainnya. |
-| Consumer lockfile PRs | Root coordinator + owner setiap consumer | **Belum** — desain tercatat, coordinator belum ada. | Implementasikan per-target PR dengan owner review/deploy tetap berlaku. |
-| Evidence ledger | `relgeo/workspace` | **Implementasi awal** — schema, validator, append-only gate, Root Integration ingestion terbukti lewat PR #40, dan proof root/Pages tersedia. | Lengkapi child/deployment ingestion dan replay lintas stage. |
+| Consumer lockfile PRs | Root coordinator + owner setiap consumer | **Provider-terbukti untuk fan-out 0.5.2 ke Playground dan doc-site** — PR consumer lulus CI, merge, root sync, dan Pages deployment. | Perluas bukti ke target/versi berikut dan rekonsiliasi scope setiap consumer. |
+| Evidence ledger | `relgeo/workspace` | **Root, Pages, dan child CI ingestion terimplementasi; bukti provider tersedia** — termasuk Playground replay dan event alami workflow-only `spec`. | Lengkapi release-stage ingestion, event alami child lain, replay lintas stage, dan pemeriksaan ulang artifact setelah expiry. |
 | Capability-map | `relgeo/workspace` | **Sebagian** — catalog/audit/reconciliation ada. | Buat proposal generator berbasis ledger dan reviewable diff. |
 | Release readiness | `relgeo/workspace` + `relgeo.github.io` | **Sebagian besar ada** — guard release serta Pages provenance/smoke tersedia; publish manual. | Satukan freshness dan evidence consumer; jaga batas publish manual. |
 | SuClos orchestration | Agus Made / aplikasi SuClos | **Dipakai dalam pengembangan** — mengorkestrasi AI Agent dan task. | Bila berguna, tambahkan tautan evidence PR/run/deploy; jangan jadikan koneksi SuClos syarat CI atau kelanjutan RelGeo. |

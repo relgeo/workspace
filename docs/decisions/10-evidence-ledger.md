@@ -64,8 +64,14 @@ triggered ingestion run
 which opened [PR #40](https://github.com/relgeo/workspace/pull/40). The record
 passed all required root checks and auto-merged. The workflow skips accepted
 commits that add or modify ledger JSON, preventing a self-triggering loop; the
-post-merge guard run is being verified separately. This is a bounded first
-stage, not complete provider ingestion or cross-stage replay.
+post-merge guard is provider-verified by Integration run
+[#46406065262](https://github.com/relgeo/workspace/actions/runs/46406065262)
+and ingestion run
+[#46407242381](https://github.com/relgeo/workspace/actions/runs/46407242381),
+which skipped writer/PR steps and created no duplicate PR. The first guard
+attempt opened duplicate PR #41 because it did not recognize merge commits;
+that PR was closed before merge, and the first-parent comparison fixes it. This
+is a bounded first stage, not complete provider ingestion or cross-stage replay.
 
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root

@@ -35,7 +35,13 @@ captures five provider artifacts with their digest and 90-day expiry metadata.
 Runs that accept a ledger JSON change are skipped to prevent a recursive
 ingestion loop. The first anti-loop attempt did not recognize a merge commit;
 duplicate PR #41 was closed before merge, and the guard now compares against
-the first parent. Provider verification of that correction is pending. This
+the first parent. This correction is provider-verified: after PR #43's record
+was merged, Root Integration run
+[#46406065262](https://github.com/relgeo/workspace/actions/runs/46406065262)
+triggered ingestion run
+[#46407242381](https://github.com/relgeo/workspace/actions/runs/46407242381).
+The guard detected the new ledger JSON and skipped record creation and PR
+opening. This
 first provider connector covers
 root Integration only; child CI, Pages deployment/public smoke, and cross-stage
 replay are still separate work.

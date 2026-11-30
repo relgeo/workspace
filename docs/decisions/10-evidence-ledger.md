@@ -95,3 +95,7 @@ evidence ingestion is being added as the next connector and remains unverified
 until its provider run and auto-merged record are observed. Child CI ingestion
 and complete cross-stage replay remain unimplemented. These records do not
 promote any capability status by themselves.
+
+Root skips the Pages refresh when an accepted commit changes only ledger JSON.
+The evidence record itself does not change the rendered site, and this guard
+prevents evidence PRs from creating a self-triggering deployment/evidence loop.

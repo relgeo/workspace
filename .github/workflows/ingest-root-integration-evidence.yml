@@ -1,0 +1,131 @@
+name: Ingest Root Integration evidence
+
+on:
+  workflow_run:
+    workflows: [Integration]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ingest-root-integration-evidence-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      ${{
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main'
+      }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout workspace main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Skip runs whose accepted commit already changes the ledger
+        id: ledger-change
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if git diff-tree --first-parent --no-commit-id --name-only -r "$SOURCE_SHA" | grep -q '^docs/evidence/ledger/.*\.json$'; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+            echo 'This Integration run accepted a ledger change; ingestion stops here to avoid a loop.'
+          else
+            echo 'skip=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create app token for evidence PR
+        if: steps.ledger-change.outputs.skip != 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-actions: read
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Fetch completed run and artifact metadata
+        if: steps.ledger-change.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .local
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID" > .local/workflow-run.json
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID/artifacts?per_page=100" > .local/artifacts.json
+
+      - name: Write append-only evidence record
+        if: steps.ledger-change.outputs.skip != 'true'
+        id: record
+        run: node scripts/record-root-integration-evidence.mjs .local/workflow-run.json .local/artifacts.json docs/evidence/ledger
+
+      - name: Create app token for ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open evidence ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: evidence-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-integration-${{ github.event.workflow_run.id }}
+          delete-branch: true
+          title: "chore: record Root Integration ${{ github.event.workflow_run.id }} evidence"
+          commit-message: "chore: record Root Integration evidence"
+          body: |
+            Automatically records the completed, successful Root Integration run on `main`.
+
+            - Run: [${{ github.event.workflow_run.id }}](${{ github.event.workflow_run.html_url }})
+            - Revision: `${{ github.event.workflow_run.head_sha }}`
+            - Record: `docs/evidence/ledger/integration-${{ github.event.workflow_run.id }}.json`
+
+            This record is append-only. Root Integration validates its schema and the
+            ledger history gate ensures existing records remain unchanged. GitHub
+            auto-merges this PR after all required root checks pass.
+
+      - name: Enable auto-merge after root checks pass
+        if: steps.evidence-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.pr-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft) throw new Error(`Evidence PR #${number} is not open and ready for auto-merge.`);
+            const { node } = await github.graphql(`query($id: ID!) { node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt } } } }`, { id: pr.node_id });
+            if (!node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) { pullRequest { number } } }`, { id: node.id });
+            }
+            core.info(`Evidence PR #${number} will merge when required root checks pass.`);

@@ -15,9 +15,10 @@ will reject edits to existing proof records. Corrections and newer proof use a
 new record with an explicit `supersedes` reference.
 
 Target 90-day retention for raw GitHub Actions logs and large build artifacts,
-subject to each repository's Actions setting and provider limit. This is a
-target, not the current state: the inspected root workflow sets seven days, and
-the inspected Pages artifact expires after one day. The ledger records each
+subject to each repository's Actions setting and provider limit. This is not
+yet the state across every repository: root workflows still set seven days.
+The Pages workflow now sets 90 days, confirmed by a provider artifact expiry
+date 90 days after upload. The ledger records each
 artifact's repository, run ID, artifact ID/name, digest, and expiry date. It
 must clearly mark evidence as expired when GitHub no longer retains the raw
 artifact; a run URL or digest alone is not represented as a permanent copy.
@@ -68,9 +69,9 @@ then add child-to-root sync and root gate records. Preserve the existing
 availability: repository history, GitHub Actions, PRs, and the documented
 manual path remain usable independently.
 
-The initial record contract and a real root-Integration proof are checked in
-under `docs/evidence/ledger/`. The local ledger checker is wired into root
-Integration. Append-only enforcement, automated provider ingestion, complete
-cross-stage replay, and retention-setting changes remain unimplemented. This
-decision and its first proof do not promote any capability status by
-themselves.
+The initial record contract, a real root-Integration proof, and a Pages
+deployment/retention proof are checked in under `docs/evidence/ledger/`. The
+local ledger checker is wired into root Integration. Append-only enforcement,
+automated provider ingestion, complete cross-stage replay, and the root
+retention-setting change remain unimplemented. These records do not promote
+any capability status by themselves.

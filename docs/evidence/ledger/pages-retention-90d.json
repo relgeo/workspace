@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-workflow-evidence/v1",
+  "proofIdentity": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "46387134843",
+    "headSha": "666e50537675bed5f227b81ed7ec3dc2ba8ed137",
+    "scope": "artifact-retention:pages-90d"
+  },
+  "proofId": "sha256:f68d94525ff30f26bd261039d1a3db84c82ecab0a622d67fab2cf5b0634cf05e",
+  "correlationId": "relgeo-pages-retention-90d",
+  "recordedAt": "2026-11-30T09:08:58Z",
+  "source": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "46387134843",
+    "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/46387134843",
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "headSha": "666e50537675bed5f227b81ed7ec3dc2ba8ed137",
+    "conclusion": "success"
+  },
+  "acceptedRootRevision": "38a929fbc46b5196d0ff0115a61a611c00a2e2d2",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "revision": "666e50537675bed5f227b81ed7ec3dc2ba8ed137",
+      "role": "accepted-doc-site"
+    }
+  ],
+  "scope": "Pages build, deployment, smoke test, and artifact retention after workspace accepted the Pages workflow commit.",
+  "evidenceClass": "deployment",
+  "artifacts": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "runId": "46387134843",
+      "artifactId": "15360708172",
+      "name": "github-pages",
+      "digest": "sha256:ea7d960ff9c4c9293568c009bfcd0c694152c2d8a95d64e73b794ef94510b358",
+      "expiresAt": "2027-02-28T09:04:22Z"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves the Pages run for the accepted root baseline succeeded, including deployment and public smoke, and its artifact metadata showed 90-day retention. It does not prove root workflow artifacts have adopted 90-day retention or that the raw Pages artifact remains available after its expiry."
+}

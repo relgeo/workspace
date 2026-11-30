@@ -1,6 +1,14 @@
 'use strict';
 
 const SPECS = Object.freeze({
+  spec: Object.freeze({ repository: 'spec', path: 'spec', workflow: '.github/workflows/child-ci.yml' }),
+  geometry: Object.freeze({ repository: 'geometry', path: 'geometry', workflow: '.github/workflows/child-ci.yml' }),
+  core: Object.freeze({ repository: 'core', path: 'core', workflow: '.github/workflows/child-ci.yml' }),
+  'renderer-svg': Object.freeze({ repository: 'renderer-svg', path: 'renderer-svg', workflow: '.github/workflows/child-ci.yml' }),
+  'language-service': Object.freeze({ repository: 'language-service', path: 'language-service', workflow: '.github/workflows/child-ci.yml' }),
+  'remark-relgeo': Object.freeze({ repository: 'remark-relgeo', path: 'remark-relgeo', workflow: '.github/workflows/child-ci.yml' }),
+  'remark-relgeo-hl': Object.freeze({ repository: 'remark-relgeo-hl', path: 'remark-relgeo-hl', workflow: '.github/workflows/child-ci.yml' }),
+  cli: Object.freeze({ repository: 'cli', path: 'cli', workflow: '.github/workflows/child-ci.yml' }),
   flutter: Object.freeze({ repository: 'flutter', path: 'flutter', workflow: '.github/workflows/flutter-ci.yml' }),
   playground: Object.freeze({ repository: 'playground', path: 'playground', workflow: '.github/workflows/playground-ci.yml' }),
   mcp: Object.freeze({ repository: 'mcp', path: 'mcp', workflow: '.github/workflows/mcp-ci.yml' }),

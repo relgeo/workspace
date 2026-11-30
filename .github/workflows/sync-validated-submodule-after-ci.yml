@@ -10,6 +10,14 @@ on:
         required: true
         type: choice
         options:
+          - spec
+          - geometry
+          - core
+          - renderer-svg
+          - language-service
+          - remark-relgeo
+          - remark-relgeo-hl
+          - cli
           - relgeo.github.io
           - flutter
           - playground

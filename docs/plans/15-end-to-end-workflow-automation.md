@@ -1276,7 +1276,10 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    admin direct-push dengan bypass status-check, membatasi force-push/
    penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR.
    Scope instalasi App masih belum dapat diaudit lewat token user; empat child
-   pilot membuktikan jalur credential yang dipakai berjalan. `Allow auto-merge`
+   pilot membuktikan jalur credential yang dipakai berjalan. Pada 2026-11-30,
+   owner memperluas cakupan `RELGEO_AUTOMATION_APP_ID` dan
+   `RELGEO_AUTOMATION_PRIVATE_KEY` dari lima repo pilot ke seluruh 13 repo;
+   visibility keduanya diverifikasi di pengaturan organisasi. `Allow auto-merge`
    pada workspace telah diaktifkan pada 2026-11-30.
 4. **Perbarui workflow/gate — Selesai untuk lima repo pilot.** Workspace #6 dan
    child #2 di Flutter, Playground, MCP, website merge; CI main keempat child,

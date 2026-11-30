@@ -12,6 +12,7 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .sort();
 
 assert.deepEqual(workflowNames, [
+  "ingest-root-integration-evidence.yml",
   "integration.yml",
   "refresh-published-consumer-lockfiles.yml",
   "sync-validated-submodule-after-ci.yml",
@@ -19,7 +20,7 @@ assert.deepEqual(workflowNames, [
 
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
-  if (name === "refresh-published-consumer-lockfiles.yml") {
+  if (name === "refresh-published-consumer-lockfiles.yml" || name === "ingest-root-integration-evidence.yml") {
     assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*false/,
       `${name} must keep an active cross-repository side effect running`);
   } else {
@@ -58,5 +59,20 @@ assert.match(consumerRefresh, /permission-actions:\s*read[\s\S]*?permission-cont
 assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repositoryName \}\}/);
 assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
 assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
+
+const evidenceIngestion = fs.readFileSync(
+  path.join(workflowRoot, "ingest-root-integration-evidence.yml"),
+  "utf8",
+);
+assert.match(evidenceIngestion, /workflow_run:[\s\S]*?workflows: \[Integration\]/);
+assert.match(evidenceIngestion, /workflow_run\.conclusion == 'success'/);
+assert.match(evidenceIngestion, /workflow_run\.event == 'push'/);
+assert.match(evidenceIngestion, /workflow_run\.head_branch == 'main'/);
+assert.match(evidenceIngestion, /permission-actions: read[\s\S]*?permission-contents: write[\s\S]*?permission-pull-requests: write/);
+assert.match(evidenceIngestion, /record-root-integration-evidence\.mjs/);
+assert.match(evidenceIngestion, /peter-evans\/create-pull-request@v7/);
+assert.match(evidenceIngestion, /enablePullRequestAutoMerge/);
+assert.match(evidenceIngestion, /grep -q '\^docs\/evidence\/ledger\/\.\*\\\.json\$'/);
+assert.match(evidenceIngestion, /persist-credentials: false/);
 
 console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");

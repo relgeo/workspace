@@ -22,12 +22,24 @@ The provider reported expiry at `2027-02-28T09:04:22Z`.
 post-merge root Integration with the updated workflow retention. Provider
 metadata showed all five root artifacts expiring at `2027-02-28T09:18:41Z`.
 
+Successful Root Integration `push` runs on `main` are configured to be ingested by
+`.github/workflows/ingest-root-integration-evidence.yml`. The workflow fetches
+the completed run and artifact metadata from GitHub, writes one deterministic
+record per run, and opens an append-only PR. GitHub auto-merges the record only
+after required root checks pass. Provider verification of the first automated
+record is pending. Runs that accept a ledger JSON change are skipped to prevent
+a recursive ingestion loop. This first provider connector covers
+root Integration only; child CI, Pages deployment/public smoke, and cross-stage
+replay are still separate work.
+
 ## Current limitations
 
 - Root Integration checks record shape, deterministic proof IDs, duplicate IDs,
   valid `supersedes` references, and rejects modification or deletion of
   existing ledger JSON records.
-- Provider workflows do not yet ingest records automatically.
+- Automated ingestion currently covers successful Root Integration push runs
+  on `main`; it does not yet cover child CI, Pages deployment/public smoke, or
+  release stages.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.
 - Root and Pages workflow artifact retention are set to 90 days and confirmed

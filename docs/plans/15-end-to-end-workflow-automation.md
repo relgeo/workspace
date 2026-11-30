@@ -31,6 +31,12 @@ Scope planning hanya untuk `docs/plans/*.md`: ia tetap menjalankan validasi
 statis `verify`, tetapi tidak membangun produk atau memicu Pages karena dokumen
 rencana bukan bagian dari graph produk. Pembaruan run/evidence membuat scope
 planning dapat dipakai untuk memelihara status rencana tanpa memulai full gate.
+Classifier scope planning masuk melalui PR [#79](https://github.com/relgeo/workspace/pull/79).
+Full `verify`, public, Flutter conformance, Linux, dan Windows lulus pada CI PR;
+macOS masih queued saat owner memakai pengecualian merge yang sudah disetujui.
+Run pascamerge [#46473043570](https://github.com/relgeo/workspace/actions/runs/46473043570)
+menjalankan full scope karena commit tersebut juga mengubah workflow. PR plan-only
+ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
 Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
 provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
 produk; workflow PR sendiri tetap menjalankan scope full.

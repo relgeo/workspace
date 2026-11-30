@@ -10,7 +10,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: integration-${{ github.workflow }}-${{ github.ref }}
+  # PR updates supersede older runs for the same PR. Give every non-PR event a
+  # unique group so GitHub cannot replace a pending main run when a later push
+  # arrives while a runner (for example macOS) is still queued.
+  group: integration-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

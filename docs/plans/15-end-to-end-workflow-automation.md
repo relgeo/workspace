@@ -55,13 +55,21 @@ tetap menjalankan scope penuh. Bukti provider: evidence PR [#64](https://github.
 lulus `verify` masing-masing dalam 31, 40, dan 47 detik; seluruh gate berat
 berstatus skipped. Run main [#46455831520](https://github.com/relgeo/workspace/actions/runs/46455831520)
 juga sukses dengan verifier statis dan gate berat dilewati.
-Concurrency root diperbaiki agar update PR membatalkan run lama pada PR yang
-sama, sedangkan push baru ke `main` mengantre tanpa membatalkan run aktif.
+Concurrency root awalnya diubah agar update PR membatalkan run lama pada PR
+yang sama, sedangkan `cancel-in-progress` untuk push `main` bernilai false.
 Perubahan PR [#67](https://github.com/relgeo/workspace/pull/67) lulus seluruh
-gate penuh. Main run [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
-selesai sukses penuh saat Pages evidence PR #68 di-merge; push ledger
-berikutnya berjalan setelahnya sebagai run ringan. Bukti ini menutup kasus
-run penuh yang sebelumnya dibatalkan oleh merge ledger.
+gate penuh; main run [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
+selesai sukses saat Pages evidence PR #68 di-merge. Namun run penuh
+[#46464215383](https://github.com/relgeo/workspace/actions/runs/46464215383)
+kemudian menunggu runner macOS, lalu berakhir dengan job macOS `cancelled`
+setelah push ledger PR #73 masuk; run evidence
+[#46465353544](https://github.com/relgeo/workspace/actions/runs/46465353544)
+baru mulai sesudahnya. Ini menunjukkan bahwa satu concurrency group bersama
+masih dapat mengganti run `main` yang tertahan sebagai pending walaupun
+`cancel-in-progress` bernilai false. Perbaikan berikutnya memberi tiap push
+atau dispatch group unik berbasis run ID, sementara update pada PR yang sama
+tetap berbagi group dan membatalkan run usangnya. Provider akan membuktikan
+perilaku baru saat ada push `main` berikutnya ketika run lama masih tertahan.
 **Owner koordinasi:** `relgeo/workspace`
 **Owner keputusan:** Agus Made
 **Compatibility line:** RelGeo DSL `0.5.x`

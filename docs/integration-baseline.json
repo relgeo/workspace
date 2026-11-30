@@ -55,7 +55,7 @@
     },
     {
       "path": "geometry",
-      "revision": "91c644379759d61184f64c8250e7ff7ef0b745f3",
+      "revision": "7f4339f035bee7faecb96d322d12f4b3976454a3",
       "package": {
         "name": "@relgeo/geometry",
         "version": "0.5.1"

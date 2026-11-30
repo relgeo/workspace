@@ -19,14 +19,48 @@ if (!Array.isArray(targets) || targets.length === 0 || targets.some((target) =>
 const packageBefore = readFileSync("package.json", "utf8");
 const lockfile = "pnpm-lock.yaml";
 const lockfileBefore = readFileSync(lockfile, "utf8");
+const manifest = JSON.parse(packageBefore);
+if (Object.keys(manifest.pnpm?.overrides ?? {}).length > 0 || /^overrides:\s*$/m.test(lockfileBefore)) {
+  throw new Error("Automatic lockfile refresh expects the consumer to have no existing pnpm overrides.");
+}
 const packageArgs = targets.map((target) => `${target.name}@${target.version}`);
 
-run("pnpm", ["update", "--no-save", ...packageArgs]);
+manifest.pnpm = {
+  ...(manifest.pnpm ?? {}),
+  overrides: Object.fromEntries(targets.map(({ name, version }) => [name, version])),
+};
+try {
+  writeFileSync("package.json", `${JSON.stringify(manifest, null, 2)}\n`);
+  run("pnpm", ["install", "--lockfile-only"]);
+} finally {
+  writeFileSync("package.json", packageBefore);
+}
 
 if (readFileSync("package.json", "utf8") !== packageBefore) {
   throw new Error("Consumer dependency ranges changed; only pnpm-lock.yaml may be refreshed automatically.");
 }
-const lockfileAfter = readFileSync(lockfile, "utf8");
+let lockfileAfter = readFileSync(lockfile, "utf8");
+const lockfileLines = lockfileAfter.split("\n");
+const overridesSection = lockfileLines.indexOf("overrides:");
+if (overridesSection >= 0) {
+  let sectionEnd = overridesSection + 1;
+  while (sectionEnd < lockfileLines.length && (lockfileLines[sectionEnd] === "" || /^\s/.test(lockfileLines[sectionEnd]))) {
+    sectionEnd += 1;
+  }
+  lockfileLines.splice(overridesSection, sectionEnd - overridesSection);
+  lockfileAfter = lockfileLines.join("\n");
+}
+
+for (const target of targets) {
+  const entryPattern = new RegExp(`^( {6}'${target.name}':\\n {8}specifier: )([^\\n]+)`, "m");
+  const originalEntry = lockfileBefore.match(entryPattern);
+  const updatedEntry = lockfileAfter.match(entryPattern);
+  if (originalEntry && updatedEntry) {
+    lockfileAfter = lockfileAfter.replace(entryPattern, `$1${originalEntry[2]}`);
+  }
+}
+writeFileSync(lockfile, lockfileAfter);
+
 if (lockfileAfter === lockfileBefore) {
   writeFileSync(process.env.GITHUB_OUTPUT, "lockfile_changed=false\n", { flag: "a" });
   process.stdout.write("No lockfile change is needed for the accepted package versions.\n");

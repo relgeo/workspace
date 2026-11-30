@@ -1,9 +1,10 @@
 # Workflow evidence ledger
 
 The ledger is the durable index for sanitized workflow proof records. Its
-record formats are defined by [`schema-v1.json`](./schema-v1.json) and
-[`schema-v2.json`](./schema-v2.json). Existing schema versions are preserved;
-new record fields require a new version.
+record formats are defined by [`schema-v1.json`](./schema-v1.json),
+[`schema-v2.json`](./schema-v2.json), and [`schema-v3.json`](./schema-v3.json).
+Existing schema versions are preserved; new record fields require a new
+version.
 `pnpm run evidence:ledger:check` validates the records checked into this
 directory. Root Integration runs that command.
 
@@ -51,8 +52,17 @@ sent notifier [#46416850598](https://github.com/relgeo/relgeo.github.io/actions/
 root ingestion [#46416893563](https://github.com/relgeo/workspace/actions/runs/46416893563)
 verified its run and artifact, then opened Pages evidence [PR #50](https://github.com/relgeo/workspace/pull/50).
 The record [`pages-deployment-46416703071.json`](./pages-deployment-46416703071.json)
-was merged after all required checks passed. Child CI/release ingestion and
-cross-stage replay remain separate work.
+was merged after all required checks passed. Release ingestion and cross-stage
+replay remain separate work; child CI connector status follows.
+
+Child CI ingestion is implemented in
+`.github/workflows/ingest-child-ci-evidence.yml`. It reuses the successful
+child dispatches already sent to workspace, independently checks the canonical
+run, exact attempt, completed job outcomes, and provider artifact metadata, and
+opens an append-only ledger PR. A manual exact-run replay path is available for
+provider validation without changing child source. Child CI evidence records
+use schema v3 and explicitly do not claim root synchronization or downstream
+deployment. Provider proof for this connector is still pending.
 
 ## Current limitations
 
@@ -61,7 +71,11 @@ cross-stage replay remain separate work.
   existing ledger JSON records.
 - Automated ingestion is provider-verified for successful Root Integration
   push runs on `main` and successful Pages deployment/public smoke runs. Child
-  CI/release-stage ingestion and complete cross-stage replay are still open.
+  CI ingestion is implemented but awaits provider proof; release-stage ingestion
+  and complete cross-stage replay are still open.
+- Child workflow toolchain declarations are not yet standardized. A valid
+  child record proves only the provider-reported run, listed jobs, and artifact
+  metadata; it does not infer toolchain versions from logs or package files.
 - Pages refresh is skipped for a ledger-only merge; this post-merge behavior is
   provider-verified by Refresh Pages job
   [#141846782569](https://github.com/relgeo/workspace/actions/runs/46417915626/job/141846782569),

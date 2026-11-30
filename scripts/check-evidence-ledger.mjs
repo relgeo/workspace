@@ -71,12 +71,13 @@ try {
     const localFailures = failures.length;
     const recordSchemaVersion = record.schemaVersion;
     const commonRecordKeys = ["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "artifacts", "supersedes", "claimLimit"];
-    onlyKeys(file, record, new Set(recordSchemaVersion === 2 ? [...commonRecordKeys, "deployment"] : commonRecordKeys), "record");
+    const v3RecordKeys = [...commonRecordKeys, "gates"];
+    onlyKeys(file, record, new Set(recordSchemaVersion === 2 ? [...commonRecordKeys, "deployment"] : recordSchemaVersion === 3 ? v3RecordKeys : commonRecordKeys), "record");
     const sensitivePath = findSensitiveText(record);
     if (sensitivePath) fail(file, `credential-like value is prohibited at ${sensitivePath}`);
     const identity = record.proofIdentity;
     onlyKeys(file, identity, new Set(["repository", "workflowPath", "runId", "headSha", "scope"]), "proofIdentity");
-    if (![1, 2].includes(recordSchemaVersion) || record.recordType !== `relgeo-workflow-evidence/v${recordSchemaVersion}`) fail(file, "unsupported schemaVersion or recordType");
+    if (![1, 2, 3].includes(recordSchemaVersion) || record.recordType !== `relgeo-workflow-evidence/v${recordSchemaVersion}`) fail(file, "unsupported schemaVersion or recordType");
     if (!identity || typeof identity !== "object") fail(file, "proofIdentity is required");
     else {
       if (!/^[^/]+\/[^/]+$/.test(identity.repository ?? "")) fail(file, "proofIdentity.repository must be owner/repository");
@@ -88,7 +89,8 @@ try {
     }
 
     const source = record.source;
-    onlyKeys(file, source, new Set(["repository", "workflowPath", "runId", "runUrl", "event", "branch", "headSha", "conclusion"]), "source");
+    const sourceKeys = ["repository", "workflowPath", "runId", "runUrl", "event", "branch", "headSha", "conclusion"];
+    onlyKeys(file, source, new Set(recordSchemaVersion === 3 ? [...sourceKeys, "runAttempt"] : sourceKeys), "source");
     if (!source || typeof source !== "object") fail(file, "source is required");
     else {
       for (const field of ["repository", "workflowPath", "runId", "event", "branch", "headSha", "conclusion"]) {
@@ -99,6 +101,7 @@ try {
       if (identity && (source.repository !== identity.repository || source.workflowPath !== identity.workflowPath || source.runId !== identity.runId || source.headSha !== identity.headSha)) {
         fail(file, "source does not match proofIdentity");
       }
+      if (recordSchemaVersion === 3 && (!Number.isInteger(source.runAttempt) || source.runAttempt < 1)) fail(file, "v3 source.runAttempt must be a positive integer");
     }
 
     if (!/^relgeo-[a-z0-9.-]+$/.test(record.correlationId ?? "")) fail(file, "correlationId must be a stable relgeo-* identifier");
@@ -107,6 +110,21 @@ try {
     if (typeof record.scope !== "string" || record.scope.trim() === "") fail(file, "scope is required");
     if (!evidenceClasses.has(record.evidenceClass)) fail(file, "evidenceClass is invalid");
     if (recordSchemaVersion === 2 && (!record.deployment || record.evidenceClass !== "deployment")) fail(file, "v2 records require deployment metadata and deployment evidence class");
+    if (recordSchemaVersion === 3) {
+      if (record.evidenceClass !== "canonical-ci") fail(file, "v3 records require canonical-ci evidence class");
+      if (!Array.isArray(record.gates) || record.gates.length === 0) fail(file, "v3 records require at least one workflow gate");
+      else {
+        const gateNames = new Set();
+        for (const [index, gate] of record.gates.entries()) {
+          onlyKeys(file, gate, new Set(["name", "conclusion"]), `gates[${index}]`);
+          if (typeof gate.name !== "string" || !gate.name.trim() || !["success", "skipped"].includes(gate.conclusion)) {
+            fail(file, `gates[${index}] is invalid`);
+          }
+          if (gateNames.has(gate.name)) fail(file, `gates contains duplicate name ${gate.name}`);
+          gateNames.add(gate.name);
+        }
+      }
+    }
     if (record.deployment !== undefined) {
       onlyKeys(file, record.deployment, new Set(["environment", "url", "publicSmoke"]), "deployment");
       if (typeof record.deployment.environment !== "string" || !record.deployment.environment.trim() ||

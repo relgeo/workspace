@@ -361,6 +361,9 @@ jobs:
       - name: Check release decision record
         run: pnpm run release:record:check
 
+      - name: Check workflow evidence ledger
+        run: pnpm run evidence:ledger:check
+
       - name: Run local-workspace integration gate
         run: pnpm run integration:gate -- --local --report=.local/integration-gate.json
 

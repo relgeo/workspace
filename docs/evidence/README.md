@@ -1,5 +1,8 @@
 # MCP closure verification evidence
 
+The cross-workflow ledger lives in [`ledger/`](./ledger/). It is a separate
+evidence index and does not replace task-specific MCP evidence below.
+
 Captured for the workspace revision under review on 2026-11-12. This record
 is an evidence index, not a replacement for the commands or their native
 SuClos execution records. Historical maintainer-terminal evidence remains

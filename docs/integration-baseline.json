@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-11-29",
-  "rootRevision": "2b75913c309f3ed910dd0d794bc1acf7d71db16d",
+  "capturedAt": "2026-11-30",
+  "rootRevision": "7a1d94e92e721945a532cd70c9adbf7c56c8f801",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -79,7 +79,7 @@
     },
     {
       "path": "cli",
-      "revision": "b06cadc03c43542eaaa8728711ef7238c0c759ee",
+      "revision": "0534cb50661e6341c423e8ea8d031ba1000bc275",
       "package": {
         "name": "@relgeo/cli",
         "version": "0.5.1"

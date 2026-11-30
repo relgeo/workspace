@@ -92,8 +92,17 @@ created separate evidence PR #51, which auto-merged after required checks. Its
 post-merge Refresh Pages job
 [#141850936207](https://github.com/relgeo/workspace/actions/runs/46419203858/job/141850936207)
 again skipped App-token creation and Pages dispatch for the ledger-only change.
-Child CI/release ingestion, artifact-expiry revalidation, and complete
-cross-stage replay remain open.
+Child CI provider proof, release ingestion, artifact-expiry revalidation, and
+complete cross-stage replay remain open.
+
+The child CI connector is implemented in
+`.github/workflows/ingest-child-ci-evidence.yml` and reuses existing child
+dispatches; no child can write a ledger branch directly. Root revalidates the
+canonical allowlisted run, records its exact attempt and provider-reported job
+outcomes, and captures artifact digest/expiry metadata when artifacts exist.
+Schema v3 records explicitly limit the claim to child CI and the root revision
+observed during intake. Provider proof for the connector is still pending;
+child toolchain evidence and release ingestion remain incomplete.
 
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root

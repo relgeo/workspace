@@ -1,0 +1,210 @@
+name: Ingest child CI evidence
+
+on:
+  repository_dispatch:
+    types: [submodule_ci_succeeded, flutter_ci_succeeded]
+  workflow_dispatch:
+    inputs:
+      submodule:
+        description: Child repository whose successful run should be rechecked
+        required: true
+        type: choice
+        options:
+          - spec
+          - geometry
+          - core
+          - renderer-svg
+          - language-service
+          - remark-relgeo
+          - remark-relgeo-hl
+          - cli
+          - flutter
+          - playground
+          - mcp
+          - relgeo.github.io
+      sha:
+        description: Full 40-character source commit SHA
+        required: true
+        type: string
+      run_id:
+        description: Provider workflow run ID to revalidate
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: >-
+    ingest-child-ci-evidence-${{
+      github.event.client_payload.submodule || inputs.submodule || 'flutter'
+    }}-${{
+      github.event.client_payload.run_id || github.event.client_payload.submodule_run_id || github.event.client_payload.flutter_run_id || inputs.run_id || 'unknown'
+    }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' ||
+        github.event.action == 'submodule_ci_succeeded' ||
+        github.event.action == 'flutter_ci_succeeded'
+      }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout workspace main with history
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Record the root baseline inspected by this ingestion
+        run: echo "ACCEPTED_ROOT_REVISION=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Validate child dispatch against workspace allowlist
+        id: metadata
+        uses: actions/github-script@v8
+        env:
+          EVENT_TYPE: ${{ github.event.action }}
+          PAYLOAD_SUBMODULE: ${{ github.event.client_payload.submodule }}
+          PAYLOAD_SHA: ${{ github.event.client_payload.sha || github.event.client_payload.submodule_sha || github.event.client_payload.flutter_sha }}
+          PAYLOAD_RUN_ID: ${{ github.event.client_payload.run_id || github.event.client_payload.submodule_run_id || github.event.client_payload.flutter_run_id }}
+          PAYLOAD_REPOSITORY: ${{ github.event.client_payload.repository }}
+          PAYLOAD_PATH: ${{ github.event.client_payload.path }}
+          PAYLOAD_WORKFLOW: ${{ github.event.client_payload.workflow || github.event.client_payload.submodule_workflow || github.event.client_payload.flutter_workflow }}
+          PAYLOAD_BRANCH: ${{ github.event.client_payload.branch }}
+          INPUT_SUBMODULE: ${{ inputs.submodule }}
+          INPUT_SHA: ${{ inputs.sha }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const { validateDispatchMetadata } = require('./scripts/child-ci-sync-policy.cjs');
+            const result = validateDispatchMetadata({
+              eventType: process.env.EVENT_TYPE,
+              payloadSubmodule: process.env.PAYLOAD_SUBMODULE,
+              inputSubmodule: process.env.INPUT_SUBMODULE,
+              payloadSha: process.env.PAYLOAD_SHA,
+              inputSha: process.env.INPUT_SHA,
+              payloadRunId: process.env.PAYLOAD_RUN_ID,
+              inputRunId: process.env.INPUT_RUN_ID,
+              payloadRepository: process.env.PAYLOAD_REPOSITORY,
+              payloadPath: process.env.PAYLOAD_PATH,
+              payloadWorkflow: process.env.PAYLOAD_WORKFLOW,
+              payloadBranch: process.env.PAYLOAD_BRANCH,
+            });
+            if (!result.ok) throw new Error(result.errors.join('; '));
+            const metadata = {
+              submodule: result.submodule,
+              repository: `relgeo/${result.repository}`,
+              path: result.path,
+              workflow: result.workflow,
+              sha: result.sha,
+              runId: result.runId,
+            };
+            fs.mkdirSync('.local/child-evidence', { recursive: true });
+            fs.writeFileSync('.local/child-evidence/dispatch.json', `${JSON.stringify(metadata, null, 2)}\n`);
+            for (const [key, value] of Object.entries(metadata)) {
+              if (key === 'repository') {
+                core.setOutput('repository', result.repository);
+                core.setOutput('full_repository', value);
+              } else {
+                core.setOutput(key, value);
+              }
+            }
+
+      - name: Create app token to verify child run and artifacts
+        id: source-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: ${{ steps.metadata.outputs.repository }}
+          permission-actions: read
+
+      - name: Fetch child run, job, and artifact metadata from GitHub
+        env:
+          GH_TOKEN: ${{ steps.source-token.outputs.token }}
+          CHILD_REPOSITORY: ${{ steps.metadata.outputs.full_repository }}
+          CHILD_RUN_ID: ${{ steps.metadata.outputs.runId }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$CHILD_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid child run ID: $CHILD_RUN_ID" >&2
+            exit 1
+          fi
+          mkdir -p .local/child-evidence
+          gh api "repos/$CHILD_REPOSITORY/actions/runs/$CHILD_RUN_ID" > .local/child-evidence/workflow-run.json
+          gh api "repos/$CHILD_REPOSITORY/actions/runs/$CHILD_RUN_ID/jobs?per_page=100" > .local/child-evidence/jobs.json
+          gh api "repos/$CHILD_REPOSITORY/actions/runs/$CHILD_RUN_ID/artifacts?per_page=100" > .local/child-evidence/artifacts.json
+
+      - name: Record provider-verified child CI attempt
+        id: record
+        run: >-
+          node scripts/record-child-ci-evidence.mjs
+          .local/child-evidence/workflow-run.json
+          .local/child-evidence/jobs.json
+          .local/child-evidence/artifacts.json
+          .local/child-evidence/dispatch.json
+          docs/evidence/ledger
+
+      - name: Create app token for evidence PR
+        if: steps.record.outputs.created == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open child CI evidence PR
+        if: steps.record.outputs.created == 'true'
+        id: evidence-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-child-${{ steps.metadata.outputs.path }}-${{ steps.metadata.outputs.runId }}-${{ steps.record.outputs.run_attempt }}
+          delete-branch: true
+          title: "chore: record ${{ steps.metadata.outputs.submodule }} CI evidence ${{ steps.metadata.outputs.runId }} attempt ${{ steps.record.outputs.run_attempt }}"
+          commit-message: "chore: record child CI evidence"
+          body: |
+            Automatically records a completed child CI run after the root validates the source run and its provider metadata.
+
+            - Child: `${{ steps.metadata.outputs.full_repository }}` (`${{ steps.metadata.outputs.path }}`)
+            - Source SHA: `${{ steps.metadata.outputs.sha }}`
+            - Run: [${{ steps.metadata.outputs.runId }}](https://github.com/${{ steps.metadata.outputs.full_repository }}/actions/runs/${{ steps.metadata.outputs.runId }})
+            - Attempt: `${{ steps.record.outputs.run_attempt }}`
+            - Record: `docs/evidence/ledger/child-${{ steps.metadata.outputs.path }}-${{ steps.metadata.outputs.runId }}-${{ steps.record.outputs.run_attempt }}.json`
+
+            The record does not claim that the child revision has already been synchronized into the accepted root baseline. Root Integration validates the append-only ledger record and required checks before auto-merge.
+
+      - name: Enable auto-merge after root checks pass
+        if: steps.evidence-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.pr-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft) throw new Error(`Evidence PR #${number} is not open and ready for auto-merge.`);
+            const { node } = await github.graphql(`query($id: ID!) { node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt } } } }`, { id: pr.node_id });
+            if (!node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) { pullRequest { number } } }`, { id: node.id });
+            }
+            core.info(`Child CI evidence PR #${number} will merge when required root checks pass.`);

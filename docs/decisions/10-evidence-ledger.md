@@ -13,6 +13,8 @@ Store one sanitized JSON record per accepted workflow stage under
 `docs/evidence/ledger/`. Git history preserves accepted records; a validator
 will reject edits to existing proof records. Corrections and newer proof use a
 new record with an explicit `supersedes` reference.
+Schema versions are also immutable after merge; new record fields require a new
+schema version rather than changing the contract beneath existing evidence.
 
 Use 90-day retention for raw GitHub Actions logs and large build artifacts,
 subject to each repository's Actions setting and provider limit. Root and
@@ -88,6 +90,8 @@ manual path remain usable independently.
 The initial record contract, root-Integration proof, and root/Pages
 deployment-retention proofs are checked in under `docs/evidence/ledger/`. Root
 Integration validates records and rejects edits/deletions of existing ledger
-JSON files. Root Integration ingestion is provider-verified. Child/deployment
-ingestion and complete cross-stage replay remain unimplemented. These records
-do not promote any capability status by themselves.
+JSON files. Root Integration ingestion is provider-verified. Pages deployment
+evidence ingestion is being added as the next connector and remains unverified
+until its provider run and auto-merged record are observed. Child CI ingestion
+and complete cross-stage replay remain unimplemented. These records do not
+promote any capability status by themselves.

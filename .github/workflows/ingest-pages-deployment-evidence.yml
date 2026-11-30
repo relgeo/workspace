@@ -1,0 +1,161 @@
+name: Ingest Pages deployment evidence
+
+on:
+  repository_dispatch:
+    types: [pages_deployment_succeeded]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest-pages-deployment-evidence-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: >-
+      ${{
+        github.event.action == 'pages_deployment_succeeded' &&
+        github.event.client_payload.repository == 'relgeo/relgeo.github.io' &&
+        github.event.client_payload.workflow == '.github/workflows/pages.yml' &&
+        github.event.client_payload.run_id != '' &&
+        github.event.client_payload.run_attempt != ''
+      }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout workspace main with history
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Create app token to verify Pages run and artifact
+        id: source-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: relgeo.github.io
+          permission-actions: read
+
+      - name: Fetch Pages run and artifact metadata
+        env:
+          GH_TOKEN: ${{ steps.source-token.outputs.token }}
+          RUN_ID: ${{ github.event.client_payload.run_id }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Invalid Pages run ID: $RUN_ID" >&2
+            exit 1
+          fi
+          mkdir -p .local/pages-evidence
+          gh api "repos/relgeo/relgeo.github.io/actions/runs/$RUN_ID" > .local/pages-evidence/workflow-run.json
+          gh api "repos/relgeo/relgeo.github.io/actions/runs/$RUN_ID/artifacts?per_page=100" > .local/pages-evidence/artifacts.json
+
+      - name: Confirm the dispatched attempt is the successful canonical Pages run
+        id: run-check
+        env:
+          RUN_ID: ${{ github.event.client_payload.run_id }}
+          RUN_ATTEMPT: ${{ github.event.client_payload.run_attempt }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          import fs from 'node:fs';
+          const run = JSON.parse(fs.readFileSync('.local/pages-evidence/workflow-run.json', 'utf8'));
+          const expected = {
+            id: process.env.RUN_ID,
+            repository: 'relgeo/relgeo.github.io',
+            name: 'Deploy RelGeo website',
+            path: '.github/workflows/pages.yml',
+            event: 'workflow_dispatch',
+            branch: 'main',
+            status: 'completed',
+            conclusion: 'success',
+          };
+          for (const [field, value] of Object.entries(expected)) {
+            const actual = field === 'repository' ? run.repository?.full_name :
+              field === 'branch' ? run.head_branch : run[field];
+            if (String(actual) !== String(value)) throw new Error(`Pages run ${field} mismatch: ${actual} != ${value}`);
+          }
+          if (String(run.run_attempt) !== process.env.RUN_ATTEMPT) {
+            console.log(`::notice::Ignoring stale Pages attempt ${process.env.RUN_ATTEMPT}; provider now reports attempt ${run.run_attempt}.`);
+            console.log('skip=true');
+          } else {
+            console.log('skip=false');
+          }
+          NODE
+
+      - name: Download provider-verified Pages evidence artifact
+        if: steps.run-check.outputs.skip != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ steps.source-token.outputs.token }}
+          repository: relgeo/relgeo.github.io
+          run-id: ${{ github.event.client_payload.run_id }}
+          name: pages-deployment-evidence-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
+          path: .local/pages-evidence/downloaded
+          digest-mismatch: error
+
+      - name: Write append-only Pages deployment record
+        if: steps.run-check.outputs.skip != 'true'
+        id: record
+        env:
+          RUN_ATTEMPT: ${{ github.event.client_payload.run_attempt }}
+        run: node scripts/record-pages-deployment-evidence.mjs .local/pages-evidence/workflow-run.json .local/pages-evidence/artifacts.json .local/pages-evidence/downloaded/pages-deployment.json docs/evidence/ledger
+
+      - name: Create app token for ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open Pages evidence ledger PR
+        if: steps.record.outputs.created == 'true'
+        id: evidence-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-pages-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
+          delete-branch: true
+          title: "chore: record Pages deployment ${{ github.event.client_payload.run_id }} evidence"
+          commit-message: "chore: record Pages deployment evidence"
+          body: |
+            Automatically records a successful GitHub Pages deployment and its public smoke test.
+
+            - Run: [${{ github.event.client_payload.run_id }}](https://github.com/relgeo/relgeo.github.io/actions/runs/${{ github.event.client_payload.run_id }})
+            - Attempt: `${{ github.event.client_payload.run_attempt }}`
+            - Record: `docs/evidence/ledger/pages-deployment-${{ github.event.client_payload.run_id }}.json`
+
+            The root workflow fetches and validates the completed Pages run and provider artifact. This ledger PR auto-merges after all required root checks pass.
+
+      - name: Enable auto-merge after root checks pass
+        if: steps.evidence-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.pr-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft) throw new Error(`Evidence PR #${number} is not open and ready for auto-merge.`);
+            const { node } = await github.graphql(`query($id: ID!) { node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt } } } }`, { id: pr.node_id });
+            if (!node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) { pullRequest { number } } }`, { id: node.id });
+            }
+            core.info(`Pages evidence PR #${number} will merge when required root checks pass.`);

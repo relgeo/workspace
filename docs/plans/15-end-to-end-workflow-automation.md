@@ -133,7 +133,7 @@ pilihan maintainer.
 | 1 — Evidence child | **Sebagian** | CI/notifier terpasang pada seluruh 12 child; provider CI/notifier sukses untuk delapan rollout dan root mengonsumsi tujuh package candidate. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI bukan bukti semua downstream consumer selesai. |
 | 2 — Root sync | **Sebagian** | PR #24–#30 dan PR #31 membuktikan tujuh package child serta `spec` relay diproses dan di-auto-merge; duplicate no-op dan stale rejection terbukti untuk Playground. | Retry serta dua SHA berlomba untuk child yang sama; trigger alami dari edit normatif `spec` belum diuji. |
 | 3 — Root gates dan fan-out | **Sebagian** | Root accepted `d34c975` lulus Integration #46356636638; Pages #46356974499 memverifikasi website/Playground/spec exact, deploy, dan public smoke. | Impact closure semua consumer, downstream lockfile PR, status semua stage untuk semua boundary, dan provenance deploy durable belum ada. |
-| 4 — Evidence ledger | **Implementasi awal; ingestion Root Integration terbukti** | Root Integration memeriksa schema dan append-only. Run #46399307619 otomatis menghasilkan record lewat ingestion #46400222540 dan PR #40; seluruh required checks lulus dan PR auto-merge. Record mencakup lima artifact dengan digest serta expiry 90 hari. | Verifikasi guard anti-loop pada merge commit; ingestion child/deployment; pemeriksaan digest ulang terhadap provider; status expiry; dan replay lintas alur. |
+| 4 — Evidence ledger | **Implementasi awal; Root Integration ingestion dan anti-loop terbukti** | Run #46399307619 otomatis menghasilkan record lewat ingestion #46400222540 dan PR #40; checks lulus dan PR auto-merge. Setelah PR #43, run #46406065262 memicu ingestion #46407242381 yang melewati writer/PR untuk mencegah loop. | Ingestion child/deployment; pemeriksaan digest ulang terhadap provider; status expiry; dan replay lintas alur. |
 | 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
 | 7 — Release/deployment | **Sebagian** | Release guards dan jalur Pages ada; satu deployment dari accepted root terbukti. | Consumer refresh/PR, provenance deploy yang durable, dan alur package lintas consumer; npm publish tetap manual sesuai keputusan. |
@@ -746,10 +746,11 @@ Perubahan retention serta expiry provider dicatat di
 Ingestion membuka PR append-only yang auto-merge setelah required checks
 lulus. Uji pertama menemukan bahwa deteksi perubahan ledger belum menangani
 merge commit: duplicate PR #41 ditutup sebelum merge dan guard diperbaiki untuk
-membandingkan commit dengan first parent. Verifikasi anti-loop versi perbaikan
-masih menunggu bukti provider. Tahap ledger masih perlu ingestion
-child/deployment, replay lintas stage, dan migrasi dari envelope yang sudah
-ada.
+membandingkan commit dengan first parent. Setelah PR #43 diterima, Root
+Integration #46406065262 memicu ingestion #46407242381; guard mendeteksi record
+JSON ledger, melewati record/PR steps, dan tidak membuat duplikat. Tahap ledger
+masih perlu ingestion child/deployment, replay lintas stage, dan migrasi dari
+envelope yang sudah ada.
 Record baru menggantikan klaim lama melalui `supersedes`;
 histori tidak dihapus. Validator menolak duplicate proof ID dan referensi
 revision yang tidak ada.

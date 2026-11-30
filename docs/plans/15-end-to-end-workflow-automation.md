@@ -29,6 +29,10 @@ full.
 Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
 provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
 produk; workflow PR sendiri tetap menjalankan scope full.
+Pada scope full, public-registry gate kini dapat berjalan paralel dengan
+`verify`: hasil validasi package publik tidak menunggu atau hilang ketika gate
+workspace lokal gagal. Kedua gate tetap independen dan kegagalan salah satunya
+tetap membuat Integration gagal.
 Coordinator refresh lockfile Playground/doc-site kini tersedia di source. Ia
 hanya berjalan setelah release record completed dan versi tepat terverifikasi
 di npm. Owner menyetujui record `0.5.2`; ketujuh versi target sudah tersedia di
@@ -1069,7 +1073,7 @@ failure downstream.
 | Semua job menggunakan graph/revision yang sama | **Sebagian** | Baseline exact dipakai pilot; status tuple dan konsistensi seluruh job/child belum menjadi satu kontrak summary. |
 | Transitive impact closure dan alasan fan-out per edge | **Sebagian; report provider-tested** | Integration menghasilkan `repository-impact-report.json` dari perubahan root dan menyertakannya dalam artifact; #46359553216 memetakan node `workspace`, sepuluh consumer, actions, dan graph edge dengan checker 287/287 lulus. Root belum memakai report untuk menjalankan downstream consumer refresh/PR. |
 | Stage status `not_applicable` / unavailable / fail / pass | **Sebagian** | Classification/evidence helpers ada; belum ada status summary menyeluruh di setiap boundary. |
-| Public gate tetap mengumpulkan hasil bila `verify` gagal | **Belum diputuskan/diubah** | Workflow saat ini memakai dependency `public.needs: verify`; evaluasi teknis dan keputusan masih perlu. |
+| Public gate tetap mengumpulkan hasil bila `verify` gagal | **Diimplementasikan; menunggu provider run PR** | Public-registry gate hanya bergantung pada classifier scope dan berjalan paralel dengan `verify`; keduanya tetap required sehingga kegagalan salah satu tetap menggagalkan Integration. Provider proof apakah gate publik tetap selesai saat `verify` gagal memerlukan run yang mengalami kegagalan lokal alami. |
 | Candidate Playground + doc-site sebelum menerima root gitlink | **Terbukti pada PR #14, #15, dan #17** | `verify` membangun Playground + doc-site dari graph kandidat dan provenance/artifact lulus pada #46298362256, #46301165407, dan #46305148319. |
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
 | Accepted root → Pages refresh dan deployment | **Terbukti** | Integration #46359553216 memicu Pages [#46359864456](https://github.com/relgeo/relgeo.github.io/actions/runs/46359864456) dengan root SHA exact `db909361672c6e9acdf1ebdf1ad196f07a986a55`; build, provenance, deploy, dan public smoke sukses. |
@@ -1087,9 +1091,9 @@ failure downstream.
 - gunakan graph registry tervalidasi sebagai input closure dan hasilkan report
   explainable: edge mana yang menyebabkan setiap consumer/gate masuk fan-out;
   edge unknown menghentikan klaim closure lengkap;
-- putuskan apakah public gate benar-benar bergantung pada local `verify`;
-  job independen harus tetap berjalan dan menghasilkan report saat job lain
-  gagal;
+- jalankan public-registry gate sejajar dengan local `verify`; simpan report
+  publik meski local gate gagal, dan biarkan status keseluruhan Integration
+  tetap gagal bila salah satu required gate gagal;
 - catat `not_applicable`, `environment_unavailable`, `deferred`, `fail`, dan
   `pass` secara eksplisit per stage;
 - hubungkan Pages pin/provenance dan deployment smoke ke graph root yang

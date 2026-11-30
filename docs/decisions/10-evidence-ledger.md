@@ -56,11 +56,15 @@ personal data, or raw environment dumps.
    deployment actually succeeds. A created PR, queued run, or uploaded artifact
    alone is not a completion claim.
 
-The first provider connector is implemented in source for successful Root
-Integration `push` runs on `main`. It records run and artifact metadata in an
-append-only PR; the GitHub App enables auto-merge after required root checks.
-It skips accepted commits that add or modify ledger JSON, preventing a
-self-triggering loop. Provider verification is pending. This is a bounded first
+The first provider connector is provider-verified for successful Root
+Integration `push` runs on `main`. Run
+[#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
+triggered ingestion run
+[#46400222540](https://github.com/relgeo/workspace/actions/runs/46400222540),
+which opened [PR #40](https://github.com/relgeo/workspace/pull/40). The record
+passed all required root checks and auto-merged. The workflow skips accepted
+commits that add or modify ledger JSON, preventing a self-triggering loop; the
+post-merge guard run is being verified separately. This is a bounded first
 stage, not complete provider ingestion or cross-stage replay.
 
 The release record remains the release-specific decision and publication
@@ -78,7 +82,6 @@ manual path remain usable independently.
 The initial record contract, root-Integration proof, and root/Pages
 deployment-retention proofs are checked in under `docs/evidence/ledger/`. Root
 Integration validates records and rejects edits/deletions of existing ledger
-JSON files. Root Integration ingestion is implemented in source, with provider
-verification pending. Child/deployment ingestion and complete cross-stage
-replay remain unimplemented. These records do not promote any capability status
-by themselves.
+JSON files. Root Integration ingestion is provider-verified. Child/deployment
+ingestion and complete cross-stage replay remain unimplemented. These records
+do not promote any capability status by themselves.

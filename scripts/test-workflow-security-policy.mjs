@@ -72,7 +72,7 @@ assert.match(evidenceIngestion, /permission-actions: read[\s\S]*?permission-cont
 assert.match(evidenceIngestion, /record-root-integration-evidence\.mjs/);
 assert.match(evidenceIngestion, /peter-evans\/create-pull-request@v7/);
 assert.match(evidenceIngestion, /enablePullRequestAutoMerge/);
-assert.match(evidenceIngestion, /grep -q '\^docs\/evidence\/ledger\/\.\*\\\.json\$'/);
+assert.match(evidenceIngestion, /git diff --name-only "\$\{SOURCE_SHA\}\^1" "\$SOURCE_SHA" -- docs\/evidence\/ledger \| grep -Eq '\\\.json\$'/);
 assert.match(evidenceIngestion, /persist-credentials: false/);
 
 console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");

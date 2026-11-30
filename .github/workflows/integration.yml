@@ -593,6 +593,24 @@ jobs:
             echo "- Integration scope: ${{ needs.scope.outputs.integration_scope }}"
             echo "- Baseline manifest: docs/integration-baseline.json"
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f .local/repository-impact-report.json ]; then
+            node --input-type=module <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('.local/repository-impact-report.json', 'utf8'));
+          const impact = report.graphCheck?.impact;
+          console.log('');
+          console.log('### Dependency impact plan');
+          console.log(`- Changed nodes: ${(report.changedNodes ?? []).join(', ') || 'none reported'}`);
+          console.log(`- Impacted repositories: ${(impact?.impactedRepositories ?? []).join(', ') || 'none'}`);
+          console.log(`- Declared graph actions: ${(impact?.actions ?? []).join(', ') || 'none'}`);
+          console.log(`- Full-graph fallback: ${report.usedFullGraphFallback ? 'yes' : 'no'}`);
+          console.log('- These are graph-derived follow-up actions; this list does not claim that deferred release or downstream consumer stages have run.');
+          NODE
+          else
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Dependency impact plan" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Impact report unavailable; inspect the `verify` job and its artifact." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   public:
     needs: scope

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-workflow-evidence/v1",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46449630545",
+    "headSha": "adde787e84042775f74411ea2ef3ae07c76aa9a4",
+    "scope": "root-integration:adde787e84042775f74411ea2ef3ae07c76aa9a4"
+  },
+  "proofId": "sha256:930c6bc9af7bb82f5379160208cd8b05ffbeecb492e5e65fb946a2a96d1cdc90",
+  "correlationId": "relgeo-root-integration-46449630545",
+  "recordedAt": "2026-11-30T15:28:23.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46449630545",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/46449630545",
+    "event": "push",
+    "branch": "main",
+    "headSha": "adde787e84042775f74411ea2ef3ae07c76aa9a4",
+    "conclusion": "success"
+  },
+  "acceptedRootRevision": "adde787e84042775f74411ea2ef3ae07c76aa9a4",
+  "relatedRevisions": [],
+  "scope": "Successful canonical Root Integration on the accepted main revision.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46449630545",
+      "artifactId": "15393976896",
+      "name": "relgeo-public-integration-report",
+      "digest": "sha256:2752cf76c243ef6c4b6ecc144e98aa4a81e09bdb0d46144b62c3bdf1b84ea25c",
+      "expiresAt": "2027-02-28T15:22:50.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46449630545",
+      "artifactId": "15393796901",
+      "name": "relgeo-integration-gate-report",
+      "digest": "sha256:d2f782df1cb52b9a5ab04452fdacf754242316fb6b53480b4b347572647504d2",
+      "expiresAt": "2027-02-28T15:22:50.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46449630545",
+      "artifactId": "15393642639",
+      "name": "relgeo-flutter-windows-x64-adde787e84042775f74411ea2ef3ae07c76aa9a4",
+      "digest": "sha256:f239ae6ae79c9d2bcd98d5ea328cd0baaa8adc9adcc847fbba2085b4eb81f383",
+      "expiresAt": "2027-02-28T15:22:50.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46449630545",
+      "artifactId": "15393212653",
+      "name": "relgeo-flutter-linux-x64-adde787e84042775f74411ea2ef3ae07c76aa9a4",
+      "digest": "sha256:368303c617995d24df285be25f83429a0ecf3a3e0fd899f875fd98322191197f",
+      "expiresAt": "2027-02-28T15:22:50.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46449630545",
+      "artifactId": "15392832948",
+      "name": "relgeo-flutter-macos-ARM64-adde787e84042775f74411ea2ef3ae07c76aa9a4",
+      "digest": "sha256:5178baca424f7c33b722551833ff125188ecc504053682f0a7e03bc73ef14111",
+      "expiresAt": "2027-02-28T15:22:50.000Z"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run succeeded at its main revision and records provider artifact metadata. It does not prove a later Pages deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

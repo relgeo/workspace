@@ -27,16 +27,26 @@ Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
 browser checks Playground, dan memeriksa build, provenance, serta artifact
 Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
 full.
-Scope planning hanya untuk `docs/plans/*.md`: ia tetap menjalankan validasi
-statis `verify`, tetapi tidak membangun produk atau memicu Pages karena dokumen
-rencana bukan bagian dari graph produk. Pembaruan run/evidence membuat scope
-planning dapat dipakai untuk memelihara status rencana tanpa memulai full gate.
-Classifier scope planning masuk melalui PR [#79](https://github.com/relgeo/workspace/pull/79).
+Scope planning berlaku untuk `docs/plans/*.md` dan indeks naratif ledger
+`docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
+tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan
+bagian dari graph produk. Scope ini memungkinkan status rencana dan bukti
+provider diperbarui tanpa memulai full gate. Classifier awal masuk melalui PR
+[#79](https://github.com/relgeo/workspace/pull/79); bukti provider untuk PR
+plan-only tercatat di PR [#80](https://github.com/relgeo/workspace/pull/80),
+run PR [#46473554529](https://github.com/relgeo/workspace/actions/runs/46473554529),
+dan run pascamerge [#46473701489](https://github.com/relgeo/workspace/actions/runs/46473701489).
+Penambahan indeks README ledger ke scope planning dibuat bersama pembaruan ini;
+klasifikasi path tersebut belum memiliki bukti provider sampai perubahan ini
+lulus CI.
 Full `verify`, public, Flutter conformance, Linux, dan Windows lulus pada CI PR;
 macOS masih queued saat owner memakai pengecualian merge yang sudah disetujui.
 Run pascamerge [#46473043570](https://github.com/relgeo/workspace/actions/runs/46473043570)
 menjalankan full scope karena commit tersebut juga mengubah workflow. PR plan-only
 ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
+Keduanya provider-terverifikasi: PR run memilih `planning` dan lulus `verify`,
+sedangkan main run pascamerge juga memilih `planning`, melewati job Flutter dan
+public, serta menyelesaikan refresh-pages dengan dispatch dilewati.
 Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
 provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
 produk; workflow PR sendiri tetap menjalankan scope full.

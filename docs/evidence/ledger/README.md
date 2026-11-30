@@ -89,11 +89,12 @@ jobs:
   and Pages candidate checks are skipped. On `main`, the Refresh Pages job
   exits at its ledger-only guard without creating a token or dispatching Pages.
 - **Planning-doc-only:** when every changed path is a Markdown file directly
-  under `docs/plans/`, `verify` still checks the static compatibility, graph,
-  baseline, release-record, and ledger contracts. Product builds, public
-  registry integration, and Pages candidate checks are skipped. A push to
-  `main` also skips Pages dispatch because these plans are not part of the
-  published site graph.
+  under `docs/plans/`, or the ledger index `docs/evidence/ledger/README.md`,
+  `verify` still checks the static compatibility, graph, baseline,
+  release-record, and ledger contracts. Product builds, public registry
+  integration, and Pages candidate checks are skipped. A push to `main` also
+  skips Pages dispatch because these files are not part of the published site
+  graph.
 - **Pages-surface-only:** when the changed paths are limited to the root
   `playground` and/or `relgeo.github.io` submodule pointers, plus the generated
   `docs/integration-baseline.json` that may accompany those pointer updates,
@@ -110,10 +111,15 @@ jobs:
 
 The evidence-only path is provider-verified by evidence PRs [#64](https://github.com/relgeo/workspace/pull/64),
 [#65](https://github.com/relgeo/workspace/pull/65), and [#69](https://github.com/relgeo/workspace/pull/69):
-each passed `verify` and skipped platform/public/Pages jobs. The Pages-surface-only
-and planning-doc classifiers are newly implemented; post-merge runs will
-provide their first provider proof. The Pages-surface classifier still awaits
-the next natural Playground/doc-site sync PR. The full run
+each passed `verify` and skipped platform/public/Pages jobs. The planning-doc
+classifier is provider-verified: plan-only PR [#80](https://github.com/relgeo/workspace/pull/80)
+selected `planning` and passed `verify` in run
+[#46473554529](https://github.com/relgeo/workspace/actions/runs/46473554529);
+the post-merge run [#46473701489](https://github.com/relgeo/workspace/actions/runs/46473701489)
+also selected `planning`, passed `verify`, skipped Flutter/public jobs, and
+skipped Pages dispatch. The ledger README was just added to that classifier and
+still needs provider proof. The Pages-surface classifier also awaits the next
+natural Playground/doc-site sync PR. The full run
 [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
 also completed successfully while a Pages evidence merge arrived. Later, the
 shared concurrency group allowed a queued macOS job to be cancelled when another

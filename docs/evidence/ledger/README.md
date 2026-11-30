@@ -53,7 +53,10 @@ root ingestion [#46416893563](https://github.com/relgeo/workspace/actions/runs/4
 verified its run and artifact, then opened Pages evidence [PR #50](https://github.com/relgeo/workspace/pull/50).
 The record [`pages-deployment-46416703071.json`](./pages-deployment-46416703071.json)
 was merged after all required checks passed. Release ingestion and cross-stage
-replay remain separate work; child CI connector status follows.
+replay remain separate work. Child CI provider replay is now proven for Playground
+run [#46377389628](https://github.com/relgeo/playground/actions/runs/46377389628):
+root intake [#46429766334](https://github.com/relgeo/workspace/actions/runs/46429766334)
+created ledger evidence merged in [PR #56](https://github.com/relgeo/workspace/pull/56).
 
 Child CI ingestion is implemented in
 `.github/workflows/ingest-child-ci-evidence.yml`. It reuses the successful
@@ -62,7 +65,10 @@ run, exact attempt, completed job outcomes, and provider artifact metadata, and
 opens an append-only ledger PR. A manual exact-run replay path is available for
 provider validation without changing child source. Child CI evidence records
 use schema v3 and explicitly do not claim root synchronization or downstream
-deployment. Provider proof for this connector is still pending.
+deployment. The first provider replay is recorded in
+[`child-playground-46377389628-1.json`](./child-playground-46377389628-1.json).
+Natural-event coverage across all children and standardized toolchain evidence
+remain incomplete.
 
 ## Current limitations
 

@@ -525,8 +525,35 @@ jobs:
     # the website + embedded Playground candidate passes `verify`.
     needs: verify
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
+      - name: Checkout accepted root revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Skip Pages dispatch for ledger-only updates
+        id: pages-change
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if ! git cat-file -e "${SOURCE_SHA}^1^{commit}"; then
+            echo "Cannot inspect first parent for accepted root revision ${SOURCE_SHA}" >&2
+            exit 1
+          fi
+          changed_files="$(git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA")"
+          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^docs/evidence/ledger/[^/]+\.json$'; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+            echo 'Accepted commit changes only evidence ledger JSON; Pages output is unchanged, so deployment is skipped.'
+          else
+            echo 'skip=false' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create app token for Pages workflow dispatch
+        if: steps.pages-change.outputs.skip != 'true'
         id: pages-token
         uses: actions/create-github-app-token@v3
         with:
@@ -537,6 +564,7 @@ jobs:
           permission-actions: write
 
       - name: Dispatch Pages build for the accepted root revision
+        if: steps.pages-change.outputs.skip != 'true'
         uses: actions/github-script@v8
         env:
           ROOT_REVISION: ${{ github.sha }}

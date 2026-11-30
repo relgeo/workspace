@@ -42,6 +42,8 @@ for (const name of workflowNames) {
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
+assert.match(integration, /Skip Pages dispatch for ledger-only updates[\s\S]*?docs\/evidence\/ledger\/\[\^\/\]\+\\\.json\$/);
+assert.match(integration, /steps\.pages-change\.outputs\.skip != 'true'[\s\S]*?Dispatch Pages build for the accepted root revision/);
 
 const sync = fs.readFileSync(
   path.join(workflowRoot, "sync-validated-submodule-after-ci.yml"),

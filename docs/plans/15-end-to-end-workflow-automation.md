@@ -748,6 +748,9 @@ dan evidence PR #40 yang auto-merge setelah seluruh required checks lulus.
 Perubahan retention serta expiry provider dicatat di
 [`root-retention-90d.json`](../evidence/ledger/root-retention-90d.json) dan
 [`pages-retention-90d.json`](../evidence/ledger/pages-retention-90d.json).
+Root juga melewati Pages refresh untuk commit yang hanya menambah JSON ledger,
+agar evidence PR tidak memicu deployment dan evidence PR berikutnya tanpa
+perubahan pada website.
 Ingestion membuka PR append-only yang auto-merge setelah required checks
 lulus. Uji pertama menemukan bahwa deteksi perubahan ledger belum menangani
 merge commit: duplicate PR #41 ditutup sebelum merge dan guard diperbaiki untuk

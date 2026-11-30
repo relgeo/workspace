@@ -10,7 +10,6 @@ on:
         required: true
         type: choice
         options:
-          - spec
           - geometry
           - core
           - renderer-svg
@@ -52,8 +51,9 @@ jobs:
       ${{
         (github.event_name == 'repository_dispatch' &&
           (github.event.action == 'submodule_ci_succeeded' ||
-           github.event.action == 'flutter_ci_succeeded')) ||
-        github.event_name == 'workflow_dispatch'
+           github.event.action == 'flutter_ci_succeeded') &&
+          github.event.client_payload.submodule != 'spec') ||
+        (github.event_name == 'workflow_dispatch' && inputs.submodule != 'spec')
       }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -237,6 +237,99 @@ jobs:
           git add "$SUBMODULE_PATH"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Resolve spec revision bundled in a Flutter snapshot
+        if: steps.stage.outputs.changed == 'true' && steps.metadata.outputs.submodule == 'flutter'
+        id: snapshot-spec
+        run: |
+          set -euo pipefail
+          snapshot_revision="$(node -e "console.log(require('./flutter/assets/relgeo_spec/v0.5/manifest.json').revision || '')")"
+          current_revision="$(git ls-tree HEAD spec | awk '{print $3}')"
+          if ! [[ "$snapshot_revision" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Flutter spec manifest has an invalid source revision: $snapshot_revision" >&2
+            exit 1
+          fi
+          if [ "$snapshot_revision" = "$current_revision" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "revision=$snapshot_revision" >> "$GITHUB_OUTPUT"
+          echo "Snapshot carries spec $snapshot_revision; accepted graph currently has $current_revision."
+
+      - name: Create app token to verify coordinated spec CI
+        if: steps.snapshot-spec.outputs.changed == 'true'
+        id: spec-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: spec
+          permission-actions: read
+
+      - name: Verify successful CI for the exact bundled spec revision
+        if: steps.snapshot-spec.outputs.changed == 'true'
+        id: verify-spec-run
+        uses: actions/github-script@v8
+        env:
+          SPEC_SHA: ${{ steps.snapshot-spec.outputs.revision }}
+        with:
+          github-token: ${{ steps.spec-token.outputs.token }}
+          script: |
+            const { data: runs } = await github.rest.actions.listWorkflowRuns({
+              owner: 'relgeo', repo: 'spec', workflow_id: '.github/workflows/child-ci.yml',
+              branch: 'main', event: 'push', status: 'completed', per_page: 100,
+            });
+            const run = runs.workflow_runs
+              .filter(candidate => candidate.head_sha === process.env.SPEC_SHA &&
+                candidate.conclusion === 'success' && candidate.event === 'push' &&
+                candidate.head_branch === 'main' &&
+                candidate.head_repository?.full_name === 'relgeo/spec' &&
+                String(candidate.path || '').split('@', 1)[0] === '.github/workflows/child-ci.yml')
+              .sort((a, b) => b.run_number - a.run_number)[0];
+            if (!run) throw new Error(`No successful RelGeo Child CI run proves spec ${process.env.SPEC_SHA}.`);
+
+            const newerRuns = runs.workflow_runs
+              .filter(candidate => candidate.conclusion === 'success' && candidate.event === 'push' &&
+                candidate.head_branch === 'main' && candidate.head_sha !== process.env.SPEC_SHA &&
+                candidate.run_number > run.run_number)
+              .sort((a, b) => b.run_number - a.run_number);
+            for (const candidate of newerRuns) {
+              const { data: commit } = await github.rest.repos.getCommit({
+                owner: 'relgeo', repo: 'spec', ref: candidate.head_sha,
+              });
+              if ((commit.files ?? []).some(({ filename }) => !filename.startsWith('.github/workflows/'))) {
+                throw new Error(`Refusing stale spec snapshot ${process.env.SPEC_SHA}; newer successful source run #${candidate.run_number} validates ${candidate.head_sha}.`);
+              }
+            }
+            core.setOutput('run_id', String(run.id));
+            core.setOutput('run_url', run.html_url);
+            core.info(`Validated coordinated spec source ${process.env.SPEC_SHA} with run #${run.id}.`);
+
+      - name: Stage the coordinated spec gitlink and compatibility revision
+        if: steps.snapshot-spec.outputs.changed == 'true'
+        env:
+          SPEC_SHA: ${{ steps.snapshot-spec.outputs.revision }}
+        run: |
+          set -euo pipefail
+          current_spec="$(git ls-tree HEAD spec | awk '{print $3}')"
+          if [ "$current_spec" = "$SPEC_SHA" ]; then
+            echo "Spec gitlink already matches snapshot revision $SPEC_SHA."
+            exit 0
+          fi
+          git -C spec fetch --no-tags origin "$SPEC_SHA"
+          test "$(git -C spec rev-parse FETCH_HEAD)" = "$SPEC_SHA"
+          git -C spec fetch --no-tags origin main
+          if ! git -C spec merge-base --is-ancestor "$SPEC_SHA" FETCH_HEAD; then
+            echo "Snapshot spec revision $SPEC_SHA is not reachable from spec/main." >&2
+            exit 1
+          fi
+          git -C spec checkout --detach "$SPEC_SHA"
+          test -z "$(git -C spec status --porcelain)"
+          git add spec
+          node scripts/update-compatibility-spec-revision.mjs --revision="$SPEC_SHA"
+          git add docs/compatibility-matrix.json
+
       - name: Install workspace dependencies
         if: steps.stage.outputs.changed == 'true'
         run: pnpm install --frozen-lockfile
@@ -291,6 +384,9 @@ jobs:
           SOURCE_RUN_ID: ${{ steps.metadata.outputs.run_id }}
           SOURCE_RUN_URL: ${{ steps.verify-run.outputs.run_url }}
           SYNC_BRANCH: ${{ steps.metadata.outputs.sync_branch }}
+          COORDINATED_SPEC_SHA: ${{ steps.snapshot-spec.outputs.revision }}
+          COORDINATED_SPEC_RUN_ID: ${{ steps.verify-spec-run.outputs.run_id }}
+          COORDINATED_SPEC_RUN_URL: ${{ steps.verify-spec-run.outputs.run_url }}
         run: |
           set -euo pipefail
           mkdir -p .local
@@ -319,6 +415,15 @@ jobs:
               runUrl: process.env.SOURCE_RUN_URL,
               conclusion: 'success',
             },
+            coordinatedSpec: process.env.COORDINATED_SPEC_SHA ? {
+              repository: 'relgeo/spec',
+              path: 'spec',
+              revision: process.env.COORDINATED_SPEC_SHA,
+              workflow: '.github/workflows/child-ci.yml',
+              runId: process.env.COORDINATED_SPEC_RUN_ID,
+              runUrl: process.env.COORDINATED_SPEC_RUN_URL,
+              conclusion: 'success',
+            } : null,
             root: {
               repository: 'relgeo/workspace',
               checkoutRevision: rootRevision,
@@ -417,6 +522,9 @@ jobs:
 
             The root gitlink and integration baseline were regenerated only after
             the exact SHA and successful `push`/`main` workflow run were verified.
+            For a coordinated spec snapshot, the spec gitlink and compatibility
+            matrix are promoted with the Flutter gitlink after the exact spec CI
+            run is independently verified.
             The normal `Integration` workflow, including the candidate doc-site and
             embedded Playground build, must pass before GitHub auto-merges this PR.
 

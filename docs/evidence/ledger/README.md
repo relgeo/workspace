@@ -26,9 +26,20 @@ records the deployment dispatched by Root Integration after merge commit
 `cd041a4fa5235d0532329736b24b714ebb3422a2`. The website deployment and public
 smoke passed; its evidence was ingested automatically and merged in [PR #84](https://github.com/relgeo/workspace/pull/84).
 
+[`pages-deployment-46476791619.json`](./pages-deployment-46476791619.json)
+records the deployment dispatched by Root Integration after merge commit
+`cd041a4fa5235d0532329736b24b714ebb3422a2`. The website deployment and public
+smoke passed; its evidence was ingested automatically and merged in [PR #84](https://github.com/relgeo/workspace/pull/84).
+
 [`root-retention-90d.json`](./root-retention-90d.json) records the first
 post-merge root Integration with the updated workflow retention. Provider
 metadata showed all five root artifacts expiring at `2027-02-28T09:18:41Z`.
+
+[`integration-46476145225.json`](./integration-46476145225.json) records the
+first full main Root Integration after the Pages-surface/planning scope update.
+Linux, Windows, macOS, Flutter conformance, public integration, and candidate
+Pages verification all passed; its five provider artifacts are retained for 90
+days. It was ingested automatically and merged through [PR #86](https://github.com/relgeo/workspace/pull/86).
 
 Successful Root Integration `push` runs on `main` are ingested by
 `.github/workflows/ingest-root-integration-evidence.yml`. The first provider
@@ -124,10 +135,15 @@ the post-merge run [#46473701489](https://github.com/relgeo/workspace/actions/ru
 also selected `planning`, passed `verify`, skipped Flutter/public jobs, and
 skipped Pages dispatch. PR [#82](https://github.com/relgeo/workspace/pull/82)
 added the ledger README to the planning classifier, but that PR changed the
-workflow and therefore correctly selected `full`. This docs-only update also
-changes the ledger README, exercising the new path together with a planning
-document; its provider proof will be added after CI. The Pages-surface
-classifier still awaits the next natural Playground/doc-site sync PR. The full run
+workflow and therefore correctly selected `full`. The README path together
+with a planning document is now provider-verified by PR
+[#85](https://github.com/relgeo/workspace/pull/85): run
+[#46477858379](https://github.com/relgeo/workspace/actions/runs/46477858379)
+selected `planning`, passed `verify`, and skipped Flutter/public/Pages jobs.
+Main run [#46478096348](https://github.com/relgeo/workspace/actions/runs/46478096348)
+also passed `verify` and skipped Pages token creation and dispatch. The
+Pages-surface classifier still awaits the next natural Playground/doc-site sync
+PR. The full run
 [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
 also completed successfully while a Pages evidence merge arrived. Later, the
 shared concurrency group allowed a queued macOS job to be cancelled when another

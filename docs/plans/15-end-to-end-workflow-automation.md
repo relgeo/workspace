@@ -36,9 +36,6 @@ provider diperbarui tanpa memulai full gate. Classifier awal masuk melalui PR
 plan-only tercatat di PR [#80](https://github.com/relgeo/workspace/pull/80),
 run PR [#46473554529](https://github.com/relgeo/workspace/actions/runs/46473554529),
 dan run pascamerge [#46473701489](https://github.com/relgeo/workspace/actions/runs/46473701489).
-Penambahan indeks README ledger ke scope planning dibuat bersama pembaruan ini;
-klasifikasi path tersebut belum memiliki bukti provider sampai perubahan ini
-lulus CI.
 Full `verify`, public, Flutter conformance, Linux, dan Windows lulus pada CI PR;
 macOS masih queued saat owner memakai pengecualian merge yang sudah disetujui.
 Run pascamerge [#46473043570](https://github.com/relgeo/workspace/actions/runs/46473043570)
@@ -57,9 +54,18 @@ memilih full scope; seluruh job selain macOS selesai sukses. Job refresh-pages
 berhasil dispatch website, deployment
 [#46476791619](https://github.com/relgeo/relgeo.github.io/actions/runs/46476791619)
 dan public smoke lulus, lalu evidence otomatis masuk melalui
-[PR #84](https://github.com/relgeo/workspace/pull/84). Path README secara
-terisolasi masih menunggu bukti classifier; pembaruan dokumentasi ini ikut
-menguji kombinasi path rencana + README tersebut.
+[PR #84](https://github.com/relgeo/workspace/pull/84). Path README bersama file
+rencana sekarang provider-terverifikasi: PR [#85](https://github.com/relgeo/workspace/pull/85)
+memilih `planning` pada run
+[#46477858379](https://github.com/relgeo/workspace/actions/runs/46477858379),
+`verify` lulus, dan gate produk/public dilewati. Run main
+[#46478096348](https://github.com/relgeo/workspace/actions/runs/46478096348)
+juga lulus dengan scope `planning`; token dan dispatch Pages dilewati. Run full
+pascamerge PR #82 akhirnya selesai sukses setelah macOS runner tersedia. Run
+tersebut di-ingest otomatis dan evidence-nya tergabung melalui
+[PR #86](https://github.com/relgeo/workspace/pull/86); run intake
+[#46479133271](https://github.com/relgeo/workspace/actions/runs/46479133271)
+sukses.
 Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
 provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
 produk; workflow PR sendiri tetap menjalankan scope full.

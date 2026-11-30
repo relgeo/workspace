@@ -305,6 +305,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Setup pnpm
@@ -363,6 +364,13 @@ jobs:
 
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
+
+      - name: Protect accepted evidence ledger records
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          HEAD_REVISION: ${{ github.sha }}
+        run: pnpm run evidence:ledger:immutability:check
 
       - name: Run local-workspace integration gate
         run: pnpm run integration:gate -- --local --report=.local/integration-gate.json

@@ -155,7 +155,7 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 | Root synchronization PR | **Terbukti di provider untuk sebelas jalur langsung + relay `spec`** — App membuat dan auto-merge PR #7–#10, #18–#21, dan #24–#31 setelah checks. | Duplicate no-op dan stale rejection terbukti untuk Playground; retry dan dua SHA untuk child yang sama belum terbukti. |
 | Root integration | **Provider terbukti pada root terbaru** — Integration #46356636638 lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `d34c975`. | `public` masih bergantung pada `verify`; status `not_applicable` lintas boundary dan summary terpadu belum tersedia. |
 | Website/Pages | **Terbukti pada graph accepted terbaru** — root `d34c975` memicu Pages #46356974499; website/Playground/spec exact, `mismatches: []`, deploy dan public smoke sukses. | Belum ada ledger deploy durable; consumer di luar graph Pages dan jalur package lain belum ditutup. |
-| Evidence | **Parsial** — schema report, evidence joiner, class/freshness checks, CI artifacts, dan ledger JSON dengan deterministic proof ID ada. | Root dan Pages artifacts kini ber-retention 90 hari; append-only enforcement, ingestion otomatis, dan `supersedes`/replay lintas seluruh alur belum lengkap. |
+| Evidence | **Parsial** — schema report, evidence joiner, class/freshness checks, CI artifacts, dan ledger JSON dengan deterministic proof ID ada. | Root dan Pages artifacts ber-retention 90 hari; root CI menolak edit/delete record lama. Ingestion otomatis dan `supersedes`/replay lintas seluruh alur belum lengkap. |
 | Capability-map | **Parsial** — katalog, audit, reconciliation, matrix, backlog, dan closure checks ada. | Dokumen/status masih dipelihara dan direkonsiliasi; belum ada proposal diff yang dihitung dari evidence ledger. |
 | Retry/failure handling | **Sudah ada pada kontrak root** — blocker taxonomy dan retry terbatas diuji. | Pengelolaan task SuClos berada di luar gate CI; tidak ada adapter SuClos yang dibutuhkan untuk menjalankan atau melanjutkan workflow repository. |
 | SuClos | **Dipakai sebagai orkestrator pengembangan** | SuClos mengelola alur AI Agent; evidence proyek dapat ditautkan ke validasi/goal SuClos. | Integrasi langsung dengan GitHub/repo adalah kemudahan tambahan, bukan syarat agar RelGeo tetap dapat dikembangkan atau dirilis. |
@@ -777,7 +777,7 @@ goal selesai.
 | Flutter jobs | `relgeo/flutter` + root workflow | **Provider terverifikasi untuk update action dan baseline MCP** — checkout v7/dispatcher v8 lulus CI main; root conformance/build lintas platform lulus. | Validasi kombinasi child/consumer lain dan release workflow yang tidak tercakup di pilot. |
 | Website/Pages | `relgeo.github.io` + root | **Provider terverifikasi pada baseline empat child** — Pages deployment #46286000234 sukses. | Tautkan hasil ke evidence ledger dan uji kombinasi dependency lainnya. |
 | Consumer lockfile PRs | Root coordinator + owner setiap consumer | **Belum** — desain tercatat, coordinator belum ada. | Implementasikan per-target PR dengan owner review/deploy tetap berlaku. |
-| Evidence ledger | `relgeo/workspace` | **Implementasi awal** — schema, checker root Integration, dan proof root/Pages tersedia. | Lengkapi append-only, provider ingestion, dan replay lintas stage. |
+| Evidence ledger | `relgeo/workspace` | **Implementasi awal** — schema, validator, immutability gate root Integration, dan proof root/Pages tersedia. | Lengkapi provider ingestion dan replay lintas stage. |
 | Capability-map | `relgeo/workspace` | **Sebagian** — catalog/audit/reconciliation ada. | Buat proposal generator berbasis ledger dan reviewable diff. |
 | Release readiness | `relgeo/workspace` + `relgeo.github.io` | **Sebagian besar ada** — guard release serta Pages provenance/smoke tersedia; publish manual. | Satukan freshness dan evidence consumer; jaga batas publish manual. |
 | SuClos orchestration | Agus Made / aplikasi SuClos | **Dipakai dalam pengembangan** — mengorkestrasi AI Agent dan task. | Bila berguna, tambahkan tautan evidence PR/run/deploy; jangan jadikan koneksi SuClos syarat CI atau kelanjutan RelGeo. |
@@ -1031,7 +1031,7 @@ conformance yang relevan.
 | --- | --- | --- |
 | Report dan CI artifact | **Tersedia; retensi 90 hari terverifikasi** | Lima artifact root pada run [#46389305170](https://github.com/relgeo/workspace/actions/runs/46389305170) dan Pages artifact pada run [#46387134843](https://github.com/relgeo/relgeo.github.io/actions/runs/46387134843) tercatat berakhir 90 hari setelah upload. |
 | Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Root dan Pages retention 90 hari sudah diterapkan serta dibuktikan melalui metadata provider. |
-| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar tersedia; belum menyeluruh** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim. Belum ada append-only enforcement, provider ingestion, cross-stage replay, atau pemeriksaan digest artifact terhadap provider. |
+| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar tersedia; belum menyeluruh** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim; root CI menolak edit/delete record JSON lama. Belum ada provider ingestion, cross-stage replay, atau pemeriksaan digest artifact terhadap provider. |
 | Record sensitif/credential di luar artifact publik | **Guardrail terdokumentasi; belum ada redaction audit menyeluruh** | Skema membatasi data yang dicatat dan tidak menyediakan tempat bagi secret. Redaction otomatis serta validasi data sensitif tetap perlu. |
 
 - lengkapi storage/retention di [Decision 10](../decisions/10-evidence-ledger.md)
@@ -1353,8 +1353,7 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    serta Pages deployment/retention 90 hari ada di
    [`docs/evidence/ledger/`](../evidence/ledger/). Lihat
    [Decision 10](../decisions/10-evidence-ledger.md) untuk batas yang belum
-   selesai: append-only enforcement, ingestion otomatis, dan replay lengkap
-   child→root→Pages.
+   selesai: ingestion otomatis dan replay lengkap child→root→Pages.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
    merekonstruksi proof dan revision dengan stabil.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;

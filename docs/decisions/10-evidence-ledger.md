@@ -69,8 +69,8 @@ availability: repository history, GitHub Actions, PRs, and the documented
 manual path remain usable independently.
 
 The initial record contract, root-Integration proof, and root/Pages
-deployment-retention proofs are checked in under `docs/evidence/ledger/`. The
-local ledger checker is wired into root Integration. Append-only enforcement,
-automated provider ingestion, and complete cross-stage replay remain
-unimplemented. These records do not promote any capability status by
+deployment-retention proofs are checked in under `docs/evidence/ledger/`. Root
+Integration validates records and rejects edits/deletions of existing ledger
+JSON files. Automated provider ingestion and complete cross-stage replay
+remain unimplemented. These records do not promote any capability status by
 themselves.

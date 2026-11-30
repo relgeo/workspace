@@ -118,7 +118,8 @@ workflow-only child event through notifier and root intake: CI
 merged ledger [PR #60](https://github.com/relgeo/workspace/pull/60). The owner
 merged the append-only record while macOS had no runner assigned; other root
 checks passed. Natural events from normative `spec` edits and the other children,
-standardized toolchain evidence, and release ingestion remain incomplete.
+plus standardized toolchain evidence, remain incomplete. Release validation
+ingestion for completed release 0.5.2 is provider-verified above.
 
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root
@@ -139,10 +140,10 @@ and Pages dispatch are skipped.
 The initial record contract, root-Integration and Pages deployment proofs, and
 root/Pages deployment-retention proofs are checked in under
 `docs/evidence/ledger/`. Root Integration validates records and rejects
-edits/deletions of existing ledger JSON files. Root Integration and Pages
-deployment ingestion are provider-verified. Child CI/release ingestion and
-complete cross-stage replay remain unimplemented. These records do not promote
-any capability status by themselves.
+edits/deletions of existing ledger JSON files. Root Integration, Pages
+deployment, and completed-release validation ingestion are provider-verified.
+Broader natural child CI coverage and complete cross-stage replay remain
+unimplemented. These records do not promote any capability status by themselves.
 
 Root skips the Pages refresh when an accepted commit changes only ledger JSON.
 The evidence record itself does not change the rendered site, and this guard

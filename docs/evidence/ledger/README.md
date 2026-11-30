@@ -68,8 +68,9 @@ sent notifier [#46416850598](https://github.com/relgeo/relgeo.github.io/actions/
 root ingestion [#46416893563](https://github.com/relgeo/workspace/actions/runs/46416893563)
 verified its run and artifact, then opened Pages evidence [PR #50](https://github.com/relgeo/workspace/pull/50).
 The record [`pages-deployment-46416703071.json`](./pages-deployment-46416703071.json)
-was merged after all required checks passed. Release ingestion and cross-stage
-replay remain separate work. Child CI provider replay is now proven for Playground
+was merged after all required checks passed. Release validation ingestion is now
+provider-verified for release 0.5.2; cross-stage replay remains separate work.
+Child CI provider replay is now proven for Playground
 run [#46377389628](https://github.com/relgeo/playground/actions/runs/46377389628):
 root intake [#46429766334](https://github.com/relgeo/workspace/actions/runs/46429766334)
 created ledger evidence merged in [PR #56](https://github.com/relgeo/workspace/pull/56).
@@ -160,8 +161,8 @@ superseded runs on that PR to avoid wasting runner time.
   existing ledger JSON records.
 - Automated ingestion is provider-verified for successful Root Integration
   push runs on `main`, Pages deployment/public smoke, Playground exact-run replay,
-  and the natural `spec` workflow-only event. Coverage of other child events,
-  release-stage ingestion, and complete cross-stage replay remains open.
+  and the natural `spec` workflow-only event. Coverage of other child events
+  and complete cross-stage replay remains open.
 - Child workflow toolchain declarations are not yet standardized. A valid
   child record proves only the provider-reported run, listed jobs, and artifact
   metadata; it does not infer toolchain versions from logs or package files.

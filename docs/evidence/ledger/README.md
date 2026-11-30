@@ -79,18 +79,34 @@ standardized toolchain evidence, remain incomplete.
 
 ## Scope-aware Root Integration
 
-Root Integration classifies changed paths before starting the expensive jobs.
-When every changed path is a non-schema JSON record under this ledger,
-`verify` still checks the compatibility matrix, repository dependency graph,
-Flutter snapshot, release decision, evidence schema, and append-only history.
-Flutter platform builds, local workspace and Pages candidate builds, npm
-tarball audit, public-registry integration, and Pages refresh are skipped.
-Workflow dispatches and changes outside this evidence-record scope use the full
-gate; unknown or missing revisions also fail safe to full scope.
+Root Integration classifies changed paths before starting the more expensive
+jobs:
 
-This lighter path is provider-verified by evidence PRs [#64](https://github.com/relgeo/workspace/pull/64),
+- **Evidence-only:** when every changed path is a non-schema JSON record under
+  this ledger, `verify` still checks the compatibility matrix, repository
+  dependency graph, Flutter snapshot, release decision, evidence schema, and
+  append-only history. Platform builds, integration builds, public registry,
+  and Pages candidate checks are skipped. On `main`, the Refresh Pages job
+  exits at its ledger-only guard without creating a token or dispatching Pages.
+- **Pages-surface-only:** when the changed paths are limited to the root
+  `playground` and/or `relgeo.github.io` submodule pointers, plus the generated
+  `docs/integration-baseline.json` that may accompany those pointer updates,
+  `verify` installs the workspace, builds the package outputs required by
+  those consumers, then builds and verifies the Playground/doc-site candidate,
+  including Playground browser checks and Pages provenance/artifact checks. A
+  baseline-only change does not qualify and stays full scope. Flutter platform
+  builds, the broader local integration suite, npm tarball audit, and public
+  registry gate are skipped. A push to `main` still dispatches Pages for the
+  accepted graph.
+- **Full:** all other changes and manual `workflow_dispatch` runs execute the
+  complete gate. Missing revisions or an empty/unavailable diff fail safe to
+  this scope.
+
+The evidence-only path is provider-verified by evidence PRs [#64](https://github.com/relgeo/workspace/pull/64),
 [#65](https://github.com/relgeo/workspace/pull/65), and [#69](https://github.com/relgeo/workspace/pull/69):
-each passed `verify` and skipped platform/public/Pages jobs. The full run
+each passed `verify` and skipped platform/public/Pages jobs. The Pages-surface-only
+classifier is newly implemented; its first natural Playground/doc-site sync PR
+will provide provider proof. The full run
 [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
 also completed successfully while a Pages evidence merge arrived. Its next
 ledger-only run [#46455831520](https://github.com/relgeo/workspace/actions/runs/46455831520)

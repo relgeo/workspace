@@ -63,7 +63,7 @@
     },
     {
       "path": "language-service",
-      "revision": "e2c21878aedda84874555286bc448af92137e742",
+      "revision": "64e22ee4fa904497bc832c7017824234dec8644a",
       "package": {
         "name": "@relgeo/language-service",
         "version": "0.5.2"

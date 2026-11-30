@@ -58,7 +58,7 @@ function findSensitiveText(value, path = "record") {
 }
 
 try {
-  const files = (await readdir(ledgerDir)).filter((file) => file.endsWith(".json") && file !== "schema-v1.json").sort();
+  const files = (await readdir(ledgerDir)).filter((file) => file.endsWith(".json") && !/^schema-v\d+\.json$/.test(file)).sort();
   for (const file of files) {
     let record;
     try {
@@ -69,12 +69,14 @@ try {
     }
 
     const localFailures = failures.length;
-    onlyKeys(file, record, new Set(["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "deployment", "artifacts", "supersedes", "claimLimit"]), "record");
+    const recordSchemaVersion = record.schemaVersion;
+    const commonRecordKeys = ["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "artifacts", "supersedes", "claimLimit"];
+    onlyKeys(file, record, new Set(recordSchemaVersion === 2 ? [...commonRecordKeys, "deployment"] : commonRecordKeys), "record");
     const sensitivePath = findSensitiveText(record);
     if (sensitivePath) fail(file, `credential-like value is prohibited at ${sensitivePath}`);
     const identity = record.proofIdentity;
     onlyKeys(file, identity, new Set(["repository", "workflowPath", "runId", "headSha", "scope"]), "proofIdentity");
-    if (record.schemaVersion !== 1 || record.recordType !== "relgeo-workflow-evidence/v1") fail(file, "unsupported schemaVersion or recordType");
+    if (![1, 2].includes(recordSchemaVersion) || record.recordType !== `relgeo-workflow-evidence/v${recordSchemaVersion}`) fail(file, "unsupported schemaVersion or recordType");
     if (!identity || typeof identity !== "object") fail(file, "proofIdentity is required");
     else {
       if (!/^[^/]+\/[^/]+$/.test(identity.repository ?? "")) fail(file, "proofIdentity.repository must be owner/repository");
@@ -104,6 +106,7 @@ try {
     if (!isSha(record.acceptedRootRevision)) fail(file, "acceptedRootRevision must be a full lowercase SHA");
     if (typeof record.scope !== "string" || record.scope.trim() === "") fail(file, "scope is required");
     if (!evidenceClasses.has(record.evidenceClass)) fail(file, "evidenceClass is invalid");
+    if (recordSchemaVersion === 2 && (!record.deployment || record.evidenceClass !== "deployment")) fail(file, "v2 records require deployment metadata and deployment evidence class");
     if (record.deployment !== undefined) {
       onlyKeys(file, record.deployment, new Set(["environment", "url", "publicSmoke"]), "deployment");
       if (typeof record.deployment.environment !== "string" || !record.deployment.environment.trim() ||

@@ -98,7 +98,7 @@ const pagesNotifier = fs.readFileSync(
   "utf8",
 );
 assert.match(pagesWorkflow, /Prepare deployment evidence artifact[\s\S]*?publicSmoke: 'passed'/);
-assert.match(pagesWorkflow, /Upload deployment evidence artifact[\s\S]*?retention-days: 90/);
+assert.match(pagesWorkflow, /Upload deployment evidence artifact[\s\S]*?path: pages-evidence\/pages-deployment\.json[\s\S]*?retention-days: 90/);
 assert.match(pagesNotifier, /github\.event\.workflow_run\.event == 'workflow_dispatch'/);
 assert.match(pagesNotifier, /pages_deployment_succeeded/);
 assert.match(pagesNotifier, /permission-actions: read/);

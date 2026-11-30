@@ -739,8 +739,9 @@ Root kini memiliki ledger durable awal, retention artifact 90 hari, dan
 provider ingestion Root Integration yang sudah diuji end-to-end. Pages workflow
 sedang diperluas untuk menyimpan metadata baseline dan public smoke sebagai
 artifact, lalu root akan memverifikasi provider run/artifact dan membuka PR
-ledger deployment. Jalur ini belum dihitung selesai sebelum provider proof
-teramati. Run
+ledger deployment. Karena schema v1 sudah immutable, detail deployment
+ditambahkan lewat schema v2 tanpa mengubah record lama. Jalur ini belum
+dihitung selesai sebelum provider proof teramati. Run
 [#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
 memicu ingestion [#46400222540](https://github.com/relgeo/workspace/actions/runs/46400222540)
 dan evidence PR #40 yang auto-merge setelah seluruh required checks lulus.

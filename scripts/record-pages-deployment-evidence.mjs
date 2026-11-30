@@ -98,8 +98,8 @@ const proofIdentity = {
 const identityTuple = [proofIdentity.repository, workflowPath, proofIdentity.runId, proofIdentity.headSha, scope].join("|");
 const proofId = `sha256:${createHash("sha256").update(identityTuple).digest("hex")}`;
 const record = {
-  schemaVersion: 1,
-  recordType: "relgeo-workflow-evidence/v1",
+  schemaVersion: 2,
+  recordType: "relgeo-workflow-evidence/v2",
   proofIdentity,
   proofId,
   correlationId: `relgeo-pages-${evidence.acceptedRootRevision.slice(0, 12)}`,

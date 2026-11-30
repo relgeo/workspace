@@ -13,6 +13,8 @@ Store one sanitized JSON record per accepted workflow stage under
 `docs/evidence/ledger/`. Git history preserves accepted records; a validator
 will reject edits to existing proof records. Corrections and newer proof use a
 new record with an explicit `supersedes` reference.
+Schema versions are also immutable after merge; new record fields require a new
+schema version rather than changing the contract beneath existing evidence.
 
 Use 90-day retention for raw GitHub Actions logs and large build artifacts,
 subject to each repository's Actions setting and provider limit. Root and

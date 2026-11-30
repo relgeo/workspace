@@ -1,7 +1,9 @@
 # Workflow evidence ledger
 
 The ledger is the durable index for sanitized workflow proof records. Its
-record format is defined by [`schema-v1.json`](./schema-v1.json), and
+record formats are defined by [`schema-v1.json`](./schema-v1.json) and
+[`schema-v2.json`](./schema-v2.json). Existing schema versions are preserved;
+new record fields require a new version.
 `pnpm run evidence:ledger:check` validates the records checked into this
 directory. Root Integration runs that command.
 

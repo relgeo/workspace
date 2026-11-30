@@ -92,8 +92,8 @@ created separate evidence PR #51, which auto-merged after required checks. Its
 post-merge Refresh Pages job
 [#141850936207](https://github.com/relgeo/workspace/actions/runs/46419203858/job/141850936207)
 again skipped App-token creation and Pages dispatch for the ledger-only change.
-Child CI provider proof, release ingestion, artifact-expiry revalidation, and
-complete cross-stage replay remain open.
+Broader child CI event coverage, release ingestion, artifact-expiry revalidation,
+and complete cross-stage replay remain open.
 
 The child CI connector is implemented in
 `.github/workflows/ingest-child-ci-evidence.yml` and reuses existing child
@@ -105,8 +105,15 @@ observed during intake. The first provider replay is proven with Playground run
 [#46377389628](https://github.com/relgeo/playground/actions/runs/46377389628),
 root intake [#46429766334](https://github.com/relgeo/workspace/actions/runs/46429766334),
 and merged evidence [PR #56](https://github.com/relgeo/workspace/pull/56).
-This proves exact-run replay for one child; natural-event coverage across all
-children, standardized toolchain evidence, and release ingestion remain incomplete.
+Playground proves exact-run replay, while `spec` now proves a natural
+workflow-only child event through notifier and root intake: CI
+[#46438892210](https://github.com/relgeo/spec/actions/runs/46438892210), notifier
+[#46438951797](https://github.com/relgeo/spec/actions/runs/46438951797), intake
+[#46439000043](https://github.com/relgeo/workspace/actions/runs/46439000043), and
+merged ledger [PR #60](https://github.com/relgeo/workspace/pull/60). The owner
+merged the append-only record while macOS had no runner assigned; other root
+checks passed. Natural events from normative `spec` edits and the other children,
+standardized toolchain evidence, and release ingestion remain incomplete.
 
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root

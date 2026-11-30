@@ -67,8 +67,15 @@ provider validation without changing child source. Child CI evidence records
 use schema v3 and explicitly do not claim root synchronization or downstream
 deployment. The first provider replay is recorded in
 [`child-playground-46377389628-1.json`](./child-playground-46377389628-1.json).
-Natural-event coverage across all children and standardized toolchain evidence
-remain incomplete.
+A natural `spec` workflow-only event is now provider-proven: child run
+[#46438892210](https://github.com/relgeo/spec/actions/runs/46438892210) triggered
+notifier [#46438951797](https://github.com/relgeo/spec/actions/runs/46438951797),
+root intake [#46439000043](https://github.com/relgeo/workspace/actions/runs/46439000043),
+and merged evidence [PR #60](https://github.com/relgeo/workspace/pull/60). The
+owner merged this append-only record while macOS had no runner assigned; all
+other root checks passed. This is not evidence of a full macOS root gate.
+Natural events from normative spec edits and the other children, plus
+standardized toolchain evidence, remain incomplete.
 
 ## Current limitations
 
@@ -76,9 +83,9 @@ remain incomplete.
   valid `supersedes` references, and rejects modification or deletion of
   existing ledger JSON records.
 - Automated ingestion is provider-verified for successful Root Integration
-  push runs on `main` and successful Pages deployment/public smoke runs. Child
-  CI ingestion is implemented but awaits provider proof; release-stage ingestion
-  and complete cross-stage replay are still open.
+  push runs on `main`, Pages deployment/public smoke, Playground exact-run replay,
+  and the natural `spec` workflow-only event. Coverage of other child events,
+  release-stage ingestion, and complete cross-stage replay remains open.
 - Child workflow toolchain declarations are not yet standardized. A valid
   child record proves only the provider-reported run, listed jobs, and artifact
   metadata; it does not infer toolchain versions from logs or package files.

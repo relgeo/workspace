@@ -38,10 +38,21 @@ if (!baseRevision || !/^[0-9a-f]{40}$/i.test(baseRevision)) {
 
 const nodeByPath = new Map(graph.nodes.filter((node) => node.id !== "workspace").map((node) => [node.path, node.id]));
 const changedNodes = new Set();
+const metadataPaths = [];
+const rootMetadataRules = [
+  { pattern: /^\.github\//, kind: "automation" },
+  { pattern: /^docs\/plans\/[^/]+\.md$/, kind: "planning" },
+  { pattern: /^docs\/evidence\/ledger\/(?:README\.md|[^/]+\.json)$/, kind: "evidence" },
+];
 for (const changedPath of changedPaths) {
   const childPath = [...nodeByPath.keys()]
     .filter((candidate) => changedPath === candidate || changedPath.startsWith(`${candidate}/`))
     .sort((a, b) => b.length - a.length)[0];
+  const rootMetadata = childPath ? null : rootMetadataRules.find((rule) => rule.pattern.test(changedPath));
+  if (rootMetadata) {
+    metadataPaths.push({ path: changedPath, kind: rootMetadata.kind });
+    continue;
+  }
   changedNodes.add(childPath ? nodeByPath.get(childPath) : "workspace");
 }
 if (allNodesFallback) {
@@ -68,7 +79,9 @@ const report = {
   baseRevision: baseRevision || null,
   headRevision,
   changedPaths,
+  metadataPaths,
   changedNodes: changed,
+  impactScope: changed.length > 0 ? "product-graph" : metadataPaths.length > 0 ? "metadata-only" : "no-resolved-product-paths",
   usedFullGraphFallback: allNodesFallback,
   graphCheck: checkReport,
 };

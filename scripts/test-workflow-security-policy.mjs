@@ -11,12 +11,21 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .filter((name) => /\.ya?ml$/i.test(name))
   .sort();
 
-assert.deepEqual(workflowNames, ["integration.yml", "sync-validated-submodule-after-ci.yml"]);
+assert.deepEqual(workflowNames, [
+  "integration.yml",
+  "refresh-published-consumer-lockfiles.yml",
+  "sync-validated-submodule-after-ci.yml",
+]);
 
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
-  assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*true/,
-    `${name} must cancel superseded runs`);
+  if (name === "refresh-published-consumer-lockfiles.yml") {
+    assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*false/,
+      `${name} must keep an active cross-repository side effect running`);
+  } else {
+    assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*true/,
+      `${name} must cancel superseded runs`);
+  }
   assert.match(source, /timeout-minutes:\s*\d+/,
     `${name} must have a bounded job timeout`);
 
@@ -40,5 +49,14 @@ assert.match(sync, /permissions:\s*\n\s*contents:\s*write\n\s*pull-requests:\s*w
 assert.match(sync, /persist-credentials:\s*false/);
 assert.match(sync, /repository_dispatch:/);
 assert.match(sync, /peter-evans\/create-pull-request@v7/);
+
+const consumerRefresh = fs.readFileSync(
+  path.join(workflowRoot, "refresh-published-consumer-lockfiles.yml"),
+  "utf8",
+);
+assert.match(consumerRefresh, /permission-actions:\s*read[\s\S]*?permission-contents:\s*write[\s\S]*?permission-pull-requests:\s*write/);
+assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repositoryName \}\}/);
+assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
+assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
 
 console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");

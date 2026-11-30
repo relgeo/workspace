@@ -10,6 +10,10 @@ CI Flutter kemudian memicu satu root sync PR yang menyatukan gitlink spec,
 gitlink Flutter, dan compatibility matrix. Provider membuktikan seluruh alur
 melalui replay manual atas run spec workflow-only; trigger alami dari perubahan
 normatif belum diuji pada edit konten spec pertama.
+Coordinator refresh lockfile Playground/doc-site kini tersedia di source. Ia
+hanya berjalan setelah release record completed dan versi tepat terverifikasi
+di npm; record `0.5.2` saat ini masih planned sehingga PR downstream belum
+dibuat atau diuji di provider.
 **Owner koordinasi:** `relgeo/workspace`
 **Owner keputusan:** Agus Made
 **Compatibility line:** RelGeo DSL `0.5.x`
@@ -973,7 +977,7 @@ failure downstream.
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
 | Accepted root → Pages refresh dan deployment | **Terbukti** | Integration #46359553216 memicu Pages [#46359864456](https://github.com/relgeo/relgeo.github.io/actions/runs/46359864456) dengan root SHA exact `db909361672c6e9acdf1ebdf1ad196f07a986a55`; build, provenance, deploy, dan public smoke sukses. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi pada graph terakhir; kombinasi lain masih parsial** | Pages #46356974499 membangun website `7a147c…`, Playground `8a50d2…`, spec `ad96e32…` dari root `d34c975`; Integration #46356636638 menguji Flutter pada root yang sama. Belum semua trigger/perubahan child dicakup provider. |
-| Downstream lockfile PRs dan refresh seluruh consumer | **Belum** | Belum ada coordinator yang membuka/memantau PR per consumer terdampak. |
+| Downstream lockfile PRs dan refresh consumer | **Source diimplementasikan; provider menunggu release completed** | Preview lokal `0.5.2` menghasilkan target Playground dan doc-site dari graph, dengan versi package exact; enam consumer lain dilewati karena belum memiliki `pnpm-lock.yaml`. Coordinator hanya memilih repo ber-lockfile, tidak mengubah manifest range, membuka PR per repo dengan App token scoped ke target, menunggu workflow PR selesai, lalu meminta auto-merge. Release `0.5.2` masih planned; belum ada PR downstream provider untuk membuktikan alur ini. |
 | Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
 
 - pertahankan integration gate, local/public gate, serta Flutter Linux/macOS/
@@ -1075,7 +1079,7 @@ menjadi single point of failure bagi workflow RelGeo.
 | --- | --- | --- |
 | Release preflight, tarball audit, registry verification, Pages build/smoke | **Sebagian besar sudah ada** | Source dan workflow tersedia; Pages deployment #46286000234 memberi bukti pada baseline empat child. |
 | Root/package/deployment freshness dan provenance bersama | **Sebagian** | Exact root→Pages refresh terbukti sekali; ledger durable dan freshness lintas semua artifact belum ada. |
-| Package impact ke consumer dan lockfile PR | **Belum** | Belum ada refresh coordinator, PR per consumer, atau rekonsiliasi stale PR. |
+| Package impact ke consumer dan lockfile PR | **Source tersedia; provider belum** | `.github/workflows/refresh-published-consumer-lockfiles.yml` menghasilkan plan dari graph saat release record berubah, memeriksa registry, lalu membuka PR Playground/doc-site; auto-merge diminta setelah workflow PR target selesai tanpa kegagalan. GitHub tetap menegakkan required checks/review repo itu. Preview lokal menetapkan dua target; release `0.5.2` masih planned sehingga belum ada PR nyata. |
 | Playground/spec/MCP propagation ke seluruh consumer | **Sebagian** | Pages baseline dan Flutter/MCP resolver tersedia di source; seluruh jalur provider belum terbukti. |
 | npm publish/OIDC/protected environment | **Publish manual; OIDC belum** | Sesuai batas keputusan; evaluasi OIDC menunggu prasyarat release yang telah ditetapkan. |
 | Rekonsiliasi deploy consumer setelah merge | **Belum menyeluruh** | Perlu status PR/check/deploy per repo dan bukti public smoke yang terikat ke accepted graph. |
@@ -1240,10 +1244,11 @@ atau baru dibutuhkan pada fase berikutnya.
    dan repository mana yang boleh dipasang? Rencana merekomendasikan App
    berumur pendek dan scope per target; audit scope dan aturan tiap repo masih
    perlu dilakukan.
-8. **Belum diverifikasi.** Apakah consumer downstream dapat menerima PR otomasi dari App tanpa
-   mengubah CODEOWNERS/required-review policy mereka? Setiap repository owner
-   harus menyatakan target branch, required checks, reviewer, dan jalur manual
-   jika app PR tidak didukung.
+8. **Sebagian.** Jalur App PR untuk consumer ber-lockfile sudah diimplementasikan
+   dengan scope satu repo, CI sebelum auto-merge, dan fallback PR terbuka jika
+   auto-merge tidak tersedia. `Allow auto-merge` aktif pada Playground dan
+   doc-site. Provider belum membuktikannya karena release record masih planned;
+   aturan branch/required check target tetap tidak diubah oleh coordinator.
 9. **Sebagian.** Pages menerima exact root SHA pada run #49 dan memeriksa
    konsistensi baseline/gitlink di revision itu. Namun workflow belum secara
    independen membuktikan bahwa revision yang diberikan pemanggil adalah root
@@ -1311,12 +1316,17 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    `RELGEO_AUTOMATION_PRIVATE_KEY` dari lima repo pilot ke seluruh 13 repo;
    visibility keduanya diverifikasi di pengaturan organisasi. `Allow auto-merge`
    pada workspace telah diaktifkan pada 2026-11-30.
+   Fitur yang sama kini aktif pada `playground` dan `relgeo.github.io`;
+   coordinator lockfile menunggu semua check PR berhasil sebelum meminta
+   auto-merge. Scope App token setiap job dibatasi ke satu repo consumer.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge
    setelah required checks; coordinator `spec` juga melewati replay provider,
    lalu PR #31 dan Pages #46356974499 berhasil pada graph terbaru. Trigger
-   alami edit konten spec dan refresh lockfile consumer masih perlu bukti.
+   alami edit konten spec dan refresh lockfile consumer masih menunggu bukti
+   provider. Source coordinator lockfile sudah ada, tetapi release record
+   `0.5.2` belum completed sehingga belum menjalankan PR consumer.
 5. **Perluas validasi provider — Sebagian.** Jalur lengkap child→root→Pages,
    mutation auto-merge, duplicate no-op, dan stale-event rejection terbukti;
    masih perlu retry, beberapa SHA bersamaan untuk child yang sama,

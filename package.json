@@ -51,6 +51,7 @@
     "release:candidate:audit": "node scripts/audit-release-candidate.mjs",
     "release:preflight": "node scripts/run-release-preflight.mjs",
     "release:verify-published": "node scripts/verify-published-packages.mjs",
+    "release:consumer-refresh:plan": "node scripts/plan-consumer-lockfile-refresh.mjs",
     "release:record:check": "node scripts/check-release-record.mjs",
     "release:record:failure": "node scripts/test-release-record-failure.mjs",
     "release:recovery:plan": "node scripts/plan-release-recovery.mjs",

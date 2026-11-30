@@ -1,0 +1,310 @@
+name: Refresh published package consumer lockfiles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/releases/**"
+  workflow_dispatch:
+    inputs:
+      release_record:
+        description: Release record version or path; empty selects the latest record
+        required: false
+        type: string
+      preview:
+        description: Preview targets without requiring a completed release or opening PRs
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consumer-lockfile-refresh-${{ github.event.head_commit.id || inputs.release_record || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Resolve accepted package consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      state: ${{ steps.plan.outputs.state }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      root_revision: ${{ steps.plan.outputs.root_revision }}
+      release_version: ${{ steps.plan.outputs.release_version }}
+      release_record: ${{ steps.plan.outputs.release_record }}
+    steps:
+      - name: Checkout accepted workspace graph
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.3
+
+      - name: Build consumer lockfile refresh plan
+        id: plan
+        env:
+          BASE_REVISION: ${{ github.event.before || '' }}
+          HEAD_REVISION: ${{ github.sha }}
+          RELEASE_RECORD: ${{ github.event_name == 'workflow_dispatch' && inputs.release_record || '' }}
+          ALLOW_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview || false }}
+        run: node scripts/plan-consumer-lockfile-refresh.mjs --output=.local/consumer-refresh-plan.json
+
+      - name: Validate completed release record
+        if: steps.plan.outputs.state == 'ready'
+        env:
+          RELEASE_VERSION: ${{ steps.plan.outputs.release_version }}
+        run: node scripts/check-release-record.mjs "$RELEASE_VERSION"
+
+      - name: Record plan summary
+        if: always()
+        env:
+          PLAN_STATE: ${{ steps.plan.outputs.state || 'unavailable' }}
+        run: |
+          echo "Consumer lockfile refresh plan state: $PLAN_STATE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload plan and updater
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-consumer-refresh-plan-${{ github.run_id }}
+          path: |
+            .local/consumer-refresh-plan.json
+            scripts/refresh-consumer-lockfile.mjs
+          if-no-files-found: warn
+          retention-days: 7
+
+  refresh:
+    name: Refresh ${{ matrix.target.repository }} lockfile
+    needs: plan
+    if: needs.plan.outputs.state == 'ready'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Create one-repository GitHub App token
+        id: target-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: ${{ matrix.target.repositoryName }}
+          permission-actions: read
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Checkout consumer main
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.target.repository }}
+          ref: main
+          token: ${{ steps.target-token.outputs.token }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.3
+
+      - name: Download reviewed refresh plan and updater
+        uses: actions/download-artifact@v6
+        with:
+          name: relgeo-consumer-refresh-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/relgeo-consumer-refresh
+
+      - name: Prepare idempotent refresh branch
+        env:
+          REFRESH_BRANCH: ${{ matrix.target.branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if git ls-remote --exit-code --heads origin "$REFRESH_BRANCH" >/dev/null 2>&1; then
+            git fetch --no-tags origin "+refs/heads/$REFRESH_BRANCH:refs/remotes/origin/$REFRESH_BRANCH"
+            git checkout -B "$REFRESH_BRANCH" "origin/$REFRESH_BRANCH"
+            git merge --no-edit origin/main
+          else
+            git checkout -b "$REFRESH_BRANCH" origin/main
+          fi
+
+      - name: Update exact accepted package versions in the lockfile
+        id: refresh
+        working-directory: .
+        env:
+          RELGEO_REFRESH_PACKAGES_JSON: ${{ toJSON(matrix.target.packages) }}
+        run: node "${{ runner.temp }}/relgeo-consumer-refresh/refresh-consumer-lockfile.mjs"
+
+      - name: Commit and push lockfile branch
+        id: push-branch
+        env:
+          REFRESH_BRANCH: ${{ matrix.target.branch }}
+          RELEASE_VERSION: ${{ needs.plan.outputs.release_version }}
+          ROOT_REVISION: ${{ needs.plan.outputs.root_revision }}
+          GH_TOKEN: ${{ steps.target-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- package.json
+          working_files="$( { git diff --name-only; git diff --cached --name-only; git ls-files --others --exclude-standard; } | sort -u )"
+          if [ -n "$working_files" ] && [ "$working_files" != "pnpm-lock.yaml" ]; then
+            echo "Unexpected working tree files: $working_files" >&2
+            exit 1
+          fi
+          if [ -n "$working_files" ]; then
+            git add pnpm-lock.yaml
+            git commit -m "chore: refresh RelGeo package lockfile"
+          fi
+          committed_files="$(git diff --name-only origin/main...HEAD)"
+          if [ -z "$committed_files" ]; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$committed_files" != "pnpm-lock.yaml" ]; then
+            echo "Unexpected committed branch files: $committed_files" >&2
+            exit 1
+          fi
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git push origin "HEAD:refs/heads/$REFRESH_BRANCH"
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update consumer pull request
+        id: pull-request
+        if: steps.push-branch.outputs.has_changes == 'true'
+        uses: actions/github-script@v8
+        env:
+          TARGET_REPOSITORY: ${{ matrix.target.repository }}
+          REFRESH_BRANCH: ${{ matrix.target.branch }}
+          TARGET_PACKAGES: ${{ toJSON(matrix.target.packages) }}
+          TARGET_KEY: ${{ matrix.target.idempotencyKey }}
+          ACCEPTED_ROOT_REVISION: ${{ needs.plan.outputs.root_revision }}
+          RELEASE_VERSION: ${{ needs.plan.outputs.release_version }}
+          RELEASE_RECORD_PATH: ${{ needs.plan.outputs.release_record }}
+          RELEASE_WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          github-token: ${{ steps.target-token.outputs.token }}
+          script: |
+            const [owner, repo] = process.env.TARGET_REPOSITORY.split('/');
+            const branch = process.env.REFRESH_BRANCH;
+            const packages = JSON.parse(process.env.TARGET_PACKAGES);
+            const title = `chore: refresh RelGeo package lockfile (${process.env.RELEASE_VERSION})`;
+            const body = [
+              'This PR updates only `pnpm-lock.yaml` for package versions already published and accepted in the workspace release record.',
+              '',
+              `- Accepted root revision: [${process.env.ACCEPTED_ROOT_REVISION}](https://github.com/relgeo/workspace/commit/${process.env.ACCEPTED_ROOT_REVISION})`,
+              `- Release record: [${process.env.RELEASE_VERSION}](https://github.com/relgeo/workspace/blob/${process.env.ACCEPTED_ROOT_REVISION}/${process.env.RELEASE_RECORD_PATH})`,
+              `- Packages: ${packages.map(pkg => `\`${pkg.name}@${pkg.version}\``).join(', ')}`,
+              `- Idempotency key: \`${process.env.TARGET_KEY}\``,
+              `- Coordinator run: ${process.env.RELEASE_WORKFLOW_URL}`,
+              '',
+              'Auto-merge is requested only after all consumer pull-request workflows finish successfully (or are skipped by their path filters). GitHub continues to enforce the target repository required checks and review rules before merging.',
+            ].join('\n');
+            const existing = await github.rest.pulls.list({ owner, repo, state: 'all', head: `${owner}:${branch}`, base: 'main', per_page: 10 });
+            let pull;
+            const prior = existing.data.sort((a, b) => b.number - a.number)[0];
+            if (prior?.merged) {
+              core.info(`Refresh PR #${prior.number} already merged; no duplicate PR will be opened.`);
+              return;
+            } else if (prior && prior.state !== 'open') {
+              core.warning(`Refresh PR #${prior.number} was closed by a maintainer; it will not be reopened automatically.`);
+              return;
+            } else if (prior) {
+              pull = (await github.rest.pulls.update({ owner, repo, pull_number: prior.number, title, body })).data;
+            } else {
+              pull = (await github.rest.pulls.create({ owner, repo, head: branch, base: 'main', title, body })).data;
+            }
+            core.setOutput('number', pull.number);
+            core.setOutput('url', pull.html_url);
+            core.setOutput('head_sha', pull.head.sha);
+            core.info(`Consumer lockfile PR: ${pull.html_url}`);
+
+      - name: Wait for consumer CI and request auto-merge
+        if: steps.pull-request.outputs.number != ''
+        uses: actions/github-script@v8
+        env:
+          TARGET_REPOSITORY: ${{ matrix.target.repository }}
+          PULL_NUMBER: ${{ steps.pull-request.outputs.number }}
+          REFRESH_BRANCH: ${{ matrix.target.branch }}
+          EXPECTED_HEAD_SHA: ${{ steps.pull-request.outputs.head_sha }}
+        with:
+          github-token: ${{ steps.target-token.outputs.token }}
+          script: |
+            const [owner, repo] = process.env.TARGET_REPOSITORY.split('/');
+            const pullNumber = Number(process.env.PULL_NUMBER);
+            const branch = process.env.REFRESH_BRANCH;
+            const expectedHead = process.env.EXPECTED_HEAD_SHA;
+            let completedSuccessfully = false;
+
+            for (let attempt = 0; attempt < 120; attempt += 1) {
+              const { data: pull } = await github.rest.pulls.get({ owner, repo, pull_number: pullNumber });
+              if (pull.merged) {
+                core.info(`PR #${pullNumber} has already merged.`);
+                return;
+              }
+              if (pull.state !== 'open' || pull.head.sha !== expectedHead) {
+                core.setFailed(`PR #${pullNumber} changed state or head while CI was running; leaving it untouched.`);
+                return;
+              }
+
+              const { data: workflowRuns } = await github.rest.actions.listWorkflowRunsForRepo({
+                owner, repo, branch, event: 'pull_request', per_page: 100,
+              });
+              const expectedRefs = new Set([expectedHead, pull.merge_commit_sha].filter(Boolean));
+              const relevantRuns = workflowRuns.workflow_runs.filter(run => run.head_branch === branch &&
+                (run.pull_requests?.some(request => request.head.sha === expectedHead) || expectedRefs.has(run.head_sha)));
+              const failureConclusions = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale']);
+              const allPrRunsComplete = relevantRuns.length > 0 && relevantRuns.every(run => run.status === 'completed');
+              const acceptableConclusions = new Set(['success', 'skipped', 'neutral']);
+              const allPrRunsPassed = allPrRunsComplete &&
+                relevantRuns.some(run => run.conclusion === 'success') &&
+                relevantRuns.every(run => acceptableConclusions.has(run.conclusion));
+
+              if (relevantRuns.filter(run => run.status === 'completed').map(run => run.conclusion)
+                  .some(conclusion => failureConclusions.has(conclusion))) {
+                core.setFailed(`Consumer CI failed for PR #${pullNumber}; the PR remains open for inspection.`);
+                return;
+              }
+              if (allPrRunsPassed) {
+                completedSuccessfully = true;
+                break;
+              }
+              await new Promise(resolve => setTimeout(resolve, 15000));
+            }
+
+            if (!completedSuccessfully) {
+              core.setFailed(`Consumer CI did not finish successfully within 30 minutes for PR #${pullNumber}; no auto-merge was requested.`);
+              return;
+            }
+
+            const { data: currentPull } = await github.rest.pulls.get({ owner, repo, pull_number: pullNumber });
+            try {
+              await github.graphql(`mutation($pullRequestId: ID!) {
+                enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
+                  pullRequest { number autoMergeRequest { mergeMethod } }
+                }
+              }`, { pullRequestId: currentPull.node_id });
+              core.info(`All consumer pull-request workflows finished successfully; GitHub will enforce required checks and reviews before merging PR #${pullNumber}.`);
+            } catch (error) {
+              core.warning(`All consumer CI checks passed, but auto-merge is not enabled for ${owner}/${repo}; PR #${pullNumber} remains open: ${error.message}`);
+            }

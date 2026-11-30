@@ -256,6 +256,18 @@ consumer, followed by that consumer's own build/artifact checks. The lockfile
 is an exact, generated record of the accepted package set; the workflow must
 not contain a second hand-maintained package-version or child-SHA selection.
 
+The consumer lockfile coordinator is implemented in
+`.github/workflows/refresh-published-consumer-lockfiles.yml`. It waits for a
+completed release record, verifies that each changed exact package version is
+available from npm, computes transitive consumers from this graph, and selects
+only accepted consumers with a committed `pnpm-lock.yaml`. It opens one
+App-authored PR per consumer and updates only that lockfile. The coordinator
+waits for the consumer's pull-request workflows before requesting auto-merge;
+GitHub still enforces that repository's required checks and review rules. Its
+branch key is stable for a release, consumer, and package-version set, so a
+manual rerun updates the same PR instead of opening another one. Release record
+`0.5.2` is still planned, so this path has not yet opened a provider PR.
+
 ## 5.2 Accepted graph propagation contract
 
 The target state uses the exact root commit of the accepted baseline as the

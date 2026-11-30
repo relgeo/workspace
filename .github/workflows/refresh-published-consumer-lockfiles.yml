@@ -306,5 +306,23 @@ jobs:
               }`, { pullRequestId: currentPull.node_id });
               core.info(`All consumer pull-request workflows finished successfully; GitHub will enforce required checks and reviews before merging PR #${pullNumber}.`);
             } catch (error) {
-              core.warning(`All consumer CI checks passed, but auto-merge is not enabled for ${owner}/${repo}; PR #${pullNumber} remains open: ${error.message}`);
+              if (!String(error.message).includes('clean status')) {
+                core.warning(`All consumer CI checks passed, but GitHub could not enable auto-merge for ${owner}/${repo} PR #${pullNumber}: ${error.message}`);
+                return;
+              }
+
+              const { data: latestPull } = await github.rest.pulls.get({ owner, repo, pull_number: pullNumber });
+              if (latestPull.state !== 'open' || latestPull.draft || latestPull.head.ref !== branch || latestPull.head.sha !== expectedHead) {
+                core.warning(`PR #${pullNumber} changed after CI passed; leaving it open for the current head to be validated.`);
+                return;
+              }
+              const merge = await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: pullNumber,
+                merge_method: 'squash',
+                sha: expectedHead,
+              });
+              if (!merge.data.merged) throw new Error(`GitHub did not merge clean PR #${pullNumber}.`);
+              core.info(`CI passed and GitHub reported PR #${pullNumber} immediately mergeable; merged it with squash after confirming head ${expectedHead}.`);
             }

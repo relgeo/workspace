@@ -153,7 +153,7 @@ jobs:
         working-directory: .
         env:
           RELGEO_REFRESH_PACKAGES_JSON: ${{ toJSON(matrix.target.packages) }}
-        run: node "${{ runner.temp }}/relgeo-consumer-refresh/refresh-consumer-lockfile.mjs"
+        run: node "${{ runner.temp }}/relgeo-consumer-refresh/scripts/refresh-consumer-lockfile.mjs"
 
       - name: Commit and push lockfile branch
         id: push-branch

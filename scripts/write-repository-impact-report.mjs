@@ -42,6 +42,7 @@ const metadataPaths = [];
 const rootMetadataRules = [
   { pattern: /^\.github\//, kind: "automation" },
   { pattern: /^docs\/plans\/[^/]+\.md$/, kind: "planning" },
+  { pattern: /^docs\/decisions\/[^/]+\.md$/, kind: "planning" },
   { pattern: /^docs\/evidence\/ledger\/(?:README\.md|[^/]+\.json)$/, kind: "evidence" },
 ];
 for (const changedPath of changedPaths) {

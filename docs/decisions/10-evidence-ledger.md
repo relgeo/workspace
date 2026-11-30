@@ -132,6 +132,10 @@ then add child-to-root sync and root gate records. Preserve the existing
 availability: repository history, GitHub Actions, PRs, and the documented
 manual path remain usable independently.
 
+Changes to records under `docs/decisions/` use the Root Integration planning
+scope: static contract validation remains active, while product/platform gates
+and Pages dispatch are skipped.
+
 The initial record contract, root-Integration and Pages deployment proofs, and
 root/Pages deployment-retention proofs are checked in under
 `docs/evidence/ledger/`. Root Integration validates records and rejects

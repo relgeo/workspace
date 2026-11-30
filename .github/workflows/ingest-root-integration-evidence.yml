@@ -43,7 +43,7 @@ jobs:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if git diff-tree --first-parent --no-commit-id --name-only -r "$SOURCE_SHA" | grep -q '^docs/evidence/ledger/.*\.json$'; then
+          if git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA" -- docs/evidence/ledger | grep -Eq '\.json$'; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
             echo 'This Integration run accepted a ledger change; ingestion stops here to avoid a loop.'
           else

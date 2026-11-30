@@ -22,13 +22,21 @@ The provider reported expiry at `2027-02-28T09:04:22Z`.
 post-merge root Integration with the updated workflow retention. Provider
 metadata showed all five root artifacts expiring at `2027-02-28T09:18:41Z`.
 
-Successful Root Integration `push` runs on `main` are configured to be ingested by
-`.github/workflows/ingest-root-integration-evidence.yml`. The workflow fetches
-the completed run and artifact metadata from GitHub, writes one deterministic
-record per run, and opens an append-only PR. GitHub auto-merges the record only
-after required root checks pass. Provider verification of the first automated
-record is pending. Runs that accept a ledger JSON change are skipped to prevent
-a recursive ingestion loop. This first provider connector covers
+Successful Root Integration `push` runs on `main` are ingested by
+`.github/workflows/ingest-root-integration-evidence.yml`. The first provider
+replay completed end-to-end: Root Integration run
+[#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
+triggered ingestion run
+[#46400222540](https://github.com/relgeo/workspace/actions/runs/46400222540),
+which created [PR #40](https://github.com/relgeo/workspace/pull/40). The PR
+passed all required checks and auto-merged as `51d8fe520fb2d17714232b1f9a3bd245f5089399`.
+Its record, [`integration-46399307619.json`](./integration-46399307619.json),
+captures five provider artifacts with their digest and 90-day expiry metadata.
+Runs that accept a ledger JSON change are skipped to prevent a recursive
+ingestion loop. The first anti-loop attempt did not recognize a merge commit;
+duplicate PR #41 was closed before merge, and the guard now compares against
+the first parent. Provider verification of that correction is pending. This
+first provider connector covers
 root Integration only; child CI, Pages deployment/public smoke, and cross-stage
 replay are still separate work.
 

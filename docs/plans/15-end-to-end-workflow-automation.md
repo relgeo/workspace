@@ -133,7 +133,7 @@ pilihan maintainer.
 | 1 — Evidence child | **Sebagian** | CI/notifier terpasang pada seluruh 12 child; provider CI/notifier sukses untuk delapan rollout dan root mengonsumsi tujuh package candidate. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI bukan bukti semua downstream consumer selesai. |
 | 2 — Root sync | **Sebagian** | PR #24–#30 dan PR #31 membuktikan tujuh package child serta `spec` relay diproses dan di-auto-merge; duplicate no-op dan stale rejection terbukti untuk Playground. | Retry serta dua SHA berlomba untuk child yang sama; trigger alami dari edit normatif `spec` belum diuji. |
 | 3 — Root gates dan fan-out | **Sebagian** | Root accepted `d34c975` lulus Integration #46356636638; Pages #46356974499 memverifikasi website/Playground/spec exact, deploy, dan public smoke. | Impact closure semua consumer, downstream lockfile PR, status semua stage untuk semua boundary, dan provenance deploy durable belum ada. |
-| 4 — Evidence ledger | **Implementasi awal; ingestion provider menunggu bukti** | Root Integration memeriksa schema dan append-only; root/Pages artifact ber-retention 90 hari. Workflow ingestion Root Integration sudah ditambahkan ke source, dengan PR App dan auto-merge setelah required checks. | Verifikasi provider pertama; ingestion child/deployment; pemeriksaan digest terhadap provider; status expiry; dan replay lintas alur. |
+| 4 — Evidence ledger | **Implementasi awal; ingestion Root Integration terbukti** | Root Integration memeriksa schema dan append-only. Run #46399307619 otomatis menghasilkan record lewat ingestion #46400222540 dan PR #40; seluruh required checks lulus dan PR auto-merge. Record mencakup lima artifact dengan digest serta expiry 90 hari. | Verifikasi guard anti-loop pada merge commit; ingestion child/deployment; pemeriksaan digest ulang terhadap provider; status expiry; dan replay lintas alur. |
 | 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
 | 7 — Release/deployment | **Sebagian** | Release guards dan jalur Pages ada; satu deployment dari accepted root terbukti. | Consumer refresh/PR, provenance deploy yang durable, dan alur package lintas consumer; npm publish tetap manual sesuai keputusan. |
@@ -155,7 +155,7 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 | Root synchronization PR | **Terbukti di provider untuk sebelas jalur langsung + relay `spec`** — App membuat dan auto-merge PR #7–#10, #18–#21, dan #24–#31 setelah checks. | Duplicate no-op dan stale rejection terbukti untuk Playground; retry dan dua SHA untuk child yang sama belum terbukti. |
 | Root integration | **Provider terbukti pada root terbaru** — Integration #46356636638 lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `d34c975`. | `public` masih bergantung pada `verify`; status `not_applicable` lintas boundary dan summary terpadu belum tersedia. |
 | Website/Pages | **Terbukti pada graph accepted terbaru** — root `d34c975` memicu Pages #46356974499; website/Playground/spec exact, `mismatches: []`, deploy dan public smoke sukses. | Belum ada ledger deploy durable; consumer di luar graph Pages dan jalur package lain belum ditutup. |
-| Evidence | **Parsial** — schema report, evidence joiner, class/freshness checks, CI artifacts, dan ledger JSON dengan deterministic proof ID ada. | Source ingestion Root Integration tersedia; bukti provider pertama masih menunggu. Child/deployment ingestion dan `supersedes`/replay lintas alur belum lengkap. |
+| Evidence | **Parsial** — schema report, evidence joiner, class/freshness checks, CI artifacts, dan ledger JSON dengan deterministic proof ID ada. | Ingestion Root Integration sudah terbukti di provider; child/deployment ingestion dan `supersedes`/replay lintas alur belum lengkap. |
 | Capability-map | **Parsial** — katalog, audit, reconciliation, matrix, backlog, dan closure checks ada. | Dokumen/status masih dipelihara dan direkonsiliasi; belum ada proposal diff yang dihitung dari evidence ledger. |
 | Retry/failure handling | **Sudah ada pada kontrak root** — blocker taxonomy dan retry terbatas diuji. | Pengelolaan task SuClos berada di luar gate CI; tidak ada adapter SuClos yang dibutuhkan untuk menjalankan atau melanjutkan workflow repository. |
 | SuClos | **Dipakai sebagai orkestrator pengembangan** | SuClos mengelola alur AI Agent; evidence proyek dapat ditautkan ke validasi/goal SuClos. | Integrasi langsung dengan GitHub/repo adalah kemudahan tambahan, bukan syarat agar RelGeo tetap dapat dikembangkan atau dirilis. |
@@ -338,6 +338,18 @@ di setiap repository. Nilai secret tidak dibaca atau ditampilkan.
 
 Bukti provider terbaru menutup migrasi input GitHub App token ke `client-id`
 pada empat notifier child. Flutter commit `cb58f9c…`: CI [#46308399410](https://github.com/relgeo/flutter/actions/runs/46308399410), notifier [#46308953426](https://github.com/relgeo/flutter/actions/runs/46308953426); Playground `8a50d2c…`: CI [#46308403850](https://github.com/relgeo/playground/actions/runs/46308403850), notifier [#46308446141](https://github.com/relgeo/playground/actions/runs/46308446141); MCP `1d7700e…`: CI [#46308407378](https://github.com/relgeo/mcp/actions/runs/46308407378), notifier [#46308462742](https://github.com/relgeo/mcp/actions/runs/46308462742); website `7a147ca…`: CI [#46308411416](https://github.com/relgeo/relgeo.github.io/actions/runs/46308411416), notifier [#46308486113](https://github.com/relgeo/relgeo.github.io/actions/runs/46308486113). Intake [#46308461425](https://github.com/relgeo/workspace/actions/runs/46308461425), [#46308477069](https://github.com/relgeo/workspace/actions/runs/46308477069), [#46308502479](https://github.com/relgeo/workspace/actions/runs/46308502479), dan [#46308969858](https://github.com/relgeo/workspace/actions/runs/46308969858) membuat sync PR [#18](https://github.com/relgeo/workspace/pull/18), [#19](https://github.com/relgeo/workspace/pull/19), [#20](https://github.com/relgeo/workspace/pull/20), dan [#21](https://github.com/relgeo/workspace/pull/21); seluruh PR auto-merge setelah Integration masing-masing lulus. Root final `63565d0` lulus seluruh job pada #46309520010. Pages #46309821439 mencatat workspaceRevision exact, child baseline sama dengan observed revision, `mismatches: []`, deploy, dan public smoke sukses. Push root antara yang tersupersede membatalkan Integration lama; run untuk graph accepted terakhir tetap berjalan dan sukses.
+
+Provider ingestion ledger kini terbukti untuk Root Integration: PR #39
+menambahkan workflow connector dan merge sebagai `d079d251`; Root Integration
+[#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
+memicu ingestion
+[#46400222540](https://github.com/relgeo/workspace/actions/runs/46400222540),
+yang membuat PR evidence [#40](https://github.com/relgeo/workspace/pull/40).
+Required checks lulus dan GitHub auto-merge PR #40 sebagai
+`51d8fe520fb2d17714232b1f9a3bd245f5089399`. Record
+[`integration-46399307619.json`](../evidence/ledger/integration-46399307619.json)
+memuat lima artifact beserta digest dan expiry provider. Ingestion child,
+deployment, dan replay lintas stage belum ditutup.
 
 ## 2. Tujuan
 
@@ -723,15 +735,21 @@ source revision
 → decision or release record
 ```
 
-Root kini memiliki ledger durable awal dan retention artifact 90 hari.
-Workflow ingestion Root Integration sudah ditambahkan pada source; rekam
-provider pertamanya masih menunggu. Perubahan retention serta expiry provider dicatat di
+Root kini memiliki ledger durable awal, retention artifact 90 hari, dan
+provider ingestion Root Integration yang sudah diuji end-to-end. Run
+[#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
+memicu ingestion [#46400222540](https://github.com/relgeo/workspace/actions/runs/46400222540)
+dan evidence PR #40 yang auto-merge setelah seluruh required checks lulus.
+Perubahan retention serta expiry provider dicatat di
 [`root-retention-90d.json`](../evidence/ledger/root-retention-90d.json) dan
 [`pages-retention-90d.json`](../evidence/ledger/pages-retention-90d.json).
-Ingestion dirancang untuk membuka PR append-only yang auto-merge setelah
-required checks lulus; run yang commit-nya menambah atau mengubah record JSON
-ledger dilewati untuk mencegah loop. Tahap ledger masih perlu provider proof,
-perluasan ke child/deployment stages, dan migrasi dari envelope yang sudah ada.
+Ingestion membuka PR append-only yang auto-merge setelah required checks
+lulus. Uji pertama menemukan bahwa deteksi perubahan ledger belum menangani
+merge commit: duplicate PR #41 ditutup sebelum merge dan guard diperbaiki untuk
+membandingkan commit dengan first parent. Verifikasi anti-loop versi perbaikan
+masih menunggu bukti provider. Tahap ledger masih perlu ingestion
+child/deployment, replay lintas stage, dan migrasi dari envelope yang sudah
+ada.
 Record baru menggantikan klaim lama melalui `supersedes`;
 histori tidak dihapus. Validator menolak duplicate proof ID dan referensi
 revision yang tidak ada.
@@ -781,7 +799,7 @@ goal selesai.
 | Flutter jobs | `relgeo/flutter` + root workflow | **Provider terverifikasi untuk update action dan baseline MCP** — checkout v7/dispatcher v8 lulus CI main; root conformance/build lintas platform lulus. | Validasi kombinasi child/consumer lain dan release workflow yang tidak tercakup di pilot. |
 | Website/Pages | `relgeo.github.io` + root | **Provider terverifikasi pada baseline empat child** — Pages deployment #46286000234 sukses. | Tautkan hasil ke evidence ledger dan uji kombinasi dependency lainnya. |
 | Consumer lockfile PRs | Root coordinator + owner setiap consumer | **Belum** — desain tercatat, coordinator belum ada. | Implementasikan per-target PR dengan owner review/deploy tetap berlaku. |
-| Evidence ledger | `relgeo/workspace` | **Implementasi awal** — schema, validator, append-only gate, workflow source Root Integration ingestion, dan proof root/Pages tersedia. | Buktikan ingestion provider lalu lengkapi child/deployment ingestion dan replay lintas stage. |
+| Evidence ledger | `relgeo/workspace` | **Implementasi awal** — schema, validator, append-only gate, Root Integration ingestion terbukti lewat PR #40, dan proof root/Pages tersedia. | Lengkapi child/deployment ingestion dan replay lintas stage. |
 | Capability-map | `relgeo/workspace` | **Sebagian** — catalog/audit/reconciliation ada. | Buat proposal generator berbasis ledger dan reviewable diff. |
 | Release readiness | `relgeo/workspace` + `relgeo.github.io` | **Sebagian besar ada** — guard release serta Pages provenance/smoke tersedia; publish manual. | Satukan freshness dan evidence consumer; jaga batas publish manual. |
 | SuClos orchestration | Agus Made / aplikasi SuClos | **Dipakai dalam pengembangan** — mengorkestrasi AI Agent dan task. | Bila berguna, tambahkan tautan evidence PR/run/deploy; jangan jadikan koneksi SuClos syarat CI atau kelanjutan RelGeo. |
@@ -1035,7 +1053,7 @@ conformance yang relevan.
 | --- | --- | --- |
 | Report dan CI artifact | **Tersedia; retensi 90 hari terverifikasi** | Lima artifact root pada run [#46389305170](https://github.com/relgeo/workspace/actions/runs/46389305170) dan Pages artifact pada run [#46387134843](https://github.com/relgeo/relgeo.github.io/actions/runs/46387134843) tercatat berakhir 90 hari setelah upload. |
 | Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Root dan Pages retention 90 hari sudah diterapkan serta dibuktikan melalui metadata provider. |
-| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar; ingestion provider menunggu bukti** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim; root CI menolak edit/delete record JSON lama. Workflow Root Integration ingestion sudah ditambahkan; child/deployment ingestion, cross-stage replay, dan pemeriksaan digest artifact terhadap provider masih belum ada. |
+| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar; Root Integration ingestion provider-terbukti** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim; root CI menolak edit/delete record JSON lama. Run #46399307619 menghasilkan evidence PR #40 yang lulus dan auto-merge. Ingestion child/deployment, cross-stage replay, dan pemeriksaan digest artifact terhadap provider masih belum ada. |
 | Record sensitif/credential di luar artifact publik | **Guardrail terdokumentasi; belum ada redaction audit menyeluruh** | Skema membatasi data yang dicatat dan tidak menyediakan tempat bagi secret. Redaction otomatis serta validasi data sensitif tetap perlu. |
 
 - lengkapi storage/retention di [Decision 10](../decisions/10-evidence-ledger.md)
@@ -1353,7 +1371,7 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    merge dengan head recheck ditambahkan pada `de2b794`. Masih perlu retry,
    beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
    dan bukti coordinated `spec` change.
-6. **Bangun evidence ledger — Implementasi awal; Root Integration ingestion menunggu bukti provider.** Schema, checker, append-only gate, proof terbatas untuk release 0.5.2, dan bukti root serta Pages retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Workflow ingestion sudah ditambahkan. Lihat [Decision 10](../decisions/10-evidence-ledger.md) untuk batas yang belum selesai: buktikan jalur ingestion, lengkapi child/deployment ingestion, dan replay child→root→Pages.
+6. **Bangun evidence ledger — Implementasi awal; Root Integration ingestion provider-terbukti.** Schema, checker, append-only gate, record otomatis Root Integration, proof terbatas release 0.5.2, dan bukti root/Pages retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). PR #39 menambahkan ingestion; run #46399307619 menghasilkan PR evidence #40 yang auto-merge setelah semua required checks. Lihat [Decision 10](../decisions/10-evidence-ledger.md) untuk batas yang belum selesai: ingestion child/deployment dan replay child→root→Pages.
 7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
    merekonstruksi proof dan revision dengan stabil.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;

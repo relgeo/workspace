@@ -81,6 +81,10 @@ jobs:
                       only_ledger_records=false
                       only_pages_surfaces=false
                       ;;
+                    docs/evidence/ledger/README.md)
+                      only_ledger_records=false
+                      only_pages_surfaces=false
+                      ;;
                     *)
                       only_ledger_records=false
                       only_pages_surfaces=false
@@ -678,9 +682,9 @@ jobs:
             exit 1
           fi
           changed_files="$(git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA")"
-          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/plans/[^/]+\.md)$'; then
+          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/evidence/ledger/README\.md|docs/plans/[^/]+\.md)$'; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
-            echo 'Accepted commit changes only evidence ledger records or workflow planning documents; Pages output is unchanged, so deployment is skipped.'
+            echo 'Accepted commit changes only evidence ledger records or planning/evidence index documents; Pages output is unchanged, so deployment is skipped.'
           else
             echo 'skip=false' >> "$GITHUB_OUTPUT"
           fi

@@ -24,8 +24,9 @@ metadata showed all five root artifacts expiring at `2027-02-28T09:18:41Z`.
 
 ## Current limitations
 
-- Records are checked for shape, deterministic proof ID, duplicate IDs, and
-  valid `supersedes` references. Git history is not yet enforced as append-only.
+- Root Integration checks record shape, deterministic proof IDs, duplicate IDs,
+  valid `supersedes` references, and rejects modification or deletion of
+  existing ledger JSON records.
 - Provider workflows do not yet ingest records automatically.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.

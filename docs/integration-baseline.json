@@ -79,7 +79,7 @@
     },
     {
       "path": "cli",
-      "revision": "b06cadc03c43542eaaa8728711ef7238c0c759ee",
+      "revision": "0534cb50661e6341c423e8ea8d031ba1000bc275",
       "package": {
         "name": "@relgeo/cli",
         "version": "0.5.1"

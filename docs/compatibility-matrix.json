@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "26ff53278d77d916b0e0e6c26ca9ab496232fbc0",
+    "specRevision": "ad96e32028d8b919caafe274fc599fe9502f9421",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -25,8 +25,14 @@
     "internalDependencyRange": "^0.5.0",
     "versionAcceptance": {
       "active": "0.5",
-      "supportedLegacy": ["0.4"],
-      "regressionOnly": ["0.1", "0.2", "0.3"],
+      "supportedLegacy": [
+        "0.4"
+      ],
+      "regressionOnly": [
+        "0.1",
+        "0.2",
+        "0.3"
+      ],
       "unsupportedFuture": true,
       "omittedDefaultsTo": "0.5",
       "parserDiagnosticCode": "UNSUPPORTED_SPEC_VERSION"
@@ -50,8 +56,15 @@
     },
     "releaseAtomicity": "Do not publish a breaking family partially without an explicit decision record. Stop before publishing or record the partial state and forward-fix plan.",
     "releaseDecision": {
-      "requiredWhen": ["breaking", "partial"],
-      "allowedContractChanges": ["none", "patch-compatible", "breaking"],
+      "requiredWhen": [
+        "breaking",
+        "partial"
+      ],
+      "allowedContractChanges": [
+        "none",
+        "patch-compatible",
+        "breaking"
+      ],
       "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
     },
     "releaseOrder": [

@@ -460,6 +460,7 @@ jobs:
             --artifact-path=.local/integration-gate.json
 
       - name: Audit npm release boundaries
+        if: needs.scope.outputs.run_full == 'true'
         run: pnpm run release:audit
 
       - name: Install workspace dependencies for the Pages candidate

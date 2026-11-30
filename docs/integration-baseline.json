@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-11-29",
-  "rootRevision": "2b75913c309f3ed910dd0d794bc1acf7d71db16d",
+  "capturedAt": "2026-11-30",
+  "rootRevision": "7a1d94e92e721945a532cd70c9adbf7c56c8f801",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -95,7 +95,7 @@
     },
     {
       "path": "remark-relgeo-hl",
-      "revision": "4de88408a543a9f39424e4cf9706ee8441c8e3d5",
+      "revision": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
       "package": {
         "name": "@relgeo/remark-relgeo-hl",
         "version": "0.5.1"

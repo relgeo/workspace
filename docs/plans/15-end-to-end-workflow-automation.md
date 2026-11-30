@@ -44,6 +44,13 @@ ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
 Keduanya provider-terverifikasi: PR run memilih `planning` dan lulus `verify`,
 sedangkan main run pascamerge juga memilih `planning`, melewati job Flutter dan
 public, serta menyelesaikan refresh-pages dengan dispatch dilewati.
+Perluasan agar `docs/decisions/*.md` ikut memakai scope ini terbukti lewat PR
+[#118](https://github.com/relgeo/workspace/pull/118): verify lulus, sedangkan
+Flutter, Linux, macOS, Windows, dan public dilewati. Main run
+[#46527026021](https://github.com/relgeo/workspace/actions/runs/46527026021)
+juga memilih `planning`, lulus `verify`, melewati gate produk/platform, dan
+melewati token serta dispatch Pages. Evidence otomatis tergabung melalui
+[PR #119](https://github.com/relgeo/workspace/pull/119).
 Perluasan workflow untuk README ledger masuk melalui PR
 [#82](https://github.com/relgeo/workspace/pull/82). Karena workflow ikut berubah,
 PR tersebut memilih `full`; classifier, `verify`, public, Flutter conformance,

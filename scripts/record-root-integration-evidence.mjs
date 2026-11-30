@@ -47,7 +47,7 @@ const onlyEvidenceRecords = changedPaths.length > 0 && changedPaths.every((file)
   /^docs\/evidence\/ledger\/[^/]+\.json$/.test(file) &&
   !/^docs\/evidence\/ledger\/schema-v\d+\.json$/.test(file));
 const onlyPlanningDocs = changedPaths.length > 0 && changedPaths.every((file) =>
-  /^docs\/plans\/[^/]+\.md$/.test(file) || file === "docs/evidence/ledger/README.md");
+  /^docs\/(?:plans|decisions)\/[^/]+\.md$/.test(file) || file === "docs/evidence/ledger/README.md");
 const pagesPaths = new Set(["playground", "relgeo.github.io", "docs/integration-baseline.json"]);
 const onlyPagesSurfaces = changedPaths.length > 0 && changedPaths.every((file) => pagesPaths.has(file)) &&
   changedPaths.some((file) => file === "playground" || file === "relgeo.github.io");

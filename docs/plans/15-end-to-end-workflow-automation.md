@@ -27,8 +27,8 @@ Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
 browser checks Playground, dan memeriksa build, provenance, serta artifact
 Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
 full.
-Scope planning berlaku untuk `docs/plans/*.md` dan indeks naratif ledger
-`docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
+Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
+indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan
 bagian dari graph produk. Scope ini memungkinkan status rencana dan bukti
 provider diperbarui tanpa memulai full gate. Classifier awal masuk melalui PR

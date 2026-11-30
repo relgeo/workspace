@@ -68,16 +68,19 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           mkdir -p .local
           gh api "repos/relgeo/workspace/actions/runs/$RUN_ID" > .local/workflow-run.json
           gh api "repos/relgeo/workspace/actions/runs/$RUN_ID/artifacts?per_page=100" > .local/artifacts.json
+          gh api "repos/relgeo/workspace/actions/runs/$RUN_ID/jobs?per_page=100" > .local/jobs.json
+          gh api "repos/relgeo/workspace/commits/$HEAD_SHA" > .local/workflow-commit.json
 
       - name: Write append-only evidence record
         if: steps.ledger-change.outputs.skip != 'true'
         id: record
-        run: node scripts/record-root-integration-evidence.mjs .local/workflow-run.json .local/artifacts.json docs/evidence/ledger
+        run: node scripts/record-root-integration-evidence.mjs .local/workflow-run.json .local/artifacts.json .local/jobs.json .local/workflow-commit.json docs/evidence/ledger
 
       - name: Create app token for ledger PR
         if: steps.record.outputs.created == 'true'

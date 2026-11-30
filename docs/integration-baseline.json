@@ -87,7 +87,7 @@
     },
     {
       "path": "remark-relgeo",
-      "revision": "07d09a5fa3bc0bb94eb30fb819e4a495e0d18a53",
+      "revision": "22f88d407242bea3291b8f87ebe67d8b702cc734",
       "package": {
         "name": "@relgeo/remark-relgeo",
         "version": "0.5.1"

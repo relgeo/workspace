@@ -179,14 +179,19 @@ superseded runs on that PR to avoid wasting runner time.
   again skipped App-token creation and Pages dispatch for the ledger-only
   change.
 
-Release validation ingestion is implemented in
-`.github/workflows/validate-release-record.yml` and
-`.github/workflows/ingest-release-evidence.yml`. A completed release record
-must pass the release contract and registry-version checks before exact-run
-metadata is written to the ledger. It records validation only; package
-publication remains manual with 2FA. The connector has not yet completed its
-first provider replay, so its workflow trigger, artifact handoff, and ledger PR
-auto-merge remain pending provider confirmation.
+Release validation ingestion is provider-verified. Replay
+[#46522335228](https://github.com/relgeo/workspace/actions/runs/46522335228)
+validated completed release `0.5.2`, confirmed its changed package versions on
+the npm registry, and uploaded the exact-run candidate artifact. Intake
+[#46522398071](https://github.com/relgeo/workspace/actions/runs/46522398071)
+verified run, jobs, commit, and artifact metadata, then opened evidence
+[PR #111](https://github.com/relgeo/workspace/pull/111). Root `verify` passed
+and the PR auto-merged. Its record is
+[`release-46522335228.json`](./release-46522335228.json). This connector records
+validation only; it does not publish packages, and manual npm publication with
+2FA remains the release policy. Post-merge ledger-only verification
+[#46522634956](https://github.com/relgeo/workspace/actions/runs/46522634956)
+ran without triggering another release intake.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.
 - Root and Pages workflow artifact retention are set to 90 days and confirmed

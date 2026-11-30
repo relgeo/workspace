@@ -47,7 +47,7 @@
     },
     {
       "path": "core",
-      "revision": "cf2404a8fafdb0d664fdd7dc672926b5207184ab",
+      "revision": "18c97a1d9e95996d2886dc969bbb217b555a91db",
       "package": {
         "name": "@relgeo/core",
         "version": "0.5.3"

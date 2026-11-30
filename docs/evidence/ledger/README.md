@@ -77,6 +77,27 @@ other root checks passed. This is not evidence of a full macOS root gate.
 Natural events from normative spec edits and the other children, plus
 standardized toolchain evidence, remain incomplete.
 
+## Scope-aware Root Integration
+
+Root Integration classifies changed paths before starting the expensive jobs.
+When every changed path is a non-schema JSON record under this ledger,
+`verify` still checks the compatibility matrix, repository dependency graph,
+Flutter snapshot, release decision, evidence schema, and append-only history.
+Flutter platform builds, local workspace and Pages candidate builds, npm
+tarball audit, public-registry integration, and Pages refresh are skipped.
+Workflow dispatches and changes outside this evidence-record scope use the full
+gate; unknown or missing revisions also fail safe to full scope.
+
+This lighter path is provider-verified by evidence PRs [#64](https://github.com/relgeo/workspace/pull/64),
+[#65](https://github.com/relgeo/workspace/pull/65), and [#69](https://github.com/relgeo/workspace/pull/69):
+each passed `verify` and skipped platform/public/Pages jobs. The full run
+[#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
+also completed successfully while a Pages evidence merge arrived. Its next
+ledger-only run [#46455831520](https://github.com/relgeo/workspace/actions/runs/46455831520)
+queued and passed static verification, showing that main pushes no longer
+cancel an active full integration run. PR updates still cancel superseded runs
+on that PR to avoid wasting runner time.
+
 ## Current limitations
 
 - Root Integration checks record shape, deterministic proof IDs, duplicate IDs,

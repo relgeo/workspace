@@ -27,6 +27,24 @@ evidence kini terbukti melalui replay Playground dan event alami `spec` hingga
 ledger PR #60. Pengaman mencegah merge ledger memicu deployment Pages berulang;
 event alami pada child lain, release ingestion, dan replay lintas stage masih
 merupakan gap.
+Root Integration kini memilih scope berdasarkan seluruh path yang berubah.
+PR yang hanya menambah record JSON ledger tetap menjalankan classifier dan
+validasi statis (`verify`, termasuk integritas ledger), tetapi melewati build
+Flutter lintas platform, gate integrasi lokal, audit tarball release yang
+memerlukan hasil build, kandidat Pages, dan registry publik. Perubahan lain,
+event tanpa rentang SHA yang dapat diverifikasi, serta `workflow_dispatch`
+tetap menjalankan scope penuh. Bukti provider: evidence PR [#64](https://github.com/relgeo/workspace/pull/64),
+[#65](https://github.com/relgeo/workspace/pull/65), dan [#69](https://github.com/relgeo/workspace/pull/69)
+lulus `verify` masing-masing dalam 31, 40, dan 47 detik; seluruh gate berat
+berstatus skipped. Run main [#46455831520](https://github.com/relgeo/workspace/actions/runs/46455831520)
+juga sukses dengan verifier statis dan gate berat dilewati.
+Concurrency root diperbaiki agar update PR membatalkan run lama pada PR yang
+sama, sedangkan push baru ke `main` mengantre tanpa membatalkan run aktif.
+Perubahan PR [#67](https://github.com/relgeo/workspace/pull/67) lulus seluruh
+gate penuh. Main run [#46454588277](https://github.com/relgeo/workspace/actions/runs/46454588277)
+selesai sukses penuh saat Pages evidence PR #68 di-merge; push ledger
+berikutnya berjalan setelahnya sebagai run ringan. Bukti ini menutup kasus
+run penuh yang sebelumnya dibatalkan oleh merge ledger.
 **Owner koordinasi:** `relgeo/workspace`
 **Owner keputusan:** Agus Made
 **Compatibility line:** RelGeo DSL `0.5.x`

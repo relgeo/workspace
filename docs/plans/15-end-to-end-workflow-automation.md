@@ -16,7 +16,7 @@ normatif belum diuji pada edit konten spec pertama.
 **Ruang lingkup:** 12 repository/submodule, child CI, root integration, evidence,
 capability-map, deployment readiness, release readiness, serta opsional tautan
 evidence ke SuClos.
-**Tinjauan provider terakhir:** 2026-11-30, `spec` CI
+**Tinjauan provider relay:** 2026-11-30, `spec` CI
 [#46355271600](https://github.com/relgeo/spec/actions/runs/46355271600) →
 coordinator snapshot [#46355384539](https://github.com/relgeo/spec/actions/runs/46355384539)
 → Flutter CI [#46355421197](https://github.com/relgeo/flutter/actions/runs/46355421197)
@@ -30,6 +30,7 @@ gitlink `spec`, gitlink Flutter, compatibility matrix, dan baseline. Pages
 mencatat website `7a147caa…`, Playground `8a50d2c…`, spec
 `ad96e32028d8b919caafe274fc599fe9502f9421` sama dengan baseline
 (`mismatches: []`), lalu deploy dan public smoke sukses.
+Verifikasi terkini setelah dokumentasi diperbarui: root `7553cbb253de8b3a8bf1a920786dfce97e9602b1` lulus Integration [#46357676417](https://github.com/relgeo/workspace/actions/runs/46357676417), termasuk `verify`, `public`, dan build/test Flutter Linux, macOS, serta Windows. Push root memicu Pages [#46357919666](https://github.com/relgeo/relgeo.github.io/actions/runs/46357919666), yang lulus build, provenance, deploy, dan public smoke. Run ini menegaskan refresh untuk graph root yang diterima; ia tidak membuktikan trigger alami perubahan konten normatif `spec` maupun refresh lockfile consumer.
 **Graph dependency:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md).
 **Terkait:** [Master Plan](../MATURATION-MASTER-PLAN.md), [Sub-Rencana 01 —
 Cross-Repo Integration Gate](./01-cross-repo-integration-gate.md), [Decision 07 —
@@ -962,14 +963,14 @@ failure downstream.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Root integration, public, Flutter conformance/build | **Sudah ada; provider terbukti pada graph terbaru** | Root Integration [#46356636638](https://github.com/relgeo/workspace/actions/runs/46356636638) lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `d34c975`. |
+| Root integration, public, Flutter conformance/build | **Sudah ada; provider terbukti pada graph terbaru** | Root Integration [#46357676417](https://github.com/relgeo/workspace/actions/runs/46357676417) pada root `7553cbb` lulus `verify`, `public`, Flutter conformance, serta build/test Linux/macOS/Windows. |
 | Semua job menggunakan graph/revision yang sama | **Sebagian** | Baseline exact dipakai pilot; status tuple dan konsistensi seluruh job/child belum menjadi satu kontrak summary. |
-| Transitive impact closure dan alasan fan-out per edge | **Belum** | Registry/checker ada, tetapi coordinator belum menghasilkan/menjalankan closure lintas semua consumer. |
+| Transitive impact closure dan alasan fan-out per edge | **Sebagian; report source sudah diimplementasikan** | Integration kini menghasilkan `repository-impact-report.json` dari perubahan root dan menyertakannya dalam artifact; rehearsal lokal atas perubahan `spec`+Flutter menghasilkan closure yang benar dan checker lulus 287/287. Provider run untuk workflow report ini masih menunggu push. Root belum memakai report untuk menjalankan downstream consumer refresh/PR. |
 | Stage status `not_applicable` / unavailable / fail / pass | **Sebagian** | Classification/evidence helpers ada; belum ada status summary menyeluruh di setiap boundary. |
 | Public gate tetap mengumpulkan hasil bila `verify` gagal | **Belum diputuskan/diubah** | Workflow saat ini memakai dependency `public.needs: verify`; evaluasi teknis dan keputusan masih perlu. |
 | Candidate Playground + doc-site sebelum menerima root gitlink | **Terbukti pada PR #14, #15, dan #17** | `verify` membangun Playground + doc-site dari graph kandidat dan provenance/artifact lulus pada #46298362256, #46301165407, dan #46305148319. |
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
-| Accepted root → Pages refresh dan deployment | **Selesai untuk graph root `d34c975`** | Integration #46356636638 memicu Pages [#46356974499](https://github.com/relgeo/relgeo.github.io/actions/runs/46356974499); accepted root dan website/Playground/spec exact, `mismatches: []`, deploy serta public smoke sukses. |
+| Accepted root → Pages refresh dan deployment | **Terbukti** | Integration #46357676417 memicu Pages [#46357919666](https://github.com/relgeo/relgeo.github.io/actions/runs/46357919666) untuk root `7553cbb`; build, provenance, deploy, dan public smoke sukses. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi pada graph terakhir; kombinasi lain masih parsial** | Pages #46356974499 membangun website `7a147c…`, Playground `8a50d2…`, spec `ad96e32…` dari root `d34c975`; Integration #46356636638 menguji Flutter pada root yang sama. Belum semua trigger/perubahan child dicakup provider. |
 | Downstream lockfile PRs dan refresh seluruh consumer | **Belum** | Belum ada coordinator yang membuka/memantau PR per consumer terdampak. |
 | Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
@@ -1196,7 +1197,7 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
 | Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Integration #46356636638 dan Pages #46356974499 sukses pada accepted graph `d34c975`; konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
 | Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground terbukti mencapai Pages; tujuh package child mencapai root tetapi consumer lockfile/release belum dikoordinasi. Relay `spec` terbukti sampai Pages melalui replay; trigger content alami belum diuji. |
-| Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Registry/checker ada; closure transitive dan report edge→gate→consumer belum ada. |
+| Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration kini menulis report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge graph penyebabnya. Rehearsal lokal atas root diff `d915d36…`→`d34c975…` memetakan perubahan `spec`/Flutter dengan benar dan 287/287 checks lulus. Bukti provider menunggu run dari perubahan workflow ini; coordinator belum memicu downstream refresh PR/gate. |
 | PR downstream dengan provenance dan gate consumer | **Belum** | Consumer refresh coordinator serta status PR/check/deploy per target belum dibuat. |
 | Pages/Flutter memilih exact revision dari accepted graph | **Sebagian** | Pages #46356974499 memverifikasi root `d34c975` dan website/Playground/spec yang sama persis; Integration #46356636638 menguji Flutter pada root tersebut. Validasi semua trigger dan consumer lain masih perlu. |
 | Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian** | Org variable/secret terlingkup pada 13 repo dan App token berhasil di jalur provider; installation permission audit dan jalur handoff seluruh target belum dilakukan. |

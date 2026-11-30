@@ -285,11 +285,15 @@ failed or unverified candidate leaves the currently deployed graph intact. A
 new accepted graph advances the consumer; the deployment record makes clear
 which accepted graph is live.
 
-The root orchestrator should compute the **transitive impact closure** of each
-accepted graph change from this dependency map, then fan out the smallest
-required consumer validations/refreshes. This keeps propagation policy in one
-place instead of adding unrelated, manually maintained cross-repository
-triggers for each pair of repositories.
+The graph checker can already compute a **transitive impact closure** for an
+explicit changed-node set: run
+`node scripts/check-repository-dependency-graph.mjs --changed=geometry` to see
+the affected repositories and aggregated `onChange` actions. The coordinator
+does not yet derive that set from every accepted graph change, emit an
+edge-to-consumer explanation, or fan out downstream validations/refresh PRs.
+The next implementation step is to connect this existing graph calculation to
+the root accepted-graph workflow so propagation policy stays in one place
+instead of adding manually maintained triggers for each repository pair.
 
 ### No-drift promotion invariant
 

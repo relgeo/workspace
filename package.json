@@ -33,6 +33,7 @@
     "integration:evidence:join": "node scripts/join-integration-evidence.mjs",
     "compatibility:check": "node scripts/check-compatibility.mjs",
     "dependency:graph:check": "node scripts/check-repository-dependency-graph.mjs",
+    "dependency:impact:report": "node scripts/write-repository-impact-report.mjs",
     "compatibility:audit": "node scripts/audit-compatibility-behavior.mjs",
     "language-spec:check": "node scripts/check-language-spec-vocabulary.mjs",
     "language-spec:catalog:check": "node scripts/check-language-spec-capability-catalog.mjs",

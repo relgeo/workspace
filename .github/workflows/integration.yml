@@ -343,6 +343,12 @@ jobs:
       - name: Check repository dependency graph
         run: pnpm run dependency:graph:check
 
+      - name: Resolve candidate repository impact
+        env:
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          HEAD_REVISION: ${{ github.sha }}
+        run: node scripts/write-repository-impact-report.mjs --output=.local/repository-impact-report.json
+
       - name: Check offline Flutter spec snapshot
         run: pnpm run spec:snapshot:check
 
@@ -427,6 +433,7 @@ jobs:
           path: |
             .local/integration-gate.json
             .local/integration-gate-joined-evidence.json
+            .local/repository-impact-report.json
           if-no-files-found: warn
           retention-days: 7
 

@@ -101,8 +101,12 @@ dispatches; no child can write a ledger branch directly. Root revalidates the
 canonical allowlisted run, records its exact attempt and provider-reported job
 outcomes, and captures artifact digest/expiry metadata when artifacts exist.
 Schema v3 records explicitly limit the claim to child CI and the root revision
-observed during intake. Provider proof for the connector is still pending;
-child toolchain evidence and release ingestion remain incomplete.
+observed during intake. The first provider replay is proven with Playground run
+[#46377389628](https://github.com/relgeo/playground/actions/runs/46377389628),
+root intake [#46429766334](https://github.com/relgeo/workspace/actions/runs/46429766334),
+and merged evidence [PR #56](https://github.com/relgeo/workspace/pull/56).
+This proves exact-run replay for one child; natural-event coverage across all
+children, standardized toolchain evidence, and release ingestion remain incomplete.
 
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root

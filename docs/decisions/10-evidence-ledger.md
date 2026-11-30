@@ -58,7 +58,7 @@ personal data, or raw environment dumps.
    deployment actually succeeds. A created PR, queued run, or uploaded artifact
    alone is not a completion claim.
 
-The first provider connector is provider-verified for successful Root
+The Root Integration connector is provider-verified for successful Root
 Integration `push` runs on `main`. Run
 [#46399307619](https://github.com/relgeo/workspace/actions/runs/46399307619)
 triggered ingestion run
@@ -75,6 +75,26 @@ attempt opened duplicate PR #41 because it did not recognize merge commits;
 that PR was closed before merge, and the first-parent comparison fixes it. This
 is a bounded first stage, not complete provider ingestion or cross-stage replay.
 
+Pages deployment ingestion is also provider-verified. Deployment
+[#46416703071](https://github.com/relgeo/relgeo.github.io/actions/runs/46416703071)
+sent notifier [#46416850598](https://github.com/relgeo/relgeo.github.io/actions/runs/46416850598);
+root ingestion [#46416893563](https://github.com/relgeo/workspace/actions/runs/46416893563)
+verified the provider run/artifact and opened Pages evidence [PR #50](https://github.com/relgeo/workspace/pull/50),
+which auto-merged after required checks. Its record is
+[`pages-deployment-46416703071.json`](../evidence/ledger/pages-deployment-46416703071.json).
+The Pages refresh guard is provider-verified by the post-merge Refresh Pages
+job [#141846782569](https://github.com/relgeo/workspace/actions/runs/46417915626/job/141846782569):
+the ledger-only merge skipped App-token creation and Pages dispatch. Deployment
+[#46417754616](https://github.com/relgeo/relgeo.github.io/actions/runs/46417754616)
+had already been dispatched before PR #49 merged; ingestion
+[#46417955718](https://github.com/relgeo/workspace/actions/runs/46417955718)
+created separate evidence PR #51, which auto-merged after required checks. Its
+post-merge Refresh Pages job
+[#141850936207](https://github.com/relgeo/workspace/actions/runs/46419203858/job/141850936207)
+again skipped App-token creation and Pages dispatch for the ledger-only change.
+Child CI/release ingestion, artifact-expiry revalidation, and complete
+cross-stage replay remain open.
+
 The release record remains the release-specific decision and publication
 record. The ledger links that record to the provider runs, consumer PRs, root
 syncs, deployment, and smoke evidence; it does not replace the release record.
@@ -87,14 +107,13 @@ then add child-to-root sync and root gate records. Preserve the existing
 availability: repository history, GitHub Actions, PRs, and the documented
 manual path remain usable independently.
 
-The initial record contract, root-Integration proof, and root/Pages
-deployment-retention proofs are checked in under `docs/evidence/ledger/`. Root
-Integration validates records and rejects edits/deletions of existing ledger
-JSON files. Root Integration ingestion is provider-verified. Pages deployment
-evidence ingestion is being added as the next connector and remains unverified
-until its provider run and auto-merged record are observed. Child CI ingestion
-and complete cross-stage replay remain unimplemented. These records do not
-promote any capability status by themselves.
+The initial record contract, root-Integration and Pages deployment proofs, and
+root/Pages deployment-retention proofs are checked in under
+`docs/evidence/ledger/`. Root Integration validates records and rejects
+edits/deletions of existing ledger JSON files. Root Integration and Pages
+deployment ingestion are provider-verified. Child CI/release ingestion and
+complete cross-stage replay remain unimplemented. These records do not promote
+any capability status by themselves.
 
 Root skips the Pages refresh when an accepted commit changes only ledger JSON.
 The evidence record itself does not change the rendered site, and this guard

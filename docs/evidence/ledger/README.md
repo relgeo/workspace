@@ -43,10 +43,16 @@ was merged, Root Integration run
 triggered ingestion run
 [#46407242381](https://github.com/relgeo/workspace/actions/runs/46407242381).
 The guard detected the new ledger JSON and skipped record creation and PR
-opening. This
-first provider connector covers root Integration only; Pages deployment
-ingestion has implementation in progress and still requires provider proof.
-Child CI ingestion and cross-stage replay remain separate work.
+opening. This Root Integration connector is provider-verified.
+
+Pages deployment ingestion is also provider-verified: deployment
+[#46416703071](https://github.com/relgeo/relgeo.github.io/actions/runs/46416703071)
+sent notifier [#46416850598](https://github.com/relgeo/relgeo.github.io/actions/runs/46416850598);
+root ingestion [#46416893563](https://github.com/relgeo/workspace/actions/runs/46416893563)
+verified its run and artifact, then opened Pages evidence [PR #50](https://github.com/relgeo/workspace/pull/50).
+The record [`pages-deployment-46416703071.json`](./pages-deployment-46416703071.json)
+was merged after all required checks passed. Child CI/release ingestion and
+cross-stage replay remain separate work.
 
 ## Current limitations
 
@@ -54,9 +60,21 @@ Child CI ingestion and cross-stage replay remain separate work.
   valid `supersedes` references, and rejects modification or deletion of
   existing ledger JSON records.
 - Automated ingestion is provider-verified for successful Root Integration
-  push runs on `main`. Pages deployment/public smoke ingestion is implemented
-  in the current rollout but is not provider-verified yet; child CI and release
-  stage ingestion are still open.
+  push runs on `main` and successful Pages deployment/public smoke runs. Child
+  CI/release-stage ingestion and complete cross-stage replay are still open.
+- Pages refresh is skipped for a ledger-only merge; this post-merge behavior is
+  provider-verified by Refresh Pages job
+  [#141846782569](https://github.com/relgeo/workspace/actions/runs/46417915626/job/141846782569),
+  which skipped App-token creation and Pages dispatch after PR #50. An
+  additional Pages deployment
+  [#46417754616](https://github.com/relgeo/relgeo.github.io/actions/runs/46417754616)
+  had already been dispatched before the guard merged; ingestion
+  [#46417955718](https://github.com/relgeo/workspace/actions/runs/46417955718)
+  created separate evidence PR #51, which auto-merged after required checks.
+  post-merge Refresh Pages job
+  [#141850936207](https://github.com/relgeo/workspace/actions/runs/46419203858/job/141850936207)
+  again skipped App-token creation and Pages dispatch for the ledger-only
+  change.
 - Artifact metadata is a snapshot. It does not preserve the artifact bytes or
   prove that GitHub still retains them.
 - Root and Pages workflow artifact retention are set to 90 days and confirmed

@@ -47,6 +47,19 @@ ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
 Keduanya provider-terverifikasi: PR run memilih `planning` dan lulus `verify`,
 sedangkan main run pascamerge juga memilih `planning`, melewati job Flutter dan
 public, serta menyelesaikan refresh-pages dengan dispatch dilewati.
+Perluasan workflow untuk README ledger masuk melalui PR
+[#82](https://github.com/relgeo/workspace/pull/82). Karena workflow ikut berubah,
+PR tersebut memilih `full`; classifier, `verify`, public, Flutter conformance,
+Linux, dan Windows lulus, sedangkan macOS tetap queued dan owner memakai jalur
+bypass yang telah disetujui. Run main
+[#46476145225](https://github.com/relgeo/workspace/actions/runs/46476145225)
+memilih full scope; seluruh job selain macOS selesai sukses. Job refresh-pages
+berhasil dispatch website, deployment
+[#46476791619](https://github.com/relgeo/relgeo.github.io/actions/runs/46476791619)
+dan public smoke lulus, lalu evidence otomatis masuk melalui
+[PR #84](https://github.com/relgeo/workspace/pull/84). Path README secara
+terisolasi masih menunggu bukti classifier; pembaruan dokumentasi ini ikut
+menguji kombinasi path rencana + README tersebut.
 Scope ini menargetkan jalur cepat untuk perubahan tampilan Playground. Bukti
 provider untuk sync Playground/doc-site alami berikutnya masih menunggu event
 produk; workflow PR sendiri tetap menjalankan scope full.

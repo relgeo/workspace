@@ -576,7 +576,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   public:
-    needs: [scope, verify]
+    needs: scope
     if: needs.scope.outputs.integration_scope == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 45

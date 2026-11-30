@@ -285,14 +285,16 @@ failed or unverified candidate leaves the currently deployed graph intact. A
 new accepted graph advances the consumer; the deployment record makes clear
 which accepted graph is live.
 
-The graph checker can already compute a **transitive impact closure** for an
-explicit changed-node set: run
+The graph checker computes a **transitive impact closure** from changed nodes.
+Root Integration now derives the changed nodes from the root commit diff,
+uploads an edge/action report, and provider run [#46359553216](https://github.com/relgeo/workspace/actions/runs/46359553216)
+confirmed the artifact with 287/287 graph checks passing. For an explicit
+changed-node set, run
 `node scripts/check-repository-dependency-graph.mjs --changed=geometry` to see
 the affected repositories and aggregated `onChange` actions. The coordinator
-does not yet derive that set from every accepted graph change, emit an
-edge-to-consumer explanation, or fan out downstream validations/refresh PRs.
-The next implementation step is to connect this existing graph calculation to
-the root accepted-graph workflow so propagation policy stays in one place
+does not yet fan out downstream validations/refresh PRs from that report. The
+next implementation step is to connect this existing graph calculation to
+downstream consumer automation so propagation policy stays in one place
 instead of adding manually maintained triggers for each repository pair.
 
 ### No-drift promotion invariant

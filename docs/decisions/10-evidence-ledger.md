@@ -93,8 +93,12 @@ post-merge Refresh Pages job
 [#141850936207](https://github.com/relgeo/workspace/actions/runs/46419203858/job/141850936207)
 again skipped App-token creation and Pages dispatch for the ledger-only change.
 Broader child CI event coverage, artifact-expiry revalidation, and complete
-cross-stage replay remain open. Release validation ingestion is implemented but
-still needs a provider replay before it is considered verified.
+cross-stage replay remain open. Release validation ingestion is provider-verified
+for release `0.5.2`: run [#46522335228](https://github.com/relgeo/workspace/actions/runs/46522335228)
+triggered intake [#46522398071](https://github.com/relgeo/workspace/actions/runs/46522398071)
+and auto-merged evidence [PR #111](https://github.com/relgeo/workspace/pull/111).
+The connector proves record and registry validation only; it does not publish
+packages.
 
 The child CI connector is implemented in
 `.github/workflows/ingest-child-ci-evidence.yml` and reuses existing child

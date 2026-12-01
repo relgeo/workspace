@@ -267,14 +267,14 @@ pilihan maintainer.
 
 | Fase | Status | Yang sudah | Yang belum / syarat penutupan |
 | --- | --- | --- | --- |
-| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root lokal `42fab1c` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. Candidate root Plan 16 juga lulus strict baseline dan provenance di PR #136/#137. | Candidate graph belum accepted karena sync PR tertahan public-registry gate; consumer/edge transitive dan relay edit normatif `spec` masih perlu ditutup. |
+| 0 — Baseline dan graph | **Sebagian; graph accepted dan tersinkron** | Accepted root `1525fe3555c66f641768cc35e1583d9a39c23342` menjalankan Integration dan Pages untuk 12 gitlink yang cocok; root terkini bertambah hanya dengan evidence ledger. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child; rekonsiliasi cross-surface 25/25 dan strict baseline tercatat pada evidence current. | Matriks dependency/consumer transitive perlu tetap menjadi sumber penentuan fan-out; perubahan normatif `spec` masih memerlukan bukti relay provider khusus. |
 | 1 — Evidence child | **Sebagian** | Push CI dan notifier `workflow_run` berhasil dengan SHA yang sama pada seluruh 12 child; root mengonsumsi tujuh package candidate serta empat pilot langsung dan relay `spec`. Uji nyata Plan 16 menambahkan Core CI #46652198846 dan renderer-svg CI #46652214717; evidence PR #134/#135 otomatis lulus dan tergabung. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI/notifier bukan bukti semua downstream consumer selesai. |
-| 2 — Root sync | **Sebagian** | PR #18–#21, #24–#30, dan #31 membuktikan 11 child direct-sync/pilot plus relay `spec` diproses; duplicate no-op dan stale rejection terbukti untuk Playground. Uji Plan 16 otomatis membuat sync PR #136 (core) dan #137 (renderer-svg). | Integration kandidat gagal pada public-registry gate karena dependency Scene Scale belum dipublikasikan; kedua PR belum dapat auto-merge. Retry serta dua SHA berlomba untuk child yang sama dan trigger alami edit normatif `spec` masih belum diuji. |
-| 3 — Root gates dan fan-out | **Sebagian; Playground → root → Pages sebelumnya terbukti** | Perubahan UI Playground `a26b7fd` lulus child CI #46483192176; root sync PR #91 menggabungkannya; deployment #46484406077 dan #46487560971 lulus public smoke serta menyematkan revision Playground tersebut pada accepted root. Pada uji Plan 16, candidate `verify` dan Flutter Linux/macOS/Windows lulus di root Integration #46652491816/#46652559276, tetapi `public` gagal; Pages dispatch/deployment belum berjalan karena sync PR masih terbuka. | Tutup registry/release boundary Plan 16, jalankan deployment dan public smoke pada root yang memuat seluruh pointer; impact closure semua consumer dan downstream lockfile untuk setiap perubahan relevan masih perlu diuji. |
-| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Root run #46487045091 menghasilkan evidence v3 dengan `runAttempt`, status tiap gate, dan artifact yang tersedia; evidence otomatis masuk lewat PR #95. Pages-scope run #46483962888 attempt 2 membuktikan `artifacts: []` dan outcome gate eksplisit; evidence masuk lewat PR #98. Pages deployment #46487560971 masuk lewat PR #94. Child CI Playground masuk lewat PR #90; event alami `spec` workflow-only dibuktikan melalui intake #46439000043 dan PR #60. Audit 2026-12-01 membuktikan pasangan CI→notifier pada semua 12 child. Release 0.5.2 divalidasi pada run #46522335228 dan evidence masuk lewat PR #111. Uji Plan 16 mencatat CI Core/renderer lewat PR #134/#135; root sync #136/#137 tetap menunggu gate registry. Refresh Pages pada merge ledger-only melewati token App/dispatch. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
-| 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
+| 2 — Root sync | **Sebagian; sync dan consumer PR untuk release 0.5.3 diterima** | PR #18–#21, #24–#30, #31 dan sync PR #147/#153 menunjukkan jalur child→root. Release 0.5.3 otomatis membuat consumer PR Playground #6 dan doc-site #7; keduanya lulus child CI dan merge, lalu root baseline accepted. Duplicate no-op dan stale rejection terbukti untuk Playground. | Retry, beberapa SHA berlomba untuk child sama, dan trigger alami perubahan normatif `spec` masih perlu diuji; fan-out release lain ditentukan dari graph/impact report. |
+| 3 — Root gates dan fan-out | **Sebagian; siklus Playground → root → Pages terbukti pada release 0.5.3** | Integration #46683361756 pada accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7` memicu Pages #46683879167; deployment/smoke berhasil. Perubahan ledger-only berikutnya berjalan pada root Integration #46704755476: verify, public, Flutter, Linux, Windows, dan refresh Pages sukses; macOS dibatalkan karena antrean runner, sehingga keseluruhan run berstatus failure. Pages tetap berhasil ter-deploy di run #46705504454 pada root `1525fe3`. | Bukti runner macOS yang sehat pada root terbaru; retry/fallback dan consumer fan-out lain sesuai graph; jangan menganggap Pages sukses menggantikan gate platform yang gagal/batal. |
+| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Selain bukti sebelumnya, release 0.5.3 divalidasi pada run #46704755502 dan evidence otomatis digabung melalui PR #163; Pages deployment/public smoke pada accepted root `1525fe3` dicatat dari run #46705504454 melalui PR #164. PR #162 merekam konfirmasi smoke visual pemilik pada Playground publik. Run #46704755476 tersimpan dengan hasil job per gate; status overall `failure` akibat macOS canceled tetap dipertahankan. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
+| 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada; bukti release 0.5.3 kini menambah contoh nyata lintas-submodule dalam ledger. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision/owner/status. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
-| 7 — Release/deployment | **Sebagian** | Release guards dan jalur Pages ada; satu deployment dari accepted root terbukti. | Consumer refresh/PR, provenance deploy yang durable, dan alur package lintas consumer; npm publish tetap manual sesuai keputusan. |
+| 7 — Release/deployment | **Sebagian; satu siklus lintas-consumer lengkap terbukti** | Release 0.5.3 melewati package publication manual, consumer lockfile/CI, accepted root, Pages build/deploy/public smoke, release validation, dan evidence ingestion. Record release ada pada PR #162; release validation evidence pada PR #163; Pages deployment evidence pada PR #164. | Otomatisasi publication tetap di luar kebijakan; lanjutkan consumer fan-out selain pasangan Playground/doc-site, freshness/recovery, dan provenance durable sesuai gap di fase lain. |
 
 Pembaruan action sudah merge: [Workspace #6](https://github.com/relgeo/workspace/pull/6),
 [Flutter #2](https://github.com/relgeo/flutter/pull/2),
@@ -302,24 +302,26 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 Inventory ini menggabungkan tinjauan source/workflow dengan rollout delapan
 child tambahan, tujuh package sync PR, relay `spec` yang provider-tested sampai
 Pages, dan graph root terbaru. Validasi consumer transitive, pengujian trigger
-alami konten `spec`, capability-map, evidence ledger, dan SuClos masih memiliki
-pekerjaan tersisa.
+alami konten `spec`, capability-map, serta lifecycle evidence ledger masih
+memiliki pekerjaan tersisa. Integrasi SuClos opsional dan bukan blocker.
 
 ## 1.2 Progress implementasi dan bukti provider
 
-Phase 0 sudah dimulai secara lokal. Pada 2026-12-01, root commit `42fab1c`
-menyatukan 12 gitlink yang cocok dengan child checkout dan baseline; checker
-cross-surface lulus **24/24** tanpa stale pointer/contract reference. Root
-baseline sync lulus **101/101**. Bukti current-head ada di
+Pada 2026-12-01, root commit `42fab1c` menyatukan 12 gitlink yang cocok dengan
+child checkout dan baseline; checker cross-surface lulus **24/24** dan root
+baseline sync lulus **101/101**. Rekonsiliasi berikutnya lulus **25/25**.
+Accepted root `1525fe3555c66f641768cc35e1583d9a39c23342` menjalankan Integration
+serta memicu Pages deployment untuk graph release 0.5.3; evidence deployment
+dan release validation kemudian masuk melalui PR #163/#164. Bukti rekonsiliasi
+current-head ada di
 [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json).
-Ini menutup rekonsiliasi lokal atas graph tersebut, bukan provider acceptance
-atas perubahan yang belum dipush.
-
-Uji Plan 16 memberi status yang lebih baru untuk sebagian jalur: child CI,
-evidence intake, dan candidate root gate berjalan di provider, tetapi gitlink
-Core/renderer belum diterima ke root `main` karena registry package yang
-dipakai public gate belum memuat dependency scene-scale. Detailnya dicatat
-setelah ini.
+Baseline lokal tersebut adalah snapshot historis, bukan current provider
+acceptance. Rilis 0.5.3 membuktikan jalur nyata lintas package, consumer
+Playground/doc-site, accepted root, Pages deploy, dan public smoke. Run root
+Integration #46704755476 pada root sesudah pembaruan ledger lulus semua job
+selain macOS yang dibatalkan setelah antrean; overall run tetap `failure` dan
+dicatat demikian. Ini tidak membatalkan bukti deployment #46705504454, tetapi
+menyisakan kebutuhan bukti runner macOS yang sehat pada root terbaru.
 
 Pada kandidat perubahan normatif scene-scale, relay kini tersusun lokal dari
 `spec` `ff14e93` (direbase ke `spec/main` terbaru) ke snapshot Flutter
@@ -593,18 +595,18 @@ impact tetap mengacu ke [dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md#51-
 
 | Submodule yang menunggu perubahan bermakna | Pengujian saat perubahan muncul | Status bukti khusus |
 | --- | --- | --- |
-| `spec` | Untuk kandidat scene-scale: local contract/conformance, snapshot+digest, Flutter snapshot/conformance/platform, integration gate, gitlink/matrix/baseline, dan Pages candidate build sudah dijalankan. Jalur provider tetap: push CI `spec` → notifier → snapshot/Flutter CI → satu root sync PR → required checks/Integration → Pages deploy/public smoke pada accepted graph. | **Kandidat normatif tersedia lokal (`ff14e93`); validasi lokal lulus.** Rantai provider exact-SHA belum berjalan karena kandidat belum dipush; lakukan untuk perubahan berikutnya yang disetujui. |
-| `geometry` | CI package; impact ke `core` dan `renderer-svg`; jalankan consumer conformance yang ditandai report untuk CLI, Markdown plugin, Playground, Flutter/shared fixtures; bila ada release package, audit tarball/registry lalu lockfile dan CI consumer terdampak. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root sudah terbukti; consumer checks dipilih dari impact report. |
-| `core` | Parser/resolver/package gates; kompatibilitas peer `language-service`; CLI, `remark-relgeo`, dan Playground/browser checks; Flutter/shared-fixture conformance bila perilaku semantik berubah; lockfile/site fan-out hanya setelah versi package dirilis dan tercakup impact report. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root dan fan-out release 0.5.2 sudah terbukti; kombinasi behavior baru dinilai saat ada perubahan. |
-| `renderer-svg` | Renderer/security/semantic fixture gates; CLI, `remark-relgeo`, Playground/browser checks; website build bila plugin/artifact terkait berubah; lockfile refresh hanya setelah release package yang relevan. | **Menunggu perubahan output/kontrak berikutnya.** Child→root sudah terbukti; verifikasi mengikuti impact report. |
+| `spec` | Untuk kandidat scene-scale: local contract/conformance, snapshot+digest, Flutter snapshot/conformance/platform, integration gate, gitlink/matrix/baseline, dan Pages candidate build sudah dijalankan. Jalur provider perubahan normatif berikutnya tetap: push CI `spec` → notifier → snapshot/Flutter CI → satu root sync PR → required checks/Integration → Pages deploy/public smoke pada accepted graph. | **Kandidat `ff14e93` sudah masuk accepted graph dan terpakai pada Pages run #46705504454;** relay workflow alami perubahan normatif `spec` belum dibuktikan oleh stimulus ini. |
+| `geometry` | CI package; impact ke `core` dan `renderer-svg`; consumer conformance untuk CLI, Markdown plugin, Playground, Flutter/shared fixtures; audit tarball/registry lalu lockfile dan CI consumer terdampak. | **Stimulus release 0.5.3 menguji child, root dan consumer yang berubah.** Menunggu perubahan fitur/kontrak berikutnya; cek edge baru dari impact report. |
+| `core` | Parser/resolver/package gates; kompatibilitas peer `language-service`; CLI, `remark-relgeo`, dan Playground/browser checks; Flutter/shared-fixture conformance bila perilaku semantik berubah; lockfile/site fan-out setelah versi dirilis. | **Stimulus release 0.5.3 menguji perubahan versi dan consumer terpilih.** Menunggu perubahan fitur/kontrak berikutnya; belum mengklaim semua kemungkinan consumer diuji. |
+| `renderer-svg` | Renderer/security/semantic fixture gates; CLI, `remark-relgeo`, Playground/browser checks; website build bila plugin/artifact terkait berubah; lockfile refresh setelah release relevan. | **Stimulus release 0.5.3 menguji child dan consumer terdampak.** Menunggu perubahan output/kontrak berikutnya; verifikasi mengikuti impact report. |
 | `language-service` | Language-service gates; kompatibilitas peer `core`; `remark-relgeo-hl`, Playground/browser checks, dan website build bila dependency/artifact site ikut berubah; lockfile refresh setelah release terkait. | **Menunggu perubahan API/diagnostic berikutnya.** Child→root sudah terbukti; kombinasi consumer berikutnya belum dijalankan. |
 | `remark-relgeo` | Plugin tests/content assertions; consumer website build, artifact/provenance, deployment, dan public smoke; lockfile refresh setelah package release yang relevan. | **Menunggu perubahan plugin berikutnya.** Child→root sudah terbukti; consumer site path yang dipicu perubahan baru ditinjau dari impact report. |
 | `remark-relgeo-hl` | Plugin tests/highlighting assertions; kompatibilitas peer `language-service`; consumer website build, artifact/provenance, deployment, dan public smoke; lockfile refresh setelah release terkait. | **Menunggu perubahan plugin berikutnya.** Child→root sudah terbukti; consumer site path yang dipicu perubahan baru ditinjau dari impact report. |
-| `cli` | CLI tests dan shared-fixture conformance; audit compatibility/package/tarball dan registry verification bila ada release. Jangan memicu site/Pages bila graph tidak menunjukkan consumer web. | **Menunggu perubahan CLI berikutnya.** Child→root sudah terbukti; publish tetap pada boundary manual. |
-| `playground` | Child CI dan browser checks; root candidate sync; Pages membangun artifact dari exact Playground SHA pada accepted root; provenance equality, deploy, dan public smoke. | **Tidak menunggu bukti dasar:** jalur perubahan Playground→root→Pages sudah provider-terbukti. Jalankan checks ini lagi untuk regression pada perubahan UI berikutnya. |
-| `relgeo.github.io` | Site build/content assertions; exact accepted graph dan artifact provenance; Pages deployment serta public URL smoke. | **Tidak menunggu bukti dasar:** jalur site→deploy/smoke sudah provider-terbukti. Jalankan kembali untuk regression pada perubahan site berikutnya. |
+| `cli` | CLI tests dan shared-fixture conformance; audit compatibility/package/tarball dan registry verification bila ada release. Jangan memicu site/Pages bila graph tidak menunjukkan consumer web. | **Stimulus release 0.5.3 menguji CLI package/release.** Menunggu perubahan CLI berikutnya; publish tetap pada boundary manual. |
+| `playground` | Child CI dan browser checks; root candidate sync; Pages membangun artifact dari exact Playground SHA pada accepted root; provenance equality, deploy, dan public smoke. | **Stimulus release 0.5.3 menguji perubahan dan tampilan publik dengan/tanpa `scene.scale`.** Jalankan checks ini lagi untuk regression UI berikutnya. |
+| `relgeo.github.io` | Site build/content assertions; exact accepted graph dan artifact provenance; Pages deployment serta public URL smoke. | **Stimulus release 0.5.3 membuktikan pembaruan embedded Playground dari revision valid terbaru**, provenance, deploy, dan public smoke; jalankan ulang untuk regression berikutnya. |
 | `mcp` | MCP protocol/DTO/router tests; Flutter `../mcp` path consumer dan host bridge; shared conformance serta platform gates yang terdampak; root sync pada exact SHA. | **Tidak menunggu bukti dasar:** MCP→Flutter/root sudah provider-terbukti. Perubahan kontrak berikutnya harus menguji affected host path. |
-| `flutter` | Pada snapshot kandidat `3fc4945`, `flutter test` lulus 366/366; snapshot/export lulus 10/10 dan canonical scene-scale conformance 9/9. Root integration gate juga lulus 38/38 dengan 677 shared fixture checks. | **Validasi lokal kandidat lulus; relay/provider acceptance menunggu push.** Untuk perubahan Flutter berikutnya, pilih ulang host/platform tests dari impact report. |
+| `flutter` | Pada snapshot kandidat `3fc4945`, `flutter test` lulus 366/366; snapshot/export lulus 10/10 dan canonical scene-scale conformance 9/9. Root integration gate juga lulus 38/38 dengan 677 shared fixture checks. | **Validasi lokal kandidat lulus;** relay/provider acceptance untuk coordinated change `spec`→Flutter masih menunggu stimulus perubahan Flutter yang sesuai. Untuk perubahan berikutnya, pilih host/platform tests dari impact report. |
 
 Jika satu perubahan tidak mengenai edge tertentu, tandai gate itu `not_applicable`
 dengan alasan dan revision dalam report; jangan menjalankan matrix penuh tanpa
@@ -1659,9 +1661,8 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    merge dengan head recheck ditambahkan pada `de2b794`. Masih perlu retry,
    beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
    dan bukti coordinated `spec` change.
-6. **Bangun evidence ledger — Root Integration v3, Pages-only, Pages deployment, child CI, dan release validation provider-terbukti.** Schema, checker, append-only gate, record otomatis Root Integration dan Pages, release validation 0.5.2, dan bukti retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Root Integration penuh #46487045091 dicatat lewat PR #95; Pages-scope run #46483962888 attempt 2 dengan `artifacts: []` dicatat lewat PR #98; Pages deployment #46487560971 masuk lewat PR #94; child CI Playground masuk lewat PR #90; release 0.5.2 divalidasi di run #46522335228 dan dicatat lewat PR #111. Gate metadata terkait ke run attempt/head commit. PR #49 menambahkan anti-loop Pages; post-merge run #46417915626 dan #46419203858 melewati dispatch untuk perubahan ledger-only. Batas yang tersisa: perubahan normatif `spec`, standardisasi toolchain lintas child, pemeriksaan ulang artifact yang kedaluwarsa, dan replay lintas stage.
-7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
-   merekonstruksi proof dan revision dengan stabil.
+6. **Bangun evidence ledger — ingestion inti provider-terbukti, lifecycle belum lengkap.** Schema, checker, append-only gate, record otomatis Root Integration, Pages, child CI, release validation 0.5.2/0.5.3, serta bukti retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Root Integration penuh #46487045091 dicatat lewat PR #95; Pages-scope run #46483962888 attempt 2 dicatat lewat PR #98; Pages deployment #46487560971 masuk lewat PR #94; child CI Playground masuk lewat PR #90; release 0.5.2 melalui PR #111 dan release 0.5.3 melalui run #46704755502/PR #163; deployment 0.5.3 melalui run #46705504454/PR #164. Gate metadata terkait ke run attempt/head commit. Batas yang tersisa: perubahan normatif `spec`, standardisasi toolchain lintas child, pemeriksaan ulang artifact yang kedaluwarsa, dan replay lintas stage.
+7. **Capability proposal — Belum dimulai; prasyarat ledger minimum kini tersedia.** Release 0.5.3 memberi stimulus bukti lintas-submodule nyata. Langkah berikutnya adalah mendefinisikan pemetaan proof → capability ID/acceptance criterion dan menghasilkan proposal sebagai diff reviewable; jangan mengubah matrix/status capability secara langsung.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;
    integrasi evidence otomatis boleh dikerjakan jika mengurangi kerja manual.
    Ketiadaan atau gangguan SuClos tidak boleh menahan fase RelGeo lainnya.
@@ -1735,7 +1736,8 @@ perubahan kompatibel: child CI → root gitlink/baseline → verifikasi kandidat
 publikasi package manual → registry verification → refresh lockfile Playground
 dan doc-site → CI consumer → public integration → Pages deployment dan smoke.
 
-Kandidat `docs/releases/0.5.3.json` saat ini berstatus `planned`. Bump package
+Kandidat `docs/releases/0.5.3.json` telah berstatus `completed` setelah validasi
+release dan consumer/deployment evidence tergabung. Bump package
 `geometry@0.5.2`, `core@0.5.4`, `renderer-svg@0.5.2`, dan `cli@0.5.2` telah
 dipush ke repo package masing-masing. Child CI lulus pada run #46658348532,
 #46658369738, #46658369752, dan #46658370253; notifier mengirim evidence yang

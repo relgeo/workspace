@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       integration_scope: ${{ steps.detect.outputs.integration_scope }}
+      capability_evidence_changed: ${{ steps.detect.outputs.capability_evidence_changed }}
     steps:
       - name: Checkout workspace history
         uses: actions/checkout@v7
@@ -39,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           integration_scope=full
+          capability_evidence_changed=false
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "Manual Integration runs always execute the full gate."
@@ -89,6 +91,11 @@ jobs:
                       only_ledger_records=false
                       only_pages_surfaces=false
                       ;;
+                    docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json|docs/capability-map/cross-repository/evidence-proposal.md)
+                      only_ledger_records=false
+                      only_pages_surfaces=false
+                      capability_evidence_changed=true
+                      ;;
                     *)
                       only_ledger_records=false
                       only_pages_surfaces=false
@@ -109,6 +116,7 @@ jobs:
           fi
 
           echo "integration_scope=$integration_scope" >> "$GITHUB_OUTPUT"
+          echo "capability_evidence_changed=$capability_evidence_changed" >> "$GITHUB_OUTPUT"
           echo "Integration scope: $integration_scope"
 
   flutter:
@@ -471,6 +479,10 @@ jobs:
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
 
+      - name: Check generated capability evidence proposal
+        if: needs.scope.outputs.capability_evidence_changed == 'true'
+        run: pnpm run capability:evidence:proposal:check
+
       - name: Protect accepted evidence ledger records
         if: github.event_name != 'workflow_dispatch'
         env:
@@ -706,7 +718,7 @@ jobs:
             exit 1
           fi
           changed_files="$(git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA")"
-          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/evidence/ledger/README\.md|docs/plans/[^/]+\.md|docs/decisions/[^/]+\.md)$'; then
+          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/evidence/ledger/README\.md|docs/plans/[^/]+\.md|docs/decisions/[^/]+\.md|docs/capability-map/proposals/[^/]+\.json|docs/capability-map/cross-repository/evidence-bindings\.json|docs/capability-map/cross-repository/evidence-proposal\.md)$'; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
             echo 'Accepted commit changes only evidence ledger records or planning/evidence index documents; Pages output is unchanged, so deployment is skipped.'
           else

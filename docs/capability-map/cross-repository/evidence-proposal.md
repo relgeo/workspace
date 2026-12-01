@@ -39,8 +39,17 @@ workflow refreshes the candidate when a ledger record or binding changes on
 Pages run #46713868976 produced evidence PR #168 and proposal PR #169; a later
 Pages record from run #46719620990, ingested through PR #172, updated that same
 proposal PR. Its planning-scope Integration #46720151623 passed, including the
-generated-proposal reproducibility check. The workflow does not enable
-auto-merge or change capability status.
+generated-proposal reproducibility check. A second Pages record from run
+#46728799214, ingested through PR #179, refreshed the same proposal PR; its
+reproducibility check passed in Integration #46729470707. The owner merged PR
+#169 as evidence-only, without changing capability status.
+
+For future runs, the approved policy is to auto-merge only when the main push
+contains additions to evidence-ledger JSON files alone, the generated PR changes
+only this proposal JSON, every proposal says `currentStatusChange: none`, and
+GitHub's required checks pass. Manual dispatches, binding/policy changes, extra
+PR files, or status-promotion proposals remain for maintainer review. The
+workflow implementation and its next provider proof are still pending.
 
 ## Current limits
 
@@ -49,5 +58,7 @@ auto-merge or change capability status.
   accepted graphs, and any status promotion are not inferred. These need
   explicit validators and maintainer review before the workflow can claim that
   a capability is complete.
+- Auto-merge for narrowly scoped evidence-only updates is approved but not yet
+  provider-tested. It must not be enabled for binding or policy changes.
 - A passing proposal check proves reproducibility of this candidate file, not
   that the linked capability should be promoted.

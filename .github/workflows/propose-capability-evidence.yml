@@ -24,7 +24,31 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Classify source change for auto-merge
+        id: source-scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_REVISION: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          eligible=false
+          if [[ "$EVENT_NAME" == "push" && "$BEFORE_REVISION" =~ ^[a-f0-9]{40}$ && ! "$BEFORE_REVISION" =~ ^0+$ ]]; then
+            changes="$(git diff --name-status "$BEFORE_REVISION" HEAD)"
+            if [[ -n "$changes" ]]; then
+              eligible=true
+              while IFS=$'\t' read -r status path; do
+                if [[ "$status" != "A" || ! "$path" =~ ^docs/evidence/ledger/[^/]+\.json$ || "$path" =~ ^docs/evidence/ledger/schema-v[0-9]+\.json$ ]]; then
+                  eligible=false
+                  break
+                fi
+              done <<< "$changes"
+            fi
+          fi
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          echo "Evidence-only auto-merge source: $eligible"
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -48,6 +72,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Open or update capability evidence proposal PR
+        id: proposal-pr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.app-token.outputs.token }}
@@ -61,8 +86,65 @@ jobs:
 
             - Generated from the explicit binding registry and accepted ledger records.
             - Capability status is not changed by this PR.
-            - Maintainer review remains required for status, scope, freshness, and closure decisions.
+            - Ledger-only evidence updates may auto-merge after required checks pass.
+            - Binding/policy changes and capability status decisions remain under maintainer review.
 
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           add-paths: |
             docs/capability-map/proposals/cross-repository-evidence-proposal.json
+
+      - name: Enable auto-merge for evidence-only proposal
+        if: steps.proposal-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.proposal-pr.outputs.pull-request-number }}
+          EVIDENCE_ONLY_SOURCE: ${{ steps.source-scope.outputs.eligible }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const fs = require('node:fs');
+            const number = Number(process.env.PR_NUMBER);
+            if (!Number.isInteger(number) || number < 1) {
+              throw new Error(`Invalid capability proposal PR number: ${process.env.PR_NUMBER}`);
+            }
+
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || pr.head.ref !== 'automation/capability-evidence-proposal') {
+              throw new Error(`Capability proposal PR #${number} is not the expected open review PR.`);
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: 'relgeo', repo: 'workspace', pull_number: number, per_page: 100
+            });
+            const onlyProposalFile = files.length === 1
+              && files[0].filename === 'docs/capability-map/proposals/cross-repository-evidence-proposal.json'
+              && ['added', 'modified'].includes(files[0].status);
+            const proposal = JSON.parse(fs.readFileSync('docs/capability-map/proposals/cross-repository-evidence-proposal.json', 'utf8'));
+            const evidenceOnly = Array.isArray(proposal.proposals)
+              && proposal.proposals.length > 0
+              && proposal.proposals.every((item) => item.proposedAction === 'attach-evidence-reference-for-maintainer-review'
+                && item.currentStatusChange === 'none');
+            const eligible = process.env.EVIDENCE_ONLY_SOURCE === 'true' && onlyProposalFile && evidenceOnly;
+
+            const { node } = await github.graphql(`query($id: ID!) {
+              node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt mergeMethod } } }
+            }`, { id: pr.node_id });
+
+            if (eligible) {
+              if (!node.autoMergeRequest) {
+                await github.graphql(`mutation($id: ID!) {
+                  enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) {
+                    pullRequest { number }
+                  }
+                }`, { id: node.id });
+              }
+              core.info(`Enabled auto-merge for evidence-only capability proposal PR #${number}; required checks still gate merge.`);
+              return;
+            }
+
+            if (node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) {
+                disablePullRequestAutoMerge(input: { pullRequestId: $id }) { pullRequest { number } }
+              }`, { id: node.id });
+            }
+            core.info(`Auto-merge is disabled for capability proposal PR #${number}; source or proposal includes a maintainer-review boundary.`);

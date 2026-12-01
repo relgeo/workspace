@@ -267,7 +267,7 @@ pilihan maintainer.
 
 | Fase | Status | Yang sudah | Yang belum / syarat penutupan |
 | --- | --- | --- | --- |
-| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root `f58322d` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. | Provider CI/accepted root untuk commit lokal terbaru belum dibuktikan; consumer/edge transitive dan relay dari edit normatif `spec` masih perlu ditutup. |
+| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root `42fab1c` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. | Provider CI/accepted root untuk commit lokal terbaru belum dibuktikan; consumer/edge transitive dan relay dari edit normatif `spec` masih perlu ditutup. |
 | 1 — Evidence child | **Sebagian** | Push CI dan notifier `workflow_run` berhasil dengan SHA yang sama pada seluruh 12 child; root mengonsumsi tujuh package candidate serta empat pilot langsung dan relay `spec`. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI/notifier bukan bukti semua downstream consumer selesai. |
 | 2 — Root sync | **Sebagian** | PR #18–#21, #24–#30, dan #31 membuktikan 11 child direct-sync/pilot plus relay `spec` diproses; duplicate no-op dan stale rejection terbukti untuk Playground. | Retry serta dua SHA berlomba untuk child yang sama; trigger alami dari edit normatif `spec` belum diuji. |
 | 3 — Root gates dan fan-out | **Sebagian; Playground → root → Pages provider-terbukti** | Perubahan UI Playground `a26b7fd` lulus child CI #46483192176; root sync PR #91 menggabungkannya; deployment #46484406077 dan #46487560971 lulus public smoke serta menyematkan revision Playground tersebut pada accepted root. Pages-scope replay #46483962888 attempt 2 dan deployment #46495310314 juga lulus. Root Integration penuh #46487045091 lulus semua gate. | Impact closure semua consumer, downstream lockfile untuk setiap perubahan yang relevan, serta status semua stage/boundary belum terpadu. |
@@ -307,11 +307,21 @@ pekerjaan tersisa.
 
 ## 1.2 Progress implementasi dan bukti provider
 
-Phase 0 sudah dimulai secara lokal. Pada 2026-12-01, root commit `f58322d`
+Phase 0 sudah dimulai secara lokal. Pada 2026-12-01, root commit `42fab1c`
 menyatukan 12 gitlink yang cocok dengan child checkout dan baseline; checker
 cross-surface lulus **24/24** tanpa stale pointer/contract reference. Root
-baseline sync lulus **101/101**. Ini menutup rekonsiliasi lokal atas graph
-tersebut, bukan provider acceptance atas perubahan yang belum dipush.
+baseline sync lulus **101/101**. Bukti current-head ada di
+[`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json).
+Ini menutup rekonsiliasi lokal atas graph tersebut, bukan provider acceptance
+atas perubahan yang belum dipush.
+
+Pada kandidat perubahan normatif scene-scale, relay kini tersusun lokal dari
+`spec` `ff14e93` (direbase ke `spec/main` terbaru) ke snapshot Flutter
+`3fc4945`, lalu ke root `42fab1c`; manifest snapshot, compatibility matrix,
+baseline, dan gitlink cocok. `spec:snapshot:check`, compatibility 301/301,
+strict baseline 87/87, baseline sync 101/101, scene-scale contract check, dan
+cross-surface 24/24 lulus. Ini bukti relay lokal yang sebelumnya belum ada,
+bukan bukti provider CI/notifier/intake/auto-sync untuk perubahan normatif.
 Audit gate dokumentasi juga menemukan bahwa checker lama mewajibkan dua
 snapshot historis memakai SHA root saat ini. Itu mengubah makna bukti lama dan
 menyebabkan fail palsu. Checker kini mempertahankan SHA masing-masing snapshot,
@@ -1457,13 +1467,13 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 
 | Kriteria | Status saat ini | Bukti / pekerjaan tersisa |
 | --- | --- | --- |
-| Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Lulus pada graph lokal; provider acceptance belum diperbarui** | Root `f58322d` dan report [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json) mencatat 24/24 checks, 12 child, tanpa stale pointer/contract reference; baseline sync lulus 101/101. Ini bukan bukti fresh-clone atau provider CI untuk commit lokal terbaru. |
+| Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Lulus pada graph lokal; provider acceptance belum diperbarui** | Root `42fab1c` dan report [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json) mencatat 24/24 checks, 12 child, tanpa stale pointer/contract reference; strict baseline lulus 87/87 dan baseline sync 101/101. Ini bukan bukti fresh-clone atau provider CI untuk commit lokal terbaru. |
 | Evidence contract dan disposition seluruh child | **Sebagian** | Workflow CI/notifier ada di 12 child; audit provider 2026-12-01 mencocokkan push CI→notifier pada SHA sama di semua child. Schema v3 mencatat attempt, job outcomes, dan artifact metadata. Replay Playground tercatat di PR #56; event alami spec workflow-only tercatat dari CI #46438892210, notifier #46438950892, intake #46439000043 hingga ledger [PR #60](https://github.com/relgeo/workspace/pull/60). Edit normatif spec dan standardisasi toolchain masih perlu. |
 | Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA, perubahan terbatas, duplicate no-op, stale rejection, serta sebelas source events terbukti; retry dan dua SHA untuk child sama belum. |
 | Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Seluruh job root terbaru lulus pada Integration #46356636638; summary status terpadu dan independensi `public` dari `verify` belum lengkap. |
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
 | Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Integration #46356636638 dan Pages #46356974499 sukses pada accepted graph `d34c975`; Pages deployment #46416703071 juga memiliki record ledger tersendiri untuk root `3e9ed65`, deployment, dan public smoke. Konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
-| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Sync child→root dan Pages juga lulus; relay `spec` terbukti untuk workflow-only, tetapi edit normatif `spec`, MCP, dan semua kombinasi capability masih perlu diuji end-to-end. |
+| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Sync child→root dan Pages juga lulus. Perubahan normatif scene-scale kini punya relay lokal lengkap `spec`→Flutter snapshot→root, dengan semua revision dan manifest cocok; provider CI/notifier/intake/root sync untuk perubahan normatif tersebut, MCP, dan seluruh kombinasi capability masih perlu diuji end-to-end. |
 | Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration #46359553216 mengunggah report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge penyebabnya, dengan 287/287 checks lulus. Release 0.5.2 membuktikan closure graph memetakan target lockfile consumer Playground dan doc-site. |
 | PR downstream dengan provenance dan gate consumer | **Selesai untuk release 0.5.2** | Coordinator #46377086889 membuat [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3); CI keduanya lulus dan PR tergabung. Root gitlink tersinkron lewat [PR #33](https://github.com/relgeo/workspace/pull/33) dan [PR #32](https://github.com/relgeo/workspace/pull/32). [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) memakai root `4554246` dan build, deploy, serta smoke test publik lulus. |
 | Pages/Flutter memilih exact revision dari accepted graph | **Sebagian** | Pages #46356974499 memverifikasi root `d34c975` dan website/Playground/spec yang sama persis; Integration #46356636638 menguji Flutter pada root tersebut. Validasi semua trigger dan consumer lain masih perlu. |

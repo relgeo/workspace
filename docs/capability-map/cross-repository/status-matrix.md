@@ -45,6 +45,9 @@ yang berbeda.
 | `⚠️` | Broken/mismatch terkonfirmasi pada boundary yang diaudit. |
 
 Current count: **26 `✔️` · 0 `🌗` · 0 `❌` · 0 `➖` · 13 `⏸️` · 0 `⚠️`**.
+
+Plan 16 adds a current local integration checkpoint without changing these
+39 capability symbols: see [the current checkpoint](./reconciliation.md#01-plan-16-local-integration-checkpoint--2026-12-01), its [evidence record](../../evidence/scene-scale-integration-2026-12-01-current.json), and [full local gate report](../../evidence/scene-scale-integration-gate-2026-12-01-current.json). Provider CI and production promotion remain unclaimed.
 The 13 `⏸️` rows name their owner, source of truth, dependency, evidence
 locator, tested revision, claim limit, and concrete remediation in the [closure
 report](../../evidence/cross-repository-closure-report-2026-11-27.json).

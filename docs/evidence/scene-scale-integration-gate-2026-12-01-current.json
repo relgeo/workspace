@@ -1,0 +1,2454 @@
+{
+  "schemaVersion": 1,
+  "contract": "integration-gate-v1",
+  "mode": "local-workspace",
+  "generatedAt": "2026-12-01T12:24:43.054Z",
+  "passed": true,
+  "evidence": {
+    "schemaVersion": 1,
+    "evidenceClass": "local-workspace",
+    "evidenceState": "current",
+    "capturedAt": "2026-12-01T12:24:43.074Z",
+    "workspaceRevision": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+    "baseline": {
+      "name": "relgeo-public-0.5-staging",
+      "capturedAt": "2026-12-01",
+      "compatibilityLine": "0.5"
+    },
+    "testedRevisions": {
+      "root": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+      "children": {
+        "relgeo.github.io": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "playground": "59e813f92dade669300b4d43711622bfec032b42",
+        "spec": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+        "core": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "geometry": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "language-service": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "renderer-svg": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "cli": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "remark-relgeo": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "remark-relgeo-hl": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "flutter": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+        "mcp": "9a96f8767de9fcc6f66faa78435198c81d64610b"
+      }
+    },
+    "toolchain": {
+      "node": "v24.21.0",
+      "pnpm": "10.33.3"
+    },
+    "run": {
+      "id": null
+    },
+    "artifact": null,
+    "command": "node scripts/run-integration-gate.mjs --local",
+    "limitations": []
+  },
+  "baseline": {
+    "workspaceRevision": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+    "name": "relgeo-public-0.5-staging",
+    "compatibilityLine": "0.5",
+    "submodules": [
+      {
+        "path": "relgeo.github.io",
+        "revision": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "package": {
+          "name": "relgeo-docs-site",
+          "version": "0.5.0"
+        }
+      },
+      {
+        "path": "playground",
+        "revision": "59e813f92dade669300b4d43711622bfec032b42",
+        "package": {
+          "name": "relgeo-playground",
+          "version": "0.4.0"
+        }
+      },
+      {
+        "path": "spec",
+        "revision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+        "package": null
+      },
+      {
+        "path": "core",
+        "revision": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "package": {
+          "name": "@relgeo/core",
+          "version": "0.5.3"
+        }
+      },
+      {
+        "path": "geometry",
+        "revision": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "package": {
+          "name": "@relgeo/geometry",
+          "version": "0.5.1"
+        }
+      },
+      {
+        "path": "language-service",
+        "revision": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "package": {
+          "name": "@relgeo/language-service",
+          "version": "0.5.2"
+        }
+      },
+      {
+        "path": "renderer-svg",
+        "revision": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "package": {
+          "name": "@relgeo/renderer-svg",
+          "version": "0.5.1"
+        }
+      },
+      {
+        "path": "cli",
+        "revision": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "package": {
+          "name": "@relgeo/cli",
+          "version": "0.5.1"
+        }
+      },
+      {
+        "path": "remark-relgeo",
+        "revision": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "package": {
+          "name": "@relgeo/remark-relgeo",
+          "version": "0.5.1"
+        }
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "revision": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "package": {
+          "name": "@relgeo/remark-relgeo-hl",
+          "version": "0.5.1"
+        }
+      },
+      {
+        "path": "flutter",
+        "revision": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+        "package": null
+      },
+      {
+        "path": "mcp",
+        "revision": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "package": null
+      }
+    ]
+  },
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "blocked": 0
+  },
+  "results": [
+    {
+      "label": "baseline: strict verification",
+      "command": "/Users/agusmade/.nvm/versions/node/v24.21.0/bin/node",
+      "args": [
+        "scripts/verify-baseline.mjs",
+        "--strict"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 960,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "baseline",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 960,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "baseline: failure injection",
+      "command": "/Users/agusmade/.nvm/versions/node/v24.21.0/bin/node",
+      "args": [
+        "scripts/test-baseline-failure.mjs"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 763,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "baseline",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 763,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "workspace: frozen install",
+      "command": "pnpm",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 5441,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "workspace",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 5441,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "workspace: Playwright Chromium",
+      "command": "pnpm",
+      "args": [
+        "exec",
+        "playwright",
+        "install",
+        "--with-deps",
+        "chromium"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 87484,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "workspace",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "temporary-checkout",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 87484,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/geometry: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/geometry",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1766,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/geometry",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1765,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/geometry: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/geometry",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 3534,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/geometry",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 3534,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/geometry: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/geometry",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1575,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/geometry",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1575,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/core: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/core",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1676,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/core",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1676,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/core: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/core",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1912,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/core",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1912,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/core: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/core",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 3281,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/core",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 3281,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/renderer-svg: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/renderer-svg",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 777,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/renderer-svg",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 777,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/renderer-svg: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/renderer-svg",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1842,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/renderer-svg",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1842,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/renderer-svg: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/renderer-svg",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1230,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/renderer-svg",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1230,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/renderer-svg: test:dist",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/renderer-svg",
+        "run",
+        "test:dist"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 717,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/renderer-svg",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 717,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/language-service: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/language-service",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1117,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/language-service",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1117,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/language-service: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/language-service",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1807,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/language-service",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1807,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/language-service: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/language-service",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 992,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/language-service",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 992,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo-hl: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo-hl",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 807,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo-hl",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 807,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo-hl: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo-hl",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1325,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo-hl",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1325,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo-hl: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo-hl",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1018,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo-hl",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1018,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 985,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 985,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1287,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1287,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/remark-relgeo: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/remark-relgeo",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 279,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/remark-relgeo",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 279,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/cli: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/cli",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 581,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/cli",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 581,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "@relgeo/cli: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@relgeo/cli",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4801,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "@relgeo/cli",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 4801,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-playground: lint",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-playground",
+        "run",
+        "lint"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 3862,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-playground",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 3862,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-playground: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-playground",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1484,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-playground",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1484,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-playground: audit:ux",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-playground",
+        "run",
+        "audit:ux"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 240,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-playground",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 240,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-playground: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-playground",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1676,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-playground",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1676,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-playground: test:e2e",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-playground",
+        "run",
+        "test:e2e"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 27335,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-playground",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 27334,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: check",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "check"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4660,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 4660,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: build",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "build"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2455,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 2455,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: test",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "test"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 282,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 282,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: provenance:check",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "provenance:check"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 245,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 245,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: provenance:pages",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "provenance:pages"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 234,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 234,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "relgeo-docs-site: assemble workspace Playground artifact",
+      "command": "copy-built-artifact",
+      "args": [],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 13,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "decisionNeeded": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 1,
+        "backoffMs": 0,
+        "attemptsUsed": 1,
+        "exhausted": false
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null,
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": {
+        "kind": "assembled-playground-artifact",
+        "identity": "relgeo.github.io/dist/playground"
+      },
+      "limitation": null
+    },
+    {
+      "label": "relgeo-docs-site: test:pages-artifact",
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "relgeo-docs-site",
+        "run",
+        "test:pages-artifact"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 221,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "relgeo-docs-site",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 221,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    },
+    {
+      "label": "workspace: shared conformance fixtures",
+      "command": "/Users/agusmade/.nvm/versions/node/v24.21.0/bin/node",
+      "args": [
+        "scripts/run-conformance-fixtures.mjs"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1210,
+      "owner": "relgeo/workspace",
+      "repository": "relgeo/workspace",
+      "surface": "workspace",
+      "blockerClass": null,
+      "remediation": null,
+      "decisionRequired": false,
+      "dependencyImpact": "none",
+      "downstreamImpact": "none",
+      "dependencyStatus": "ready",
+      "retryPolicy": {
+        "maxAttempts": 2,
+        "backoffMs": 250,
+        "attemptsUsed": 1,
+        "executionsUsed": 1,
+        "exhausted": false
+      },
+      "environment": {
+        "mode": "local-workspace",
+        "boundary": "workspace",
+        "node": "v24.21.0",
+        "pnpm": "10.33.3"
+      },
+      "artifact": null,
+      "limitation": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "attemptId": "attempt-1",
+          "previousAttemptId": null,
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 1210,
+          "blockerClass": null,
+          "retryable": false,
+          "remediation": null,
+          "decisionRequired": false,
+          "decisionNeeded": false
+        }
+      ],
+      "attemptLinks": [
+        {
+          "attemptId": "attempt-1",
+          "attempt": 1,
+          "previousAttemptId": null,
+          "linkedToFirstFailure": null
+        }
+      ],
+      "firstFailure": null
+    }
+  ]
+}

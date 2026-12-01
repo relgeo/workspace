@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "recordType": "scene-scale-integration-evidence",
+  "capturedAt": "2026-12-01T12:24:43.074Z",
+  "owner": "relgeo/workspace",
+  "contract": {
+    "plan": "docs/plans/16-global-scene-scale.md",
+    "compatibilityLine": "0.5",
+    "policyRevision": "g8-scene-scale-2026-12-01-r1",
+    "semanticParityPolicy": "Compare resolved scene and SVG semantic projections; raw SVG byte equality is excluded."
+  },
+  "revisionTuple": {
+    "rootHeadAtGate": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+    "rootIndexGitlinks": true,
+    "baselineRootRevision": "150c0e0a89ee4d5c222eb09db2659488c13c41e6",
+    "baselineDisposition": "Current graph committed locally; strict baseline 87/87, baseline synchronization 101/101, and cross-surface reconciliation 24/24 pass.",
+    "childRepositories": [
+      {
+        "path": "relgeo.github.io",
+        "gitlink": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "checkout": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "baseline": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "dirty": false
+      },
+      {
+        "path": "playground",
+        "gitlink": "59e813f92dade669300b4d43711622bfec032b42",
+        "checkout": "59e813f92dade669300b4d43711622bfec032b42",
+        "baseline": "59e813f92dade669300b4d43711622bfec032b42",
+        "dirty": false
+      },
+      {
+        "path": "spec",
+        "gitlink": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+        "checkout": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+        "baseline": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+        "dirty": false
+      },
+      {
+        "path": "core",
+        "gitlink": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "checkout": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "baseline": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "dirty": false
+      },
+      {
+        "path": "geometry",
+        "gitlink": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "checkout": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "baseline": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "dirty": false
+      },
+      {
+        "path": "language-service",
+        "gitlink": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "checkout": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "baseline": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "dirty": false
+      },
+      {
+        "path": "renderer-svg",
+        "gitlink": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "checkout": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "baseline": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "dirty": false
+      },
+      {
+        "path": "cli",
+        "gitlink": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "checkout": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "baseline": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "dirty": false
+      },
+      {
+        "path": "remark-relgeo",
+        "gitlink": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "checkout": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "baseline": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "dirty": false
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "gitlink": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "checkout": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "baseline": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "dirty": false
+      },
+      {
+        "path": "flutter",
+        "gitlink": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+        "checkout": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+        "baseline": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+        "dirty": false
+      },
+      {
+        "path": "mcp",
+        "gitlink": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "checkout": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "baseline": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "dirty": false
+      }
+    ],
+    "rootCommitContainingCandidateGraph": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+    "specRelay": {
+      "spec": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+      "flutterSnapshotCommit": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+      "root": "42fab1cd42cb5557caabf2ff0e123a68a5fad50f",
+      "snapshotDigest": "sha256:7192623383cff4587499ada605ec2327db8273e8b981aea50c994542726bf44f"
+    }
+  },
+  "commands": [
+    {
+      "command": "pnpm run scene-scale:contract:check",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm run scene-scale:conformance",
+      "result": "passed",
+      "summary": "52 passed, 0 failed across 14 fixtures"
+    },
+    {
+      "command": "pnpm run compatibility:check",
+      "result": "passed",
+      "summary": "301 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run verify:baseline:strict",
+      "result": "passed",
+      "summary": "87 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run baseline:sync:check",
+      "result": "passed",
+      "summary": "101 passed; promotion eligible"
+    },
+    {
+      "command": "pnpm run spec:snapshot:check",
+      "result": "passed",
+      "summary": "35 Markdown files; snapshot digest matches manifest"
+    },
+    {
+      "command": "Flutter test: spec_snapshot_loader_test.dart + scene_scale_export_test.dart",
+      "repository": "flutter",
+      "result": "passed",
+      "summary": "10 tests"
+    },
+    {
+      "command": "Flutter test: shared_scene_scale_conformance_test.dart",
+      "repository": "flutter",
+      "result": "passed",
+      "summary": "9 canonical scene-scale fixtures"
+    },
+    {
+      "command": "pnpm run integration:gate -- --local",
+      "result": "passed",
+      "summary": "38 passed, 0 failed; includes 677 shared conformance checks",
+      "report": "docs/evidence/scene-scale-integration-gate-2026-12-01-current.json"
+    },
+    {
+      "command": "cross-surface reconciliation",
+      "result": "passed",
+      "summary": "24/24 checks; 12 child repositories; zero stale pointers or contract references",
+      "report": "docs/evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json"
+    }
+  ],
+  "implementationStatus": {
+    "sceneScaleContract": "implemented-and-checked",
+    "typescriptSemanticConformance": "52/52 checks passed across 14 fixtures",
+    "flutterCurrentSnapshotAndSceneScale": "10 targeted tests and 9 canonical fixtures passed after snapshot sync",
+    "integration": "38/38 local stages passed on the exact listed root and child revisions",
+    "consumerAndProductionPromotion": "provider CI, public registry, and deployment not claimed"
+  },
+  "externalBoundaries": {
+    "providerCi": "not run for this candidate; GitHub CLI credential is expired in the current shell",
+    "registryAndDeployment": "no publish or deployment performed",
+    "publicSmoke": "not run for this candidate",
+    "browser": "Playwright E2E ran locally as part of the integration gate; see per-stage report"
+  }
+}

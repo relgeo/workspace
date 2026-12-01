@@ -1,0 +1,13 @@
+version: 0.5
+scene:
+  unit: px
+  scale: "1:4"
+  padding: 5
+objects:
+  label:
+    type: text
+    content: "Readable annotation"
+    place:
+      topLeft: [0, 0]
+    meta:
+      fontSize: 8

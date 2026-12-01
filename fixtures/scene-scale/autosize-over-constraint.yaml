@@ -1,0 +1,11 @@
+version: 0.5
+scene:
+  width: 210
+  height: 297
+  autoSize: true
+objects:
+  plate:
+    type: rect
+    size: [10, 10]
+    place:
+      topLeft: [0, 0]

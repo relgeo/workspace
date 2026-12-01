@@ -1,0 +1,17 @@
+version: 0.5
+scene:
+  unit: px
+  scale: 0.5
+  padding: 10
+  width: 100
+  height: 80
+  autoSize: false
+  alignment: bottomRight
+  origin: center
+  orientation: y-up
+objects:
+  plate:
+    type: rect
+    size: [20, 10]
+    place:
+      topLeft: [0, 0]

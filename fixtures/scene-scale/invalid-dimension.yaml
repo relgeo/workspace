@@ -1,0 +1,9 @@
+version: 0.5
+scene:
+  width: 0
+objects:
+  plate:
+    type: rect
+    size: [10, 10]
+    place:
+      topLeft: [0, 0]

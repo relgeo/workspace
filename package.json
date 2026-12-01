@@ -37,6 +37,7 @@
     "compatibility:audit": "node scripts/audit-compatibility-behavior.mjs",
     "language-spec:check": "node scripts/check-language-spec-vocabulary.mjs",
     "scene-scale:contract:check": "node scripts/check-scene-scale-contract.mjs",
+    "scene-scale:conformance": "node scripts/run-scene-scale-conformance.mjs",
     "language-spec:catalog:check": "node scripts/check-language-spec-capability-catalog.mjs",
     "language-spec:audit:check": "node scripts/check-language-spec-audit.mjs",
     "language-service:consumer:check": "node scripts/check-language-service-consumer-contract.mjs",

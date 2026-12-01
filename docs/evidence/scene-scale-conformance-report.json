@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "contract": "relgeo.scene-scale-conformance",
+  "compatibilityLine": "0.5",
+  "policyRevision": "g8-scene-scale-2026-12-01-r1",
+  "fixtures": 14,
+  "checks": 52,
+  "passed": 52,
+  "failed": 0,
+  "results": [
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "surface": "world-space geometry",
+      "status": "passed",
+      "detail": "{\"x\":0,\"y\":0,\"width\":100,\"height\":50}"
+    },
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[35,22.5]"
+    },
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "surface": "renderer overflow",
+      "status": "passed",
+      "detail": "visible"
+    },
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "world-space geometry",
+      "status": "passed",
+      "detail": "{\"x\":0,\"y\":0,\"width\":100,\"height\":50}"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "alignment metadata",
+      "status": "passed",
+      "detail": "topLeft"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[40,30]"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "renderer overflow",
+      "status": "passed",
+      "detail": "visible"
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "partial-width-aspect-ratio",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.5"
+    },
+    {
+      "id": "partial-width-aspect-ratio",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[50,30]"
+    },
+    {
+      "id": "partial-width-aspect-ratio",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "partial-height-aspect-ratio",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.5"
+    },
+    {
+      "id": "partial-height-aspect-ratio",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[110,60]"
+    },
+    {
+      "id": "partial-height-aspect-ratio",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "minimum-auto-size",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "minimum-auto-size",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[44,44]"
+    },
+    {
+      "id": "minimum-auto-size",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.5"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "alignment metadata",
+      "status": "passed",
+      "detail": "bottomRight"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "origin metadata",
+      "status": "passed",
+      "detail": "center"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "orientation metadata",
+      "status": "passed",
+      "detail": "y-up"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "renderer frame",
+      "status": "passed",
+      "detail": "[100,80]"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "renderer transform",
+      "status": "passed",
+      "detail": "translate(85, 67.5) scale(1, -1) translate(-5, -2.5) scale(0.5)"
+    },
+    {
+      "id": "alignment-origin-padding",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "world-space geometry",
+      "status": "passed",
+      "detail": "{\"x\":0,\"y\":0,\"width\":100,\"height\":50}"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "CLI explicit-view export",
+      "status": "passed",
+      "detail": "SVG export succeeded"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "matching view scale",
+      "status": "passed",
+      "detail": "view scale is independent"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "whole-scene fallback scale",
+      "status": "passed",
+      "detail": "fallback uses scene scale"
+    },
+    {
+      "id": "view-scale-independent",
+      "surface": "CLI view export",
+      "status": "passed",
+      "detail": "explicit view compile succeeds"
+    },
+    {
+      "id": "readable-text-after-scale",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "readable-text-after-scale",
+      "surface": "readable text/annotation",
+      "status": "passed",
+      "detail": "font-size=32"
+    },
+    {
+      "id": "readable-text-after-scale",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "readable-annotation-after-scale",
+      "surface": "core scale metadata",
+      "status": "passed",
+      "detail": "scaleFactor=0.25"
+    },
+    {
+      "id": "readable-annotation-after-scale",
+      "surface": "readable text/annotation",
+      "status": "passed",
+      "detail": "font-size=32"
+    },
+    {
+      "id": "readable-annotation-after-scale",
+      "surface": "CLI semantic replay",
+      "status": "passed",
+      "detail": "semantic replay equal"
+    },
+    {
+      "id": "invalid-scale",
+      "surface": "core diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_SCALE scene.scale"
+    },
+    {
+      "id": "invalid-scale",
+      "surface": "language-service diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_SCALE scene.scale"
+    },
+    {
+      "id": "invalid-scale",
+      "surface": "CLI diagnostic",
+      "status": "passed",
+      "detail": "4:   Path: scene.scale"
+    },
+    {
+      "id": "invalid-dimension",
+      "surface": "core diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_DIMENSION scene.width"
+    },
+    {
+      "id": "invalid-dimension",
+      "surface": "language-service diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_DIMENSION scene.width"
+    },
+    {
+      "id": "invalid-dimension",
+      "surface": "CLI diagnostic",
+      "status": "passed",
+      "detail": "4:   Path: scene.width"
+    },
+    {
+      "id": "autosize-over-constraint",
+      "surface": "core diagnostic",
+      "status": "passed",
+      "detail": "SCENE_AUTOSIZE_CONSTRAINT scene.autoSize"
+    },
+    {
+      "id": "autosize-over-constraint",
+      "surface": "language-service diagnostic",
+      "status": "passed",
+      "detail": "SCENE_AUTOSIZE_CONSTRAINT scene.autoSize"
+    },
+    {
+      "id": "autosize-over-constraint",
+      "surface": "CLI diagnostic",
+      "status": "passed",
+      "detail": "4:   Path: scene.autoSize"
+    },
+    {
+      "id": "invalid-alignment",
+      "surface": "core diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_ALIGNMENT scene.alignment"
+    },
+    {
+      "id": "invalid-alignment",
+      "surface": "language-service diagnostic",
+      "status": "passed",
+      "detail": "INVALID_SCENE_ALIGNMENT scene.alignment"
+    },
+    {
+      "id": "invalid-alignment",
+      "surface": "CLI diagnostic",
+      "status": "passed",
+      "detail": "4:   Path: scene.alignment"
+    },
+    {
+      "id": "invalid-min-auto-size-option",
+      "surface": "renderer diagnostic",
+      "status": "passed",
+      "detail": "INVALID_RENDER_OPTIONS"
+    }
+  ]
+}

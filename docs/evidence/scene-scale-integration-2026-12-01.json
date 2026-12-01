@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "recordType": "scene-scale-integration-evidence",
+  "capturedAt": "2026-12-01",
+  "owner": "relgeo/workspace",
+  "contract": {
+    "plan": "docs/plans/16-global-scene-scale.md",
+    "compatibilityLine": "0.5",
+    "policyRevision": "g8-scene-scale-2026-12-01-r1",
+    "semanticParityPolicy": "Compare resolved scene and SVG semantic projections; raw SVG byte equality is excluded."
+  },
+  "revisionTuple": {
+    "rootHeadAtGate": "4709243612c48ae05e425f416357dbc04fd75e8c",
+    "rootIndexGitlinks": true,
+    "baselineRootRevision": "4709243612c48ae05e425f416357dbc04fd75e8c",
+    "baselineDisposition": "candidate graph locally verified; root gitlink commit and current-head reconciliation are in progress",
+    "childRepositories": [
+      {
+        "path": "relgeo.github.io",
+        "gitlink": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "checkout": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "baseline": "edda14dc5a697b7baa36e369cc019fa79f033c6a",
+        "dirty": false
+      },
+      {
+        "path": "playground",
+        "gitlink": "59e813f92dade669300b4d43711622bfec032b42",
+        "checkout": "59e813f92dade669300b4d43711622bfec032b42",
+        "baseline": "59e813f92dade669300b4d43711622bfec032b42",
+        "dirty": false
+      },
+      {
+        "path": "spec",
+        "gitlink": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f",
+        "checkout": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f",
+        "baseline": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f",
+        "dirty": false
+      },
+      {
+        "path": "core",
+        "gitlink": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "checkout": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "baseline": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
+        "dirty": false
+      },
+      {
+        "path": "geometry",
+        "gitlink": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "checkout": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "baseline": "81504c0a126fa087f9fa56dae6356cf529f556ab",
+        "dirty": false
+      },
+      {
+        "path": "language-service",
+        "gitlink": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "checkout": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "baseline": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+        "dirty": false
+      },
+      {
+        "path": "renderer-svg",
+        "gitlink": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "checkout": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "baseline": "1d4b85f09993f83060d50ba88f2721314373a61d",
+        "dirty": false
+      },
+      {
+        "path": "cli",
+        "gitlink": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "checkout": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "baseline": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
+        "dirty": false
+      },
+      {
+        "path": "remark-relgeo",
+        "gitlink": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "checkout": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "baseline": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+        "dirty": false
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "gitlink": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "checkout": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "baseline": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+        "dirty": false
+      },
+      {
+        "path": "flutter",
+        "gitlink": "d64551120cd876308d55dfc64cf55ab8380fad8a",
+        "checkout": "d64551120cd876308d55dfc64cf55ab8380fad8a",
+        "baseline": "d64551120cd876308d55dfc64cf55ab8380fad8a",
+        "dirty": false
+      },
+      {
+        "path": "mcp",
+        "gitlink": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "checkout": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "baseline": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+        "dirty": false
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "pnpm run scene-scale:contract:check",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm run scene-scale:conformance",
+      "result": "passed",
+      "summary": "52 checks across 14 fixtures"
+    },
+    {
+      "command": "pnpm run compatibility:check",
+      "result": "passed",
+      "summary": "301 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run verify:baseline:strict",
+      "result": "passed",
+      "summary": "87 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run baseline:sync:check",
+      "result": "passed",
+      "summary": "101 passed, promotion eligible"
+    },
+    {
+      "command": "/Users/agusmade/development/flutter/bin/flutter test",
+      "result": "passed",
+      "summary": "366 tests"
+    },
+    {
+      "command": "DART_SUPPRESS_ANALYTICS=true dart test",
+      "repository": "mcp",
+      "result": "passed",
+      "summary": "70 tests"
+    },
+    {
+      "command": "pnpm --dir core test -- --run",
+      "result": "passed",
+      "summary": "591 tests"
+    },
+    {
+      "command": "pnpm --dir renderer-svg test -- --run",
+      "result": "passed",
+      "summary": "117 tests"
+    },
+    {
+      "command": "pnpm --dir cli test",
+      "result": "passed",
+      "summary": "40 tests"
+    },
+    {
+      "command": "pnpm --dir playground test -- --run",
+      "result": "passed",
+      "summary": "135 tests"
+    },
+    {
+      "command": "pnpm run integration:gate -- --local",
+      "result": "passed",
+      "artifact": "docs/evidence/scene-scale-integration-gate-2026-12-01.json",
+      "summary": "37 passed, 0 failed; includes 677 shared conformance checks"
+    },
+    {
+      "command": "cross-surface reconciliation",
+      "result": "pending-root-commit",
+      "summary": "Current-root HEAD still points to pre-Plan16 child commits; staged index, baseline, and checkout already match."
+    }
+  ],
+  "implementationStatus": {
+    "sceneScaleContract": "implemented-and-checked",
+    "typescriptSemanticConformance": "52/52 checks passed across 14 fixtures",
+    "flutterRuntimeParity": "366 tests passed; analyzer reports no issues",
+    "consumerAndProductionPromotion": "local-consumer-gate-passed; provider CI, public registry, and deployment not claimed"
+  },
+  "externalBoundaries": {
+    "providerCi": "not-run-for-this-candidate",
+    "registryAndDeployment": "no publish or deployment performed",
+    "publicSmoke": "not-run-for-this-candidate",
+    "browser": "Playwright E2E ran locally; one flaky test passed on retry"
+  }
+}

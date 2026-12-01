@@ -142,28 +142,48 @@ check(
   `${rebaseline.testedRootRevision ?? "missing"} is not an ancestor of ${rootRevision}`,
 );
 
-const workflowChecks = [
-  ["flutter", "flutter/.github/workflows/flutter-ci.yml", "flutter"],
-  ["playground", "playground/.github/workflows/playground-ci.yml", "playground"],
-  ["mcp", "mcp/.github/workflows/mcp-ci.yml", "mcp"],
+const notifierChecks = [
+  ["flutter", "Flutter CI", ".github/workflows/flutter-ci.yml"],
+  ["playground", "Playground CI", ".github/workflows/playground-ci.yml"],
+  ["mcp", "MCP CI", ".github/workflows/mcp-ci.yml"],
 ];
-for (const [name, relativePath, child] of workflowChecks) {
+for (const [child, workflowName, workflowPath] of notifierChecks) {
+  const relativePath = `${child}/.github/workflows/notify-workspace.yml`;
   const source = text(relativePath);
-  check(`${name}: validated dispatch metadata`,
-    source.includes(`submodule: '${child}'`) &&
+  check(`${child}: successful CI notifier metadata`,
+    source.includes(`workflows: [${workflowName}]`) &&
+      source.includes("types: [completed]") &&
+      source.includes("branches: [main]") &&
+      source.includes("github.event.workflow_run.conclusion == 'success'") &&
+      source.includes("github.event.workflow_run.event == 'push'") &&
+      source.includes("github.event.workflow_run.head_branch == 'main'") &&
+      source.includes("event_type: 'submodule_ci_succeeded'") &&
+      source.includes(`submodule: '${child}'`) &&
       source.includes(`repository: 'relgeo/${child}'`) &&
       source.includes(`path: '${child}'`) &&
-      source.includes("sha: context.sha") &&
-      source.includes("run_id: String(context.runId)") &&
-      source.includes("workflow:") &&
-      source.includes("branch: context.ref"),
-    `${relativePath} declares repository/path/SHA/run/workflow/branch metadata`);
+      source.includes("sha: run.head_sha") &&
+      source.includes("run_id: String(run.id)") &&
+      source.includes("run_url: run.html_url") &&
+      source.includes(`workflow: '${workflowPath}'`) &&
+      source.includes("branch: 'refs/heads/main'"),
+    `${relativePath} forwards a successful main-branch CI run with exact repository/path/SHA/run/workflow metadata`);
 }
 
 const mcpRevision = rootGitlinks.find((entry) => entry.path === "mcp")?.gitlinkRevision;
 const flutterWorkflow = text("flutter/.github/workflows/flutter-ci.yml");
-const flutterDependencyRefs = [...flutterWorkflow.matchAll(/ref:\s*([0-9a-f]{40})/g)].map((match) => match[1]);
-check("flutter: MCP dependency ref matches root gitlink", flutterDependencyRefs.includes(mcpRevision), `${flutterDependencyRefs.join(", ") || "missing"} != ${mcpRevision ?? "missing"}`);
+const flutterUsesAcceptedMcpRevision =
+  flutterWorkflow.includes("name: Resolve accepted MCP revision") &&
+  flutterWorkflow.includes("x.path === 'mcp'" ) &&
+  flutterWorkflow.includes("gitlink\" = \"$revision\"") &&
+  flutterWorkflow.includes("ref: ${{ steps.mcp.outputs.revision }}") &&
+  Boolean(mcpRevision);
+check(
+  "flutter: MCP dependency is resolved from accepted baseline and checked against root gitlink",
+  flutterUsesAcceptedMcpRevision,
+  flutterUsesAcceptedMcpRevision
+    ? `workflow resolves ${mcpRevision} from the accepted workspace baseline and verifies it against the root gitlink`
+    : "workflow must resolve the MCP revision from the accepted baseline, compare it with the root gitlink, and check out that resolved revision",
+);
 
 const specRevision = rootGitlinks.find((entry) => entry.path === "spec")?.gitlinkRevision;
 const specReferenceChecks = [

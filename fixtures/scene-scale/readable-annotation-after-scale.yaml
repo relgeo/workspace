@@ -1,0 +1,16 @@
+version: 0.5
+scene:
+  unit: px
+  scale: "1:4"
+  padding: 5
+objects:
+  anchor:
+    type: circle
+    center: [20, 20]
+    radius: 5
+  note:
+    type: annotation
+    target: anchor
+    text: "Readable annotation"
+    meta:
+      fontSize: 8

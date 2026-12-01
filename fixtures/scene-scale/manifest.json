@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "contract": "relgeo.scene-scale-conformance",
+  "compatibilityLine": "0.5",
+  "policyRevision": "g8-scene-scale-2026-12-01-r1",
+  "cases": [
+    {
+      "id": "whole-scene-post-scale-bounds",
+      "file": "whole-scene-post-scale-bounds.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.25, "worldBBox": [0, 0, 100, 50], "frame": [35, 22.5], "overflow": true }
+    },
+    {
+      "id": "fixed-frame-overflow",
+      "file": "fixed-frame-overflow.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.25, "worldBBox": [0, 0, 100, 50], "frame": [40, 30], "overflow": true, "alignment": "topLeft" }
+    },
+    {
+      "id": "partial-width-aspect-ratio",
+      "file": "partial-width-aspect-ratio.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.5, "frame": [50, 30] }
+    },
+    {
+      "id": "partial-height-aspect-ratio",
+      "file": "partial-height-aspect-ratio.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.5, "frame": [110, 60] }
+    },
+    {
+      "id": "minimum-auto-size",
+      "file": "minimum-auto-size.yaml",
+      "kind": "positive",
+      "renderOptions": { "minAutoSize": 24, "padding": 10 },
+      "expected": { "scale": 0.25, "frame": [44, 44], "minAutoSize": 24 }
+    },
+    {
+      "id": "alignment-origin-padding",
+      "file": "alignment-origin-padding.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.5, "frame": [100, 80], "alignment": "bottomRight", "origin": "center", "orientation": "y-up", "transform": "translate(85, 67.5) scale(1, -1) translate(-5, -2.5) scale(0.5)" }
+    },
+    {
+      "id": "view-scale-independent",
+      "file": "view-scale-independent.yaml",
+      "kind": "positive",
+      "viewId": "detail",
+      "expected": { "scale": 0.25, "wholeSceneScale": 0.25, "worldBBox": [0, 0, 100, 50], "viewScale": 2, "fallbackScale": 0.25 }
+    },
+    {
+      "id": "readable-text-after-scale",
+      "file": "readable-text-after-scale.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.25, "fontSize": 32 }
+    },
+    {
+      "id": "readable-annotation-after-scale",
+      "file": "readable-annotation-after-scale.yaml",
+      "kind": "positive",
+      "expected": { "scale": 0.25, "fontSize": 32 }
+    },
+    {
+      "id": "invalid-scale",
+      "file": "invalid-scale.yaml",
+      "kind": "negative",
+      "expectedDiagnostic": { "code": "INVALID_SCENE_SCALE", "path": "scene.scale" }
+    },
+    {
+      "id": "invalid-dimension",
+      "file": "invalid-dimension.yaml",
+      "kind": "negative",
+      "expectedDiagnostic": { "code": "INVALID_SCENE_DIMENSION", "path": "scene.width" }
+    },
+    {
+      "id": "autosize-over-constraint",
+      "file": "autosize-over-constraint.yaml",
+      "kind": "negative",
+      "expectedDiagnostic": { "code": "SCENE_AUTOSIZE_CONSTRAINT", "path": "scene.autoSize" }
+    },
+    {
+      "id": "invalid-alignment",
+      "file": "invalid-alignment.yaml",
+      "kind": "negative",
+      "expectedDiagnostic": { "code": "INVALID_SCENE_ALIGNMENT", "path": "scene.alignment" }
+    },
+    {
+      "id": "invalid-min-auto-size-option",
+      "file": "whole-scene-post-scale-bounds.yaml",
+      "kind": "renderer-negative",
+      "renderOptions": { "minAutoSize": -1 },
+      "expectedDiagnostic": { "code": "INVALID_RENDER_OPTIONS" }
+    }
+  ]
+}

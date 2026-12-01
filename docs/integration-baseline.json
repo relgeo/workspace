@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-01",
-  "rootRevision": "6725a37bddc304a18b3825660361c070b9d74f1a",
+  "rootRevision": "4709243612c48ae05e425f416357dbc04fd75e8c",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "a26b7fd5267eda9ecbfbc7ce128b3d508599b9ce",
+      "revision": "59e813f92dade669300b4d43711622bfec032b42",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -47,7 +47,7 @@
     },
     {
       "path": "core",
-      "revision": "18c97a1d9e95996d2886dc969bbb217b555a91db",
+      "revision": "ee10c6b512d0c7ef62531b38e005f4c53cee88bf",
       "package": {
         "name": "@relgeo/core",
         "version": "0.5.3"
@@ -55,7 +55,7 @@
     },
     {
       "path": "geometry",
-      "revision": "7f4339f035bee7faecb96d322d12f4b3976454a3",
+      "revision": "81504c0a126fa087f9fa56dae6356cf529f556ab",
       "package": {
         "name": "@relgeo/geometry",
         "version": "0.5.1"
@@ -63,7 +63,7 @@
     },
     {
       "path": "language-service",
-      "revision": "64e22ee4fa904497bc832c7017824234dec8644a",
+      "revision": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
       "package": {
         "name": "@relgeo/language-service",
         "version": "0.5.2"
@@ -71,7 +71,7 @@
     },
     {
       "path": "renderer-svg",
-      "revision": "4a2f4e4da456f556ae61fb4e4e29bdf92e9cb90d",
+      "revision": "1d4b85f09993f83060d50ba88f2721314373a61d",
       "package": {
         "name": "@relgeo/renderer-svg",
         "version": "0.5.1"
@@ -79,7 +79,7 @@
     },
     {
       "path": "cli",
-      "revision": "0534cb50661e6341c423e8ea8d031ba1000bc275",
+      "revision": "4d334b9a1b8e3f2a92bd0207e6cb9303350401be",
       "package": {
         "name": "@relgeo/cli",
         "version": "0.5.1"
@@ -103,11 +103,11 @@
     },
     {
       "path": "flutter",
-      "revision": "f61b4bc7bcb6b54b8855f62a229d3ef8887d344a"
+      "revision": "d64551120cd876308d55dfc64cf55ab8380fad8a"
     },
     {
       "path": "mcp",
-      "revision": "1d7700e6c36ff7a2a96e9f4fc7812d4f71b9d74b"
+      "revision": "9a96f8767de9fcc6f66faa78435198c81d64610b"
     }
   ]
 }

@@ -69,6 +69,13 @@ if (!outputArg) {
       copyFixtureFile("reference/README.md", outputRoot);
     }
 
+    const sceneScaleManifest = resolve(fixtureRoot, "scene-scale", "manifest.json");
+    if (existsSync(sceneScaleManifest)) {
+      for (const entry of ["scene-scale/manifest.json", ...selectedSceneScaleFiles()]) {
+        copyFixtureFile(entry, outputRoot);
+      }
+    }
+
     writeFileSync(
       resolve(outputRoot, "manifest.json"),
       `${JSON.stringify(stagedManifest, null, 2)}\n`,
@@ -81,6 +88,11 @@ if (!outputArg) {
     );
     console.log("Set RELGEO_FIXTURE_ROOT to this directory before running shared-fixture tests.");
   }
+}
+
+function selectedSceneScaleFiles() {
+  const sceneScaleManifest = JSON.parse(readFileSync(resolve(fixtureRoot, "scene-scale", "manifest.json"), "utf8"));
+  return sceneScaleManifest.cases.map((entry) => `scene-scale/${entry.file}`);
 }
 
 function copyFixtureFile(manifestRelativePath, outputRoot) {

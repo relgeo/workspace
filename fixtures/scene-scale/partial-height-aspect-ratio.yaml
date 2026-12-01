@@ -1,0 +1,12 @@
+version: 0.5
+scene:
+  unit: px
+  scale: 0.5
+  padding: 5
+  height: 60
+objects:
+  plate:
+    type: rect
+    size: [40, 20]
+    place:
+      topLeft: [0, 0]

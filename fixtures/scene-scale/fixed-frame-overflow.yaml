@@ -1,0 +1,15 @@
+version: 0.5
+scene:
+  unit: px
+  scale: "1:4"
+  padding: 5
+  width: 40
+  height: 30
+  autoSize: false
+  alignment: topLeft
+objects:
+  plate:
+    type: rect
+    size: [100, 50]
+    place:
+      topLeft: [0, 0]

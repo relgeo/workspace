@@ -1,0 +1,11 @@
+version: 0.5
+scene:
+  unit: px
+  scale: "1:4"
+  padding: 10
+objects:
+  marker:
+    type: rect
+    size: [1, 1]
+    place:
+      topLeft: [0, 0]

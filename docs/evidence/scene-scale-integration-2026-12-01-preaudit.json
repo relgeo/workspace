@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "recordType": "scene-scale-integration-evidence",
+  "capturedAt": "2026-12-01",
+  "owner": "relgeo/workspace",
+  "contract": {
+    "plan": "docs/plans/16-global-scene-scale.md",
+    "compatibilityLine": "0.5",
+    "policyRevision": "g8-scene-scale-2026-12-01-r1",
+    "semanticParityPolicy": "Compare resolved scene and SVG semantic projections; raw SVG byte equality is excluded."
+  },
+  "revisionTuple": {
+    "rootHead": "4709243612c48ae05e425f416357dbc04fd75e8c",
+    "baselineRootRevision": "6725a37bddc304a18b3825660361c070b9d74f1a",
+    "baselineDisposition": "historical-baseline; current Plan 16 working tree is not yet promotion-eligible",
+    "childRepositories": [
+      { "repository": "relgeo/relgeo.github.io", "path": "relgeo.github.io", "gitlink": "edda14dc5a697b7baa36e369cc019fa79f033c6a", "checkout": "edda14dc5a697b7baa36e369cc019fa79f033c6a", "dirty": false },
+      { "repository": "relgeo/playground", "path": "playground", "gitlink": "a26b7fd5267eda9ecbfbc7ce128b3d508599b9ce", "checkout": "a26b7fd5267eda9ecbfbc7ce128b3d508599b9ce", "dirty": true },
+      { "repository": "relgeo/spec", "path": "spec", "gitlink": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f", "checkout": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f", "dirty": false },
+      { "repository": "relgeo/core", "path": "core", "gitlink": "18c97a1d9e95996d2886dc969bbb217b555a91db", "checkout": "94ed6520e01a5009ed6db7f16a4489020bf74bab", "dirty": false },
+      { "repository": "relgeo/geometry", "path": "geometry", "gitlink": "7f4339f035bee7faecb96d322d12f4b3976454a3", "checkout": "71496bcc97060584ca23a6385b61ec3b8d2ea96a", "dirty": false },
+      { "repository": "relgeo/language-service", "path": "language-service", "gitlink": "64e22ee4fa904497bc832c7017824234dec8644a", "checkout": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e", "dirty": false },
+      { "repository": "relgeo/renderer-svg", "path": "renderer-svg", "gitlink": "4a2f4e4da456f556ae61fb4e4e29bdf92e9cb90d", "checkout": "1d4b85f09993f83060d50ba88f2721314373a61d", "dirty": false },
+      { "repository": "relgeo/cli", "path": "cli", "gitlink": "0534cb50661e6341c423e8ea8d031ba1000bc275", "checkout": "0534cb50661e6341c423e8ea8d031ba1000bc275", "dirty": true },
+      { "repository": "relgeo/remark-relgeo", "path": "remark-relgeo", "gitlink": "22f88d407242bea3291b8f87ebe67d8b702cc734", "checkout": "22f88d407242bea3291b8f87ebe67d8b702cc734", "dirty": false },
+      { "repository": "relgeo/remark-relgeo-hl", "path": "remark-relgeo-hl", "gitlink": "a79dfbad546e29916cfcc3d5668838e89b2c2412", "checkout": "a79dfbad546e29916cfcc3d5668838e89b2c2412", "dirty": false },
+      { "repository": "relgeo/flutter", "path": "flutter", "gitlink": "f61b4bc7bcb6b54b8855f62a229d3ef8887d344a", "checkout": "f61b4bc7bcb6b54b8855f62a229d3ef8887d344a", "dirty": true },
+      { "repository": "relgeo/mcp", "path": "mcp", "gitlink": "1d7700e6c36ff7a2a96e9f4fc7812d4f71b9d74b", "checkout": "1d7700e6c36ff7a2a96e9f4fc7812d4f71b9d74b", "dirty": false }
+    ],
+    "dirtyChildPaths": ["playground", "cli", "flutter"],
+    "checkoutRevisionMismatchPaths": ["core", "geometry", "language-service", "renderer-svg"]
+  },
+  "commands": [
+    {
+      "command": "pnpm run scene-scale:contract:check",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "passed",
+      "outputExcerpt": "Scene-scale contract checks passed."
+    },
+    {
+      "command": "pnpm run scene-scale:conformance",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "passed",
+      "artifact": "docs/evidence/scene-scale-conformance-report.json",
+      "outputExcerpt": "Scene-scale conformance (0.5)\nsummary: 52 passed, 0 failed across 14 fixtures\nreport: docs/evidence/scene-scale-conformance-report.json"
+    },
+    {
+      "command": "pnpm run compatibility:check",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "passed",
+      "outputExcerpt": "summary: 301 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run verify:baseline:strict",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "failed",
+      "outputExcerpt": "Summary: 7 failed, 80 passed",
+      "claimLimit": "Failure is due to dirty child working trees and checkout revisions differing from root gitlinks; it is not a scene-scale semantic failure."
+    },
+    {
+      "command": "pnpm run baseline:sync:check",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "failed",
+      "outputExcerpt": "Summary: 8 failed, 93 passed\nPromotion: blocked",
+      "claimLimit": "Promotion remains blocked until child commits and root gitlinks are reconciled on a clean checkout."
+    },
+    {
+      "command": "pnpm run cross-surface:reconciliation",
+      "boundary": "Codex App Server managed sandbox / root workspace",
+      "result": "failed",
+      "outputExcerpt": "Cross-surface reconciliation: FAIL (13/24 checks; 12 child commits; stalePointers=7; staleContractReferences=0; gitlinkUpdateRequired=false)",
+      "claimLimit": "This records the current working-tree boundary and does not promote uncommitted child work."
+    },
+    {
+      "command": "DART_SUPPRESS_ANALYTICS=true /Users/agusmade/development/flutter/bin/cache/dart-sdk/bin/dart analyze --no-fatal-warnings .",
+      "boundary": "Codex App Server managed sandbox / flutter child",
+      "result": "passed",
+      "outputExcerpt": "Analyzing ....\nNo issues found!"
+    },
+    {
+      "command": "RELGEO_FIXTURE_ROOT=/private/tmp/relgeo-scene-scale-fixtures-r2 DART_SUPPRESS_ANALYTICS=true flutter test test/shared_scene_scale_conformance_test.dart",
+      "boundary": "Codex App Server managed sandbox / Flutter wrapper",
+      "result": "inconclusive",
+      "outputExcerpt": "/Users/agusmade/development/flutter/bin/internal/update_engine_version.sh: line 64: /Users/agusmade/development/flutter/bin/cache/engine.stamp: Operation not permitted",
+      "claimLimit": "The test did not start; this is an unavailable managed Flutter host boundary, not a target parity failure."
+    },
+    {
+      "command": "pnpm --dir core test -- --run",
+      "boundary": "Codex App Server managed sandbox / core child",
+      "result": "passed",
+      "outputExcerpt": "Test Files  52 passed (52)\nTests  591 passed (591)"
+    },
+    {
+      "command": "pnpm --dir renderer-svg test -- --run",
+      "boundary": "Codex App Server managed sandbox / renderer-svg child",
+      "result": "passed",
+      "outputExcerpt": "Test Files  8 passed (8)\nTests  117 passed (117)"
+    },
+    {
+      "command": "pnpm --dir cli test",
+      "boundary": "Codex App Server managed sandbox / cli child",
+      "result": "passed",
+      "outputExcerpt": "Test Files  1 passed (1)\nTests  40 passed (40)"
+    },
+    {
+      "command": "pnpm --dir playground test -- --run src/__tests__/preview-geometry.test.ts",
+      "boundary": "Codex App Server managed sandbox / playground child",
+      "result": "passed",
+      "outputExcerpt": "Test Files  20 passed (20)\nTests  135 passed (135)"
+    },
+    {
+      "command": "pnpm run integration:gate -- --local --report=/private/tmp/relgeo-scene-scale-local-integration-2026-12-01.json",
+      "boundary": "Codex App Server managed sandbox / root integration gate",
+      "result": "inconclusive",
+      "outputExcerpt": "RelGeo integration gate requires Node.js 24+; found 22.23.2.",
+      "claimLimit": "The local integration gate stopped before consumer stages at the managed Node toolchain boundary."
+    },
+    {
+      "command": "pnpm run integration:gate -- --public --report=/private/tmp/relgeo-scene-scale-public-integration-2026-12-01.json",
+      "boundary": "Codex App Server managed sandbox / root integration gate",
+      "result": "inconclusive",
+      "outputExcerpt": "RelGeo integration gate requires Node.js 24+; found 22.23.2.",
+      "claimLimit": "The public integration gate stopped before provider or deployment stages; no public result is inferred."
+    }
+  ],
+  "implementationStatus": {
+    "sceneScaleContract": "implemented-and-checked",
+    "typescriptSemanticConformance": "52/52 checks passed across 14 fixtures",
+    "flutterFixtureAndTestWiring": "implemented-and-statically-analyzed",
+    "flutterRuntimeParity": "not-verified-at-managed-wrapper-boundary",
+    "consumerAndProductionPromotion": "not-claimed-until-clean-child-commit-and-gitlink-reconciliation"
+  },
+  "externalBoundaries": {
+    "canonicalNodeToolchain": "not-verified; host reports Node 22.23.2 while baseline pins Node 24.21.0",
+    "providerCi": "not-verified",
+    "registryAndDeployment": "out-of-scope-for-this task; no release or deployment was performed",
+    "browser": "not-required for this repository/conformance task"
+  }
+}

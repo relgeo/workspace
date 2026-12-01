@@ -85,14 +85,14 @@
     "id": "plan-16-global-scene-scale",
     "classification": "patch-compatible",
     "policyRevision": "g8-scene-scale-2026-12-01-r1",
-    "rationale": "Optional presentation fields with scene.scale default 1:1; existing world-space geometry, view scale semantics, package ranges, and consumer lockfiles remain unchanged.",
+    "rationale": "Global scene scale and explicit scene frame dimensions are additive presentation behavior. The runtime implementation is being prepared as patch releases on 0.5.x; internal ranges remain ^0.5.0. Consumer lockfiles must refresh after manual publication so Playground and doc-site resolve the accepted package versions.",
     "releaseBoundary": {
-      "specOnlyFreeze": true,
-      "packageVersionChange": false,
-      "lockfileChange": false,
-      "productionDeploymentRequired": false,
+      "specOnlyFreeze": false,
+      "packageVersionChange": true,
+      "lockfileChange": true,
+      "productionDeploymentRequired": true,
       "noOpRelease": "forbidden",
-      "nextRelease": "patch-compatible after runtime and consumer implementation evidence"
+      "nextRelease": "0.5.3 planned; manually publish changed packages in dependency order, refresh consumer lockfiles, then rerun public gates and deploy"
     },
     "sheetWithoutView": "out-of-scope"
   },
@@ -115,7 +115,7 @@
     {
       "path": "geometry",
       "name": "@relgeo/geometry",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -123,7 +123,7 @@
     {
       "path": "core",
       "name": "@relgeo/core",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -131,7 +131,7 @@
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -163,7 +163,7 @@
     {
       "path": "cli",
       "name": "@relgeo/cli",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

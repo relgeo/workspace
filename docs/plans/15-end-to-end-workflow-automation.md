@@ -1725,3 +1725,37 @@ dan dapat auto-merge sesudahnya. Jangan menerapkan PR wajib ke seluruh repo
 tanpa kebutuhan contributor/protection yang jelas. CI child memberi bukti setelah push tanpa mengubah alur owner menjadi PR wajib;
 required checks root tetap berlaku pada sync PR yang dibuat otomatis.
 
+
+
+## Release 0.5.3 sebagai stimulus perubahan lintas-submodule
+
+Implementasi Global Scene Scale menyediakan perubahan nyata pada geometry, core,
+renderer-svg, dan CLI untuk membuktikan bahwa pipeline lintas-repo dapat mengikuti
+perubahan kompatibel: child CI → root gitlink/baseline → verifikasi kandidat →
+publikasi package manual → registry verification → refresh lockfile Playground
+dan doc-site → CI consumer → public integration → Pages deployment dan smoke.
+
+Kandidat `docs/releases/0.5.3.json` saat ini berstatus `planned`. Bump package
+`geometry@0.5.2`, `core@0.5.4`, `renderer-svg@0.5.2`, dan `cli@0.5.2` telah
+dipush ke repo package masing-masing. Child CI lulus pada run #46658348532,
+#46658369738, #46658369752, dan #46658370253; notifier mengirim evidence yang
+digabung melalui workspace PR #139–#142. Baseline kandidat lulus 89/89 dan
+compatibility check lokal lulus 301/301; local integration gate lulus 38/38,
+conformance 677/677 pada 33 fixture, dan release audit 106/106.
+
+Provider juga membuktikan batas yang masih perlu diselesaikan: root auto-sync
+pernah menjalankan verifikasi terhadap matrix/baseline lama dan gagal pada mismatch
+versi package untuk commit candidate; misalnya run #46658594833 melaporkan
+renderer-svg matrix/baseline masih `0.5.1` saat checkout sudah `0.5.2`. PR sync
+#136/#137 telah ditutup sebagai stale dan digantikan kandidat root PR #143; run
+#46652491816 dan #46652559276 pada SHA lama menunjukkan public gate gagal pada
+registry versi lama. Setelah empat versi dipublish owner, `gitHead` semuanya cocok
+dengan source dan public gate root run #46661959881 lulus 53/53; verify dan tiga
+platform Flutter juga lulus. Kandidat root release menyatukan gitlink, matrix,
+baseline, dan release record agar versi koheren; provider Integration pada
+kandidat tersebut lulus. Publikasi manual dan public gate telah selesai. Refresh
+lockfile consumer, consumer CI, Pages deployment, dan smoke masih pending.
+Workflow kandidat kini mengizinkan consumer refresh untuk release planned setelah
+registry verifikasi lulus, dan menahan Pages sampai record release completed.
+Rincian command package tercatat di
+[Rencana 16](./16-global-scene-scale.md#release-publication-commands).

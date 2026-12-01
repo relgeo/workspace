@@ -25,7 +25,25 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Check for completed release validation artifact
+        id: release-artifact
+        uses: actions/github-script@v8
+        env:
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        with:
+          script: |
+            const runId = Number(process.env.RUN_ID);
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: 'relgeo', repo: 'workspace', run_id: runId, per_page: 100,
+            });
+            const present = data.artifacts.some(item => item.name === `relgeo-release-validation-${runId}`);
+            core.setOutput('present', String(present));
+            core.info(present
+              ? 'Completed release validation artifact is present.'
+              : 'No completed release artifact; planned-record checks do not create release evidence.');
+
       - name: Checkout workspace main
+        if: steps.release-artifact.outputs.present == 'true'
         uses: actions/checkout@v7
         with:
           ref: main
@@ -33,11 +51,13 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
+        if: steps.release-artifact.outputs.present == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 24.21.0
 
       - name: Create app token for evidence intake
+        if: steps.release-artifact.outputs.present == 'true'
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -50,6 +70,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Fetch exact run, jobs, artifacts, and accepted commit metadata
+        if: steps.release-artifact.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
@@ -63,6 +84,7 @@ jobs:
           gh api "repos/relgeo/workspace/commits/$HEAD_SHA" > .local/workflow-commit.json
 
       - name: Download validation candidate from exact run
+        if: steps.release-artifact.outputs.present == 'true'
         uses: actions/download-artifact@v6
         with:
           name: relgeo-release-validation-${{ github.event.workflow_run.id }}
@@ -72,6 +94,7 @@ jobs:
           path: .local/release-input
 
       - name: Write append-only release evidence record
+        if: steps.release-artifact.outputs.present == 'true'
         id: record
         run: >-
           node scripts/record-release-evidence.mjs
@@ -81,7 +104,7 @@ jobs:
           docs/evidence/ledger
 
       - name: Create app token for ledger PR
-        if: steps.record.outputs.created == 'true'
+        if: steps.release-artifact.outputs.present == 'true' && steps.record.outputs.created == 'true'
         id: pr-token
         uses: actions/create-github-app-token@v3
         with:
@@ -93,7 +116,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Open release evidence ledger PR
-        if: steps.record.outputs.created == 'true'
+        if: steps.release-artifact.outputs.present == 'true' && steps.record.outputs.created == 'true'
         id: evidence-pr
         uses: peter-evans/create-pull-request@v7
         with:
@@ -113,7 +136,7 @@ jobs:
             This evidence proves validation of the completed release record and registry availability only. It does not claim that automation published packages or replace release, consumer CI, deployment, or public smoke evidence.
 
       - name: Enable auto-merge after root checks pass
-        if: steps.evidence-pr.outputs.pull-request-number != ''
+        if: steps.release-artifact.outputs.present == 'true' && steps.evidence-pr.outputs.pull-request-number != ''
         uses: actions/github-script@v8
         env:
           PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}

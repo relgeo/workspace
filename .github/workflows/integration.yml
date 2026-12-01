@@ -682,8 +682,8 @@ jobs:
     name: Refresh Pages from accepted baseline
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     # The synchronization PR already passed all required root checks before
-    # merge. On main, dispatch Pages as soon as its exact graph is rebuilt and
-    # the website + embedded Playground candidate passes `verify`.
+    # merge. On main, dispatch Pages only after the accepted release record
+    # confirms that downstream consumers and their public deployment are ready.
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -713,8 +713,30 @@ jobs:
             echo 'skip=false' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create app token for Pages workflow dispatch
+      - name: Defer Pages until release consumers are verified
+        id: release-boundary
         if: steps.pages-change.outputs.skip != 'true'
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+          import { join } from 'node:path';
+          const directory = 'docs/releases';
+          const records = readdirSync(directory)
+            .filter(file => /^\d+\.\d+\.\d+\.json$/.test(file))
+            .map(file => ({ file, value: JSON.parse(readFileSync(join(directory, file), 'utf8')) }))
+            .sort((a, b) => a.value.recordedAt.localeCompare(b.value.recordedAt) || a.file.localeCompare(b.file));
+          const latest = records.at(-1);
+          const skip = Boolean(latest && ['planned', 'partial'].includes(latest.value.status));
+          appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
+          if (skip) {
+            console.log(`Pages deployment deferred: release ${latest.value.releaseVersion} is ${latest.value.status}; consumer refresh and verification are pending.`);
+          } else {
+            console.log('No incomplete release record blocks Pages deployment.');
+          }
+          NODE
+
+      - name: Create app token for Pages workflow dispatch
+        if: steps.pages-change.outputs.skip != 'true' && steps.release-boundary.outputs.skip != 'true'
         id: pages-token
         uses: actions/create-github-app-token@v3
         with:
@@ -725,7 +747,7 @@ jobs:
           permission-actions: write
 
       - name: Dispatch Pages build for the accepted root revision
-        if: steps.pages-change.outputs.skip != 'true'
+        if: steps.pages-change.outputs.skip != 'true' && steps.release-boundary.outputs.skip != 'true'
         uses: actions/github-script@v8
         env:
           ROOT_REVISION: ${{ github.sha }}

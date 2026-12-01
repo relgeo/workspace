@@ -84,12 +84,12 @@ if (!record || !selectedRecord) {
   process.exit(0);
 }
 
-if (record.status !== "completed" && !preview) {
+if (record.status === "partial" && !preview) {
   writeOutput({
     schemaVersion: 1,
     contract: "relgeo-consumer-lockfile-refresh-plan-v1",
     state: "deferred",
-    reason: `Release record ${record.releaseVersion} is ${record.status}; downstream refresh requires a completed, manually published release.`,
+    reason: `Release record ${record.releaseVersion} is partial; resolve its recorded recovery plan before refreshing consumers.`,
     rootRevision,
     releaseRecord: selectedRecord,
     releaseVersion: record.releaseVersion,
@@ -131,13 +131,33 @@ for (const [name, snapshot] of snapshotPackages) {
 }
 
 if (!preview) {
+  const unpublishedPackages = [];
   for (const pkg of changedPackages) {
     const result = spawnSync("npm", ["view", `${pkg.name}@${pkg.version}`, "version", "--json"], { cwd: root, encoding: "utf8", timeout: 30_000 });
     let publishedVersion = null;
     try { publishedVersion = JSON.parse(result.stdout); } catch { /* registry returned no JSON */ }
     if (result.status !== 0 || publishedVersion !== pkg.version) {
-      fail(`Refusing downstream refresh: ${pkg.name}@${pkg.version} is not verified on the npm registry.`);
+      unpublishedPackages.push(`${pkg.name}@${pkg.version}`);
     }
+  }
+  if (unpublishedPackages.length > 0) {
+    const message = `Refusing downstream refresh until registry verification passes for: ${unpublishedPackages.join(", ")}.`;
+    if (record.status === "planned") {
+      writeOutput({
+        schemaVersion: 1,
+        contract: "relgeo-consumer-lockfile-refresh-plan-v1",
+        state: "deferred",
+        reason: message,
+        rootRevision,
+        releaseRecord: selectedRecord,
+        releaseVersion: record.releaseVersion,
+        releaseStatus: record.status,
+        targets: [],
+        skipped: [],
+      });
+      process.exit(0);
+    }
+    fail(message);
   }
 }
 

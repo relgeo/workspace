@@ -61,7 +61,7 @@ jobs:
           ALLOW_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview || false }}
         run: node scripts/plan-consumer-lockfile-refresh.mjs --output=.local/consumer-refresh-plan.json
 
-      - name: Validate completed release record
+      - name: Validate release candidate record
         if: steps.plan.outputs.state == 'ready'
         env:
           RELEASE_VERSION: ${{ steps.plan.outputs.release_version }}

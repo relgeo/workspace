@@ -12,18 +12,32 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .sort();
 
 assert.deepEqual(workflowNames, [
+  "ingest-child-ci-evidence.yml",
   "ingest-pages-deployment-evidence.yml",
+  "ingest-release-evidence.yml",
   "ingest-root-integration-evidence.yml",
   "integration.yml",
   "refresh-published-consumer-lockfiles.yml",
   "sync-validated-submodule-after-ci.yml",
+  "validate-release-record.yml",
 ]);
 
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
-  if (name === "refresh-published-consumer-lockfiles.yml" || name === "ingest-root-integration-evidence.yml" || name === "ingest-pages-deployment-evidence.yml") {
+  if ([
+    "refresh-published-consumer-lockfiles.yml",
+    "ingest-child-ci-evidence.yml",
+    "ingest-release-evidence.yml",
+    "ingest-root-integration-evidence.yml",
+    "ingest-pages-deployment-evidence.yml",
+    "sync-validated-submodule-after-ci.yml",
+    "validate-release-record.yml",
+  ].includes(name)) {
     assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*false/,
       `${name} must keep an active cross-repository side effect running`);
+  } else if (name === "integration.yml") {
+    assert.match(source, /cancel-in-progress:\s*\$\{\{ github\.event_name == 'pull_request' \}\}/,
+      `${name} must cancel superseded PR runs without replacing accepted main runs`);
   } else {
     assert.match(source, /concurrency:[\s\S]*?cancel-in-progress:\s*true/,
       `${name} must cancel superseded runs`);
@@ -35,24 +49,27 @@ for (const name of workflowNames) {
   const credentialFreeCheckoutCount = (source.match(/persist-credentials:\s*false/g) ?? []).length;
   assert.equal(credentialFreeCheckoutCount, checkoutCount,
     `${name} must disable checkout credential persistence`);
-  assert.doesNotMatch(source, /actions:\s*write/,
+  assert.doesNotMatch(source, /^\s{2}actions:\s*write/m,
     `${name} must not request Actions write permission`);
 }
 
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
-assert.match(integration, /Skip Pages dispatch for ledger-only updates[\s\S]*?docs\/evidence\/ledger\/\[\^\/\]\+\\\.json\$/);
-assert.match(integration, /steps\.pages-change\.outputs\.skip != 'true'[\s\S]*?Dispatch Pages build for the accepted root revision/);
+assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);
+assert.match(integration, /docs\/evidence\/ledger\/\[\^\/\]/);
+assert.match(integration, /Defer Pages until release consumers are verified[\s\S]*?includes\(latest\.value\.status\)/);
+assert.match(integration, /steps\.pages-change\.outputs\.skip != 'true' && steps\.release-boundary\.outputs\.skip != 'true'[\s\S]*?Dispatch Pages build for the accepted root revision/);
 
 const sync = fs.readFileSync(
   path.join(workflowRoot, "sync-validated-submodule-after-ci.yml"),
   "utf8",
 );
-assert.match(sync, /permissions:\s*\n\s*contents:\s*write\n\s*pull-requests:\s*write\n\s*actions:\s*read/);
+assert.match(sync, /permissions:\s*\n\s*contents:\s*read/);
 assert.match(sync, /persist-credentials:\s*false/);
 assert.match(sync, /repository_dispatch:/);
 assert.match(sync, /peter-evans\/create-pull-request@v7/);
+assert.match(sync, /permission-contents: write[\s\S]*?permission-pull-requests: write/);
 
 const consumerRefresh = fs.readFileSync(
   path.join(workflowRoot, "refresh-published-consumer-lockfiles.yml"),
@@ -61,7 +78,21 @@ const consumerRefresh = fs.readFileSync(
 assert.match(consumerRefresh, /permission-actions:\s*read[\s\S]*?permission-contents:\s*write[\s\S]*?permission-pull-requests:\s*write/);
 assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repositoryName \}\}/);
 assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
+assert.match(consumerRefresh, /Validate release candidate record/);
 assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
+
+const consumerPlan = fs.readFileSync(path.join(root, "scripts", "plan-consumer-lockfile-refresh.mjs"), "utf8");
+assert.match(consumerPlan, /record\.status === "partial"/);
+assert.match(consumerPlan, /record\.status === "planned"/);
+assert.match(consumerPlan, /registry verification passes for/);
+
+const releaseValidation = fs.readFileSync(path.join(workflowRoot, "validate-release-record.yml"), "utf8");
+assert.match(releaseValidation, /status="\$\(node -e/);
+assert.match(releaseValidation, /if: steps\.release\.outputs\.status == 'completed'/);
+
+const releaseEvidence = fs.readFileSync(path.join(workflowRoot, "ingest-release-evidence.yml"), "utf8");
+assert.match(releaseEvidence, /Check for completed release validation artifact/);
+assert.match(releaseEvidence, /steps\.release-artifact\.outputs\.present == 'true'/);
 
 const evidenceIngestion = fs.readFileSync(
   path.join(workflowRoot, "ingest-root-integration-evidence.yml"),

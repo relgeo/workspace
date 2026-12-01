@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Consumers, deployment, and public smoke remain pending; keep this release record planned until those gates complete."
+    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Playground and doc-site lockfile refreshes, their CI, and root baseline synchronization are verified; Pages deployment and public smoke remain pending, so this record stays planned."
   },
   "releaseOrder": [
     "spec",
@@ -124,13 +124,13 @@
       "path": "playground",
       "name": "relgeo-playground",
       "version": "0.4.0",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "path": "relgeo.github.io",
       "name": "relgeo-docs-site",
       "version": "0.5.0",
-      "status": "pending"
+      "status": "verified"
     }
   ],
   "sourceChanges": [
@@ -245,8 +245,9 @@
       "checks": []
     },
     "downstreamRefresh": {
-      "status": "planned",
+      "status": "verified",
       "previewStatus": "ready",
+      "coordinatorRun": 46671463615,
       "targets": [
         "relgeo/playground",
         "relgeo/relgeo.github.io"
@@ -256,7 +257,16 @@
         "@relgeo/core@0.5.4",
         "@relgeo/renderer-svg@0.5.2"
       ],
-      "note": "Refresh coordinator now allows a planned record only after npm verifies every changed package; actual PR creation awaits the accepted root revision."
+      "pullRequests": [
+        { "repository": "relgeo/playground", "number": 6, "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900", "ciRun": 46671671728, "status": "merged" },
+        { "repository": "relgeo/relgeo.github.io", "number": 7, "revision": "bc1652e6a40dbfe736f0bcfa122283109502a9db", "ciRun": 46671650462, "status": "merged" }
+      ],
+      "rootSyncPullRequests": [
+        { "number": 147, "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900", "status": "merged" },
+        { "number": 153, "revision": "bc1652e6a40dbfe736f0bcfa122283109502a9db", "status": "merged" }
+      ],
+      "rootSyncVerifyRun": 46678612279,
+      "note": "Both consumers refreshed published package lockfiles, passed consumer CI, and merged. Root gitlinks and integration baseline were then synchronized and verified. Pages deployment is now eligible and remains a separate pending gate."
     }
   },
   "followUp": {
@@ -264,9 +274,6 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "merge candidate PR after the coordinator change passes provider Integration",
-      "automated Playground and doc-site lockfile refresh PRs",
-      "consumer CI and lockfile PR merges",
       "Pages deployment after release consumers are verified",
       "public Playground smoke and final completed release record"
     ]

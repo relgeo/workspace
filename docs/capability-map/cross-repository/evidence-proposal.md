@@ -35,15 +35,19 @@ decide whether the evidence closes the complete capability boundary.
 
 The [`propose-capability-evidence.yml`](../../../.github/workflows/propose-capability-evidence.yml)
 workflow refreshes the candidate when a ledger record or binding changes on
-`main` and opens or updates one stable review PR. It does not enable auto-merge.
+`main` and opens or updates one stable review PR. This path is provider-tested:
+Pages run #46713868976 produced evidence PR #168 and proposal PR #169; a later
+Pages record from run #46719620990, ingested through PR #172, updated that same
+proposal PR. Its planning-scope Integration #46720151623 passed, including the
+generated-proposal reproducibility check. The workflow does not enable
+auto-merge or change capability status.
 
 ## Current limits
 
 - The binding set is intentionally small and currently covers one capability.
-- Generation is deterministic but an automatic branch/PR workflow is not yet
-  connected to it.
-- Current matrix status, dependency closure, evidence expiry, and any status
-  promotion are not inferred. These require the separate reconciliation and
-  human review in the existing capability map.
+- Current matrix status, dependency closure, evidence expiry/freshness, stale
+  accepted graphs, and any status promotion are not inferred. These need
+  explicit validators and maintainer review before the workflow can claim that
+  a capability is complete.
 - A passing proposal check proves reproducibility of this candidate file, not
   that the linked capability should be promoted.

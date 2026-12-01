@@ -91,7 +91,11 @@ jobs:
                       only_ledger_records=false
                       only_pages_surfaces=false
                       ;;
-                    docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json|docs/capability-map/cross-repository/evidence-proposal.md)
+                    docs/capability-map/cross-repository/evidence-proposal.md)
+                      only_ledger_records=false
+                      only_pages_surfaces=false
+                      ;;
+                    docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json)
                       only_ledger_records=false
                       only_pages_surfaces=false
                       capability_evidence_changed=true

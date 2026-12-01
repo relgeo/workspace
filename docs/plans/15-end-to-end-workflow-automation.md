@@ -1751,11 +1751,16 @@ renderer-svg matrix/baseline masih `0.5.1` saat checkout sudah `0.5.2`. PR sync
 #46652491816 dan #46652559276 pada SHA lama menunjukkan public gate gagal pada
 registry versi lama. Setelah empat versi dipublish owner, `gitHead` semuanya cocok
 dengan source dan public gate root run #46661959881 lulus 53/53; verify dan tiga
-platform Flutter juga lulus. Kandidat root release menyatukan gitlink, matrix,
-baseline, dan release record agar versi koheren; provider Integration pada
-kandidat tersebut lulus. Publikasi manual dan public gate telah selesai. Refresh
-lockfile consumer, consumer CI, Pages deployment, dan smoke masih pending.
-Workflow kandidat kini mengizinkan consumer refresh untuk release planned setelah
-registry verifikasi lulus, dan menahan Pages sampai record release completed.
-Rincian command package tercatat di
+platform Flutter juga lulus. Kandidat root release PR #143 menyatukan gitlink,
+matrix, baseline, dan release record; Integration lulus dan PR merged sebagai
+`97e7beb71e4b5aca65ed3ddb8e7beffbfdbde8eb`. Setelah package diverifikasi di
+registry, coordinator membuka Playground PR #6 dan doc-site PR #7; CI keduanya
+lulus dan keduanya merged. Root sync PR #147 dan #153 membawa gitlink serta
+baseline ke revision yang diterima; verify #153 lulus. Sync workflow kini
+checkout root `main` terbaru (dispatch replay tetap memakai workflow definition
+asal, sehingga intake doc-site dijalankan sekali melalui `workflow_dispatch`).
+Pages boundary menunggu status kedua consumer `verified`, bukan record `completed`,
+sehingga deployment dapat berjalan sebelum release ditutup. Pages deployment dan
+smoke publik masih pending; release record tetap `planned`. Rincian command
+package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).

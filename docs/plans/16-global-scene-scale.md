@@ -1,6 +1,6 @@
 # Rencana 16 — Skala Global Scene untuk Gambar dan Ekspor
 
-**Status:** Empat package sudah dipublish dan `gitHead` cocok dengan source; registry verification lulus 7/7. Child CI, root verify, semua platform Flutter, local integration 38/38, conformance 677/677, tarball audit 106/106, dan public integration 53/53 lulus. Kandidat PR #143 masih draft sementara dibuka refresh downstream untuk release `planned` dan penahan Pages sampai consumer selesai. Refresh Playground/doc-site, consumer CI, Pages deployment, smoke publik, dan status record `completed` masih menunggu.
+**Status:** Implementasi, publikasi empat package, registry verification 7/7, dan root candidate PR #143 sudah lulus/merged. Playground #6 dan doc-site #7 menerima lockfile package yang baru; consumer CI lulus dan keduanya merged. Root sync PR #147 dan #153 menyelaraskan gitlinks/baseline; verify PR #153 lulus. Pages deployment dan smoke publik masih menunggu; release record tetap `planned` sampai bukti itu tersedia.
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi diskusi:** `relgeo/workspace`
 **Terkait:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md), [Sub-Rencana 15 — Otomatisasi Workflow End-to-End](./15-end-to-end-workflow-automation.md)

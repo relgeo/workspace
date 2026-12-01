@@ -390,7 +390,7 @@ public smoke. Perbarui record release hanya dengan bukti aktual.
 
 Registry checked 2026-12-01 still resolves geometry `0.5.1`, core `0.5.3`,
 renderer-svg `0.5.1`, and CLI `0.5.1`; the candidate target versions are not
-published. Earlier root sync PRs #136/#137 refer to pre-bump source commits and
-their public gates failed against those old registry versions. The candidate
+published. Stale root sync PRs #136/#137 have been closed and are superseded by candidate
+PR #143; their public gates failed against the old registry versions. The candidate
 branch combines package gitlinks, matrix versions, and baseline; do not merge it
 until the new versions are published and the required gates pass.

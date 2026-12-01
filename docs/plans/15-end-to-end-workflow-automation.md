@@ -1747,8 +1747,9 @@ Provider juga membuktikan batas yang masih perlu diselesaikan: root auto-sync
 menjalankan verifikasi terhadap matrix/baseline lama dan gagal pada mismatch
 versi package untuk commit candidate; misalnya run #46658594833 melaporkan
 renderer-svg matrix/baseline masih `0.5.1` saat checkout sudah `0.5.2`. PR sync
-#136/#137 masih memuat SHA sebelum bump dan public gate-nya gagal pada registry
-versi lama (run #46652491816 dan #46652559276). Kandidat root release menyatukan
+#136/#137 telah ditutup sebagai stale dan digantikan kandidat root PR #143; run
+#46652491816 dan #46652559276 pada SHA lama menunjukkan public gate gagal pada
+registry versi lama. Kandidat root release menyatukan
 gitlink, matrix, baseline, dan release record agar versi koheren. Ia belum lulus
 provider integration pada SHA kandidat. Publikasi manual owner, consumer refresh, public gate, deployment, dan smoke
 belum dilakukan; tahap tersebut tetap pending. Rincian command package tercatat di

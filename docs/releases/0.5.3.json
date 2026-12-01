@@ -158,7 +158,7 @@
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "The exact source commits passed child provider CI. CI evidence was ingested into workspace by merged evidence PRs #139\u2013#142; root sync evidence PRs #136/#137 still refer to older source commits.",
+      "note": "The exact source commits passed child provider CI. CI evidence was ingested into workspace by merged evidence PRs #139\u2013#142; stale root sync PRs #136/#137 have been closed; candidate root PR #143 supersedes them.",
       "ciRuns": [
         {
           "repository": "relgeo/geometry",

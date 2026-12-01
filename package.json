@@ -56,6 +56,8 @@
     "release:consumer-refresh:plan": "node scripts/plan-consumer-lockfile-refresh.mjs",
     "release:record:check": "node scripts/check-release-record.mjs",
     "evidence:ledger:check": "node scripts/check-evidence-ledger.mjs",
+    "capability:evidence:proposal": "node scripts/generate-capability-evidence-proposal.mjs --write",
+    "capability:evidence:proposal:check": "node scripts/generate-capability-evidence-proposal.mjs --check",
     "evidence:ledger:immutability:check": "node scripts/check-evidence-ledger-immutability.mjs",
     "release:record:failure": "node scripts/test-release-record-failure.mjs",
     "release:recovery:plan": "node scripts/plan-release-recovery.mjs",

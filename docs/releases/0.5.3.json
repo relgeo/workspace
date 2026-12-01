@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.3",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-01",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Prepare the runtime and consumer implementation of the additive Global Scene Scale contract for the 0.5 compatibility line. Publish only the four affected packages as patch versions; retain the other package versions.",
+    "approvalStatus": "approved",
+    "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "Owner requested staged preparation and will publish packages manually one by one with npm 2FA. This record is planned; no package is recorded as published. Stop at the first failed publish and record the partial state before recovery."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.1"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.3"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.1"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.2"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.1"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.2",
+      "status": "planned"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.2",
+      "status": "planned"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.2",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.2",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "geometry",
+      "revision": "1723c6cf5844cc3cee5a135939d7111f8f7583f7",
+      "summary": "Prepare geometry package 0.5.2 for the global scene-scale implementation release."
+    },
+    {
+      "path": "core",
+      "revision": "c722028596fe3bc9c68f2013659b4a3432100e22",
+      "summary": "Prepare core package 0.5.4 with scene-scale parsing, validation, and resolved presentation behavior."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+      "summary": "Prepare renderer package 0.5.2 with whole-scene scaling, frame sizing, padding, and alignment."
+    },
+    {
+      "path": "cli",
+      "revision": "27aead6df31c3650ccdd76c6b14e30b69b6a30ce",
+      "summary": "Prepare CLI package 0.5.2 with scene-scale and direct-view selection support."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "note": "The exact source commits passed child provider CI. CI evidence was ingested into workspace by merged evidence PRs #139\u2013#142; root sync evidence PRs #136/#137 still refer to older source commits.",
+      "ciRuns": [
+        {
+          "repository": "relgeo/geometry",
+          "run": 46658348532,
+          "revision": "1723c6cf5844cc3cee5a135939d7111f8f7583f7",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/core",
+          "run": 46658369738,
+          "revision": "c722028596fe3bc9c68f2013659b4a3432100e22",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 46658369752,
+          "revision": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 46658370253,
+          "revision": "27aead6df31c3650ccdd76c6b14e30b69b6a30ce",
+          "status": "passed"
+        }
+      ],
+      "evidencePullRequests": [
+        139,
+        140,
+        141,
+        142
+      ]
+    },
+    "compatibilityCheck": {
+      "command": "pnpm run compatibility:check",
+      "status": "passed",
+      "passed": 301,
+      "failed": 0,
+      "environment": "local Node 22.23.2; CI uses pinned Node 24.21.0"
+    },
+    "localIntegration": {
+      "command": "pnpm run integration:gate -- --local",
+      "status": "passed",
+      "passed": 38,
+      "failed": 0,
+      "environment": "Node 24.21.0, pnpm 10.33.3",
+      "note": "Includes strict baseline, frozen install, package lint/build/tests, Playground browser E2E (22 passed), docs-site check/build/provenance/Pages artifact, and shared fixtures."
+    },
+    "publicIntegration": {
+      "status": "blocked",
+      "note": "Registry still serves geometry 0.5.1, core 0.5.3, renderer-svg 0.5.1, and CLI 0.5.1. Earlier sync PR runs 46652491816 and 46652559276 failed the public gate while their verify/platform jobs passed; do not treat those older candidate runs as current source evidence.",
+      "registryVersions": {
+        "@relgeo/geometry": "0.5.1",
+        "@relgeo/core": "0.5.3",
+        "@relgeo/renderer-svg": "0.5.1",
+        "@relgeo/cli": "0.5.1"
+      },
+      "failedSyncRuns": [
+        46652491816,
+        46652559276
+      ]
+    },
+    "conformanceFixtures": {
+      "command": "pnpm run conformance:fixtures",
+      "status": "passed",
+      "passed": 677,
+      "failed": 0,
+      "fixtures": 33
+    },
+    "releaseAudit": {
+      "command": "pnpm run release:audit",
+      "status": "passed",
+      "passed": 106,
+      "failed": 0,
+      "note": "npm cache directed to /private/tmp/relgeo-npm-cache because the home cache has root-owned entries."
+    },
+    "registryVerification": {
+      "status": "pending"
+    },
+    "publicPlaygroundSmoke": {
+      "automated": false,
+      "status": "pending",
+      "url": "https://relgeo.github.io/playground/",
+      "checks": []
+    },
+    "downstreamRefresh": {
+      "status": "pending",
+      "consumers": [
+        "relgeo/playground",
+        "relgeo/relgeo.github.io"
+      ]
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "candidate root PR must pass provider verify and required public gate after packages are published",
+      "manual npm publication and per-version registry verification",
+      "consumer lockfile refresh and consumer CI",
+      "public integration, Pages deployment, and public Playground smoke"
+    ]
+  }
+}

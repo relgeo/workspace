@@ -78,3 +78,25 @@ selection, non-double-scaling, diagnostics code/path, dan explicit sheet
 non-goal. Test ini memeriksa kontrak dokumentasi secara deterministik; ia tidak
 mengklaim bahwa parser, renderer, Flutter, browser, atau production runtime
 sudah mengimplementasikan fitur.
+
+## 3. Addendum — implementation and release preparation (2026-12-01)
+
+Bagian 2 di atas mencatat batas saat keputusan itu hanya membekukan spec. Setelah
+implementasi runtime, renderer, CLI, Flutter, dan consumer dikerjakan, batas rilis
+berubah: fitur nyata ini memerlukan patch package serta pembaruan lockfile dan
+deployment consumer agar dapat digunakan melalui Playground/doc-site. Ini tidak
+mengubah klasifikasi kontrak: tetap additive dan `patch-compatible` pada `0.5.x`.
+
+Kandidat release `0.5.3` disiapkan dengan empat package berubah: geometry `0.5.2`,
+core `0.5.4`, renderer-svg `0.5.2`, dan CLI `0.5.2`. Tiga package lain dipertahankan.
+Rilis tetap manual dengan 2FA; status dan bukti dicatat di
+[`docs/releases/0.5.3.json`](../releases/0.5.3.json). Record itu berstatus `planned`,
+bukan bukti bahwa package telah dipublish.
+
+Sebelum merge/deploy, CI provider pada commit bump versi, audit kandidat, audit
+tarball, integration lokal, dan required public gate harus lulus. Setelah empat
+package dipublish dan versi registry diverifikasi, coordinator consumer harus
+memperbarui lockfile Playground dan doc-site; CI consumer, public integration,
+Pages deployment, dan smoke test menyusul. Jika publish berhenti di tengah,
+catat partial release dan ikuti forward-fix policy; jangan publish ulang versi
+yang sudah ada.

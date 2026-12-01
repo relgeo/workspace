@@ -1,6 +1,6 @@
 # Rencana 16 — Skala Global Scene untuk Gambar dan Ekspor
 
-**Status:** Implementasi dan verifikasi lokal selesai; provider CI dan deployment belum dijalankan untuk perubahan ini.
+**Status:** Implementasi dan verifikasi lokal selesai. Kandidat package `0.5.3` disiapkan; empat package sudah dibump dan didorong ke repo asal. Provider CI lulus untuk keempat commit; evidence masuk melalui PR workspace #139–#142. Local integration lulus 38/38 (termasuk 22 browser E2E), conformance 677/677 pada 33 fixture, dan release tarball audit 106/106. Publikasi npm manual, refresh lockfile consumer, public integration pada graph terbaru, deployment, dan smoke masih menunggu.
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi diskusi:** `relgeo/workspace`
 **Terkait:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md), [Sub-Rencana 15 — Otomatisasi Workflow End-to-End](./15-end-to-end-workflow-automation.md)
@@ -357,3 +357,40 @@ tetap dipertahankan.
 | 2026-12-01 | Bounds, unit, padding, dan ukuran SVG | Dimensi auto mempertahankan aspect ratio; bounds nol/di bawah minimum memakai opsi renderer `minAutoSize` (default `0`, dalam satuan resolved scene), berlaku sebelum padding dan hanya untuk dimensi auto. Satuan `scene.width`/`scene.height` yang tidak ditulis eksplisit memakai `scene.unit`; ukuran SVG tanpa ukuran eksplisit berasal dari bounds pasca-scale ditambah padding. Alignment dilakukan di dalam padding, sehingga `topLeft` mengacu pojok kiri atas area inset. |
 | 2026-12-01 | autoSize dan alignment frame | Dikonfirmasi: bounds `autoSize` dihitung setelah skala. Alignment frame tetap menjadi field DSL terpisah bernama `scene.alignment`, dengan subset point anchor `place` dan default `center`. Nilai: `center`, `topLeft`, `topRight`, `bottomLeft`, `bottomRight`, `topCenter`, `bottomCenter`, `centerLeft`, `centerRight`. `scene.orientation` tetap mengatur arah sumbu Y (`y-down`/`y-up`), sementara sumbu X dianggap selalu ke kanan. Anchor gambar dicocokkan dengan anchor frame. Konten yang melewati frame dibiarkan tampil tanpa dipotong. |
 | 2026-12-01 | Handoff implementasi | Desain Rencana 16 dibakukan untuk handoff. Provenance khusus tidak ditambahkan; compatibility line harus ditentukan melalui gate G8 sebelum edit spec. Rencana ini menjadi acuan implementasi dan audit, bukan pengganti source spec. |
+
+## Release publication commands
+
+Kandidat aggregate `0.5.3` memerlukan publikasi manual empat package berikut,
+dalam urutan dependency. Jalankan dari terminal dengan autentikasi npm aktif;
+setelah tiap publish, verifikasi versi registry sebelum lanjut. Jangan jalankan
+baris package berikutnya jika publish atau verifikasi saat ini gagal.
+
+```sh
+cd /Users/agusmade/projects/relgeo-workspace/geometry
+npm publish --access public
+npm view @relgeo/geometry@0.5.2 version --json
+
+cd /Users/agusmade/projects/relgeo-workspace/core
+npm publish --access public
+npm view @relgeo/core@0.5.4 version --json
+
+cd /Users/agusmade/projects/relgeo-workspace/renderer-svg
+npm publish --access public
+npm view @relgeo/renderer-svg@0.5.2 version --json
+
+cd /Users/agusmade/projects/relgeo-workspace/cli
+npm publish --access public
+npm view @relgeo/cli@0.5.2 version --json
+```
+
+Publikasi tidak menuntaskan rilis. Sesudah empat versi terverifikasi, jalankan
+refresh lockfile consumer lewat workflow release coordinator, periksa CI
+Playground dan doc-site, lalu tunggu public integration, Pages deployment, dan
+public smoke. Perbarui record release hanya dengan bukti aktual.
+
+Registry checked 2026-12-01 still resolves geometry `0.5.1`, core `0.5.3`,
+renderer-svg `0.5.1`, and CLI `0.5.1`; the candidate target versions are not
+published. Earlier root sync PRs #136/#137 refer to pre-bump source commits and
+their public gates failed against those old registry versions. The candidate
+branch combines package gitlinks, matrix versions, and baseline; do not merge it
+until the new versions are published and the required gates pass.

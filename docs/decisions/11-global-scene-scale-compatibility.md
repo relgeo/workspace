@@ -93,10 +93,12 @@ Rilis tetap manual dengan 2FA; status dan bukti dicatat di
 [`docs/releases/0.5.3.json`](../releases/0.5.3.json). Record itu berstatus `planned`,
 bukan bukti bahwa package telah dipublish.
 
-Sebelum merge/deploy, CI provider pada commit bump versi, audit kandidat, audit
-tarball, integration lokal, dan required public gate harus lulus. Setelah empat
-package dipublish dan versi registry diverifikasi, coordinator consumer harus
-memperbarui lockfile Playground dan doc-site; CI consumer, public integration,
-Pages deployment, dan smoke test menyusul. Jika publish berhenti di tengah,
+CI provider pada commit bump versi, audit kandidat, audit tarball, integration
+lokal, dan required public gate telah lulus; empat package terbit dan npm
+`gitHead`-nya cocok dengan source. Coordinator consumer kini dapat membuka PR
+refresh lockfile Playground dan doc-site sesudah registry verification lulus,
+meski record masih planned. CI consumer dan merge PR menyusul. Dispatch Pages
+ditahan sampai consumer terverifikasi dan record menjadi completed; public smoke
+test tetap menjadi gate akhir. Jika publish berhenti di tengah,
 catat partial release dan ikuti forward-fix policy; jangan publish ulang versi
 yang sudah ada.

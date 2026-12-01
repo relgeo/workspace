@@ -1,6 +1,6 @@
 # Rencana 16 — Skala Global Scene untuk Gambar dan Ekspor
 
-**Status:** Implementasi dan verifikasi lokal selesai. Kandidat package `0.5.3` disiapkan; empat package sudah dibump dan didorong ke repo asal. Provider CI lulus untuk keempat commit; evidence masuk melalui PR workspace #139–#142. Local integration lulus 38/38 (termasuk 22 browser E2E), conformance 677/677 pada 33 fixture, dan release tarball audit 106/106. Publikasi npm manual, refresh lockfile consumer, public integration pada graph terbaru, deployment, dan smoke masih menunggu.
+**Status:** Empat package sudah dipublish dan `gitHead` cocok dengan source; registry verification lulus 7/7. Child CI, root verify, semua platform Flutter, local integration 38/38, conformance 677/677, tarball audit 106/106, dan public integration 53/53 lulus. Kandidat PR #143 masih draft sementara dibuka refresh downstream untuk release `planned` dan penahan Pages sampai consumer selesai. Refresh Playground/doc-site, consumer CI, Pages deployment, smoke publik, dan status record `completed` masih menunggu.
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi diskusi:** `relgeo/workspace`
 **Terkait:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md), [Sub-Rencana 15 — Otomatisasi Workflow End-to-End](./15-end-to-end-workflow-automation.md)
@@ -388,9 +388,10 @@ refresh lockfile consumer lewat workflow release coordinator, periksa CI
 Playground dan doc-site, lalu tunggu public integration, Pages deployment, dan
 public smoke. Perbarui record release hanya dengan bukti aktual.
 
-Registry checked 2026-12-01 still resolves geometry `0.5.1`, core `0.5.3`,
-renderer-svg `0.5.1`, and CLI `0.5.1`; the candidate target versions are not
-published. Stale root sync PRs #136/#137 have been closed and are superseded by candidate
-PR #143; their public gates failed against the old registry versions. The candidate
-branch combines package gitlinks, matrix versions, and baseline; do not merge it
-until the new versions are published and the required gates pass.
+Registry verification on 2026-12-01 confirms geometry `0.5.2`, core `0.5.4`,
+renderer-svg `0.5.2`, and CLI `0.5.2`, with npm `gitHead` matching all four source
+commits. Public Integration run #46661959881 passes 53/53; root verify and all
+Flutter platform jobs also pass. Stale root sync PRs #136/#137 are closed and
+superseded by candidate PR #143. The coordinator change now lets a published
+`planned` release produce consumer lockfile PRs, and keeps Pages deployment
+paused until the release record is complete.

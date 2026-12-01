@@ -1744,13 +1744,18 @@ compatibility check lokal lulus 301/301; local integration gate lulus 38/38,
 conformance 677/677 pada 33 fixture, dan release audit 106/106.
 
 Provider juga membuktikan batas yang masih perlu diselesaikan: root auto-sync
-menjalankan verifikasi terhadap matrix/baseline lama dan gagal pada mismatch
+pernah menjalankan verifikasi terhadap matrix/baseline lama dan gagal pada mismatch
 versi package untuk commit candidate; misalnya run #46658594833 melaporkan
 renderer-svg matrix/baseline masih `0.5.1` saat checkout sudah `0.5.2`. PR sync
 #136/#137 telah ditutup sebagai stale dan digantikan kandidat root PR #143; run
 #46652491816 dan #46652559276 pada SHA lama menunjukkan public gate gagal pada
-registry versi lama. Kandidat root release menyatukan
-gitlink, matrix, baseline, dan release record agar versi koheren. Ia belum lulus
-provider integration pada SHA kandidat. Publikasi manual owner, consumer refresh, public gate, deployment, dan smoke
-belum dilakukan; tahap tersebut tetap pending. Rincian command package tercatat di
+registry versi lama. Setelah empat versi dipublish owner, `gitHead` semuanya cocok
+dengan source dan public gate root run #46661959881 lulus 53/53; verify dan tiga
+platform Flutter juga lulus. Kandidat root release menyatukan gitlink, matrix,
+baseline, dan release record agar versi koheren; provider Integration pada
+kandidat tersebut lulus. Publikasi manual dan public gate telah selesai. Refresh
+lockfile consumer, consumer CI, Pages deployment, dan smoke masih pending.
+Workflow kandidat kini mengizinkan consumer refresh untuk release planned setelah
+registry verifikasi lulus, dan menahan Pages sampai record release completed.
+Rincian command package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).

@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "Owner requested staged preparation and will publish packages manually one by one with npm 2FA. This record is planned; no package is recorded as published. Stop at the first failed publish and record the partial state before recovery."
+    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Consumers, deployment, and public smoke remain pending; keep this release record planned until those gates complete."
   },
   "releaseOrder": [
     "spec",
@@ -74,21 +74,21 @@
       "name": "@relgeo/geometry",
       "fromVersion": "0.5.1",
       "targetVersion": "0.5.2",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "core",
       "name": "@relgeo/core",
       "fromVersion": "0.5.3",
       "targetVersion": "0.5.4",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
       "fromVersion": "0.5.1",
       "targetVersion": "0.5.2",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "language-service",
@@ -116,7 +116,7 @@
       "name": "@relgeo/cli",
       "fromVersion": "0.5.1",
       "targetVersion": "0.5.2",
-      "status": "planned"
+      "status": "published"
     }
   ],
   "consumers": [
@@ -208,18 +208,13 @@
       "note": "Includes strict baseline, frozen install, package lint/build/tests, Playground browser E2E (22 passed), docs-site check/build/provenance/Pages artifact, and shared fixtures."
     },
     "publicIntegration": {
-      "status": "blocked",
-      "note": "Registry still serves geometry 0.5.1, core 0.5.3, renderer-svg 0.5.1, and CLI 0.5.1. Earlier sync PR runs 46652491816 and 46652559276 failed the public gate while their verify/platform jobs passed; do not treat those older candidate runs as current source evidence.",
-      "registryVersions": {
-        "@relgeo/geometry": "0.5.1",
-        "@relgeo/core": "0.5.3",
-        "@relgeo/renderer-svg": "0.5.1",
-        "@relgeo/cli": "0.5.1"
-      },
-      "failedSyncRuns": [
-        46652491816,
-        46652559276
-      ]
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "ciRun": 46661959881,
+      "testedRootRevision": "98d66b1b188a1ec8026a67f6c2eeb2c545b4c322",
+      "note": "Final rerun passed after npm package publication; root verify and Linux/macOS/Windows Flutter jobs also passed on candidate PR #143."
     },
     "conformanceFixtures": {
       "command": "pnpm run conformance:fixtures",
@@ -236,7 +231,12 @@
       "note": "npm cache directed to /private/tmp/relgeo-npm-cache because the home cache has root-owned entries."
     },
     "registryVerification": {
-      "status": "pending"
+      "command": "pnpm run release:verify-published",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0,
+      "changedPackageGitHeadsMatch": 4,
+      "verifiedAt": "2026-12-01"
     },
     "publicPlaygroundSmoke": {
       "automated": false,
@@ -245,11 +245,18 @@
       "checks": []
     },
     "downstreamRefresh": {
-      "status": "pending",
-      "consumers": [
+      "status": "planned",
+      "previewStatus": "ready",
+      "targets": [
         "relgeo/playground",
         "relgeo/relgeo.github.io"
-      ]
+      ],
+      "packages": [
+        "@relgeo/geometry@0.5.2",
+        "@relgeo/core@0.5.4",
+        "@relgeo/renderer-svg@0.5.2"
+      ],
+      "note": "Refresh coordinator now allows a planned record only after npm verifies every changed package; actual PR creation awaits the accepted root revision."
     }
   },
   "followUp": {
@@ -257,10 +264,11 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "candidate root PR must pass provider verify and required public gate after packages are published",
-      "manual npm publication and per-version registry verification",
-      "consumer lockfile refresh and consumer CI",
-      "public integration, Pages deployment, and public Playground smoke"
+      "merge candidate PR after the coordinator change passes provider Integration",
+      "automated Playground and doc-site lockfile refresh PRs",
+      "consumer CI and lockfile PR merges",
+      "Pages deployment after release consumers are verified",
+      "public Playground smoke and final completed release record"
     ]
   }
 }

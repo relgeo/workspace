@@ -546,11 +546,14 @@ yang relevan. **Menunggu perubahan** berarti jangan membuat commit buatan hanya
 untuk menyalakan workflow; ketika perubahan nyata tiba, periksa impact report
 dan jalankan baris yang cocok. CI→notifier alami pada 12 child serta root sync
 langsung untuk 11 child dan relay `spec` sudah punya bukti terpisah di atas.
-Daftar edge lengkap dan jenis impact tetap mengacu ke [dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md#51-change-propagation-matrix).
+Pada kandidat scene-scale, perubahan `spec` dan sinkronisasi snapshot Flutter
+sudah diuji lokal; hasil tersebut dicatat pada baris terkait, sedangkan relay
+provider exact-SHA masih menunggu push dan CI. Daftar edge lengkap dan jenis
+impact tetap mengacu ke [dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md#51-change-propagation-matrix).
 
 | Submodule yang menunggu perubahan bermakna | Pengujian saat perubahan muncul | Status bukti khusus |
 | --- | --- | --- |
-| `spec` | Child CI pada konten normatif; notifier memeriksa perubahan sumber; regenerasi snapshot Flutter dan manifest revision/digest; Flutter snapshot/conformance/platform gates; build dokumentasi site; satu root sync yang menggabungkan gitlink `spec`+Flutter, compatibility matrix, dan baseline; Pages deploy/public smoke pada accepted graph yang sama. | **Menunggu edit normatif nyata.** Coordinator ada, tetapi rantai alami exact-SHA ini belum dibuktikan end-to-end. |
+| `spec` | Untuk kandidat scene-scale: local contract/conformance, snapshot+digest, Flutter snapshot/conformance/platform, integration gate, gitlink/matrix/baseline, dan Pages candidate build sudah dijalankan. Jalur provider tetap: push CI `spec` → notifier → snapshot/Flutter CI → satu root sync PR → required checks/Integration → Pages deploy/public smoke pada accepted graph. | **Kandidat normatif tersedia lokal (`ff14e93`); validasi lokal lulus.** Rantai provider exact-SHA belum berjalan karena kandidat belum dipush; lakukan untuk perubahan berikutnya yang disetujui. |
 | `geometry` | CI package; impact ke `core` dan `renderer-svg`; jalankan consumer conformance yang ditandai report untuk CLI, Markdown plugin, Playground, Flutter/shared fixtures; bila ada release package, audit tarball/registry lalu lockfile dan CI consumer terdampak. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root sudah terbukti; consumer checks dipilih dari impact report. |
 | `core` | Parser/resolver/package gates; kompatibilitas peer `language-service`; CLI, `remark-relgeo`, dan Playground/browser checks; Flutter/shared-fixture conformance bila perilaku semantik berubah; lockfile/site fan-out hanya setelah versi package dirilis dan tercakup impact report. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root dan fan-out release 0.5.2 sudah terbukti; kombinasi behavior baru dinilai saat ada perubahan. |
 | `renderer-svg` | Renderer/security/semantic fixture gates; CLI, `remark-relgeo`, Playground/browser checks; website build bila plugin/artifact terkait berubah; lockfile refresh hanya setelah release package yang relevan. | **Menunggu perubahan output/kontrak berikutnya.** Child→root sudah terbukti; verifikasi mengikuti impact report. |
@@ -561,7 +564,7 @@ Daftar edge lengkap dan jenis impact tetap mengacu ke [dependency graph](../REPO
 | `playground` | Child CI dan browser checks; root candidate sync; Pages membangun artifact dari exact Playground SHA pada accepted root; provenance equality, deploy, dan public smoke. | **Tidak menunggu bukti dasar:** jalur perubahan Playground→root→Pages sudah provider-terbukti. Jalankan checks ini lagi untuk regression pada perubahan UI berikutnya. |
 | `relgeo.github.io` | Site build/content assertions; exact accepted graph dan artifact provenance; Pages deployment serta public URL smoke. | **Tidak menunggu bukti dasar:** jalur site→deploy/smoke sudah provider-terbukti. Jalankan kembali untuk regression pada perubahan site berikutnya. |
 | `mcp` | MCP protocol/DTO/router tests; Flutter `../mcp` path consumer dan host bridge; shared conformance serta platform gates yang terdampak; root sync pada exact SHA. | **Tidak menunggu bukti dasar:** MCP→Flutter/root sudah provider-terbukti. Perubahan kontrak berikutnya harus menguji affected host path. |
-| `flutter` | Snapshot consistency bila asset spec berubah; Flutter host/desktop gates, MCP bridge dan shared conformance bila area itu berubah; root sync/baseline pada exact SHA. | **Tidak menunggu bukti dasar:** child→root serta root platform gates sudah provider-terbukti. Jalankan checks yang dipilih impact report untuk regression berikutnya. |
+| `flutter` | Pada snapshot kandidat `3fc4945`, `flutter test` lulus 366/366; snapshot/export lulus 10/10 dan canonical scene-scale conformance 9/9. Root integration gate juga lulus 38/38 dengan 677 shared fixture checks. | **Validasi lokal kandidat lulus; relay/provider acceptance menunggu push.** Untuk perubahan Flutter berikutnya, pilih ulang host/platform tests dari impact report. |
 
 Jika satu perubahan tidak mengenai edge tertentu, tandai gate itu `not_applicable`
 dengan alasan dan revision dalam report; jangan menjalankan matrix penuh tanpa

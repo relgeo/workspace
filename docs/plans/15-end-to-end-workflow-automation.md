@@ -267,11 +267,11 @@ pilihan maintainer.
 
 | Fase | Status | Yang sudah | Yang belum / syarat penutupan |
 | --- | --- | --- | --- |
-| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root `42fab1c` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. | Provider CI/accepted root untuk commit lokal terbaru belum dibuktikan; consumer/edge transitive dan relay dari edit normatif `spec` masih perlu ditutup. |
-| 1 — Evidence child | **Sebagian** | Push CI dan notifier `workflow_run` berhasil dengan SHA yang sama pada seluruh 12 child; root mengonsumsi tujuh package candidate serta empat pilot langsung dan relay `spec`. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI/notifier bukan bukti semua downstream consumer selesai. |
-| 2 — Root sync | **Sebagian** | PR #18–#21, #24–#30, dan #31 membuktikan 11 child direct-sync/pilot plus relay `spec` diproses; duplicate no-op dan stale rejection terbukti untuk Playground. | Retry serta dua SHA berlomba untuk child yang sama; trigger alami dari edit normatif `spec` belum diuji. |
-| 3 — Root gates dan fan-out | **Sebagian; Playground → root → Pages provider-terbukti** | Perubahan UI Playground `a26b7fd` lulus child CI #46483192176; root sync PR #91 menggabungkannya; deployment #46484406077 dan #46487560971 lulus public smoke serta menyematkan revision Playground tersebut pada accepted root. Pages-scope replay #46483962888 attempt 2 dan deployment #46495310314 juga lulus. Root Integration penuh #46487045091 lulus semua gate. | Impact closure semua consumer, downstream lockfile untuk setiap perubahan yang relevan, serta status semua stage/boundary belum terpadu. |
-| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Root run #46487045091 menghasilkan evidence v3 dengan `runAttempt`, status tiap gate, dan artifact yang tersedia; evidence otomatis masuk lewat PR #95. Pages-scope run #46483962888 attempt 2 membuktikan `artifacts: []` dan outcome gate eksplisit; evidence masuk lewat PR #98. Pages deployment #46487560971 masuk lewat PR #94. Child CI Playground masuk lewat PR #90; event alami `spec` workflow-only dibuktikan melalui intake #46439000043 dan PR #60. Audit 2026-12-01 membuktikan pasangan CI→notifier pada semua 12 child. Release 0.5.2 divalidasi pada run #46522335228 dan evidence masuk lewat PR #111. Refresh Pages pada merge ledger-only melewati token App/dispatch. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
+| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root lokal `42fab1c` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. Candidate root Plan 16 juga lulus strict baseline dan provenance di PR #136/#137. | Candidate graph belum accepted karena sync PR tertahan public-registry gate; consumer/edge transitive dan relay edit normatif `spec` masih perlu ditutup. |
+| 1 — Evidence child | **Sebagian** | Push CI dan notifier `workflow_run` berhasil dengan SHA yang sama pada seluruh 12 child; root mengonsumsi tujuh package candidate serta empat pilot langsung dan relay `spec`. Uji nyata Plan 16 menambahkan Core CI #46652198846 dan renderer-svg CI #46652214717; evidence PR #134/#135 otomatis lulus dan tergabung. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI/notifier bukan bukti semua downstream consumer selesai. |
+| 2 — Root sync | **Sebagian** | PR #18–#21, #24–#30, dan #31 membuktikan 11 child direct-sync/pilot plus relay `spec` diproses; duplicate no-op dan stale rejection terbukti untuk Playground. Uji Plan 16 otomatis membuat sync PR #136 (core) dan #137 (renderer-svg). | Integration kandidat gagal pada public-registry gate karena dependency Scene Scale belum dipublikasikan; kedua PR belum dapat auto-merge. Retry serta dua SHA berlomba untuk child yang sama dan trigger alami edit normatif `spec` masih belum diuji. |
+| 3 — Root gates dan fan-out | **Sebagian; Playground → root → Pages sebelumnya terbukti** | Perubahan UI Playground `a26b7fd` lulus child CI #46483192176; root sync PR #91 menggabungkannya; deployment #46484406077 dan #46487560971 lulus public smoke serta menyematkan revision Playground tersebut pada accepted root. Pada uji Plan 16, candidate `verify` dan Flutter Linux/macOS/Windows lulus di root Integration #46652491816/#46652559276, tetapi `public` gagal; Pages dispatch/deployment belum berjalan karena sync PR masih terbuka. | Tutup registry/release boundary Plan 16, jalankan deployment dan public smoke pada root yang memuat seluruh pointer; impact closure semua consumer dan downstream lockfile untuk setiap perubahan relevan masih perlu diuji. |
+| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Root run #46487045091 menghasilkan evidence v3 dengan `runAttempt`, status tiap gate, dan artifact yang tersedia; evidence otomatis masuk lewat PR #95. Pages-scope run #46483962888 attempt 2 membuktikan `artifacts: []` dan outcome gate eksplisit; evidence masuk lewat PR #98. Pages deployment #46487560971 masuk lewat PR #94. Child CI Playground masuk lewat PR #90; event alami `spec` workflow-only dibuktikan melalui intake #46439000043 dan PR #60. Audit 2026-12-01 membuktikan pasangan CI→notifier pada semua 12 child. Release 0.5.2 divalidasi pada run #46522335228 dan evidence masuk lewat PR #111. Uji Plan 16 mencatat CI Core/renderer lewat PR #134/#135; root sync #136/#137 tetap menunggu gate registry. Refresh Pages pada merge ledger-only melewati token App/dispatch. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
 | 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
 | 7 — Release/deployment | **Sebagian** | Release guards dan jalur Pages ada; satu deployment dari accepted root terbukti. | Consumer refresh/PR, provenance deploy yang durable, dan alur package lintas consumer; npm publish tetap manual sesuai keputusan. |
@@ -315,6 +315,12 @@ baseline sync lulus **101/101**. Bukti current-head ada di
 Ini menutup rekonsiliasi lokal atas graph tersebut, bukan provider acceptance
 atas perubahan yang belum dipush.
 
+Uji Plan 16 memberi status yang lebih baru untuk sebagian jalur: child CI,
+evidence intake, dan candidate root gate berjalan di provider, tetapi gitlink
+Core/renderer belum diterima ke root `main` karena registry package yang
+dipakai public gate belum memuat dependency scene-scale. Detailnya dicatat
+setelah ini.
+
 Pada kandidat perubahan normatif scene-scale, relay kini tersusun lokal dari
 `spec` `ff14e93` (direbase ke `spec/main` terbaru) ke snapshot Flutter
 `3fc4945`, lalu ke root `42fab1c`; manifest snapshot, compatibility matrix,
@@ -328,6 +334,40 @@ menyebabkan fail palsu. Checker kini mempertahankan SHA masing-masing snapshot,
 memvalidasi hubungan ancestry/revisi antarbukti, serta membandingkan matriks
 aktif dengan disposition closure; `cross-repository:docs:check` lulus tanpa
 menulis ulang histori.
+
+Uji provider berikutnya memakai perubahan nyata Plan 16 pada child package
+sebagai stimulus Plan 15. Core CI
+[#46652198846](https://github.com/relgeo/core/actions/runs/46652198846) dan
+renderer-svg CI
+[#46652214717](https://github.com/relgeo/renderer-svg/actions/runs/46652214717)
+berhasil setelah child CI membangun kandidat pada accepted workspace graph dan
+membangun dependency internal `geometry` (serta `core` untuk renderer)
+sebelum pemeriksaan paket. Run pertama #46651363559/#46651382082 menemukan
+bahwa source package workspace memerlukan artifact `dist` dependency internal;
+urutan build ditambahkan lalu run berhasil. Evidence CI otomatis diterima lewat root PR
+[#134](https://github.com/relgeo/workspace/pull/134) dan
+[#135](https://github.com/relgeo/workspace/pull/135).
+
+Root sync otomatis membuka PR
+[#136](https://github.com/relgeo/workspace/pull/136) untuk Core dan
+[#137](https://github.com/relgeo/workspace/pull/137) untuk renderer-svg.
+Integration PR #136
+([run #46652491816](https://github.com/relgeo/workspace/actions/runs/46652491816))
+dan PR #137
+([run #46652559276](https://github.com/relgeo/workspace/actions/runs/46652559276))
+meluluskan `verify` serta Flutter Linux/macOS/Windows, termasuk strict
+baseline, graph candidate, dan candidate Pages build/provenance. Gate
+`public` gagal pada kedua run (46/53): source Core/renderer yang belum
+dirilis memakai API scene-scale dari Geometry, sedangkan public-registry gate
+memasang package npm yang masih memuat API lama; tes CLI yang memakai package
+lama juga gagal. Ini batas release registry yang memang terpisah dan manual
+menurut Release Guard, bukan mismatch gitlink/baseline.
+
+Karena required `public` check gagal, kedua sync PR belum auto-merge; Pages
+deployment dan public smoke untuk graph Plan 16 belum terjadi. Tidak ada npm
+publish. Ini bukti provider yang berguna: child CI → evidence intake otomatis
+berjalan, sementara gate lintas-package menahan promosi sampai release package
+manual disetujui dan diverifikasi, atau kontrak gate diubah secara sengaja.
 
 - writer baseline kini mendefinisikan `rootRevision` sebagai preparation-base
   revision sebelum manifest ditulis, bukan commit yang memuat manifest;

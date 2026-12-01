@@ -281,9 +281,28 @@ run command tetap berakhir sukses. Detail gate disimpan di
 
 Hasil awal yang gagal karena checkout belum selaras tetap disimpan sebagai
 [`scene-scale-integration-2026-12-01-preaudit.json`](../evidence/scene-scale-integration-2026-12-01-preaudit.json), bukan bukti final.
-Hasil pascaperbaikan dicatat terpisah. Tidak ada npm/pub release, push, provider
-CI, atau deployment yang dilakukan; hasil lokal tidak mengklaim batas-batas
-eksternal tersebut.
+Hasil pascaperbaikan dicatat terpisah. Child CI pertama
+[#46651363559](https://github.com/relgeo/core/actions/runs/46651363559) dan
+[#46651382082](https://github.com/relgeo/renderer-svg/actions/runs/46651382082)
+menemukan dependency workspace yang belum dibangun. Workflow diperbaiki untuk
+membangun dependency internal lebih dahulu. Setelah itu implementasi didorong
+ke child `main`, dan provider CI Core
+[#46652198846](https://github.com/relgeo/core/actions/runs/46652198846) dan
+renderer-svg
+[#46652214717](https://github.com/relgeo/renderer-svg/actions/runs/46652214717)
+berhasil. Evidence otomatis diterima lewat root PR
+[#134](https://github.com/relgeo/workspace/pull/134) dan
+[#135](https://github.com/relgeo/workspace/pull/135).
+
+Root sync PR [#136](https://github.com/relgeo/workspace/pull/136) dan
+[#137](https://github.com/relgeo/workspace/pull/137) menjalankan Integration
+penuh. Candidate `verify` serta Flutter Linux/macOS/Windows lulus, tetapi
+required public-registry gate gagal karena source baru Core/renderer memerlukan
+API Scene Scale dari Geometry yang belum ada pada versi npm terbit. Akibatnya
+gitlink belum tergabung ke accepted root dan Pages deployment/public smoke
+belum berjalan. Tidak ada npm/pub release; release tetap mengikuti persetujuan
+manual di Release Guard. Rincian uji ini dicatat dari perspektif otomasi di
+[Sub-Rencana 15](./15-end-to-end-workflow-automation.md).
 
 ### Perbaikan dan verifikasi audit — 2026-12-01
 
@@ -313,20 +332,20 @@ eksternal tersebut.
    Current-head cross-surface reconciliation pada root commit `5e27cdd` lulus
    **24/24 checks**, tanpa stale pointer atau contract reference. Report:
    [`cross-repository-cross-surface-reconciliation-2026-12-01-postfix.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-postfix.json).
-3. Provider CI, registry, Pages deployment, dan public smoke masih harus
-   dibuktikan untuk graph yang diterima. Bukti lokal tidak menggantikan batas
-   eksternal itu.
+3. Child provider CI dan root candidate gate sudah dijalankan. Registry gate
+   gagal karena package npm belum memuat perubahan ini; sync PR tetap terbuka.
+   Pages deployment dan public smoke menunggu release boundary tersebut.
 4. Setelah menutup rekonsiliasi lokal, pekerjaan kembali ke Sub-Rencana 15
    sesuai instruksi Agus; pekerjaan Plan 16 tidak menjadi dependency tersembunyi
    bagi capability lain.
 
 ### Handoff aktual
 
-Rencana 16 berada pada tahap **implementasi, verifikasi lokal, dan current-head
-reconciliation selesai**.
-Provider CI/deployment belum diklaim. Perubahan Plan 15 dan capability map yang
-ada di working tree adalah pekerjaan terpisah dan tetap dipertahankan untuk
-dilanjutkan sesudah penutupan rekonsiliasi ini.
+Rencana 16 berada pada tahap **implementasi dan verifikasi lokal selesai;
+provider child CI serta intake evidence terbukti; root promotion tertahan pada
+registry release boundary manual**. Pages deployment/public smoke belum
+diklaim. Perubahan Plan 15 dan capability map adalah pekerjaan terpisah dan
+tetap dipertahankan.
 
 ## 9. Catatan diskusi
 

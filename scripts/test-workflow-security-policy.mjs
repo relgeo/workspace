@@ -58,7 +58,7 @@ assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);
 assert.match(integration, /docs\/evidence\/ledger\/\[\^\/\]/);
-assert.match(integration, /Defer Pages until release consumers are verified[\s\S]*?includes\(latest\.value\.status\)/);
+assert.match(integration, /Defer Pages until release consumers are verified[\s\S]*?consumersVerified[\s\S]*?downstreamRefreshVerified[\s\S]*?record\.status === 'planned'/);
 assert.match(integration, /steps\.pages-change\.outputs\.skip != 'true' && steps\.release-boundary\.outputs\.skip != 'true'[\s\S]*?Dispatch Pages build for the accepted root revision/);
 
 const sync = fs.readFileSync(
@@ -67,6 +67,7 @@ const sync = fs.readFileSync(
 );
 assert.match(sync, /permissions:\s*\n\s*contents:\s*read/);
 assert.match(sync, /persist-credentials:\s*false/);
+assert.match(sync, /ref:\s*main[\s\S]*?fetch-depth:\s*0[\s\S]*?persist-credentials:\s*false/);
 assert.match(sync, /repository_dispatch:/);
 assert.match(sync, /peter-evans\/create-pull-request@v7/);
 assert.match(sync, /permission-contents: write[\s\S]*?permission-pull-requests: write/);

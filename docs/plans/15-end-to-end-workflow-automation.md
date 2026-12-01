@@ -1774,7 +1774,6 @@ Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pa
 deployment dan provider smoke kini terbukti pada perubahan nyata. Pemilik juga
 mengonfirmasi smoke visual pada Playground publik dengan membandingkan gambar
 yang sama tanpa scale dan dengan `scene.scale: "1:4"`; perbedaannya terlihat.
-Smoke tersebut hanya mencakup preview, dan record release 0.5.3 kini
-`completed`. Tindak lanjut tampilan/export yang lebih luas tetap terpisah dari
-evidence workflow ini. Rincian command package tercatat di
+Smoke tersebut memverifikasi perubahan nyata pada consumer publik, dan record
+release 0.5.3 kini `completed`. Rincian command package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).

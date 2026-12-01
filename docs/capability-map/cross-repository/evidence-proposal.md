@@ -44,12 +44,19 @@ generated-proposal reproducibility check. A second Pages record from run
 reproducibility check passed in Integration #46729470707. The owner merged PR
 #169 as evidence-only, without changing capability status.
 
-For future runs, the approved policy is to auto-merge only when the main push
-contains additions to evidence-ledger JSON files alone, the generated PR changes
-only this proposal JSON, every proposal says `currentStatusChange: none`, and
-GitHub's required checks pass. Manual dispatches, binding/policy changes, extra
-PR files, or status-promotion proposals remain for maintainer review. The
-workflow implementation and its next provider proof are still pending.
+The approved evidence-only auto-merge policy is now implemented and provider-tested.
+Pages run #46745724259 produced evidence PR #184 and refreshed proposal PR #185.
+Proposal workflow run #46746241250 classified the source change as ledger-only
+and enabled GitHub auto-merge because the proposal PR changed only this JSON file
+and retained `currentStatusChange: none`. Required `verify` passed in Integration
+#46746306688, after which the automation App merged PR #185. This proves the
+bounded path end to end; it does not promote capability status.
+
+The policy auto-merges only when the main push contains additions to
+evidence-ledger JSON files alone, the generated PR changes only this proposal
+JSON, every proposal says `currentStatusChange: none`, and GitHub's required
+checks pass. Manual dispatches, binding/policy changes, extra PR files, or
+status-promotion proposals remain for maintainer review.
 
 ## Current limits
 
@@ -58,7 +65,7 @@ workflow implementation and its next provider proof are still pending.
   accepted graphs, and any status promotion are not inferred. These need
   explicit validators and maintainer review before the workflow can claim that
   a capability is complete.
-- Auto-merge for narrowly scoped evidence-only updates is approved but not yet
-  provider-tested. It must not be enabled for binding or policy changes.
+- Auto-merge for narrowly scoped evidence-only updates is provider-tested. It
+  must not be enabled for binding or policy changes.
 - A passing proposal check proves reproducibility of this candidate file, not
   that the linked capability should be promoted.

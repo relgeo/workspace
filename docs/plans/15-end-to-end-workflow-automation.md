@@ -1759,8 +1759,19 @@ lulus dan keduanya merged. Root sync PR #147 dan #153 membawa gitlink serta
 baseline ke revision yang diterima; verify #153 lulus. Sync workflow kini
 checkout root `main` terbaru (dispatch replay tetap memakai workflow definition
 asal, sehingga intake doc-site dijalankan sekali melalui `workflow_dispatch`).
-Pages boundary menunggu status kedua consumer `verified`, bukan record `completed`,
-sehingga deployment dapat berjalan sebelum release ditutup. Pages deployment dan
-smoke publik masih pending; release record tetap `planned`. Rincian command
+Pages boundary menunggu kedua consumer berstatus `verified`, bukan record
+`completed`, sehingga deployment dapat berjalan sebelum release ditutup. Root
+Integration #46683361756 pada accepted root
+`72f96eaea663706ed0ec09b0fb765e95fa833ea7` otomatis men-dispatch Pages run
+[#46683879167](https://github.com/relgeo/relgeo.github.io/actions/runs/46683879167).
+Build, provenance, deploy, dan public smoke lulus untuk doc-site
+`bc1652e6a40dbfe736f0bcfa122283109502a9db`, Playground
+`a3c0aa33015645df8e048bd2c263bbfb4aa64900`, dan spec
+`ff14e939c3a88eca779d20084b7698eb127ab4b0`. Workspace PR
+[#157](https://github.com/relgeo/workspace/pull/157) berhasil mencatat provider
+artifact sebagai [`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json).
+Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pages
+deployment dan provider smoke kini terbukti pada perubahan nyata. Release record
+tetap `planned` hanya sampai konfirmasi UI smoke manual dicatat. Rincian command
 package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).

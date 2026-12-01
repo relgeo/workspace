@@ -1,6 +1,6 @@
 # Rencana 16 — Skala Global Scene untuk Gambar dan Ekspor
 
-**Status:** Implementasi, publikasi empat package, registry verification 7/7, dan root candidate PR #143 sudah lulus/merged. Playground #6 dan doc-site #7 menerima lockfile package yang baru; consumer CI lulus dan keduanya merged. Root sync PR #147 dan #153 menyelaraskan gitlinks/baseline; verify PR #153 lulus. Pages deployment dan smoke publik masih menunggu; release record tetap `planned` sampai bukti itu tersedia.
+**Status:** Implementasi dan publikasi empat package selesai; registry verification 7/7 lulus. Playground #6 dan doc-site #7 menerima lockfile package baru, CI consumer lulus, dan root sync PR #147/#153 menyelaraskan gitlinks/baseline. Pages deployment #46683879167 membangun serta menerbitkan website dari accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7`, dengan Playground `a3c0aa33015645df8e048bd2c263bbfb4aa64900` dan spec `ff14e939c3a88eca779d20084b7698eb127ab4b0`; deployment-aware output, provenance, artifact, dan public smoke lulus. Evidence provider tercatat lewat workspace PR #157 (`0f1f9a1`). Release record tetap `planned` karena masih mensyaratkan konfirmasi smoke UI manual yang terpisah.
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi diskusi:** `relgeo/workspace`
 **Terkait:** [RelGeo Repository Dependency Graph](../REPOSITORY-DEPENDENCY-GRAPH.md), [Sub-Rencana 15 — Otomatisasi Workflow End-to-End](./15-end-to-end-workflow-automation.md)
@@ -392,6 +392,21 @@ Registry verification on 2026-12-01 confirms geometry `0.5.2`, core `0.5.4`,
 renderer-svg `0.5.2`, and CLI `0.5.2`, with npm `gitHead` matching all four source
 commits. Public Integration run #46661959881 passes 53/53; root verify and all
 Flutter platform jobs also pass. Stale root sync PRs #136/#137 are closed and
-superseded by candidate PR #143. The coordinator change now lets a published
-`planned` release produce consumer lockfile PRs, and keeps Pages deployment
-paused until the release record is complete.
+superseded by candidate PR #143. The coordinator change lets a published
+`planned` release produce consumer lockfile PRs. Pages dispatch is deferred
+until every release consumer is verified, then is allowed while the release
+record remains `planned`; this avoids making deployment depend on a release
+record that itself needs deployment evidence.
+
+The final cross-repository path is now provider-verified: root Integration
+`46683361756` on accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7`
+dispatched Pages run
+[#46683879167](https://github.com/relgeo/relgeo.github.io/actions/runs/46683879167).
+That run built/deployed the accepted doc-site, Playground, and spec revisions,
+passed deployment-aware output and provenance checks, and passed the deployed
+public smoke. Workspace PR
+[#157](https://github.com/relgeo/workspace/pull/157) ingested the provider
+artifact and appended
+[`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json)
+to the evidence ledger. The release record remains `planned` only until its
+separate manual UI smoke confirmation is recorded.

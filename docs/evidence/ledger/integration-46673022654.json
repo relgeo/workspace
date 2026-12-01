@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46673022654",
+    "headSha": "05978950e43d2eedc349b64dce7cb9873dfeaf89",
+    "scope": "root-integration:05978950e43d2eedc349b64dce7cb9873dfeaf89"
+  },
+  "proofId": "sha256:e353583435dcb082b069b7fc1d635f73bed24ac8c1ee21ab74b43cbe44766cf5",
+  "correlationId": "relgeo-root-integration-46673022654",
+  "recordedAt": "2026-12-01T14:58:06.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46673022654",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/46673022654",
+    "event": "push",
+    "branch": "main",
+    "headSha": "05978950e43d2eedc349b64dce7cb9873dfeaf89",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "05978950e43d2eedc349b64dce7cb9873dfeaf89",
+  "relatedRevisions": [],
+  "scope": "Pages-surface-only Root Integration; Playground/doc-site candidate, browser, provenance, and artifact checks passed; unrelated gates were skipped.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "public",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

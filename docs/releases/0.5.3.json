@@ -3,7 +3,7 @@
   "releaseVersion": "0.5.3",
   "baseReleaseVersion": "0.5.0",
   "compatibilityLine": "0.5",
-  "status": "planned",
+  "status": "completed",
   "recordedAt": "2026-12-01",
   "publicationMode": "manual-2fa",
   "decision": {
@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Playground and doc-site lockfile refreshes, their CI, root baseline synchronization, and Pages deployment with provider public smoke are verified. The release stays planned until its separate manual UI smoke confirmation is recorded."
+    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Playground and doc-site lockfile refreshes, their CI, root baseline synchronization, Pages deployment/provider smoke, and owner-confirmed visual preview smoke for scene.scale 1:4 are verified."
   },
   "releaseOrder": [
     "spec",
@@ -240,9 +240,14 @@
     },
     "publicPlaygroundSmoke": {
       "automated": false,
-      "status": "pending",
+      "status": "passed",
       "url": "https://relgeo.github.io/playground/",
-      "checks": []
+      "checks": [
+        "Opened the deployed public Playground; the preview/editor loaded.",
+        "Rendered the same drawing without scene.scale as the visual baseline.",
+        "Set scene.scale: \"1:4\" and confirmed a visible whole-scene preview difference; export was outside this smoke scope."
+      ],
+      "evidence": "Owner-confirmed comparison screenshots supplied in the release discussion on 2026-12-01."
     },
     "pagesDeployment": {
       "status": "passed",
@@ -278,16 +283,39 @@
         { "number": 153, "revision": "bc1652e6a40dbfe736f0bcfa122283109502a9db", "status": "merged" }
       ],
       "rootSyncVerifyRun": 46678612279,
-      "note": "Both consumers refreshed published package lockfiles, passed consumer CI, and merged. Root gitlinks and integration baseline were then synchronized and verified. Pages was dispatched after both consumers became verified and completed successfully; its provider public smoke and evidence-ledger intake passed."
+      "note": "Both consumers refreshed published package lockfiles, passed consumer CI, and merged. Root gitlinks and integration baseline were then synchronized and verified. Pages was dispatched after both consumers became verified and completed successfully; its provider public smoke and evidence-ledger intake passed. The owner then visually confirmed scene.scale on the deployed whole-scene preview."
     }
   },
   "followUp": {
     "automatedPublishing": "not-enabled",
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "openGates": [
-      "manual UI smoke confirmation for the deployed Playground",
-      "final completed release record after manual confirmation"
+    "openGates": []
+  },
+  "matrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+    "packages": [
+      { "path": "geometry", "name": "@relgeo/geometry", "version": "0.5.2" },
+      { "path": "core", "name": "@relgeo/core", "version": "0.5.4" },
+      { "path": "renderer-svg", "name": "@relgeo/renderer-svg", "version": "0.5.2" },
+      { "path": "language-service", "name": "@relgeo/language-service", "version": "0.5.2" },
+      { "path": "remark-relgeo-hl", "name": "@relgeo/remark-relgeo-hl", "version": "0.5.1" },
+      { "path": "remark-relgeo", "name": "@relgeo/remark-relgeo", "version": "0.5.1" },
+      { "path": "cli", "name": "@relgeo/cli", "version": "0.5.2" }
+    ],
+    "consumers": [
+      { "path": "playground", "name": "relgeo-playground", "version": "0.4.0" },
+      { "path": "relgeo.github.io", "name": "relgeo-docs-site", "version": "0.5.0" }
     ]
-  }
+  },
+  "packages": [
+    { "path": "geometry", "name": "@relgeo/geometry", "version": "0.5.2", "status": "published" },
+    { "path": "core", "name": "@relgeo/core", "version": "0.5.4", "status": "published" },
+    { "path": "renderer-svg", "name": "@relgeo/renderer-svg", "version": "0.5.2", "status": "published" },
+    { "path": "language-service", "name": "@relgeo/language-service", "version": "0.5.2", "status": "published" },
+    { "path": "remark-relgeo-hl", "name": "@relgeo/remark-relgeo-hl", "version": "0.5.1", "status": "published" },
+    { "path": "remark-relgeo", "name": "@relgeo/remark-relgeo", "version": "0.5.1", "status": "published" },
+    { "path": "cli", "name": "@relgeo/cli", "version": "0.5.2", "status": "published" }
+  ]
 }

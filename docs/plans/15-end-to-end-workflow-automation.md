@@ -1771,7 +1771,9 @@ Build, provenance, deploy, dan public smoke lulus untuk doc-site
 [#157](https://github.com/relgeo/workspace/pull/157) berhasil mencatat provider
 artifact sebagai [`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json).
 Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pages
-deployment dan provider smoke kini terbukti pada perubahan nyata. Release record
-tetap `planned` hanya sampai konfirmasi UI smoke manual dicatat. Rincian command
-package tercatat di
+deployment dan provider smoke kini terbukti pada perubahan nyata. Pemilik juga
+mengonfirmasi smoke visual pada Playground publik dengan membandingkan gambar
+yang sama tanpa scale dan dengan `scene.scale: "1:4"`; perbedaannya terlihat.
+Smoke tersebut memverifikasi perubahan nyata pada consumer publik, dan record
+release 0.5.3 kini `completed`. Rincian command package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).

@@ -13,7 +13,7 @@
     "rootHeadAtGate": "4709243612c48ae05e425f416357dbc04fd75e8c",
     "rootIndexGitlinks": true,
     "baselineRootRevision": "4709243612c48ae05e425f416357dbc04fd75e8c",
-    "baselineDisposition": "candidate graph locally verified; root gitlink commit and current-head reconciliation are in progress",
+    "baselineDisposition": "candidate graph committed locally; strict baseline and current-head reconciliation pass",
     "childRepositories": [
       {
         "path": "relgeo.github.io",
@@ -99,7 +99,8 @@
         "baseline": "9a96f8767de9fcc6f66faa78435198c81d64610b",
         "dirty": false
       }
-    ]
+    ],
+    "rootCommitContainingCandidateGraph": "5e27cdde5c9ed49dd4fb265808930e2b62a97a70"
   },
   "commands": [
     {
@@ -165,8 +166,15 @@
     },
     {
       "command": "cross-surface reconciliation",
-      "result": "pending-root-commit",
-      "summary": "Current-root HEAD still points to pre-Plan16 child commits; staged index, baseline, and checkout already match."
+      "result": "passed",
+      "summary": "24/24 checks; zero stale child pointers and zero stale contract references",
+      "artifact": "docs/evidence/cross-repository-cross-surface-reconciliation-2026-12-01-postfix.json",
+      "rootRevision": "5e27cdde5c9ed49dd4fb265808930e2b62a97a70"
+    },
+    {
+      "command": "pnpm run baseline:sync:check",
+      "result": "passed",
+      "summary": "101 passed; promotion eligible"
     }
   ],
   "implementationStatus": {

@@ -310,8 +310,9 @@ eksternal tersebut.
 1. Implementasi child, shared conformance, strict baseline, Flutter, dan full
    consumer integration gate sudah diverifikasi lokal pada toolchain kanonis.
 2. Root gitlinks dan baseline sudah diselaraskan ke child commits yang diuji.
-   Current-head cross-surface reconciliation perlu dijalankan setelah root
-   commit yang memuat gitlink tersebut.
+   Current-head cross-surface reconciliation pada root commit `5e27cdd` lulus
+   **24/24 checks**, tanpa stale pointer atau contract reference. Report:
+   [`cross-repository-cross-surface-reconciliation-2026-12-01-postfix.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-postfix.json).
 3. Provider CI, registry, Pages deployment, dan public smoke masih harus
    dibuktikan untuk graph yang diterima. Bukti lokal tidak menggantikan batas
    eksternal itu.
@@ -321,7 +322,8 @@ eksternal tersebut.
 
 ### Handoff aktual
 
-Rencana 16 berada pada tahap **implementasi dan verifikasi lokal selesai**.
+Rencana 16 berada pada tahap **implementasi, verifikasi lokal, dan current-head
+reconciliation selesai**.
 Provider CI/deployment belum diklaim. Perubahan Plan 15 dan capability map yang
 ada di working tree adalah pekerjaan terpisah dan tetap dipertahankan untuk
 dilanjutkan sesudah penutupan rekonsiliasi ini.

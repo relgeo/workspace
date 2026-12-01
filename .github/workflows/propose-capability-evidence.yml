@@ -1,0 +1,68 @@
+name: Propose capability evidence update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/evidence/ledger/*.json'
+      - 'docs/capability-map/cross-repository/evidence-bindings.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capability-evidence-proposal
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout accepted main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Regenerate and verify proposal
+        run: |
+          node scripts/generate-capability-evidence-proposal.mjs --write
+          node scripts/generate-capability-evidence-proposal.mjs --check
+
+      - name: Create app token for review PR
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update capability evidence proposal PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          base: main
+          branch: automation/capability-evidence-proposal
+          delete-branch: false
+          title: 'docs: propose capability evidence update'
+          commit-message: 'docs: refresh capability evidence proposal'
+          body: |
+            Automatically refreshes the evidence-only capability proposal from the append-only evidence ledger.
+
+            - Generated from the explicit binding registry and accepted ledger records.
+            - Capability status is not changed by this PR.
+            - Maintainer review remains required for status, scope, freshness, and closure decisions.
+
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          add-paths: |
+            docs/capability-map/proposals/cross-repository-evidence-proposal.json

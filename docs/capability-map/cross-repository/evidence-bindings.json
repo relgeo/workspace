@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "cross-repository orchestration capability evidence",
+  "bindings": [
+    {
+      "capabilityId": "ORCH-EVID-004",
+      "capability": "Canonical artifact and public-smoke reconciliation",
+      "owner": [
+        "Website owner",
+        "relgeo/workspace"
+      ],
+      "acceptanceCriterion": "A built artifact, deployment URL, public smoke result, and exact accepted source baseline are joined in one evidence record.",
+      "acceptanceSource": "docs/capability-map/cross-repository/expected-capability-catalog.md#L274",
+      "selection": "latest-matching-record",
+      "selector": {
+        "recordTypes": [
+          "relgeo-workflow-evidence/v2",
+          "relgeo-workflow-evidence/v3"
+        ],
+        "evidenceClass": "deployment",
+        "repository": "relgeo/relgeo.github.io",
+        "workflowPath": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "environment": "github-pages",
+        "publicSmoke": "passed",
+        "requiredRelatedRevisionRoles": [
+          "website-source",
+          "embedded-playground",
+          "language-specification"
+        ],
+        "requireArtifactDigest": true
+      }
+    }
+  ]
+}

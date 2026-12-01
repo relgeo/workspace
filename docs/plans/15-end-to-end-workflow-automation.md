@@ -272,7 +272,7 @@ pilihan maintainer.
 | 2 — Root sync | **Sebagian; sync dan consumer PR untuk release 0.5.3 diterima** | PR #18–#21, #24–#30, #31 dan sync PR #147/#153 menunjukkan jalur child→root. Release 0.5.3 otomatis membuat consumer PR Playground #6 dan doc-site #7; keduanya lulus child CI dan merge, lalu root baseline accepted. Duplicate no-op dan stale rejection terbukti untuk Playground. | Retry, beberapa SHA berlomba untuk child sama, dan trigger alami perubahan normatif `spec` masih perlu diuji; fan-out release lain ditentukan dari graph/impact report. |
 | 3 — Root gates dan fan-out | **Sebagian; siklus Playground → root → Pages terbukti pada release 0.5.3** | Integration #46683361756 pada accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7` memicu Pages #46683879167; deployment/smoke berhasil. Perubahan ledger-only berikutnya berjalan pada root Integration #46704755476: verify, public, Flutter, Linux, Windows, dan refresh Pages sukses; macOS dibatalkan karena antrean runner, sehingga keseluruhan run berstatus failure. Pages tetap berhasil ter-deploy di run #46705504454 pada root `1525fe3`. | Bukti runner macOS yang sehat pada root terbaru; retry/fallback dan consumer fan-out lain sesuai graph; jangan menganggap Pages sukses menggantikan gate platform yang gagal/batal. |
 | 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Selain bukti sebelumnya, release 0.5.3 divalidasi pada run #46704755502 dan evidence otomatis digabung melalui PR #163; Pages deployment/public smoke pada accepted root `1525fe3` dicatat dari run #46705504454 melalui PR #164. PR #162 merekam konfirmasi smoke visual pemilik pada Playground publik. Run #46704755476 tersimpan dengan hasil job per gate; status overall `failure` akibat macOS canceled tetap dipertahankan. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
-| 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada; bukti release 0.5.3 kini menambah contoh nyata lintas-submodule dalam ledger. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision/owner/status. |
+| 5 — Capability proposal | **Sebagian; MVP evidence-only dibuat** | Registry binding eksplisit, generator deterministik, dan proposal review-only menghubungkan Pages deployment/public smoke terbaru ke `ORCH-EVID-004`; workflow membuka/memperbarui satu PR stabil, tanpa auto-merge atau perubahan status capability. | Perluas binding ke capability relevan; provider-test alur PR otomatis saat evidence/binding berikutnya berubah; validasi status/freshness/closure. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
 | 7 — Release/deployment | **Sebagian; satu siklus lintas-consumer lengkap terbukti** | Release 0.5.3 melewati package publication manual, consumer lockfile/CI, accepted root, Pages build/deploy/public smoke, release validation, dan evidence ingestion. Record release ada pada PR #162; release validation evidence pada PR #163; Pages deployment evidence pada PR #164. | Otomatisasi publication tetap di luar kebijakan; lanjutkan consumer fan-out selain pasangan Playground/doc-site, freshness/recovery, dan provenance durable sesuai gap di fase lain. |
 
@@ -1363,8 +1363,10 @@ ada dan record baru hanya menggantikannya melalui supersession yang tervalidasi.
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
 | Catalog, audit, reconciliation, matrix, backlog, closure | **Sebagian tersedia** | Tooling status/capability ada dan digunakan untuk rekonsiliasi. |
-| Proposal diff berbasis ledger dan review melalui PR | **Belum** | Ledger awal dan root-run ingestion tersedia; generator proposal belum dibuat. |
-| Validasi proof/revision/owner/status dan larangan promosi tanpa bukti | **Belum sebagai alur otomatis** | Atur sebagai validator proposal setelah ledger tersedia. |
+| Binding evidence → capability/acceptance criterion/owner | **MVP tersedia untuk `ORCH-EVID-004`** | Registry [`evidence-bindings.json`](../capability-map/cross-repository/evidence-bindings.json) menetapkan selector Pages, owner, acceptance criterion, dan kebijakan memilih record valid terbaru. |
+| Proposal deterministik tanpa mutasi status | **MVP tersedia** | [`generate-capability-evidence-proposal.mjs`](../../scripts/generate-capability-evidence-proposal.mjs) menghasilkan [`cross-repository-evidence-proposal.json`](../capability-map/proposals/cross-repository-evidence-proposal.json); command `capability:evidence:proposal:check` memeriksa reproduksibilitas. Proposal saat ini mengikat proof `46705504454`, tetapi `currentStatusChange` tetap `none`. |
+| Review PR otomatis | **Workflow tersedia; provider stimulus berikutnya ditunggu** | Workflow [`propose-capability-evidence.yml`](../../.github/workflows/propose-capability-evidence.yml) membuka atau memperbarui satu branch/PR stabil untuk perubahan ledger/binding. Tidak mengaktifkan auto-merge. |
+| Validasi status/freshness/closure lengkap | **Belum** | Status matrix, expiry, stale accepted graph, transitive closure, dan promosi tetap memerlukan validator/review tambahan. |
 
 - petakan evidence ledger ke capability ID dan acceptance criterion yang
   memiliki owner;
@@ -1374,6 +1376,8 @@ ada dan record baru hanya menggantikannya melalui supersession yang tervalidasi.
   unsupported promotion;
 - jangan menurunkan angka summary atau menyembunyikan residual gap tanpa
   disposition yang diterima maintainer.
+- perluas binding hanya dengan acceptance criterion, owner, selector revision,
+  dan claim limit yang eksplisit; default tetap evidence-only.
 
 **Exit:** proposal dapat direproduksi dari ledger dan tidak mempromosikan status
 di luar criterion, scope, atau revision evidence-nya.

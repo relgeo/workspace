@@ -294,7 +294,7 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 | Child CI → root dispatch | **CI→notifier alami provider-tested untuk 12 child; relay scene-scale `spec`→Flutter→root juga terpicu alami** — PR #18–#21, #24–#30, #31, #129, #133 dan run #46649920324/#46649957009/#46649957052/#46649935719/#46651028708/#46651055062. | Rantai scene-scale memvalidasi exact revisions dan selesai sebagai root no-op karena accepted graph sudah memuat `spec` `ff14e93` dan Flutter `3fc4945`; pembaruan pointer root non-no-op dan Pages deploy yang dipicu oleh perubahan tersebut belum terbukti. Digest/gate manifest juga belum menjadi kontrak evidence standar. |
 | Validasi event dan child run | **Terverifikasi pada empat pilot, tujuh package sync, serta relay `spec`** — root intake memverifikasi run Flutter dan CI `spec` exact sebelum menerima PR #31. | Payload belum membawa artifact manifest/digest dan schema evidence penuh. `spec` memang tidak diterima lewat sync satu-child; coordinator menggabungkan tiga pointer kontrak dalam satu PR. |
 | Root synchronization PR | **Terbukti di provider untuk sebelas jalur langsung + relay `spec`** — App membuat dan auto-merge PR #7–#10, #18–#21, dan #24–#31 setelah checks. | Duplicate no-op dan stale rejection terbukti untuk Playground. Relay scene-scale mencapai root sync #46651055062 tetapi tidak membuat PR karena pointer sudah cocok; retry dan dua SHA untuk child yang sama belum terbukti. |
-| Root integration | **Provider terbukti pada root terbaru** — Integration #46356636638 lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `d34c975`. | `public` masih bergantung pada `verify`; status `not_applicable` lintas boundary dan summary terpadu belum tersedia. |
+| Root integration | **Provider terbukti pada accepted root scene-scale** — Integration #46683361756 lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `72f96ea`. | Workflow mendeklarasikan `public` sejajar dengan `verify` melalui `needs: scope`; failure-injection yang membuktikan report public tetap terkumpul saat `verify` gagal belum dilakukan. Status `not_applicable` lintas boundary dan summary terpadu juga belum lengkap. |
 | Website/Pages | **Provider-terbukti pada graph accepted** — deployment #46416703071 memakai root `3e9ed65`; website/Playground/spec exact, deploy dan public smoke sukses, lalu dicatat lewat PR #50. Deployment #46417754616 juga dicatat lewat PR #51. | Consumer di luar graph Pages dan jalur package lain belum ditutup. |
 | Evidence | **Parsial; Root Integration, Pages, child CI, dan release validation terverifikasi.** Schema v3 mencatat attempt, outcome job, dan metadata artifact provider. Playground terbukti melalui replay; pasangan CI→notifier alami terbukti pada 12 child; `spec` workflow-only sampai PR #60; release 0.5.2 melalui run #46522335228, intake #46522398071, dan PR #111. Perubahan scene-scale menambah evidence CI `spec`/Flutter di PR #129/#133. | Standardisasi toolchain lintas repo, `supersedes` antartahap, expiry lifecycle, replay lintas stage, dan bukti root pointer promotion dari relay normatif masih belum lengkap. |
 | Capability-map | **MVP evidence-only provider-terbukti untuk `ORCH-EVID-004`** — generator ledger-backed menghasilkan proposal PR stabil; auto-merge setelah required checks lulus dibuktikan pada PR #185. | Binding capability lain, freshness/expiry, accepted-graph recency, dan transitive closure belum otomatis divalidasi; status capability tidak berubah otomatis. |
@@ -986,11 +986,12 @@ memastikan graph dan status stage dapat dibaca sebagai satu hasil:
 
 Job yang tidak relevan harus berstatus `not_applicable`, bukan diam-diam tidak
 tercatat. Job yang tidak bisa berjalan harus menyatakan `environment_unavailable`
-beserta boundary-nya. Review perlu menguji dependency `public.needs: verify`:
-independent public evidence sebaiknya tetap terkumpul saat local verify gagal,
-kecuali ada dependency teknis yang terdokumentasi. Pages deployment yang memakai
-pin input terpisah harus menyebut graph/pin yang diuji dan ditautkan ke root
-baseline sebelum dianggap bagian dari evidence sync PR.
+beserta boundary-nya. Workflow saat ini menjalankan `public` sejajar dengan
+`verify` (`public.needs: scope`, bukan `verify`); run #46683361756 meluluskan
+keduanya pada accepted root scene-scale. Failure-injection yang memaksa `verify`
+gagal sambil membuktikan report public tetap terkumpul belum dilakukan. Pages
+deployment yang memakai pin input terpisah harus menyebut graph/pin yang diuji
+dan ditautkan ke root baseline sebelum dianggap bagian dari evidence sync PR.
 
 ### 6.5 Evidence ledger
 
@@ -1314,9 +1315,11 @@ failure downstream.
 - gunakan graph registry tervalidasi sebagai input closure dan hasilkan report
   explainable: edge mana yang menyebabkan setiap consumer/gate masuk fan-out;
   edge unknown menghentikan klaim closure lengkap;
-- jalankan public-registry gate sejajar dengan local `verify`; simpan report
-  publik meski local gate gagal, dan biarkan status keseluruhan Integration
-  tetap gagal bila salah satu required gate gagal;
+- public-registry gate berjalan sejajar dengan local `verify` melalui dependency
+  `scope` bersama; simpan report publik meski local gate gagal, dan biarkan
+  status keseluruhan Integration tetap gagal bila salah satu required gate gagal.
+  Provider run #46683361756 membuktikan kedua job lulus bersama; failure isolation
+  saat `verify` gagal masih menunggu failure-injection yang aman;
 - catat `not_applicable`, `environment_unavailable`, `deferred`, `fail`, dan
   `pass` secara eksplisit per stage;
 - hubungkan Pages pin/provenance dan deployment smoke ke graph root yang
@@ -1527,7 +1530,7 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | --- | --- | --- |
 | Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Lulus pada graph lokal; provider acceptance belum diperbarui** | Root `42fab1c` dan report [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json) mencatat 24/24 checks, 12 child, tanpa stale pointer/contract reference; strict baseline lulus 87/87 dan baseline sync 101/101. Ini bukan bukti fresh-clone atau provider CI untuk commit lokal terbaru. |
 | Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA, perubahan terbatas, duplicate no-op, stale rejection, serta sebelas source events terbukti; retry dan dua SHA untuk child sama belum. |
-| Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Root Integration #46683361756 lulus `verify`, `public`, Flutter conformance, dan build/test Linux/macOS/Windows pada accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7`. Run ledger-only #46704755476 terpisah mencatat macOS `cancelled` karena antrean. Summary status lintas stage dan independensi `public` dari `verify` belum lengkap. |
+| Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Root Integration #46683361756 lulus `verify`, `public`, Flutter conformance, dan build/test Linux/macOS/Windows pada accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7`. Run ledger-only #46704755476 terpisah mencatat macOS `cancelled` karena antrean. Workflow source menjalankan `public` terpisah dari `verify`; failure-injection yang membuktikan pengumpulan evidence public saat `verify` gagal, serta summary status lintas stage, belum lengkap. |
 | Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
 | Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian; siklus scene-scale full-gate tersedia** | Root Integration #46683361756 lulus `verify`, `public`, Flutter, dan semua gate platform; Pages #46683879167 deploy serta public smoke lulus pada accepted root `72f96eaea663706ed0ec09b0fb765e95fa833ea7`. Pages deployment #46416703071 juga memiliki record ledger tersendiri untuk root `3e9ed65`, deployment, dan public smoke. Konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
 | Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Sync child→root dan Pages juga lulus. Perubahan normatif scene-scale memiliki relay provider alami `spec` CI/notifier→Flutter snapshot/CI/notifier→root sync; root sync no-op karena graph sudah berisi revision yang sama. PR root baru yang menggabungkan pointer dari event tersebut, deployment setelah promosi pointer, MCP, dan seluruh kombinasi capability masih perlu diuji end-to-end. |

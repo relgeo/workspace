@@ -1554,8 +1554,7 @@ atau baru dibutuhkan pada fase berikutnya.
    dan Pages; checker ledger sudah ada. Append-only dan Root Integration
    ingestion sudah diterapkan. Ingestion lintas stage dan replay otomatis
    masih menjadi pekerjaan Phase 4.
-2. **Perlu keputusan maintainer sebelum Phase 5.** Apakah capability-map proposal selalu berupa PR review maintainer? Draft ini
-   merekomendasikan PR; auto-merge/auto-promotion tetap di luar scope.
+2. **Keputusan MVP Phase 5 sudah diterapkan; kebijakan promosi status masih terbuka.** Evidence proposal wajib menjadi PR untuk review maintainer; workflow tidak menggabungkan PR dan tidak mengubah status capability. PR [#169](https://github.com/relgeo/workspace/pull/169) membuktikan alur ini dan masih menunggu review. MVP ini dapat berjalan tanpa memblokir fase RelGeo lain. Sebelum promosi status diotomatisasi, maintainer tetap perlu menyepakati kriteria bukti dan batas wewenangnya.
 3. **Belum diputuskan untuk seluruh provider path.** Apa TTL dan retry budget provider untuk child event dan root gate, serta
    bagaimana aturan ini dipetakan ke kontrak retry root yang sudah ada?
 4. **Belum diputuskan.** Kapan `deferred` dapat diterima sebagai closure exception, dan siapa yang

@@ -61,6 +61,11 @@ jobs:
       - name: Checkout workspace
         uses: actions/checkout@v7
         with:
+          # repository_dispatch can be replayed after root main has advanced.
+          # Stage the validated child against the latest accepted workspace,
+          # not the historical root SHA attached to that event.
+          ref: main
+          fetch-depth: 0
           submodules: recursive
           persist-credentials: false
 

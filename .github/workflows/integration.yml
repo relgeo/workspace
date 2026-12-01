@@ -726,12 +726,20 @@ jobs:
             .map(file => ({ file, value: JSON.parse(readFileSync(join(directory, file), 'utf8')) }))
             .sort((a, b) => a.value.recordedAt.localeCompare(b.value.recordedAt) || a.file.localeCompare(b.file));
           const latest = records.at(-1);
-          const skip = Boolean(latest && ['planned', 'partial'].includes(latest.value.status));
+          const record = latest?.value;
+          const consumersVerified = Array.isArray(record?.consumers) &&
+            record.consumers.length > 0 &&
+            record.consumers.every(consumer => consumer.status === 'verified');
+          const downstreamRefreshVerified = record?.evidence?.downstreamRefresh?.status === 'verified';
+          const skip = Boolean(record && (
+            record.status === 'partial' ||
+            (record.status === 'planned' && (!consumersVerified || !downstreamRefreshVerified))
+          ));
           appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
           if (skip) {
-            console.log(`Pages deployment deferred: release ${latest.value.releaseVersion} is ${latest.value.status}; consumer refresh and verification are pending.`);
+            console.log(`Pages deployment deferred: release ${record.releaseVersion} is ${record.status}; all downstream consumers must be verified before deployment.`);
           } else {
-            console.log('No incomplete release record blocks Pages deployment.');
+            console.log('All consumers for the planned release are verified; Pages may deploy before final release completion.');
           }
           NODE
 

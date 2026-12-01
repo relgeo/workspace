@@ -16,7 +16,8 @@ try {
     "diff",
     "--name-status",
     "--find-renames",
-    `${base}...${head}`,
+    base,
+    head,
     "--",
     "docs/evidence/ledger",
   ], { encoding: "utf8" }).trim();

@@ -55,14 +55,14 @@ historical snapshot and closure report's `before` section.
 
 The earlier record [`scene-scale-integration-2026-12-01.json`](../../evidence/scene-scale-integration-2026-12-01.json) remains an immutable checkpoint for root `4709243`. The current candidate graph is recorded separately in [`scene-scale-integration-2026-12-01-current.json`](../../evidence/scene-scale-integration-2026-12-01-current.json), with the full local gate report at [`scene-scale-integration-gate-2026-12-01-current.json`](../../evidence/scene-scale-integration-gate-2026-12-01-current.json) and cross-surface report at [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json).
 
-Current candidate root is `42fab1cd42cb5557caabf2ff0e123a68a5fad50f`; the normative `spec` revision is `ff14e939c3a88eca779d20084b7698eb127ab4b0` and Flutter snapshot commit is `3fc4945c7ccc09ea883a508529d9297ff8cdd1d8`. The snapshot digest and compatibility matrix agree with the root gitlink. Strict baseline is 87/87, baseline synchronization 101/101, compatibility 301/301, scene-scale semantic conformance 52/52, local integration gate 38/38 (including 677 shared fixture checks), and cross-surface reconciliation 24/24. Flutter snapshot/export tests passed 10/10 and canonical scene-scale fixture tests passed 9/9 after the snapshot update.
+Current candidate root is `42fab1cd42cb5557caabf2ff0e123a68a5fad50f`; the normative `spec` revision is `ff14e939c3a88eca779d20084b7698eb127ab4b0` and Flutter snapshot commit is `3fc4945c7ccc09ea883a508529d9297ff8cdd1d8`. The snapshot digest and compatibility matrix agree with the root gitlink. Strict baseline is 87/87, baseline synchronization 101/101, compatibility 301/301, scene-scale semantic conformance 52/52, local integration gate 38/38 (including 677 shared fixture checks), and cross-surface reconciliation 24/24. Flutter full suite passed 366/366 on the updated snapshot commit; snapshot/export tests passed 10/10 and canonical scene-scale fixture tests passed 9/9 after the snapshot update.
 
 | Axis | Current observation | Claim boundary |
 | --- | --- | --- |
 | Implementation | Contract, semantic conformance, renderer/CLI projections, fixtures, Flutter snapshot, and root graph are present and locally coherent. | Source and local execution only. |
 | Compatibility | 301 checks pass; G8 policy remains `g8-scene-scale-2026-12-01-r1` on line `0.5`. | Package release is not claimed. |
 | Baseline/provenance | All 12 child gitlinks, checkouts, baseline entries, and spec references agree; no dirty child checkout. | Local candidate graph only; provider acceptance is pending. |
-| Flutter runtime | Current snapshot/export tests and all nine canonical scene-scale fixtures pass. | This checkpoint does not claim a fresh full Flutter suite on this snapshot commit. |
+| Flutter runtime | Full Flutter suite passed 366/366; snapshot/export tests passed 10/10 and all nine canonical scene-scale fixtures pass. | This checkpoint does not claim a fresh full Flutter suite on this snapshot commit. |
 | Release/deployment | No registry publish, production deployment, or public-host smoke was performed for this candidate. | Provider and production boundaries remain unverified. |
 
 ## 1. Cara membaca rekonsiliasi

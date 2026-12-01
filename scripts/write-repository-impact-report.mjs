@@ -43,6 +43,8 @@ const rootMetadataRules = [
   { pattern: /^\.github\//, kind: "automation" },
   { pattern: /^docs\/plans\/[^/]+\.md$/, kind: "planning" },
   { pattern: /^docs\/decisions\/[^/]+\.md$/, kind: "planning" },
+  { pattern: /^docs\/capability-map\/proposals\/[^/]+\.json$/, kind: "evidence" },
+  { pattern: /^docs\/capability-map\/cross-repository\/evidence-(?:bindings\.json|proposal\.md)$/, kind: "evidence" },
   { pattern: /^docs\/evidence\/ledger\/(?:README\.md|[^/]+\.json)$/, kind: "evidence" },
 ];
 for (const changedPath of changedPaths) {

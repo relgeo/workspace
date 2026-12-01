@@ -1365,8 +1365,9 @@ ada dan record baru hanya menggantikannya melalui supersession yang tervalidasi.
 | Catalog, audit, reconciliation, matrix, backlog, closure | **Sebagian tersedia** | Tooling status/capability ada dan digunakan untuk rekonsiliasi. |
 | Binding evidence → capability/acceptance criterion/owner | **MVP tersedia untuk `ORCH-EVID-004`** | Registry [`evidence-bindings.json`](../capability-map/cross-repository/evidence-bindings.json) menetapkan selector Pages, owner, acceptance criterion, dan kebijakan memilih record valid terbaru. |
 | Proposal deterministik tanpa mutasi status | **MVP tersedia** | [`generate-capability-evidence-proposal.mjs`](../../scripts/generate-capability-evidence-proposal.mjs) menghasilkan [`cross-repository-evidence-proposal.json`](../capability-map/proposals/cross-repository-evidence-proposal.json); command `capability:evidence:proposal:check` memeriksa reproduksibilitas. Proposal saat ini mengikat proof `46705504454`, tetapi `currentStatusChange` tetap `none`. |
-| Review PR otomatis | **Workflow tersedia; provider stimulus berikutnya ditunggu** | Workflow [`propose-capability-evidence.yml`](../../.github/workflows/propose-capability-evidence.yml) membuka atau memperbarui satu branch/PR stabil untuk perubahan ledger/binding. Tidak mengaktifkan auto-merge. |
+| Review PR otomatis | **Workflow provider-terbukti membuka PR dari Pages evidence baru** | Pages run #46713868976 → evidence PR #168 → proposal run #46714402157 → PR #169 untuk `ORCH-EVID-004`. Proposal PR memuat hanya JSON evidence; status capability tidak berubah dan auto-merge tidak aktif. |
 | Validasi status/freshness/closure lengkap | **Belum** | Status matrix, expiry, stale accepted graph, transitive closure, dan promosi tetap memerlukan validator/review tambahan. |
+| Scope validasi PR proposal | **Planning-only; verify proposal ikut menjadi gate** | Proposal evidence, binding, dan petunjuknya diklasifikasikan sebagai metadata; PR tersebut menjalankan `verify` dan pemeriksaan reproduksibilitas, tanpa membangun produk atau memicu Pages. |
 
 - petakan evidence ledger ke capability ID dan acceptance criterion yang
   memiliki owner;

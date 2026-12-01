@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Playground and doc-site lockfile refreshes, their CI, and root baseline synchronization are verified; Pages deployment and public smoke remain pending, so this record stays planned."
+    "notes": "Owner published all four changed packages manually with npm 2FA on 2026-12-01. Registry versions and npm gitHead values were verified. Playground and doc-site lockfile refreshes, their CI, root baseline synchronization, and Pages deployment with provider public smoke are verified. The release stays planned until its separate manual UI smoke confirmation is recorded."
   },
   "releaseOrder": [
     "spec",
@@ -244,6 +244,18 @@
       "url": "https://relgeo.github.io/playground/",
       "checks": []
     },
+    "pagesDeployment": {
+      "status": "passed",
+      "run": 46683879167,
+      "url": "https://relgeo.github.io/",
+      "acceptedRootRevision": "72f96eaea663706ed0ec09b0fb765e95fa833ea7",
+      "websiteRevision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
+      "playgroundRevision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+      "evidencePullRequest": 157,
+      "ledgerRecord": "docs/evidence/ledger/pages-deployment-46683879167.json",
+      "publicSmoke": "passed"
+    },
     "downstreamRefresh": {
       "status": "verified",
       "previewStatus": "ready",
@@ -266,7 +278,7 @@
         { "number": 153, "revision": "bc1652e6a40dbfe736f0bcfa122283109502a9db", "status": "merged" }
       ],
       "rootSyncVerifyRun": 46678612279,
-      "note": "Both consumers refreshed published package lockfiles, passed consumer CI, and merged. Root gitlinks and integration baseline were then synchronized and verified. Pages deployment is now eligible and remains a separate pending gate."
+      "note": "Both consumers refreshed published package lockfiles, passed consumer CI, and merged. Root gitlinks and integration baseline were then synchronized and verified. Pages was dispatched after both consumers became verified and completed successfully; its provider public smoke and evidence-ledger intake passed."
     }
   },
   "followUp": {
@@ -274,8 +286,8 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "Pages deployment after release consumers are verified",
-      "public Playground smoke and final completed release record"
+      "manual UI smoke confirmation for the deployed Playground",
+      "final completed release record after manual confirmation"
     ]
   }
 }

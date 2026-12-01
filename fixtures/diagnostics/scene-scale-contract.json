@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contract": "relgeo.scene-scale-diagnostics",
+  "compatibilityLine": "0.5",
+  "policyRevision": "g8-scene-scale-2026-12-01-r1",
+  "cases": [
+    {
+      "id": "numeric-scale",
+      "syntax": "scene:\n  scale: 0.25",
+      "expectedDiagnosticCodes": [],
+      "expectedDefaultFactor": 1
+    },
+    {
+      "id": "ratio-scale",
+      "syntax": "scene:\n  scale: \"1:4\"",
+      "expectedDiagnosticCodes": [],
+      "expectedFactor": 0.25
+    },
+    {
+      "id": "invalid-scale",
+      "syntax": "scene:\n  scale: \"0:4\"",
+      "expectedDiagnosticCodes": ["INVALID_SCENE_SCALE"],
+      "expectedPath": "scene.scale"
+    },
+    {
+      "id": "invalid-dimension",
+      "syntax": "scene:\n  width: 0",
+      "expectedDiagnosticCodes": ["INVALID_SCENE_DIMENSION"],
+      "expectedPath": "scene.width"
+    },
+    {
+      "id": "autosize-over-constraint",
+      "syntax": "scene:\n  width: 210mm\n  height: 297mm\n  autoSize: true",
+      "expectedDiagnosticCodes": ["SCENE_AUTOSIZE_CONSTRAINT"],
+      "expectedPath": "scene.autoSize"
+    },
+    {
+      "id": "invalid-alignment",
+      "syntax": "scene:\n  alignment: diagonal",
+      "expectedDiagnosticCodes": ["INVALID_SCENE_ALIGNMENT"],
+      "expectedPath": "scene.alignment"
+    },
+    {
+      "id": "matching-view-scale-is-independent",
+      "selection": { "viewId": "front", "availableViews": ["front"] },
+      "expectedDiagnosticCodes": [],
+      "expectedMode": "view",
+      "expectedScaleSource": "views.front.scale",
+      "sceneScaleMustBeMultiplied": false
+    },
+    {
+      "id": "missing-view-falls-back-to-whole-scene",
+      "selection": { "viewId": "missing", "availableViews": ["front"] },
+      "expectedDiagnosticCodes": [],
+      "expectedMode": "whole-scene",
+      "expectedScaleSource": "scene.scale",
+      "sceneScaleMustBeMultiplied": false
+    },
+    {
+      "id": "sheet-without-view-is-out-of-scope",
+      "selection": { "sheetId": "empty", "sheetViews": [] },
+      "expectedDiagnosticCodes": [],
+      "expectedMode": "out-of-scope",
+      "sceneScaleMustBeMultiplied": false
+    }
+  ]
+}

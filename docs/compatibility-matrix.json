@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "ad96e32028d8b919caafe274fc599fe9502f9421",
+    "specRevision": "5d0d1332bdd6762f395d8b49e3091983df0a5c9f",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -21,6 +21,7 @@
     }
   },
   "policy": {
+    "policyRevision": "g8-scene-scale-2026-12-01-r1",
     "publicPackageVersion": "0.5.x",
     "internalDependencyRange": "^0.5.0",
     "versionAcceptance": {
@@ -79,6 +80,21 @@
       "playground",
       "relgeo.github.io"
     ]
+  },
+  "activeContractChange": {
+    "id": "plan-16-global-scene-scale",
+    "classification": "patch-compatible",
+    "policyRevision": "g8-scene-scale-2026-12-01-r1",
+    "rationale": "Optional presentation fields with scene.scale default 1:1; existing world-space geometry, view scale semantics, package ranges, and consumer lockfiles remain unchanged.",
+    "releaseBoundary": {
+      "specOnlyFreeze": true,
+      "packageVersionChange": false,
+      "lockfileChange": false,
+      "productionDeploymentRequired": false,
+      "noOpRelease": "forbidden",
+      "nextRelease": "patch-compatible after runtime and consumer implementation evidence"
+    },
+    "sheetWithoutView": "out-of-scope"
   },
   "repositoryBoundaries": {
     "mcp": {

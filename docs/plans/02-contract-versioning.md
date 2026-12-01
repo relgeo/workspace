@@ -42,6 +42,23 @@ flowchart LR
 
 `docs/compatibility-matrix.json` adalah deklarasi machine-readable untuk hubungan tersebut. `docs/integration-baseline.json` tetap menjadi sumber revision gitlink yang sedang diuji; keduanya sengaja dipisahkan: matrix menjawab “versi apa yang kompatibel”, baseline menjawab “commit mana yang dipin”.
 
+### 2.4 Audit G8 — Plan 16
+
+Pada 2026-12-01, G8 untuk Plan 16 memakai policy revision
+`g8-scene-scale-2026-12-01-r1` dan menetapkan perubahan sebagai
+`patch-compatible` pada line `0.5`. `scene.scale` bersifat opsional dengan
+default `1:1`; `scene.width`, `scene.height`, dan `scene.alignment` juga
+opsional. World-space geometry, object/group transform, view scale, dependency
+range, dan dokumen lama tanpa field baru tidak berubah.
+
+Audit ini membekukan kontrak spec saja. Karena belum ada perubahan package atau
+consumer implementation pada task ini, package version, lockfile, release
+record, dan production deployment tidak berubah. No-op release dilarang; release
+patch berikutnya hanya dibuat setelah runtime/consumer implementation dan
+evidence-nya tersedia. Decision record dan fixture diagnostic disimpan pada
+[`Decision 11`](../decisions/11-global-scene-scale-compatibility.md) dan
+[`scene-scale-contract.json`](../../fixtures/diagnostics/scene-scale-contract.json).
+
 ### 2.3 Urutan release konseptual
 
 ~~~mermaid
@@ -160,3 +177,4 @@ Jika hanya ada patch release, update package entry dan baseline yang relevan tan
 | 2026-09-16 | Version acceptance policy ditetapkan dan diuji negatif | matrix/manifest membedakan active `0.5`, supported legacy `0.4`, regression-only `0.1`–`0.3`; parser menolak `0.6`/`1.0` dengan `UNSUPPORTED_SPEC_VERSION`; conformance `228/228` |
 | 2026-09-16 | Language-service schema diselaraskan dengan parser version policy | enum string/number `0.1`–`0.5` dan default `0.5` ditambahkan; lint, test `66/66`, dan build lulus; package npm publik masih `0.5.0` sampai release patch manual |
 | 2026-09-16 | Decision record enforcement ditambahkan | matrix dan validator memeriksa klasifikasi contract change, rationale, approval status, serta partial-release policy; publish transaction atomik belum diaktifkan |
+| 2026-12-01 | G8 Plan 16 ditutup untuk compatibility boundary | `g8-scene-scale-2026-12-01-r1`; additive `patch-compatible` pada line `0.5`; spec-only freeze tanpa package release, lockfile refresh, atau production deployment; diagnostic contract test ditambahkan |

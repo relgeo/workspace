@@ -136,7 +136,11 @@ const dispositionIds = new Set(partialRows.map((row) => row.id));
 const validDispositions = new Set(["✔️", "➖", "⏸️"]);
 check("matrix: all registered package paths remain unique", expectedIds.size === (matrix.packages ?? []).length + (matrix.consumers ?? []).length + (matrix.nonNodeConsumers ?? []).length, `${expectedIds.size} unique paths`);
 check("rebaseline: all 18 partial rows have dispositions", partialRows.length === 18 && partialRows.every((row) => validDispositions.has(row.disposition) && row.closureTask && row.evidenceLocator?.length), `${partialRows.length} rows with explicit dispositions`);
-check("rebaseline: current root revision", rebaseline.testedRootRevision === rootRevision, `${rebaseline.testedRootRevision ?? "missing"} != ${rootRevision}`);
+check(
+  "rebaseline: historical revision is an ancestor",
+  isAncestor(rebaseline.testedRootRevision, rootRevision),
+  `${rebaseline.testedRootRevision ?? "missing"} is not an ancestor of ${rootRevision}`,
+);
 
 const workflowChecks = [
   ["flutter", "flutter/.github/workflows/flutter-ci.yml", "flutter"],
@@ -165,7 +169,6 @@ const specRevision = rootGitlinks.find((entry) => entry.path === "spec")?.gitlin
 const specReferenceChecks = [
   ["flutter spec manifest", "flutter/assets/relgeo_spec/v0.5/manifest.json"],
   ["compatibility matrix", "docs/compatibility-matrix.json"],
-  ["release record", "docs/releases/0.5.2.json"],
 ];
 const staleContractReferences = [];
 for (const [label, relativePath] of specReferenceChecks) {

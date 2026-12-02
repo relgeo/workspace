@@ -50,70 +50,81 @@ jobs:
                 ! [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
               echo "Could not resolve an exact base/head revision; keeping the full gate."
             else
-              mapfile -t changed_paths < <(git diff --name-only "$base" "$HEAD_SHA")
-              if [ "${#changed_paths[@]}" -eq 0 ]; then
-                echo "No changed paths were resolved; keeping the full gate."
+              diff_base="$base"
+              if [ "$EVENT_NAME" = "pull_request" ]; then
+                if ! diff_base="$(git merge-base "$base" "$HEAD_SHA")"; then
+                  diff_base=""
+                fi
+              fi
+              if ! [[ "$diff_base" =~ ^[0-9a-f]{40}$ ]]; then
+                echo "Could not resolve the PR merge base; keeping the full gate."
               else
-                only_ledger_records=true
-                only_pages_surfaces=true
-                only_plan_docs=true
-                saw_pages_surface=false
-                for path in "${changed_paths[@]}"; do
-                  case "$path" in
-                    docs/evidence/ledger/schema-v*.json)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      break
-                      ;;
-                    docs/evidence/ledger/*.json)
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      ;;
-                    docs/integration-baseline.json)
-                      only_ledger_records=false
-                      only_plan_docs=false
-                      ;;
-                    playground|relgeo.github.io)
-                      only_ledger_records=false
-                      only_plan_docs=false
-                      saw_pages_surface=true
-                      ;;
-                    docs/plans/*.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/decisions/*.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/evidence/ledger/README.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/capability-map/cross-repository/evidence-proposal.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      capability_evidence_changed=true
-                      ;;
-                    *)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      break
-                      ;;
-                  esac
-                done
-                if [ "$only_ledger_records" = "true" ]; then
-                  integration_scope=evidence
-                elif [ "$only_plan_docs" = "true" ]; then
-                  integration_scope=planning
-                elif [ "$only_pages_surfaces" = "true" ] && [ "$saw_pages_surface" = "true" ]; then
-                  integration_scope=pages
+                echo "Diff base: $diff_base"
+                mapfile -t changed_paths < <(git diff --name-only "$diff_base" "$HEAD_SHA")
+                if [ "${#changed_paths[@]}" -eq 0 ]; then
+                  echo "No changed paths were resolved; keeping the full gate."
+                else
+                  only_ledger_records=true
+                  only_pages_surfaces=true
+                  only_plan_docs=true
+                  saw_pages_surface=false
+                  for path in "${changed_paths[@]}"; do
+                    case "$path" in
+                      docs/evidence/ledger/schema-v*.json)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        break
+                        ;;
+                      docs/evidence/ledger/*.json)
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        ;;
+                      docs/integration-baseline.json)
+                        only_ledger_records=false
+                        only_plan_docs=false
+                        ;;
+                      playground|relgeo.github.io)
+                        only_ledger_records=false
+                        only_plan_docs=false
+                        saw_pages_surface=true
+                        ;;
+                      docs/plans/*.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/decisions/*.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/evidence/ledger/README.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/capability-map/cross-repository/evidence-proposal.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        capability_evidence_changed=true
+                        ;;
+                      *)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        break
+                        ;;
+                    esac
+                  done
+                  if [ "$only_ledger_records" = "true" ]; then
+                    integration_scope=evidence
+                  elif [ "$only_plan_docs" = "true" ]; then
+                    integration_scope=planning
+                  elif [ "$only_pages_surfaces" = "true" ] && [ "$saw_pages_surface" = "true" ]; then
+                    integration_scope=pages
+                  fi
                 fi
               fi
             fi
@@ -455,6 +466,9 @@ jobs:
           fi
           curl -fsSIL --max-time 10 https://registry.npmjs.org/
           test -z "$(git status --porcelain)"
+
+      - name: Check workflow security and scope policy
+        run: pnpm run workflow:security:test
 
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check

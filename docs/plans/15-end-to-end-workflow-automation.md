@@ -1676,8 +1676,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    branch protection, dan disposition seluruh 12 repo.
 2. **Pilih autentikasi — Selesai untuk pilot.** GitHub App dan installation
    token berumur pendek digunakan; PAT fallback tidak dipakai.
-3. **Siapkan setting repo — Sebagian.** Owner melaporkan App serta Actions
-   variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
+3. **Siapkan setting repo — Setting repository terverifikasi; permission App sebagian.**
+   Owner melaporkan App serta Actions variable/secret sudah dibuat dan token
+   terbukti bekerja pada Flutter → root.
    Audit awal baca-saja 2026-11-30 menemukan seluruh 13 branch `main` tidak
    protected dan tidak memiliki repository ruleset. Setelah audit, satu
    guardrail `PR optional` aktif diterapkan pada 12 child: hanya mencegah
@@ -1694,6 +1695,12 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    Fitur yang sama kini aktif pada `playground` dan `relgeo.github.io`;
    coordinator lockfile menunggu semua check PR berhasil sebelum meminta
    auto-merge. Scope App token setiap job dibatasi ke satu repo consumer.
+   Audit ulang baca-saja melalui GitHub API pada 2026-12-02 mengonfirmasi
+   ruleset aktif di workspace dan seluruh 12 child: child tetap PR-optional,
+   hanya melarang deletion/non-fast-forward; workspace tetap mewajibkan enam
+   checks untuk sync PR dan memberi Repository Admin bypass untuk owner fast
+   path. Tidak ada setting repo yang perlu diubah. Target instalasi serta
+   permissions GitHub App masih menunggu audit independen.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan siklus Playground-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge
@@ -1734,6 +1741,10 @@ dibuat dan diverifikasi aktif pada setiap `main`. API organization rulesets
 tidak dapat dibaca oleh token saat ini karena scope `admin:org` tidak tersedia;
 karena itu, audit ini mencatat konfigurasi tingkat repository yang bisa
 diverifikasi dan tidak menyimpulkan ketiadaan aturan tingkat organisasi.
+
+Audit ulang baca-saja pada 2026-12-02 mengonfirmasi ulang semua ruleset di
+bawah masih `active` dan menargetkan `refs/heads/main`; aturan dan bypass
+tidak berubah sejak pemeriksaan awal.
 
 Workspace pilot sudah aktif:
 

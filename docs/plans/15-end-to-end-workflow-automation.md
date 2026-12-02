@@ -1573,7 +1573,7 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 | Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration #46359553216 mengunggah report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge penyebabnya, dengan 287/287 checks lulus. Release 0.5.2 membuktikan closure graph memetakan target lockfile consumer Playground dan doc-site. |
 | PR downstream dengan provenance dan gate consumer | **Selesai untuk release 0.5.2** | Coordinator #46377086889 membuat [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3); CI keduanya lulus dan PR tergabung. Root gitlink tersinkron lewat [PR #33](https://github.com/relgeo/workspace/pull/33) dan [PR #32](https://github.com/relgeo/workspace/pull/32). [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) memakai root `4554246` dan build, deploy, serta smoke test publik lulus. |
 | Pages/Flutter memilih exact revision dari accepted graph | **Sebagian** | Pages #46356974499 memverifikasi root `d34c975` dan website/Playground/spec yang sama persis; Integration #46356636638 menguji Flutter pada root tersebut. Validasi semua trigger dan consumer lain masih perlu. |
-| Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian** | Org variable/secret terlingkup pada 13 repo dan App token berhasil di jalur provider; installation permission audit dan jalur handoff seluruh target belum dilakukan. |
+| Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian; permission App diverifikasi, allowlist repo belum** | API organisasi pada 2026-12-02 mengonfirmasi instalasi `relgeo-automation` memakai `repository_selection: selected` dengan `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Provider membuktikan token bekerja pada workspace, Flutter, tujuh package child, dan jalur consumer yang diuji. Daftar repo terpilih persis belum terverifikasi; endpoint user-token meminta scope `read:user`, yang tidak ditambahkan. |
 | Tidak ada pin SHA/package set manual di consumer | **Sebagian** | Workflow Pages dan Flutter memakai resolver baseline; inventaris semua consumer dan provenance run belum ditutup. |
 | Artifact memiliki digest, provenance, retention, supersession | **Sebagian** | Root Integration dan Pages menyimpan digest/retention metadata; record Pages #46416703071 dan #46417754616 menautkan deployment ke provider artifact. Pemeriksaan ulang setelah expiry, supersession lintas stage, dan cakupan semua artifact belum selesai. |
 | Capability-map hanya berubah melalui proposal dengan proof cocok | **MVP; auto-merge evidence-only terbukti, status capability tidak dipromosikan** | Owner menggabungkan PR #169 sebagai baseline evidence. Pages record #46745724259 → PR #184 memperbarui proposal PR #185; workflow hanya mengaktifkan auto-merge karena PR memuat satu file proposal dan `currentStatusChange: none`. Required verify #46746306688 lulus sebelum App merge PR #185. Validasi freshness/closure dan binding untuk capability lain belum selesai. |
@@ -1686,9 +1686,15 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    checks. Push fast-forward biasa tetap diperbolehkan. Workspace mengizinkan
    admin direct-push dengan bypass status-check, membatasi force-push/
    penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR.
-   Scope instalasi App masih belum dapat diaudit lewat token user; jalur provider
-   membuktikan credential bekerja pada pilot dan tujuh package child. Pada 2026-11-30,
-   owner memperluas cakupan `RELGEO_AUTOMATION_APP_ID` dan
+   Audit read-only GitHub API pada 2026-12-02 mengonfirmasi App
+   `relgeo-automation` terpasang pada organisasi dengan `repository_selection:
+   selected` dan permission `Actions: write`, `Contents: write`,
+   `Pull requests: write`, serta `Metadata: read`. Token provider terbukti
+   bekerja pada pilot, tujuh package child, dan jalur consumer yang diuji.
+   Daftar repository terpilih persis belum dapat dibaca: endpoint meminta scope
+   `read:user`; scope itu tidak ditambahkan, sehingga cakupan allowlist tidak
+   diklaim telah diverifikasi. Pada 2026-11-30, owner memperluas cakupan
+   `RELGEO_AUTOMATION_APP_ID` dan
    `RELGEO_AUTOMATION_PRIVATE_KEY` dari lima repo pilot ke seluruh 13 repo;
    visibility keduanya diverifikasi di pengaturan organisasi. `Allow auto-merge`
    pada workspace telah diaktifkan pada 2026-11-30.
@@ -1699,8 +1705,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    ruleset aktif di workspace dan seluruh 12 child: child tetap PR-optional,
    hanya melarang deletion/non-fast-forward; workspace tetap mewajibkan enam
    checks untuk sync PR dan memberi Repository Admin bypass untuk owner fast
-   path. Tidak ada setting repo yang perlu diubah. Target instalasi serta
-   permissions GitHub App masih menunggu audit independen.
+   path. Tidak ada setting repo yang perlu diubah. Permission App sudah
+   diverifikasi lewat metadata instalasi; daftar repository terpilih persis
+   masih belum terverifikasi.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan siklus Playground-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge

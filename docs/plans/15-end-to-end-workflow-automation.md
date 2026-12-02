@@ -414,8 +414,9 @@ manual disetujui dan diverifikasi, atau kontrak gate diubah secara sengaja.
 - owner melaporkan GitHub App dan Actions variable/secret sudah disiapkan; scope
   variable/secret terverifikasi pada 13 repo dan run provider membuktikan
   installation token dapat memverifikasi child run serta membuka PR root.
-  Target repository/permission App belum dapat diaudit dengan hak API yang ada;
-  aturan child `main` sudah diverifikasi;
+  Metadata instalasi mengonfirmasi permission App, dan Integration main
+  #46839486573 membandingkan allowlist App dengan dependency graph: 13/13 repo
+  cocok. Aturan child `main` juga sudah diverifikasi;
 - workflow child-to-root telah dimigrasikan ke App token dan
   `workflow_run` completed-success, agar intake tidak mendahului hasil CI final;
 - Flutter CI dan desktop release mengambil revisi MCP dari baseline workspace
@@ -1126,7 +1127,7 @@ goal selesai.
 | Area | Owner | Status | Pekerjaan berikutnya |
 | --- | --- | --- | --- |
 | Child CI contract | Masing-masing submodule | **Sebagian** — dispatch provider berhasil untuk Flutter, Playground, MCP, dan website. | Standarkan evidence scope/toolchain/artifact; validasi setiap child eligible lainnya. |
-| Event intake/sync | `relgeo/workspace` | **Sebagian** — verifier, duplicate/stale guard, dan App sync PR berjalan; empat child awal diterima dan Playground diuji end-to-end. | Tutup retry/concurrency; provider audit allowlist App yang baru ditambahkan masih menunggu. |
+| Event intake/sync | `relgeo/workspace` | **Sebagian** — verifier, duplicate/stale guard, dan App sync PR berjalan; intake alami CI→notifier provider-tested untuk 12 child. | Tutup retry/concurrency serta bukti provider untuk beberapa SHA berlomba pada child yang sama. Allowlist App 13/13 repo sudah diverifikasi pada Integration main #46839486573. |
 | Root gates | `relgeo/workspace` | **Sebagian** — final Integration #46285732547 dan seluruh boundary applicable lulus. | Rekonsiliasi freshness/impact closure untuk semua consumer dan status independent stages. |
 | Flutter jobs | `relgeo/flutter` + root workflow | **Provider terverifikasi untuk update action dan baseline MCP** — checkout v7/dispatcher v8 lulus CI main; root conformance/build lintas platform lulus. | Validasi kombinasi child/consumer lain dan release workflow yang tidak tercakup di pilot. |
 | Website/Pages | `relgeo.github.io` + root | **Provider terverifikasi pada baseline empat child** — Pages deployment #46286000234 sukses. | Tautkan hasil ke evidence ledger dan uji kombinasi dependency lainnya. |
@@ -1687,9 +1688,12 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    selected` dan permission `Actions: write`, `Contents: write`,
    `Pull requests: write`, serta `Metadata: read`. Token provider terbukti
    bekerja pada pilot, tujuh package child, dan jalur consumer yang diuji.
-   Daftar repository terpilih persis belum dapat dibaca: endpoint meminta scope
-   `read:user`; scope itu tidak ditambahkan, sehingga cakupan allowlist tidak
-   diklaim telah diverifikasi. Pada 2026-11-30, owner memperluas cakupan
+   Endpoint metadata user yang dicoba secara langsung meminta scope
+   `read:user`; scope user tidak ditambahkan. Sebagai gantinya, Integration
+   main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573)
+   memakai token App sementara dengan `contents: read` dan membandingkan daftar
+   instalasi aktual terhadap dependency graph: seluruh 13 repo cocok. Pada
+   2026-11-30, owner memperluas cakupan
    `RELGEO_AUTOMATION_APP_ID` dan
    `RELGEO_AUTOMATION_PRIVATE_KEY` dari lima repo pilot ke seluruh 13 repo;
    visibility keduanya diverifikasi di pengaturan organisasi. `Allow auto-merge`
@@ -1701,9 +1705,10 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    ruleset aktif di workspace dan seluruh 12 child: child tetap PR-optional,
    hanya melarang deletion/non-fast-forward; workspace tetap mewajibkan enam
    checks untuk sync PR dan memberi Repository Admin bypass untuk owner fast
-   path. Tidak ada setting repo yang perlu diubah. Permission App sudah
-   diverifikasi lewat metadata instalasi; daftar repository terpilih persis
-   masih belum terverifikasi.
+   path. Tidak ada setting repo yang perlu diubah. Permission App diverifikasi
+   lewat metadata instalasi; allowlist terpilih diverifikasi 13/13 lewat run
+   #46839486573. Audit otomatis scope Organization Actions secret terhadap
+   kebutuhan dispatcher masih merupakan pekerjaan terpisah.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan siklus Playground-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge

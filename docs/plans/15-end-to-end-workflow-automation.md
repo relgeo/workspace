@@ -1723,7 +1723,11 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
    serta perubahan normatif `spec` berikutnya yang benar-benar memajukan pointer
    root dan memicu deployment; scene-scale sudah membuktikan trigger alami dan
-   root exact-SHA no-op saat pointer telah cocok.
+   root exact-SHA no-op saat pointer telah cocok. Kontrak `workflow:security:test`
+   kini juga memeriksa bahwa fallback hanya dipakai untuk respons `clean status`,
+   memvalidasi ulang head PR yang sama, dan mengirim SHA itu ke operasi merge;
+   ini menjaga syarat keselamatan di verify, tetapi belum menggantikan uji fallback
+   provider.
 6. **Bangun evidence ledger — ingestion inti provider-terbukti, lifecycle belum lengkap.** Schema, checker, append-only gate, record otomatis Root Integration, Pages, child CI, release validation 0.5.2/0.5.3, serta bukti retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Root Integration penuh #46487045091 dicatat lewat PR #95; Pages-scope run #46483962888 attempt 2 dicatat lewat PR #98; Pages deployment #46487560971 masuk lewat PR #94; child CI Playground masuk lewat PR #90; release 0.5.2 melalui PR #111 dan release 0.5.3 melalui run #46704755502/PR #163; deployment 0.5.3 melalui run #46705504454/PR #164. Gate metadata terkait ke run attempt/head commit. Batas yang tersisa: standardisasi toolchain lintas child, pemeriksaan ulang artifact yang kedaluwarsa, replay lintas stage, dan pencatatan root pointer promotion/deployment dari relay normatif alami.
 7. **Capability proposal — MVP evidence-only dan auto-merge terbatas provider-terbukti; perluasan belum selesai.** Binding `ORCH-EVID-004`, generator deterministik, pemeriksaan reproduksibilitas, dan pembaruan PR stabil sudah berjalan. Setelah owner merge PR #169, Pages deployment #46745724259 tercatat lewat PR #184 dan memperbarui proposal PR #185; workflow menandai sumber `ledger-only`, memastikan diff hanya proposal JSON dan status tetap `none`, mengaktifkan auto-merge, lalu required verify #46746306688 lulus sebelum App merge. Perubahan binding/policy, manual dispatch, extra file, atau promosi status tetap untuk maintainer. Berikutnya perluas binding dan tambahkan validator freshness, stale accepted graph, transitive closure, dan klaim status; promosi tetap eksplisit.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;

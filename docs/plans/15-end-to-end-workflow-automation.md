@@ -60,8 +60,12 @@ menjalankan scope `full`, lalu dibatalkan. Setelah branch di-rebase, run
 [#46775363840](https://github.com/relgeo/workspace/actions/runs/46775363840)
 memilih `planning`, `verify` lulus, dan gate produk dilewati. Perbaikan PR
 [#197](https://github.com/relgeo/workspace/pull/197) menghitung diff PR dari
-merge-base serta memasukkan kontrak scope ke `verify`; provider test untuk PR
-docs yang tetap tertinggal setelah perubahan itu masih menunggu.
+merge-base serta memasukkan kontrak scope ke `verify`. Provider test setelah
+perbaikan kini lulus pada PR [#198](https://github.com/relgeo/workspace/pull/198):
+branch dokumentasinya tetap berbasis sebelum PR #197, Integration
+[#46777786053](https://github.com/relgeo/workspace/actions/runs/46777786053)
+memilih scope `planning`, `verify` lulus, sedangkan Flutter, public, seluruh
+platform, dan Pages dilewati; PR #198 lalu merge otomatis.
 Perluasan agar `docs/decisions/*.md` ikut memakai scope ini terbukti lewat PR
 [#118](https://github.com/relgeo/workspace/pull/118): verify lulus, sedangkan
 Flutter, Linux, macOS, Windows, dan public dilewati. Main run

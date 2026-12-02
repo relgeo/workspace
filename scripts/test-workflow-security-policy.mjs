@@ -62,6 +62,8 @@ assert.match(integration, /git diff --name-only "\$diff_base" "\$HEAD_SHA"/,
   "scope classification must compare the PR merge-base with the PR head");
 assert.match(integration, /Check workflow security and scope policy[\s\S]*?pnpm run workflow:security:test/,
   "canonical verify must execute the workflow scope/security contract");
+assert.match(integration, /Check child CI synchronization contract[\s\S]*?pnpm run child-ci:contract:test/,
+  "canonical verify must execute the root-sync workflow contract");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);

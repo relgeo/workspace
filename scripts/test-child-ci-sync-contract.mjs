@@ -15,7 +15,8 @@ const policy = fs.readFileSync(path.join(root, "scripts", "child-ci-sync-policy.
 
 assert.match(syncWorkflow, /repository_dispatch:\s*\n\s*types: \[submodule_ci_succeeded, flutter_ci_succeeded\]/);
 assert.match(syncWorkflow, /workflow_dispatch:\s*\n\s*inputs:/);
-assert.match(syncWorkflow, /concurrency:[\s\S]*?cancel-in-progress: true/);
+assert.match(syncWorkflow, /concurrency:[\s\S]*?sync-submodule-\$\{\{[\s\S]*?cancel-in-progress: false/,
+  "root synchronization must not cancel the active per-child sync; stale events are rejected after checkout");
 assert.match(syncWorkflow, /permission-actions: read/);
 assert.match(syncWorkflow, /permission-contents: write/);
 assert.match(syncWorkflow, /permission-pull-requests: write/);

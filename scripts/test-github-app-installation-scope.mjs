@@ -42,6 +42,7 @@ const actual = await listInstallationRepositories(async (url, options) => {
 assert.deepEqual(actual, ["relgeo/workspace", "relgeo/core"]);
 assert.equal(calls.length, 2);
 assert.equal(calls[0].options.headers.Authorization, "Bearer test-token");
+assert.equal(calls[0].options.headers["X-GitHub-Api-Version"], "2026-03-10");
 assert.match(calls[0].url, /installation\/repositories\?per_page=100/);
 
 await assert.rejects(() => listInstallationRepositories(async () => ({

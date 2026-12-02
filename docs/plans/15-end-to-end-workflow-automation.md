@@ -52,6 +52,16 @@ Pages dispatch dilewati. Record run otomatis masuk melalui evidence PR
 `verify`. Ini membuktikan ulang jalur dokumentasi → validasi → evidence
 ingestion; karena scope-nya planning, ini tidak menguji independensi gate
 `public` ketika `verify` gagal.
+Kasus itu juga menunjukkan batas classifier: branch PR #195 dibuat sebelum
+record evidence PR #194 masuk ke `main`; run awal
+[#46774886439](https://github.com/relgeo/workspace/actions/runs/46774886439)
+memasukkan file ledger yang hanya ada di base sebagai perubahan PR dan mulai
+menjalankan scope `full`, lalu dibatalkan. Setelah branch di-rebase, run
+[#46775363840](https://github.com/relgeo/workspace/actions/runs/46775363840)
+memilih `planning`, `verify` lulus, dan gate produk dilewati. Perbaikan PR
+[#197](https://github.com/relgeo/workspace/pull/197) menghitung diff PR dari
+merge-base serta memasukkan kontrak scope ke `verify`; provider test untuk PR
+docs yang tetap tertinggal setelah perubahan itu masih menunggu.
 Perluasan agar `docs/decisions/*.md` ikut memakai scope ini terbukti lewat PR
 [#118](https://github.com/relgeo/workspace/pull/118): verify lulus, sedangkan
 Flutter, Linux, macOS, Windows, dan public dilewati. Main run

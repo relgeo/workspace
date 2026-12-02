@@ -832,11 +832,12 @@ jobs:
         with:
           github-token: ${{ steps.pages-token.outputs.token }}
           script: |
-            await github.rest.actions.createWorkflowDispatch({
+            const { data: pagesRun } = await github.rest.actions.createWorkflowDispatch({
               owner: 'relgeo',
               repo: 'relgeo.github.io',
               workflow_id: 'pages.yml',
               ref: 'main',
               inputs: { root_revision: process.env.ROOT_REVISION },
+              headers: { 'X-GitHub-Api-Version': '2026-03-10' },
             });
-            core.info(`Dispatched Pages for accepted root revision ${process.env.ROOT_REVISION}.`);
+            core.info(`Dispatched Pages run ${pagesRun.workflow_run_id} (${pagesRun.html_url}) for accepted root revision ${process.env.ROOT_REVISION}.`);

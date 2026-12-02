@@ -10,6 +10,7 @@ const workflowRoot = path.join(root, ".github", "workflows");
 const workflowNames = fs.readdirSync(workflowRoot)
   .filter((name) => /\.ya?ml$/i.test(name))
   .sort();
+const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 
 assert.deepEqual(workflowNames, [
   "ingest-child-ci-evidence.yml",
@@ -115,6 +116,9 @@ const evidenceIngestion = fs.readFileSync(
   path.join(workflowRoot, "ingest-root-integration-evidence.yml"),
   "utf8",
 );
+assert.match(integrationWorkflow, /workflow:root-pages-summary:test/);
+assert.match(integrationWorkflow, /summarize-root-pages-stage-evidence\.mjs[\s\S]*root-pages-stage-summary\.json/);
+assert.match(integrationWorkflow, /Upload root-to-Pages stage summary[\s\S]*?retention-days: 90/);
 assert.match(evidenceIngestion, /workflow_run:[\s\S]*?workflows: \[Integration\]/);
 assert.match(evidenceIngestion, /workflow_run\.conclusion == 'success'/);
 assert.match(evidenceIngestion, /workflow_run\.event == 'push'/);

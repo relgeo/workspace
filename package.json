@@ -30,6 +30,7 @@
   "child-ci:contract:test": "node scripts/test-child-ci-sync-contract.mjs",
   "workflow:security:test": "node scripts/test-workflow-security-policy.mjs",
   "integration:evidence:test": "node scripts/test-joined-integration-evidence.mjs",
+  "workflow:root-pages-summary:test": "node scripts/test-root-pages-stage-summary.mjs",
     "integration:evidence:join": "node scripts/join-integration-evidence.mjs",
     "compatibility:check": "node scripts/check-compatibility.mjs",
     "dependency:graph:check": "node scripts/check-repository-dependency-graph.mjs",

@@ -500,6 +500,9 @@ jobs:
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
 
+      - name: Test root-to-Pages stage summary
+        run: pnpm run workflow:root-pages-summary:test
+
       - name: Check generated capability evidence proposal
         if: needs.scope.outputs.capability_evidence_changed == 'true'
         run: pnpm run capability:evidence:proposal:check
@@ -607,6 +610,21 @@ jobs:
         if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm run test:pages-artifact
+
+      - name: Generate root-to-Pages stage summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: node scripts/summarize-root-pages-stage-evidence.mjs --output=.local/root-pages-stage-summary.json
+
+      - name: Upload root-to-Pages stage summary
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-root-pages-stage-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .local/root-pages-stage-summary.json
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Upload integration gate report
         if: always() && needs.scope.outputs.integration_scope == 'full'

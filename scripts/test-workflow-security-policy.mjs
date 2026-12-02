@@ -119,6 +119,10 @@ const evidenceIngestion = fs.readFileSync(
 assert.match(integrationWorkflow, /workflow:root-pages-summary:test/);
 assert.match(integrationWorkflow, /summarize-root-pages-stage-evidence\.mjs[\s\S]*root-pages-stage-summary\.json/);
 assert.match(integrationWorkflow, /Upload root-to-Pages stage summary[\s\S]*?retention-days: 90/);
+assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit[\s\S]*?permission-contents: read/);
+assert.match(integrationWorkflow, /Audit GitHub App installation repository scope[\s\S]*?RELGEO_APP_INSTALLATION_TOKEN/);
+assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit\n\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
+assert.match(integrationWorkflow, /workflow:app-scope:test/);
 assert.match(evidenceIngestion, /workflow_run:[\s\S]*?workflows: \[Integration\]/);
 assert.match(evidenceIngestion, /workflow_run\.conclusion == 'success'/);
 assert.match(evidenceIngestion, /workflow_run\.event == 'push'/);

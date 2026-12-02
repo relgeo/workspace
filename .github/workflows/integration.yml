@@ -500,8 +500,27 @@ jobs:
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
 
+      - name: Create read-only token for GitHub App scope audit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: app-scope-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          permission-contents: read
+
+      - name: Audit GitHub App installation repository scope
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          RELGEO_APP_INSTALLATION_TOKEN: ${{ steps.app-scope-token.outputs.token }}
+        run: node scripts/check-github-app-installation-scope.mjs
+
       - name: Test root-to-Pages stage summary
         run: pnpm run workflow:root-pages-summary:test
+
+      - name: Test GitHub App installation scope audit
+        run: pnpm run workflow:app-scope:test
 
       - name: Check generated capability evidence proposal
         if: needs.scope.outputs.capability_evidence_changed == 'true'

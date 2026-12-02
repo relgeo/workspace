@@ -470,6 +470,9 @@ jobs:
       - name: Check workflow security and scope policy
         run: pnpm run workflow:security:test
 
+      - name: Check child CI synchronization contract
+        run: pnpm run child-ci:contract:test
+
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
 

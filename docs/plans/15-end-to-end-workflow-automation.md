@@ -1176,9 +1176,10 @@ itu tetap perlu dibuktikan oleh workflow provider sebelum dianggap operasional:
    Branch rules workspace dan `Allow auto-merge` sudah disiapkan; owner/admin
    bypass hanya ruleset status-check, sementara force-push/delete tetap
    diblokir. Run Integration main #46839486573 membuktikan scope App tepat
-   sama dengan 13 repository pada dependency graph. Input `client-id` kini dipakai
-   pada workflow root yang membuat token; run Integration terbaru masih harus
-   memastikan migrasi menghapus warning deprecation tanpa mengubah auth.
+   sama dengan 13 repository pada dependency graph. Input `client-id` dipakai
+   pada workflow root pembuat token dan teramati pada run tersebut tanpa warning
+   lama `app-id`. Warning endpoint workflow-dispatch yang dijadwalkan untuk
+   2028 adalah tindak lanjut API terpisah.
    Audit read-only berjalan hanya pada push `main`, memakai token sementara
    `contents: read`, dan hasilnya dicatat pada job summary.
 4. **Perbarui workflow, gate, dan tooling secara bertahap.** Implementasikan
@@ -1300,8 +1301,14 @@ owner dan disposition yang tercatat.
 - run #262 menghasilkan warning penggunaan input `app-id` yang deprecated dan
   runtime Node.js 20 dari `actions/github-script@v7`. Workflow root dan empat
   child dispatcher kini memakai `actions/github-script@v8` (runtime Node.js 24).
-  Migrasi input GitHub App token dari `app-id` ke `client-id` kini disiapkan pada
-  dua workflow root; provider run berikutnya menjadi bukti kompatibilitasnya.
+  Migrasi input GitHub App token ke `client-id` pada workflow root kemudian
+  terbukti pada Integration main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573):
+  kedua langkah pembuat token menggunakan `client-id` dan warning lama `app-id`
+  tidak muncul. Log yang sama memuat warning berbeda untuk perubahan respons
+  endpoint workflow-dispatch yang dijadwalkan 10 Maret 2028 ([GitHub REST API
+  breaking changes](https://docs.github.com/en/rest/about-the-rest-api/breaking-changes));
+  catat sebagai tindak lanjut kompatibilitas API, bukan kegagalan migrasi input
+  App.
   Root #6 dan PR child
   #2 sudah merge. CI main empat child dan final root Integration berhasil;
   Flutter CI dan desktop release menyelaraskan `actions/checkout` v4 ke v7

@@ -91,6 +91,12 @@ assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repository
 assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
 assert.match(consumerRefresh, /Validate release candidate record/);
 assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
+assert.match(consumerRefresh, /includes\('clean status'\)/,
+  "consumer direct-merge fallback must only handle GitHub's already-clean PR response");
+assert.match(consumerRefresh, /latestPull\.head\.sha !== expectedHead/,
+  "consumer direct-merge fallback must recheck the exact validated PR head");
+assert.match(consumerRefresh, /merge\([\s\S]*?sha:\s*expectedHead/,
+  "consumer direct-merge fallback must pass the validated head SHA to GitHub");
 
 const consumerPlan = fs.readFileSync(path.join(root, "scripts", "plan-consumer-lockfile-refresh.mjs"), "utf8");
 assert.match(consumerPlan, /record\.status === "partial"/);

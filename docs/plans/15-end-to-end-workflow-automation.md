@@ -1191,8 +1191,10 @@ itu tetap perlu dibuktikan oleh workflow provider sebelum dianggap operasional:
    diblokir. Run Integration main #46839486573 membuktikan scope App tepat
    sama dengan 13 repository pada dependency graph. Input `client-id` dipakai
    pada workflow root pembuat token dan teramati pada run tersebut tanpa warning
-   lama `app-id`. Warning endpoint workflow-dispatch yang dijadwalkan untuk
-   2028 adalah tindak lanjut API terpisah.
+   lama `app-id`. Default API lama pada Pages workflow-dispatch sudah ditangani
+   di PR #254; checker audit scope App juga sudah dipindahkan dari header
+   `2022-11-28` ke `2026-03-10` di PR #260. Keduanya dibuktikan kembali oleh
+   Root Integration #46892996862 dan #46896013550.
    Audit read-only berjalan hanya pada push `main`, memakai token sementara
    `contents: read`, dan hasilnya dicatat pada job summary.
 4. **Perbarui workflow, gate, dan tooling secara bertahap.** Implementasikan
@@ -1321,13 +1323,19 @@ owner dan disposition yang tercatat.
   endpoint workflow-dispatch pada API default `2022-11-28` yang berakhir pada
   10 Maret 2028 ([GitHub REST API versions](https://docs.github.com/en/rest/about-the-rest-api/api-versions)). PR [#254](https://github.com/relgeo/workspace/pull/254)
   mematok header `X-GitHub-Api-Version: 2026-03-10` dan mencatat ID/URL run
-  Pages dari respons dispatch. Root Integration main [#46892996862](https://github.com/relgeo/workspace/actions/runs/46892996862),
-  job dispatch #143503912355, mengirim root `204a9648e0eff52dc92f33b9100aa18098ee3717`
-  ke Pages run [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825);
-  log mencatat run ID/URL dan tidak lagi memuat warning versi API lama. Pages
-  build, provenance, artifact, deploy, dan public smoke lulus. Run Integration
-  root secara keseluruhan masih menunggu check macOS yang antre, sehingga bukti
-  ini hanya menandai jalur `verify` → dispatch → Pages yang sukses.
+  Pages dari respons dispatch. Root Integration main [#46892996862](https://github.com/relgeo/workspace/actions/runs/46892996862)
+  lulus seluruh job; dispatch job #143503912355 mengirim root
+  `204a9648e0eff52dc92f33b9100aa18098ee3717` ke Pages run
+  [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825),
+  yang lulus build, provenance, artifact, deploy, dan public smoke.
+  PR [#260](https://github.com/relgeo/workspace/pull/260) memindahkan audit
+  scope App yang masih memakai header `2022-11-28` ke `2026-03-10` dan
+  menambahkan assertion kontrak. Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550)
+  lulus seluruh job termasuk audit scope; dispatch job #143515697176 mengirim
+  root `a4e140034986400217fc86e2a1c679de1ce2a569` ke Pages
+  [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133),
+  yang juga lulus build, provenance, artifact, deploy, dan public smoke. Log
+  dispatch dan audit scope tidak lagi menunjukkan warning versi API lama.
   Root #6 dan PR child
   #2 sudah merge. CI main empat child dan final root Integration berhasil;
   Flutter CI dan desktop release menyelaraskan `actions/checkout` v4 ke v7
@@ -1365,8 +1373,8 @@ failure downstream.
 | Public gate tetap mengumpulkan hasil bila `verify` gagal | **Provider-terbukti dengan failure injection** | Run [#46781111856](https://github.com/relgeo/workspace/actions/runs/46781111856) sengaja menggagalkan satu step `verify`; job `public` tetap berjalan, lulus 53/53, menjalankan join evidence, dan mengunggah report. Kegagalan `verify` adalah injeksi pada branch sementara yang kemudian dihapus; run tidak digabung dan tidak dianggap baseline sukses. |
 | Candidate Playground + doc-site sebelum menerima root gitlink | **Terbukti pada PR #14, #15, dan #17** | `verify` membangun Playground + doc-site dari graph kandidat dan provenance/artifact lulus pada #46298362256, #46301165407, dan #46305148319. |
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
-| Accepted root → Pages refresh dan deployment | **Terbukti pada accepted root terbaru** | Root Integration [#46790437561](https://github.com/relgeo/workspace/actions/runs/46790437561) lulus pada `a4b228c9ec9d081b2f1f061204ae0e58d882ee36`; Pages deployment [#46791101271](https://github.com/relgeo/relgeo.github.io/actions/runs/46791101271) mencatat accepted root exact yang sama, membangun provenance/artifact, deploy, dan lulus public smoke. Pembaruan dispatch API PR #254 kemudian diverifikasi pada root `204a9648e0eff52dc92f33b9100aa18098ee3717`: job dispatch #143503912355 memicu Pages [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825), yang lulus build/provenance/artifact/deploy/smoke; root run #46892996862 masih menunggu check macOS. |
-| Versi GitHub REST API untuk Pages dispatch | **Selesai dan provider-terbukti** | PR [#254](https://github.com/relgeo/workspace/pull/254) memakai `2026-03-10`; Root Integration [#46892996862](https://github.com/relgeo/workspace/actions/runs/46892996862), job #143503912355, mencatat Pages run ID dan URL untuk root `204a9648e0eff52dc92f33b9100aa18098ee3717`. Pages run [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825) lulus build, provenance, artifact, deploy, dan public smoke. Log dispatch tidak memuat warning versi default lama. Keseluruhan root Integration belum selesai karena check macOS masih antre. |
+| Accepted root → Pages refresh dan deployment | **Terbukti pada accepted root terbaru** | Root Integration [#46790437561](https://github.com/relgeo/workspace/actions/runs/46790437561) lulus pada `a4b228c9ec9d081b2f1f061204ae0e58d882ee36`; Pages deployment [#46791101271](https://github.com/relgeo/relgeo.github.io/actions/runs/46791101271) mencatat accepted root exact yang sama, membangun provenance/artifact, deploy, dan lulus public smoke. Pembaruan dispatch API PR #254 diverifikasi pada root `204a9648e0eff52dc92f33b9100aa18098ee3717`: Root Integration #46892996862 dan Pages [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825) sukses. Pembaruan audit scope App PR #260 juga lulus pada Root Integration #46896013550 dan Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133). |
+| Versi GitHub REST API untuk Pages dispatch dan audit scope App | **Selesai dan provider-terbukti** | PR [#254](https://github.com/relgeo/workspace/pull/254) memakai `2026-03-10` untuk Pages dispatch, mengembalikan serta mencatat run ID/URL; Root Integration #46892996862 dan Pages [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825) sukses pada root `204a9648e0eff52dc92f33b9100aa18098ee3717`. PR [#260](https://github.com/relgeo/workspace/pull/260) memigrasikan checker scope App dan mengunci versi pada kontrak test; Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) lulus termasuk audit scope, lalu job dispatch #143515697176 mencatat Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) untuk root `a4e140034986400217fc86e2a1c679de1ce2a569`. Pages kedua run lulus build, provenance, artifact, deploy, dan public smoke; log yang diperiksa tidak menunjukkan warning versi API lama. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi pada graph terakhir; kombinasi lain masih parsial** | Pages #46356974499 membangun website `7a147c…`, Playground `8a50d2…`, spec `ad96e32…` dari root `d34c975`; Integration #46356636638 menguji Flutter pada root yang sama. Belum semua trigger/perubahan child dicakup provider. |
 | Downstream lockfile PRs dan refresh consumer | **Selesai untuk release 0.5.2; cakupan umum masih parsial** | Preview [#46368967651](https://github.com/relgeo/workspace/actions/runs/46368967651) dan fan-out [#46377086889](https://github.com/relgeo/workspace/actions/runs/46377086889) menghasilkan target Playground dan doc-site. [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3) lulus CI dan tergabung; root sync PR #32/#33 juga lulus checks. [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) lulus build, deployment, dan public smoke. Enam consumer tanpa lockfile tetap dilewati oleh desain. |
 | Target permission, summary, tautan artifact per stage | **Sebagian; artifact root→Pages 90 hari provider-terbukti** | Integration mengunggah artifact per-run 90 hari; [artifact kanonis #46835427449](https://github.com/relgeo/workspace/actions/runs/46835427449/artifacts/15581447706) merujuk run Root #46790437561 dan Pages #46791101271 yang terikat ke root exact yang sama. Seluruh stage consumer/fan-out dan status permission target belum digabung. |

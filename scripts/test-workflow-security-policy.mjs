@@ -17,6 +17,7 @@ assert.deepEqual(workflowNames, [
   "ingest-release-evidence.yml",
   "ingest-root-integration-evidence.yml",
   "integration.yml",
+  "propose-capability-evidence.yml",
   "refresh-published-consumer-lockfiles.yml",
   "sync-validated-submodule-after-ci.yml",
   "validate-release-record.yml",
@@ -30,6 +31,7 @@ for (const name of workflowNames) {
     "ingest-release-evidence.yml",
     "ingest-root-integration-evidence.yml",
     "ingest-pages-deployment-evidence.yml",
+    "propose-capability-evidence.yml",
     "sync-validated-submodule-after-ci.yml",
     "validate-release-record.yml",
   ].includes(name)) {
@@ -54,6 +56,12 @@ for (const name of workflowNames) {
 }
 
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
+assert.match(integration, /if \[ "\$EVENT_NAME" = "pull_request" \]; then[\s\S]*?git merge-base "\$base" "\$HEAD_SHA"/,
+  "PR scope classification must start from the merge-base to ignore unrelated base-only changes");
+assert.match(integration, /git diff --name-only "\$diff_base" "\$HEAD_SHA"/,
+  "scope classification must compare the PR merge-base with the PR head");
+assert.match(integration, /Check workflow security and scope policy[\s\S]*?pnpm run workflow:security:test/,
+  "canonical verify must execute the workflow scope/security contract");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);

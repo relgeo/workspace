@@ -1213,8 +1213,11 @@ itu tetap perlu dibuktikan oleh workflow provider sebelum dianggap operasional:
    di PR #254; checker audit scope App juga sudah dipindahkan dari header
    `2022-11-28` ke `2026-03-10` di PR #260. Keduanya dibuktikan kembali oleh
    Root Integration #46892996862 dan #46896013550.
-   Audit read-only berjalan hanya pada push `main`, memakai token sementara
-   `contents: read`, dan hasilnya dicatat pada job summary.
+   Audit read-only rutin berjalan pada push `main`. Workflow manual khusus
+   menyediakan verifikasi rotasi key dengan token sementara `contents: read`
+   tanpa menjalankan full Integration. Hasilnya dicatat pada job summary.
+   Prosedur ada di
+   [runbook rotasi GitHub App](../operations/github-app-key-rotation.md).
 4. **Perbarui workflow, gate, dan tooling secara bertahap.** Implementasikan
    kontrak pada satu pilot end-to-end, lalu perluas ke repo/consumer berikutnya
    setelah hasil provider pilot memenuhi acceptance criteria. **Status:** action
@@ -1667,7 +1670,7 @@ atau baru dibutuhkan pada fase berikutnya.
    SuClos perlu diotomatisasi; jika belum, pengembangan tetap berjalan melalui
    GitHub, repository, CI, PR, dan fallback manual.
 6. **Diputuskan untuk ringkasan per-run root→Pages; periodik lintas-workflow masih terbuka.** Root Integration menghasilkan artifact CI 90 hari untuk korelasi root→Pages. Artifact ini turunan, bukan pengganti ledger. Pilihan penyimpanan ringkasan periodik yang mencakup consumer/release masih belum diputuskan.
-7. **Sebagian; permission App, allowlist, dan aturan repo terverifikasi.** Audit GitHub API 2026-12-02 mengonfirmasi App `relgeo-automation`, `repository_selection: selected`, permission `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Run main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan 13 repo App terpilih tepat sama dengan dependency graph. Aturan branch/ruleset aktif telah diaudit pada workspace dan seluruh 12 child. Owner operasional dan prosedur rotasi key juga belum dicatat sebagai runbook.
+7. **Sebagian; permission App, allowlist, aturan repo, dan prosedur owner terdokumentasi.** Audit GitHub API 2026-12-02 mengonfirmasi App `relgeo-automation`, `repository_selection: selected`, permission `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Run main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan 13 repo App terpilih tepat sama dengan dependency graph. Aturan branch/ruleset aktif telah diaudit pada workspace dan seluruh 12 child. [Runbook rotasi key](../operations/github-app-key-rotation.md) kini mendokumentasikan pemilik, langkah rotasi tanpa downtime, verifikasi read-only, dan jalur pemulihan. Rekonsiliasi otomatis scope organization secret terhadap dispatcher tetap belum dilakukan karena permission `Secrets: read`/`Variables: read` belum diberikan.
 8. **Selesai untuk fan-out release 0.5.2; rollout umum sebagian.** Jalur App PR
    consumer ber-lockfile berjalan dengan scope satu repo. PR Playground/doc-site
    lulus CI dan ter-merge; doc-site deployment/public smoke lulus. GitHub
@@ -1761,7 +1764,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    path. Tidak ada setting repo yang perlu diubah. Permission App diverifikasi
    lewat metadata instalasi; allowlist terpilih diverifikasi 13/13 lewat run
    #46839486573. Audit otomatis scope Organization Actions secret terhadap
-   kebutuhan dispatcher masih merupakan pekerjaan terpisah.
+   kebutuhan dispatcher masih merupakan pekerjaan terpisah. Runbook
+   [rotasi key GitHub App](../operations/github-app-key-rotation.md) menjelaskan
+   proses manual serta cara menjalankan audit khusus yang dibatasi ke `main`.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan siklus Playground-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge

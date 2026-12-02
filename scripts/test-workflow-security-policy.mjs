@@ -13,6 +13,7 @@ const workflowNames = fs.readdirSync(workflowRoot)
 const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 
 assert.deepEqual(workflowNames, [
+  "audit-github-app-installation-scope.yml",
   "ingest-child-ci-evidence.yml",
   "ingest-pages-deployment-evidence.yml",
   "ingest-release-evidence.yml",
@@ -27,6 +28,7 @@ assert.deepEqual(workflowNames, [
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
   if ([
+    "audit-github-app-installation-scope.yml",
     "refresh-published-consumer-lockfiles.yml",
     "ingest-child-ci-evidence.yml",
     "ingest-release-evidence.yml",
@@ -122,6 +124,12 @@ assert.match(integrationWorkflow, /Upload root-to-Pages stage summary[\s\S]*?ret
 assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit[\s\S]*?permission-contents: read/);
 assert.match(integrationWorkflow, /Audit GitHub App installation repository scope[\s\S]*?RELGEO_APP_INSTALLATION_TOKEN/);
 assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit\n\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
+const appScopeWorkflow = fs.readFileSync(path.join(workflowRoot, "audit-github-app-installation-scope.yml"), "utf8");
+assert.match(appScopeWorkflow, /workflow_dispatch:/);
+assert.match(appScopeWorkflow, /if: github\.ref == 'refs\/heads\/main'/);
+assert.match(appScopeWorkflow, /permissions:\s*\n\s*contents:\s*read/);
+assert.match(appScopeWorkflow, /permission-contents: read/);
+assert.match(appScopeWorkflow, /check-github-app-installation-scope\.mjs/);
 assert.match(integrationWorkflow, /workflow:app-scope:test/);
 assert.match(evidenceIngestion, /workflow_run:[\s\S]*?workflows: \[Integration\]/);
 assert.match(evidenceIngestion, /workflow_run\.conclusion == 'success'/);

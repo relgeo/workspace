@@ -1,0 +1,37 @@
+name: Audit GitHub App installation scope
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-scope-audit-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout workspace main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Create read-only token for GitHub App scope audit
+        id: app-scope-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          permission-contents: read
+
+      - name: Audit GitHub App installation repository scope
+        env:
+          RELGEO_APP_INSTALLATION_TOKEN: ${{ steps.app-scope-token.outputs.token }}
+        run: node scripts/check-github-app-installation-scope.mjs

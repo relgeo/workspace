@@ -42,6 +42,16 @@ ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
 Keduanya provider-terverifikasi: PR run memilih `planning` dan lulus `verify`,
 sedangkan main run pascamerge juga memilih `planning`, melewati job Flutter dan
 public, serta menyelesaikan refresh-pages dengan dispatch dilewati.
+Siklus plan-only terbaru mengulang jalur tersebut: PR
+[#193](https://github.com/relgeo/workspace/pull/193) merge pada root `778f4ac`;
+Integration main
+[#46773934792](https://github.com/relgeo/workspace/actions/runs/46773934792)
+memilih `planning`, `verify` lulus, gate Flutter/public/platform dilewati, dan
+Pages dispatch dilewati. Record run otomatis masuk melalui evidence PR
+[#194](https://github.com/relgeo/workspace/pull/194), yang merge setelah
+`verify`. Ini membuktikan ulang jalur dokumentasi → validasi → evidence
+ingestion; karena scope-nya planning, ini tidak menguji independensi gate
+`public` ketika `verify` gagal.
 Perluasan agar `docs/decisions/*.md` ikut memakai scope ini terbukti lewat PR
 [#118](https://github.com/relgeo/workspace/pull/118): verify lulus, sedangkan
 Flutter, Linux, macOS, Windows, dan public dilewati. Main run

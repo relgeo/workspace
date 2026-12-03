@@ -19,12 +19,12 @@
       "proposedAction": "attach-evidence-reference-for-maintainer-review",
       "currentStatusChange": "none",
       "evidence": {
-        "ledgerPath": "docs/evidence/ledger/pages-deployment-46958845659.json",
-        "proofId": "sha256:bf39015024ae2389dd2c5de97e8c170a1f74bf5f81dc0f988c8d48a2225fadda",
-        "recordedAt": "2026-12-02T20:03:43.000Z",
-        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/46958845659",
+        "ledgerPath": "docs/evidence/ledger/pages-deployment-47016348068.json",
+        "proofId": "sha256:d21a515c75eb7bf16fc48c9842abef92fcfd3838294e2ba375795a291b2b8e18",
+        "recordedAt": "2026-12-03T02:02:23.000Z",
+        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/47016348068",
         "sourceRevision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
-        "acceptedRootRevision": "e6656dc312c526460315a0753846003a944af263",
+        "acceptedRootRevision": "1b68d4a33e139786863589a12b210576a7f3644c",
         "relatedRevisions": [
           {
             "repository": "relgeo/playground",
@@ -47,19 +47,19 @@
         "artifacts": [
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "46958845659",
-            "artifactId": "15647356873",
-            "name": "pages-deployment-evidence-46958845659-1",
-            "digest": "sha256:31b032ff8392c71023175faa737b776fab1f30a9c2f08339e873e5b636e8ce1d",
-            "expiresAt": "2027-03-02T20:02:36.000Z"
+            "runId": "47016348068",
+            "artifactId": "15677177161",
+            "name": "pages-deployment-evidence-47016348068-1",
+            "digest": "sha256:2832ce52c2ac4dcd1a3563f6143fdff86379c74a786d712a0f2dcc27b1d7910d",
+            "expiresAt": "2027-03-03T02:01:27.000Z"
           },
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "46958845659",
-            "artifactId": "15648266412",
+            "runId": "47016348068",
+            "artifactId": "15677535989",
             "name": "github-pages",
-            "digest": "sha256:b54532562a542a2935f303e7fb354ffd62252e08a8d44390e801ca45bfa89cc0",
-            "expiresAt": "2027-03-02T20:02:36.000Z"
+            "digest": "sha256:85f5294fd4bb6cdacd6e1574827f5a067ca3a0403944078f5aecdd6a47d9bf2a",
+            "expiresAt": "2027-03-03T02:01:27.000Z"
           }
         ],
         "claimLimit": "Proves this Pages workflow attempt completed deployment and its public smoke test for the recorded baseline. It does not prove every public route, browser, or consumer integration, and the raw provider artifacts expire."

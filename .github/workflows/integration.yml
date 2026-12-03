@@ -479,6 +479,11 @@ jobs:
       - name: Check repository dependency graph
         run: pnpm run dependency:graph:check
 
+      - name: Check workflow revision and child sync contracts
+        run: |
+          pnpm run workflow:security:test
+          pnpm run child-ci:contract:test
+
       - name: Resolve candidate repository impact
         env:
           BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before || '' }}

@@ -82,7 +82,7 @@ function clearLedger() {
 writeRecord("integration-101.json", integrationRecord());
 writeRecord("pages-deployment-201.json", pagesRecord());
 let report = run();
-assert.equal(report.contract, "root-pages-stage-summary-v1");
+assert.equal(report.contract, "root-downstream-stage-summary-v2");
 assert.equal(report.status, "pass");
 assert.equal(report.alignment, "exact");
 assert.equal(report.stages.rootIntegration.status, "pass");

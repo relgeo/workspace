@@ -110,12 +110,16 @@ check(
   fixture.cases.some((entry) => entry.expected === "environment-unavailable-deferred"),
   "fixture explicitly separates unavailable packaged/client boundary",
 );
+function checkoutRevision(markdown, label) {
+  const row = markdown.split("\n").find((line) => line.startsWith(`| ${label} |`));
+  return row?.match(/`([a-f0-9]{40})`/)?.[1] ?? null;
+}
 check(
-  setupClosure.includes("Workspace root | `47c8b526dcf67197d0e5546a310b68dafcdf97fc`") &&
-    setupClosure.includes("MCP child | `824b46eccabd77da37bb37fa72b1c4a0e019442f`") &&
-    setupClosure.includes("Flutter child | `1b894663778af002675e253049c8a793c5cea8b9`") &&
-    setupClosure.includes("Spec child | `26ff53278d77d916b0e0e6c26ca9ab496232fbc0`"),
-  "setup closure records the frozen root/MCP/Flutter/spec revisions",
+  ["Workspace root", "MCP child", "Flutter child", "Spec child"].every((label) => {
+    const frozenRevision = checkoutRevision(freeze, label);
+    return frozenRevision != null && checkoutRevision(setupClosure, label) === frozenRevision;
+  }),
+  "setup closure records the same frozen root/MCP/Flutter/spec revisions as the baseline freeze",
 );
 check(
   setupClosure.includes("00:00 +46: All tests passed!") &&

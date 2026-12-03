@@ -24,7 +24,9 @@ assert.equal(report.contract, "cross-repository-verification-v1");
 assert.equal(report.boundary.cleanCheckout, false);
 assert.equal(report.boundary.canonicalCiRunUrl, null);
 assert.equal(report.disposition.status, "not-canonical-green");
-assert.equal(report.workspaceRevision, "63b28c4ebde79a9b7d83faa182fca06387272143");
+// This is a dated evidence record. The revision belongs to its source record;
+// validation checks its shape without pinning active automation to that SHA.
+assert.match(report.workspaceRevision ?? "", /^[0-9a-f]{40}$/);
 for (const id of required) assert.ok(checks.has(id), `missing check: ${id}`);
 assert.equal(checks.get("strict-baseline").result, "failed");
 assert.equal(checks.get("baseline-synchronization").result, "failed");

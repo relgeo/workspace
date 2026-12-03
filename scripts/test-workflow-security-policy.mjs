@@ -10,6 +10,24 @@ const workflowRoot = path.join(root, ".github", "workflows");
 const workflowNames = fs.readdirSync(workflowRoot)
   .filter((name) => /\.ya?ml$/i.test(name))
   .sort();
+
+function listModules(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(directory, entry.name);
+    return entry.isDirectory()
+      ? listModules(entryPath)
+      : entry.isFile() && entry.name.endsWith(".mjs") ? [entryPath] : [];
+  });
+}
+
+for (const modulePath of listModules(path.join(root, "scripts"))) {
+  const source = fs.readFileSync(modulePath, "utf8");
+  assert.doesNotMatch(
+    source,
+    /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
+    `${path.relative(root, modulePath)} must resolve repository revisions from evidence/baseline instead of hardcoding commit SHAs`,
+  );
+}
 const baseline = JSON.parse(
   fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"),
 );

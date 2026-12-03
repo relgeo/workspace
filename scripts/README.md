@@ -153,9 +153,10 @@ entrypoint atau chunk dari build sebelumnya.
 
 Integration local menjalankan `relgeo-docs-site: provenance:check` sebelum build
 untuk mencocokkan website/Playground/spec dengan `docs/integration-baseline.json`
-dan Pages pins, lalu menjalankan `relgeo-docs-site: provenance:pages` setelah
-assembly. Pages mode tidak memilih revision secara implisit: ia membandingkan
-checkout child dengan pin immutable di workflow dan menulis
+dan memastikan Pages workflow meresolusi checkout child dari accepted baseline,
+lalu menjalankan `relgeo-docs-site: provenance:pages` setelah assembly. Pages
+mode tidak memilih revision secara implisit: ia membandingkan checkout child
+dengan revision dari baseline yang diterima dan menulis
 `dist/relgeo-provenance.json`; `test:pages-artifact` menggagalkan artifact bila
 report tidak synchronized, digest Playground berubah, atau metadata
 canonical/hreflang/sitemap tidak deployment-aware.

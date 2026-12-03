@@ -45,6 +45,7 @@ assert.deepEqual(assembled.assets, source.assets, 'assembled entrypoint must use
 const sourceProvenance = JSON.parse(await readFile(join(playgroundDist, 'playground-provenance.json'), 'utf8'));
 const assembledProvenance = JSON.parse(await readFile(join(websiteDist, 'playground', 'playground-provenance.json'), 'utf8'));
 const expectedRevision = gitRevision(join(root, 'playground'));
+const expectedSpecRevision = gitRevision(join(root, 'spec'));
 for (const [label, provenance] of [['source', sourceProvenance], ['assembled', assembledProvenance]]) {
   assert.equal(provenance.artifact, 'relgeo-playground', `${label} artifact provenance kind`);
   assert.equal(provenance.sourcePath, 'playground', `${label} artifact provenance source`);
@@ -74,22 +75,41 @@ const baselinePlayground = baseline.submodules?.find((entry) => entry.path === '
 assert.match(baselinePlayground ?? '', /^[0-9a-f]{40}$/, 'integration baseline Playground revision');
 assert.equal(baselinePlayground, expectedRevision, 'artifact child revision must match integration baseline');
 const workflow = await readFile(join(root, 'relgeo.github.io', '.github', 'workflows', 'pages.yml'), 'utf8');
-const workflowPlayground = workflow.match(/name: Checkout playground[\s\S]*?ref:\s*([0-9a-f]{40})/)?.[1];
-assert.match(workflowPlayground ?? '', /^[0-9a-f]{40}$/, 'Pages workflow Playground revision');
-assert.equal(workflowPlayground, expectedRevision, 'artifact child revision must match Pages workflow pin');
 const baselineSpec = baseline.submodules?.find((entry) => entry.path === 'spec')?.revision;
 assert.match(baselineSpec ?? '', /^[0-9a-f]{40}$/, 'integration baseline spec revision');
-const workflowSpec = workflow.match(/name: Checkout spec[\s\S]*?ref:\s*([0-9a-f]{40})/)?.[1];
-assert.match(workflowSpec ?? '', /^[0-9a-f]{40}$/, 'Pages workflow spec revision');
-assert.equal(workflowSpec, baselineSpec, 'spec revision must match integration baseline and Pages workflow');
+assert.equal(baselineSpec, expectedSpecRevision, 'artifact spec revision must match integration baseline');
+
+function workflowStep(name) {
+  const start = workflow.indexOf(`- name: ${name}`);
+  assert.notEqual(start, -1, `Pages workflow step exists: ${name}`);
+  const next = workflow.indexOf('\n      - name:', start + 1);
+  return workflow.slice(start, next === -1 ? undefined : next);
+}
+
+const playgroundCheckout = workflowStep('Checkout accepted playground');
+const specCheckout = workflowStep('Checkout accepted spec');
+const workflowPlayground = playgroundCheckout.match(/ref:\s*\$\{\{\s*(.*?)\s*\}\}/)?.[1];
+const workflowSpec = specCheckout.match(/ref:\s*\$\{\{\s*(.*?)\s*\}\}/)?.[1];
+assert.equal(
+  workflowPlayground,
+  'steps.baseline.outputs.playground_revision',
+  'Pages workflow must derive the Playground checkout from the accepted baseline',
+);
+assert.equal(
+  workflowSpec,
+  'steps.baseline.outputs.spec_revision',
+  'Pages workflow must derive the spec checkout from the accepted baseline',
+);
+assert.match(workflow, /console\.log\(`playground_revision=\$\{revisions\.playground\}`\)/);
+assert.match(workflow, /console\.log\(`spec_revision=\$\{revisions\.spec\}`\)/);
 
 console.log(JSON.stringify({
   artifact: 'relgeo-playground',
   sourceRevision: expectedRevision,
   baselineRevision: baselinePlayground,
-  workflowRevision: workflowPlayground,
+  workflowRevisionSource: workflowPlayground,
   specRevision: baselineSpec,
-  specWorkflowRevision: workflowSpec,
+  specWorkflowRevisionSource: workflowSpec,
   assets: source.assets,
   assembled: true,
 }, null, 2));

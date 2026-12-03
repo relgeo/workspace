@@ -10,6 +10,53 @@ const workflowRoot = path.join(root, ".github", "workflows");
 const workflowNames = fs.readdirSync(workflowRoot)
   .filter((name) => /\.ya?ml$/i.test(name))
   .sort();
+const baseline = JSON.parse(
+  fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"),
+);
+
+const activeWorkflowFiles = workflowNames.map((name) =>
+  path.join(workflowRoot, name),
+);
+for (const entry of baseline.submodules) {
+  const childWorkflowRoot = path.join(root, entry.path, ".github", "workflows");
+  if (!fs.existsSync(childWorkflowRoot)) continue;
+  const childWorkflowNames = fs.readdirSync(childWorkflowRoot)
+    .filter((file) => /\.ya?ml$/i.test(file));
+  for (const name of childWorkflowNames) {
+    activeWorkflowFiles.push(path.join(childWorkflowRoot, name));
+  }
+}
+
+const frozenEvidenceValidators = [
+  "scripts/check-canonical-orchestration-evidence.mjs",
+  "scripts/check-mcp-residual-audit.mjs",
+  "scripts/check-mcp-setup-operations-compatibility-closure.mjs",
+  "scripts/check-mcp-task-specific-verification.mjs",
+  "scripts/check-mcp-goal-closure-compact.mjs",
+  "canonical:verification:check",
+];
+
+for (const workflowFile of activeWorkflowFiles) {
+  const source = fs.readFileSync(workflowFile, "utf8");
+  // SHA-pinned third-party actions are a separate supply-chain control. A
+  // literal commit SHA elsewhere in a workflow can silently pin a RelGeo
+  // consumer and require a code edit for every upstream revision.
+  const withoutActionPins = source.replace(
+    /^\s*uses:\s*[^@\s]+@[0-9a-f]{40}\s*$/gim,
+    "",
+  );
+  assert.doesNotMatch(
+    withoutActionPins,
+    /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
+    `${path.relative(root, workflowFile)} must resolve RelGeo revisions dynamically`,
+  );
+  for (const validator of frozenEvidenceValidators) {
+    assert.ok(
+      !source.includes(validator),
+      `${path.relative(root, workflowFile)} must not run frozen, revision-pinned audit evidence as a live gate`,
+    );
+  }
+}
 const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 
 assert.deepEqual(workflowNames, [
@@ -170,4 +217,4 @@ assert.match(pagesNotifier, /pages_deployment_succeeded/);
 assert.match(pagesNotifier, /permission-actions: read/);
 assert.match(pagesNotifier, /actions\/download-artifact@v8[\s\S]*?digest-mismatch: error/);
 
-console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");
+console.log("Workflow security policy passed: dynamic RelGeo revisions, bounded runs, credential-free checkout, and least-privilege permissions.");

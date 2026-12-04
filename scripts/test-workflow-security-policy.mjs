@@ -12,25 +12,39 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .sort();
 
 function listModules(directory) {
+  if (!fs.existsSync(directory)) return [];
+
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory() && [".git", "node_modules"].includes(entry.name)) {
+      return [];
+    }
     return entry.isDirectory()
       ? listModules(entryPath)
       : entry.isFile() && entry.name.endsWith(".mjs") ? [entryPath] : [];
   });
 }
 
-for (const modulePath of listModules(path.join(root, "scripts"))) {
-  const source = fs.readFileSync(modulePath, "utf8");
-  assert.doesNotMatch(
-    source,
-    /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
-    `${path.relative(root, modulePath)} must resolve repository revisions from evidence/baseline instead of hardcoding commit SHAs`,
-  );
+function assertRevisionDrivenModules(directory) {
+  for (const modulePath of listModules(directory)) {
+    const source = fs.readFileSync(modulePath, "utf8");
+    assert.doesNotMatch(
+      source,
+      /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
+      `${path.relative(root, modulePath)} must resolve repository revisions from evidence/baseline instead of hardcoding commit SHAs`,
+    );
+  }
 }
+
+assertRevisionDrivenModules(path.join(root, "scripts"));
+
 const baseline = JSON.parse(
   fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"),
 );
+
+for (const entry of baseline.submodules) {
+  assertRevisionDrivenModules(path.join(root, entry.path));
+}
 
 const activeWorkflowFiles = workflowNames.map((name) =>
   path.join(workflowRoot, name),

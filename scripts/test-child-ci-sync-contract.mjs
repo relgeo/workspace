@@ -3,17 +3,20 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
 const baseline = JSON.parse(fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"));
 const syncWorkflow = fs.readFileSync(
   path.join(root, ".github", "workflows", "sync-validated-submodule-after-ci.yml"),
   "utf8",
 );
 const policy = fs.readFileSync(path.join(root, "scripts", "child-ci-sync-policy.cjs"), "utf8");
+const { retryTransientGitHubRequest } = require(path.join(root, "scripts", "child-ci-sync-policy.cjs"));
 
 assert.match(syncWorkflow, /repository_dispatch:\s*\n\s*types: \[submodule_ci_succeeded, flutter_ci_succeeded\]/);
 assert.match(syncWorkflow, /workflow_dispatch:\s*\n\s*inputs:/);
@@ -21,6 +24,13 @@ assert.match(syncWorkflow, /concurrency:[\s\S]*?sync-submodule-\$\{\{[\s\S]*?can
   "root synchronization must not cancel the active per-child sync; stale events are rejected after checkout");
 assert.match(syncWorkflow, /retry_transient_git_fetch\(\)/,
   "root synchronization must use a bounded retry wrapper for Git fetches");
+const getWorkflowRunApiIndex = syncWorkflow.indexOf('github.rest.actions.getWorkflowRun');
+const listWorkflowRunsApiIndex = syncWorkflow.indexOf('github.rest.actions.listWorkflowRuns');
+assert.ok(getWorkflowRunApiIndex > 0 && syncWorkflow.lastIndexOf('retryTransientGitHubRequest', getWorkflowRunApiIndex) > 0,
+  "child workflow-run verification must use the bounded transient GitHub API retry");
+assert.ok(listWorkflowRunsApiIndex > getWorkflowRunApiIndex &&
+  syncWorkflow.lastIndexOf('retryTransientGitHubRequest', listWorkflowRunsApiIndex) > getWorkflowRunApiIndex,
+"newer-success stale detection must use the bounded transient GitHub API retry");
 const retryWrapperStart = syncWorkflow.indexOf("retry_transient_git_fetch() {");
 const retryWrapperEnd = syncWorkflow.indexOf("\n          }\n\n          test -z", retryWrapperStart);
 const retryWrapper = syncWorkflow.slice(retryWrapperStart, retryWrapperEnd + "\n          }".length);
@@ -110,6 +120,57 @@ try {
 } finally {
   fs.rmSync(retryTempDirectory, { recursive: true, force: true });
 }
+
+const apiSleeps = [];
+const apiRetries = [];
+let apiAttempts = 0;
+const apiResult = await retryTransientGitHubRequest(async () => {
+  apiAttempts += 1;
+  if (apiAttempts === 1) throw Object.assign(new Error('temporary API failure'), { status: 503 });
+  return { data: { id: 42 } };
+}, {
+  sleep: async (ms) => apiSleeps.push(ms),
+  onRetry: (retry) => apiRetries.push(retry),
+});
+assert.equal(apiResult.data.id, 42);
+assert.equal(apiAttempts, 2, "a transient GitHub API 503 must retry exactly once");
+assert.deepEqual(apiSleeps, [10_000], "a transient GitHub API retry must use the fixed backoff");
+assert.deepEqual(apiRetries, [{ attempt: 1, backoffMs: 10_000 }]);
+
+let resetConnectionAttempts = 0;
+const resetConnectionSleeps = [];
+const resetConnectionResult = await retryTransientGitHubRequest(async () => {
+  resetConnectionAttempts += 1;
+  if (resetConnectionAttempts === 1) throw Object.assign(new Error('connection reset'), { code: 'ECONNRESET' });
+  return 'connected';
+}, { sleep: async (ms) => resetConnectionSleeps.push(ms) });
+assert.equal(resetConnectionResult, 'connected');
+assert.equal(resetConnectionAttempts, 2, "a transient network reset must retry exactly once");
+assert.deepEqual(resetConnectionSleeps, [10_000]);
+
+let missingRunAttempts = 0;
+await assert.rejects(retryTransientGitHubRequest(async () => {
+  missingRunAttempts += 1;
+  throw Object.assign(new Error('run not found'), { status: 404 });
+}, { sleep: async () => assert.fail('a missing run must not retry') }));
+assert.equal(missingRunAttempts, 1, "a missing GitHub workflow run must fail without retry");
+
+let forbiddenAttempts = 0;
+await assert.rejects(retryTransientGitHubRequest(async () => {
+  forbiddenAttempts += 1;
+  throw Object.assign(new Error('forbidden'), { status: 403 });
+}, { sleep: async () => assert.fail('a permission failure must not retry') }));
+assert.equal(forbiddenAttempts, 1, "a GitHub API permission failure must fail without retry");
+
+let exhaustedApiAttempts = 0;
+const exhaustedApiSleeps = [];
+await assert.rejects(retryTransientGitHubRequest(async () => {
+  exhaustedApiAttempts += 1;
+  throw Object.assign(new Error('temporary API failure'), { status: 502 });
+}, { sleep: async (ms) => exhaustedApiSleeps.push(ms) }));
+assert.equal(exhaustedApiAttempts, 2, "GitHub API transient failures must stop at the two-attempt budget");
+assert.deepEqual(exhaustedApiSleeps, [10_000]);
+
 assert.match(syncWorkflow, /permission-actions: read/);
 assert.match(syncWorkflow, /permission-contents: write/);
 assert.match(syncWorkflow, /permission-pull-requests: write/);
@@ -195,4 +256,4 @@ assert.match(verifier, /if \(writeManifest\)/);
 assert.match(verifier, /rootRevision/);
 assert.match(verifier, /submodules/);
 
-console.log("Child-CI synchronization contract tests passed: allowlist, exact run validation, bounded transient-fetch retry injection, concurrency, gitlink staging, baseline regeneration, PR flow, and child dispatch metadata.");
+console.log("Child-CI synchronization contract tests passed: allowlist, exact run validation, bounded Git fetch and GitHub API retry injection, concurrency, gitlink staging, baseline regeneration, PR flow, and child dispatch metadata.");

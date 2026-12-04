@@ -15,6 +15,39 @@ const SPECS = Object.freeze({
   'relgeo.github.io': Object.freeze({ repository: 'relgeo.github.io', path: 'relgeo.github.io', workflow: '.github/workflows/pages.yml' }),
 });
 
+function isTransientGitHubApiError(error) {
+  const status = Number(error?.status ?? error?.response?.status);
+  if ([408, 500, 502, 503, 504].includes(status)) return true;
+
+  const code = String(error?.code ?? error?.cause?.code ?? '').toUpperCase();
+  return [
+    'ECONNABORTED',
+    'ECONNRESET',
+    'EAI_AGAIN',
+    'ETIMEDOUT',
+    'UND_ERR_CONNECT_TIMEOUT',
+    'UND_ERR_SOCKET',
+  ].includes(code);
+}
+
+async function retryTransientGitHubRequest(request, { sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), onRetry = () => {} } = {}) {
+  if (typeof request !== 'function') throw new TypeError('request must be a function');
+
+  const maxAttempts = 2;
+  const backoffMs = 10_000;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return await request();
+    } catch (error) {
+      if (attempt === maxAttempts || !isTransientGitHubApiError(error)) throw error;
+      onRetry({ attempt, backoffMs });
+      await sleep(backoffMs);
+    }
+  }
+
+  throw new Error('GitHub API retry loop ended unexpectedly');
+}
+
 function validateDispatchMetadata(input) {
   const legacyFlutter = input.eventType === 'flutter_ci_succeeded';
   const submodule = String(input.payloadSubmodule || input.inputSubmodule || (legacyFlutter ? 'flutter' : '')).trim().toLowerCase();
@@ -93,6 +126,7 @@ function validateProvenance({ sourceSha, baselineChildRevision, gitlinkRevision,
 
 module.exports = {
   SPECS,
+  retryTransientGitHubRequest,
   validateDispatchMetadata,
   validateWorkflowRun,
   validateSynchronizationCandidate,

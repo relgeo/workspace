@@ -437,6 +437,16 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Fetch accepted root history for capability freshness
+        if: needs.scope.outputs.capability_evidence_changed == 'true'
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+            git fetch --no-tags --unshallow origin +refs/heads/main:refs/remotes/origin/main
+          else
+            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          fi
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -556,6 +566,9 @@ jobs:
 
       - name: Test GitHub App installation scope audit
         run: pnpm run workflow:app-scope:test
+
+      - name: Test capability evidence freshness classification
+        run: pnpm run capability:evidence:freshness:test
 
       - name: Check generated capability evidence proposal
         if: needs.scope.outputs.capability_evidence_changed == 'true'

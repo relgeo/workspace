@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assessCapabilityEvidenceFreshness } from './capability-evidence-freshness.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ledgerDir = path.join(root, 'docs/evidence/ledger');
@@ -54,6 +57,51 @@ async function readJson(file) {
   return JSON.parse(await readFile(file, 'utf8'));
 }
 
+function currentRootGraph() {
+  const entries = [];
+  let current = null;
+  const source = readFileSync(path.join(root, '.gitmodules'), 'utf8');
+  for (const line of source.split(/\r?\n/)) {
+    const section = line.match(/^\[submodule "(.+)"\]$/);
+    if (section) {
+      if (current) entries.push(current);
+      current = { name: section[1] };
+      continue;
+    }
+    const field = line.match(/^\s*(path|url)\s*=\s*(.+)$/);
+    if (field && current) current[field[1]] = field[2].trim();
+  }
+  if (current) entries.push(current);
+
+  const gitlinks = execFileSync('git', ['ls-tree', '-r', 'HEAD'], { cwd: root, encoding: 'utf8' });
+  const byPath = new Map([...gitlinks.matchAll(/^160000 commit ([a-f0-9]{40})\t(.+)$/gm)]
+    .map(([, revision, submodulePath]) => [submodulePath, revision]));
+  return new Map(entries
+    .filter((entry) => entry.path && entry.url)
+    .map((entry) => {
+      const repository = entry.url
+        .replace(/^git@github\.com:/, '')
+        .replace(/^https:\/\/github\.com\//, '')
+        .replace(/\.git$/, '');
+      return [repository, byPath.get(entry.path)];
+    })
+    .filter(([, revision]) => revision));
+}
+
+function acceptedRootIsAncestor(revision) {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${revision}^{commit}`], { cwd: root, stdio: 'ignore' });
+  } catch {
+    return null;
+  }
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', revision, 'HEAD'], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const check = args.has('--check');
@@ -88,6 +136,7 @@ async function main() {
   }
 
   const proposals = [];
+  const acceptedGraph = currentRootGraph();
   for (const binding of [...registry.bindings].sort((a, b) => a.capabilityId.localeCompare(b.capabilityId))) {
     if (!binding.capabilityId || !binding.capability || !binding.owner?.length || !binding.acceptanceCriterion || !binding.acceptanceSource) {
       return fail(`Binding ${binding.capabilityId ?? '(missing ID)'} is missing capability, owner, acceptance criterion, or source.`);
@@ -102,6 +151,12 @@ async function main() {
     const selected = binding.selection === 'latest-matching-record' ? matches.slice(0, 1) : matches;
 
     for (const { name, record } of selected) {
+      const freshness = assessCapabilityEvidenceFreshness({
+        acceptedRootIsAncestor: acceptedRootIsAncestor(record.acceptedRootRevision),
+        requiredRoles: binding.selector.requiredRelatedRevisionRoles,
+        relatedRevisions: record.relatedRevisions ?? [],
+        currentGraphByRepository: acceptedGraph,
+      });
       proposals.push({
         capabilityId: binding.capabilityId,
         capability: binding.capability,
@@ -129,7 +184,8 @@ async function main() {
             .sort((a, b) => a.digest.localeCompare(b.digest)),
           claimLimit: record.claimLimit
         },
-        reviewBoundary: 'Evidence candidate only. A maintainer must reconcile status, scope, freshness, and any remaining acceptance criteria; this proposal does not change the capability matrix.'
+        freshness,
+        reviewBoundary: 'Evidence candidate only. Freshness compares accepted-root ancestry and required source revisions with current root gitlinks. A maintainer still reviews status, scope, and remaining acceptance criteria; this proposal does not change the capability matrix.'
       });
     }
   }

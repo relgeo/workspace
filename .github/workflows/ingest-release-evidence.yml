@@ -115,9 +115,10 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - name: Open release evidence ledger PR
+      - name: Open release evidence ledger PR (attempt 1)
         if: steps.release-artifact.outputs.present == 'true' && steps.record.outputs.created == 'true'
-        id: evidence-pr
+        id: evidence-pr-attempt-1
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.pr-token.outputs.token }}
@@ -135,11 +136,37 @@ jobs:
 
             This evidence proves validation of the completed release record and registry availability only. It does not claim that automation published packages or replace release, consumer CI, deployment, or public smoke evidence.
 
+      - name: Retry opening release evidence ledger PR once
+        if: ${{ steps.release-artifact.outputs.present == 'true' && steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' }}
+        id: evidence-pr-attempt-2
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-release-${{ github.event.workflow_run.id }}
+          delete-branch: true
+          title: "chore: record release validation ${{ github.event.workflow_run.id }} evidence"
+          commit-message: "chore: record release validation evidence"
+          body: |
+            Automatically records a successful release-record and npm-registry validation run.
+
+            - Run: [${{ github.event.workflow_run.id }}](${{ github.event.workflow_run.html_url }})
+            - Accepted revision: `${{ github.event.workflow_run.head_sha }}`
+            - Record: `docs/evidence/ledger/release-${{ github.event.workflow_run.id }}.json`
+
+            This evidence proves validation of the completed release record and registry availability only. It does not claim that automation published packages or replace release, consumer CI, deployment, or public smoke evidence.
+
+      - name: Fail if release evidence ledger PR could not be opened after retry
+        if: ${{ always() && steps.release-artifact.outputs.present == 'true' && steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' && steps.evidence-pr-attempt-2.outcome == 'failure' }}
+        run: |
+          echo "Could not open the release evidence ledger PR after one retry." >&2
+          exit 1
+
       - name: Enable auto-merge after root checks pass
-        if: steps.release-artifact.outputs.present == 'true' && steps.evidence-pr.outputs.pull-request-number != ''
+        if: steps.release-artifact.outputs.present == 'true' && (steps.evidence-pr-attempt-1.outputs.pull-request-number != '' || steps.evidence-pr-attempt-2.outputs.pull-request-number != '')
         uses: actions/github-script@v8
         env:
-          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+          PR_NUMBER: ${{ steps.evidence-pr-attempt-1.outputs.pull-request-number || steps.evidence-pr-attempt-2.outputs.pull-request-number }}
         with:
           github-token: ${{ steps.pr-token.outputs.token }}
           script: |

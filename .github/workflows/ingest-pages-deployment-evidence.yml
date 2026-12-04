@@ -123,9 +123,10 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - name: Open Pages evidence ledger PR
+      - name: Open Pages evidence ledger PR (attempt 1)
         if: steps.record.outputs.created == 'true'
-        id: evidence-pr
+        id: evidence-pr-attempt-1
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.pr-token.outputs.token }}
@@ -143,11 +144,37 @@ jobs:
 
             The root workflow fetches and validates the completed Pages run and provider artifact. This ledger PR auto-merges after all required root checks pass.
 
+      - name: Retry opening Pages evidence ledger PR once
+        if: ${{ steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' }}
+        id: evidence-pr-attempt-2
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-pages-${{ github.event.client_payload.run_id }}-${{ github.event.client_payload.run_attempt }}
+          delete-branch: true
+          title: "chore: record Pages deployment ${{ github.event.client_payload.run_id }} evidence"
+          commit-message: "chore: record Pages deployment evidence"
+          body: |
+            Automatically records a successful GitHub Pages deployment and its public smoke test.
+
+            - Run: [${{ github.event.client_payload.run_id }}](https://github.com/relgeo/relgeo.github.io/actions/runs/${{ github.event.client_payload.run_id }})
+            - Attempt: `${{ github.event.client_payload.run_attempt }}`
+            - Record: `docs/evidence/ledger/pages-deployment-${{ github.event.client_payload.run_id }}.json`
+
+            The root workflow fetches and validates the completed Pages run and provider artifact. This ledger PR auto-merges after all required root checks pass.
+
+      - name: Fail if Pages evidence ledger PR could not be opened after retry
+        if: ${{ always() && steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' && steps.evidence-pr-attempt-2.outcome == 'failure' }}
+        run: |
+          echo "Could not open the Pages evidence ledger PR after one retry." >&2
+          exit 1
+
       - name: Enable auto-merge after root checks pass
-        if: steps.evidence-pr.outputs.pull-request-number != ''
+        if: steps.evidence-pr-attempt-1.outputs.pull-request-number != '' || steps.evidence-pr-attempt-2.outputs.pull-request-number != ''
         uses: actions/github-script@v8
         env:
-          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+          PR_NUMBER: ${{ steps.evidence-pr-attempt-1.outputs.pull-request-number || steps.evidence-pr-attempt-2.outputs.pull-request-number }}
         with:
           github-token: ${{ steps.pr-token.outputs.token }}
           script: |

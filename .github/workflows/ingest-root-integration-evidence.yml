@@ -94,9 +94,10 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - name: Open evidence ledger PR
+      - name: Open evidence ledger PR (attempt 1)
         if: steps.record.outputs.created == 'true'
-        id: evidence-pr
+        id: evidence-pr-attempt-1
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.pr-token.outputs.token }}
@@ -116,11 +117,39 @@ jobs:
             ledger history gate ensures existing records remain unchanged. GitHub
             auto-merges this PR after all required root checks pass.
 
+      - name: Retry opening evidence ledger PR once
+        if: ${{ steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' }}
+        id: evidence-pr-attempt-2
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.pr-token.outputs.token }}
+          base: main
+          branch: automation/evidence-integration-${{ github.event.workflow_run.id }}
+          delete-branch: true
+          title: "chore: record Root Integration ${{ github.event.workflow_run.id }} evidence"
+          commit-message: "chore: record Root Integration evidence"
+          body: |
+            Automatically records the completed, successful Root Integration run on `main`.
+
+            - Run: [${{ github.event.workflow_run.id }}](${{ github.event.workflow_run.html_url }})
+            - Revision: `${{ github.event.workflow_run.head_sha }}`
+            - Record: `docs/evidence/ledger/integration-${{ github.event.workflow_run.id }}.json`
+
+            This record is append-only. Root Integration validates its schema and the
+            ledger history gate ensures existing records remain unchanged. GitHub
+            auto-merges this PR after all required root checks pass.
+
+      - name: Fail if evidence ledger PR could not be opened after retry
+        if: ${{ always() && steps.record.outputs.created == 'true' && steps.evidence-pr-attempt-1.outcome == 'failure' && steps.evidence-pr-attempt-2.outcome == 'failure' }}
+        run: |
+          echo "Could not open the evidence ledger PR after one retry." >&2
+          exit 1
+
       - name: Enable auto-merge after root checks pass
-        if: steps.evidence-pr.outputs.pull-request-number != ''
+        if: steps.evidence-pr-attempt-1.outputs.pull-request-number != '' || steps.evidence-pr-attempt-2.outputs.pull-request-number != ''
         uses: actions/github-script@v8
         env:
-          PR_NUMBER: ${{ steps.evidence-pr.outputs.pull-request-number }}
+          PR_NUMBER: ${{ steps.evidence-pr-attempt-1.outputs.pull-request-number || steps.evidence-pr-attempt-2.outputs.pull-request-number }}
         with:
           github-token: ${{ steps.pr-token.outputs.token }}
           script: |

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const options = new Map();
 for (const argument of process.argv.slice(2)) {
+  if (argument === "--") continue;
   const match = /^--([^=]+)=(.*)$/.exec(argument);
   if (!match) throw new Error(`Expected --name=value, received ${argument}`);
   options.set(match[1], match[2]);

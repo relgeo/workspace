@@ -63,6 +63,7 @@ try {
 
   const result = spawnSync(process.execPath, [
     script,
+    "--",
     `--ledger-dir=${ledgerDirectory}`,
     "--as-of=2030-01-01T00:00:00Z",
     `--output=${outputPath}`,

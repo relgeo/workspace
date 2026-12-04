@@ -508,9 +508,25 @@ jobs:
       - name: Test evidence artifact expiry classification
         run: pnpm run evidence:artifact-retention:test
 
+      - name: Create read-only token for artifact metadata audit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: artifact-audit-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace,relgeo.github.io
+          permission-actions: read
+
       - name: Generate evidence artifact retention summary
         if: always()
-        run: pnpm run evidence:artifact-retention:summary -- --output=.local/evidence-artifact-retention.json
+        env:
+          RELGEO_ARTIFACT_AUDIT_TOKEN: ${{ steps.artifact-audit-token.outputs.token }}
+        run: >-
+          pnpm run evidence:artifact-retention:summary --
+          --output=.local/evidence-artifact-retention.json
+          --provider-audit=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
       - name: Check joined integration evidence failure handling
         run: pnpm run integration:evidence:test

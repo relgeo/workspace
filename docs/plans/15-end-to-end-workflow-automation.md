@@ -511,8 +511,9 @@ manual disetujui dan diverifikasi, atau kontrak gate diubah secara sengaja.
   dan [#46850381524](https://github.com/relgeo/workspace/actions/runs/46850381524)
   keduanya selesai sukses tanpa dibatalkan dan berhenti sebagai no-op. Ini
   membuktikan concurrent duplicate, bukan dua SHA berbeda yang sama-sama valid
-  untuk dipromosikan. Retry setelah
-  kegagalan sementara masih belum diuji. Uji dua SHA berbeda [#46851327237](https://github.com/relgeo/workspace/actions/runs/46851327237)
+  untuk dipromosikan. Retry bounded Git fetch kini diuji melalui failure
+  injection di root `verify`, tetapi belum ada insiden provider alami yang
+  menguji recovery. Uji dua SHA berbeda [#46851327237](https://github.com/relgeo/workspace/actions/runs/46851327237)
   dan [#46851336073](https://github.com/relgeo/workspace/actions/runs/46851336073)
   memverifikasi event lama ditolak oleh stale guard saat SHA lebih baru sudah
   memiliki CI sukses; event baru sukses tetapi no-op karena root sudah memuat

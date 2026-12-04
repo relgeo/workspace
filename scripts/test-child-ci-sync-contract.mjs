@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,13 +23,93 @@ assert.match(syncWorkflow, /retry_transient_git_fetch\(\)/,
   "root synchronization must use a bounded retry wrapper for Git fetches");
 const retryWrapperStart = syncWorkflow.indexOf("retry_transient_git_fetch() {");
 const retryWrapperEnd = syncWorkflow.indexOf("\n          }\n\n          test -z", retryWrapperStart);
-const retryWrapper = syncWorkflow.slice(retryWrapperStart, retryWrapperEnd);
+const retryWrapper = syncWorkflow.slice(retryWrapperStart, retryWrapperEnd + "\n          }".length);
+assert.notEqual(retryWrapperStart, -1, "retry wrapper must exist in the root sync step");
+assert.notEqual(retryWrapperEnd, -1, "retry wrapper must end before gitlink staging");
 assert.ok(retryWrapper.includes("local max_attempts=2"),
   "provider fetch retry must have a fixed two-attempt budget");
 assert.ok(retryWrapper.includes("retrying once after 10 seconds"),
   "provider fetch retry must use a bounded delay and at most one retry");
 assert.ok(retryWrapper.includes("! grep -Eiq") && retryWrapper.includes("returned error: (429|500|502|503|504)"),
   "provider fetch retry must be limited to classified transient network errors");
+
+const retryTempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "relgeo-provider-fetch-retry-"));
+const fakeBinDirectory = path.join(retryTempDirectory, "bin");
+fs.mkdirSync(fakeBinDirectory);
+const counterPath = path.join(retryTempDirectory, "git-count");
+const sleepLogPath = path.join(retryTempDirectory, "sleep-log");
+fs.writeFileSync(path.join(fakeBinDirectory, "git"), `#!/usr/bin/env bash
+count="$(cat "$FAKE_GIT_COUNTER" 2>/dev/null || echo 0)"
+count=$((count + 1))
+printf '%s' "$count" > "$FAKE_GIT_COUNTER"
+case "$FAKE_GIT_MODE" in
+  transient-success)
+    if [ "$count" -eq 1 ]; then
+      echo "fatal: unable to access remote: The requested URL returned error: 503" >&2
+      exit 1
+    fi
+    echo "fetch succeeded"
+    ;;
+  transient-exhausted)
+    echo "fatal: unable to access remote: The requested URL returned error: 503" >&2
+    exit 1
+    ;;
+  deterministic)
+    echo "fatal: couldn't find remote ref requested-sha" >&2
+    exit 128
+    ;;
+  *)
+    echo "unknown fake mode" >&2
+    exit 2
+    ;;
+esac
+`);
+fs.writeFileSync(path.join(fakeBinDirectory, "sleep"), `#!/usr/bin/env bash
+printf '%s\\n' "$1" >> "$FAKE_SLEEP_LOG"
+`);
+fs.chmodSync(path.join(fakeBinDirectory, "git"), 0o755);
+fs.chmodSync(path.join(fakeBinDirectory, "sleep"), 0o755);
+
+const runInjectedFetch = (mode) => {
+  fs.writeFileSync(counterPath, "0");
+  fs.writeFileSync(sleepLogPath, "");
+  const env = {
+    ...process.env,
+    PATH: `${fakeBinDirectory}:${process.env.PATH}`,
+    FAKE_GIT_COUNTER: counterPath,
+    FAKE_GIT_MODE: mode,
+    FAKE_SLEEP_LOG: sleepLogPath,
+  };
+  const functionSource = retryWrapper.replace(/^ {10}/gm, "");
+  return spawnSync(
+    "bash",
+    ["-c", `${functionSource}\nretry_transient_git_fetch injected git fetch`],
+    { encoding: "utf8", env },
+  );
+};
+
+try {
+  const recoveredFetch = runInjectedFetch("transient-success");
+  assert.equal(recoveredFetch.status, 0, recoveredFetch.stderr);
+  assert.equal(fs.readFileSync(counterPath, "utf8"), "2",
+    "a transient 503 must retry once and stop after recovery");
+  assert.equal(fs.readFileSync(sleepLogPath, "utf8"), "10\n",
+    "a transient retry must use the configured 10-second backoff");
+
+  const deterministicFailure = runInjectedFetch("deterministic");
+  assert.equal(deterministicFailure.status, 128);
+  assert.equal(fs.readFileSync(counterPath, "utf8"), "1",
+    "a missing remote ref must fail without retry");
+  assert.equal(fs.readFileSync(sleepLogPath, "utf8"), "",
+    "a deterministic failure must not sleep or retry");
+
+  const exhaustedFetch = runInjectedFetch("transient-exhausted");
+  assert.equal(exhaustedFetch.status, 1);
+  assert.equal(fs.readFileSync(counterPath, "utf8"), "2",
+    "transient failures must stop at the two-attempt budget");
+} finally {
+  fs.rmSync(retryTempDirectory, { recursive: true, force: true });
+}
 assert.match(syncWorkflow, /permission-actions: read/);
 assert.match(syncWorkflow, /permission-contents: write/);
 assert.match(syncWorkflow, /permission-pull-requests: write/);
@@ -113,4 +195,4 @@ assert.match(verifier, /if \(writeManifest\)/);
 assert.match(verifier, /rootRevision/);
 assert.match(verifier, /submodules/);
 
-console.log("Child-CI synchronization contract tests passed: allowlist, exact run validation, concurrency, gitlink staging, baseline regeneration, PR flow, and child dispatch metadata.");
+console.log("Child-CI synchronization contract tests passed: allowlist, exact run validation, bounded transient-fetch retry injection, concurrency, gitlink staging, baseline regeneration, PR flow, and child dispatch metadata.");

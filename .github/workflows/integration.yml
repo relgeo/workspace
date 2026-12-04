@@ -510,6 +510,7 @@ jobs:
 
       - name: Create read-only token for artifact metadata audit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
         id: artifact-audit-token
         uses: actions/create-github-app-token@v3
         with:

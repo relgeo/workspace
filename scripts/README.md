@@ -36,6 +36,17 @@ berbeda menghasilkan step toolchain yang actionable, outcome
 
 ### Evidence schema and freshness rules
 
+`pnpm run evidence:artifact-retention:summary` derives a time-stamped report
+from the ledger's immutable `expiresAt` metadata. It labels artifacts
+`within-declared-retention` or `past-declared-expiry` and leaves records with no
+artifacts visible separately. The report explicitly says that provider
+availability was not queried: it does not detect early deletion or treat a
+digest/run URL as a retained artifact. Root Integration uploads this report as
+a 90-day artifact for each run. Use `--as-of=<ISO timestamp>` for a deterministic
+historical classification and `--ledger-dir=<path>` to inspect a fixture.
+`pnpm run evidence:artifact-retention:test` covers the expiry boundary and
+no-artifact records without modifying production evidence.
+
 ### Deterministic baseline synchronization
 
 `node scripts/check-baseline-synchronization.mjs` is a read-only promotion

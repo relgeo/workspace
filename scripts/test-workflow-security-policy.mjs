@@ -204,6 +204,9 @@ const evidenceIngestion = fs.readFileSync(
 assert.match(integrationWorkflow, /workflow:root-pages-summary:test/);
 assert.match(integrationWorkflow, /summarize-root-pages-stage-evidence\.mjs[\s\S]*root-pages-stage-summary\.json/);
 assert.match(integrationWorkflow, /Upload root-to-Pages stage summary[\s\S]*?retention-days: 90/);
+assert.match(integrationWorkflow, /Test evidence artifact expiry classification[\s\S]*?evidence:artifact-retention:test/);
+assert.match(integrationWorkflow, /Generate evidence artifact retention summary[\s\S]*?evidence:artifact-retention:summary[\s\S]*evidence-artifact-retention\.json/);
+assert.match(integrationWorkflow, /Upload evidence artifact retention summary[\s\S]*?evidence-artifact-retention\.json[\s\S]*?retention-days: 90/);
 assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit[\s\S]*?permission-contents: read/);
 assert.match(integrationWorkflow, /Audit GitHub App installation repository scope[\s\S]*?RELGEO_APP_INSTALLATION_TOKEN/);
 assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit\n\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);

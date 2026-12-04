@@ -6,6 +6,11 @@ on:
     paths:
       - 'docs/evidence/ledger/*.json'
       - 'docs/capability-map/cross-repository/evidence-bindings.json'
+      # Recompute freshness when a source tracked by ORCH-EVID-004 moves in
+      # the accepted root graph.
+      - 'playground'
+      - 'relgeo.github.io'
+      - 'spec'
   workflow_dispatch:
 
 permissions:
@@ -34,21 +39,9 @@ jobs:
           BEFORE_REVISION: ${{ github.event.before || '' }}
         run: |
           set -euo pipefail
-          eligible=false
-          if [[ "$EVENT_NAME" == "push" && "$BEFORE_REVISION" =~ ^[a-f0-9]{40}$ && ! "$BEFORE_REVISION" =~ ^0+$ ]]; then
-            changes="$(git diff --name-status "$BEFORE_REVISION" HEAD)"
-            if [[ -n "$changes" ]]; then
-              eligible=true
-              while IFS=$'\t' read -r status path; do
-                if [[ "$status" != "A" || ! "$path" =~ ^docs/evidence/ledger/[^/]+\.json$ || "$path" =~ ^docs/evidence/ledger/schema-v[0-9]+\.json$ ]]; then
-                  eligible=false
-                  break
-                fi
-              done <<< "$changes"
-            fi
-          fi
+          eligible="$(node scripts/capability-evidence-source-scope.mjs)"
           echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
-          echo "Evidence-only auto-merge source: $eligible"
+          echo "Evidence or accepted-graph-only auto-merge source: $eligible"
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -59,6 +52,9 @@ jobs:
         run: |
           node scripts/generate-capability-evidence-proposal.mjs --write
           node scripts/generate-capability-evidence-proposal.mjs --check
+
+      - name: Test capability proposal source scope
+        run: node scripts/test-capability-evidence-source-scope.mjs
 
       - name: Create app token for review PR
         id: app-token
@@ -86,14 +82,15 @@ jobs:
 
             - Generated from the explicit binding registry and accepted ledger records.
             - Capability status is not changed by this PR.
-            - Ledger-only evidence updates may auto-merge after required checks pass.
+            - Ledger additions and accepted source gitlink updates may auto-merge after required checks pass.
+            - Freshness is recalculated against accepted root history and source gitlinks.
             - Binding/policy changes and capability status decisions remain under maintainer review.
 
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           add-paths: |
             docs/capability-map/proposals/cross-repository-evidence-proposal.json
 
-      - name: Enable auto-merge for evidence-only proposal
+      - name: Enable auto-merge for evidence or accepted-graph-only proposal
         if: steps.proposal-pr.outputs.pull-request-number != ''
         uses: actions/github-script@v8
         env:
@@ -138,7 +135,7 @@ jobs:
                   }
                 }`, { id: node.id });
               }
-              core.info(`Enabled auto-merge for evidence-only capability proposal PR #${number}; required checks still gate merge.`);
+              core.info(`Enabled auto-merge for evidence or accepted-graph-only capability proposal PR #${number}; required checks still gate merge.`);
               return;
             }
 

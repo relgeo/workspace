@@ -135,6 +135,22 @@ for (const name of workflowNames) {
     `${name} must disable checkout credential persistence`);
   assert.doesNotMatch(source, /^\s{2}actions:\s*write/m,
     `${name} must not request Actions write permission`);
+
+  if ([
+    "ingest-child-ci-evidence.yml",
+    "ingest-pages-deployment-evidence.yml",
+    "ingest-release-evidence.yml",
+    "ingest-root-integration-evidence.yml",
+  ].includes(name)) {
+    assert.match(source, /id: evidence-pr-attempt-1[\s\S]*?continue-on-error: true[\s\S]*?peter-evans\/create-pull-request@v7/,
+      `${name} must allow one retry after transient PR branch push failures`);
+    assert.match(source, /Retry opening [^\n]+ once\n\s+if: [^\n]*steps\.evidence-pr-attempt-1\.outcome == 'failure'[\s\S]*?id: evidence-pr-attempt-2[\s\S]*?peter-evans\/create-pull-request@v7/,
+      `${name} must retry PR creation only when the first attempt fails`);
+    assert.match(source, /Fail if [^\n]+ after retry[\s\S]*?steps\.evidence-pr-attempt-2\.outcome == 'failure'[\s\S]*?exit 1/,
+      `${name} must fail visibly when both PR creation attempts fail`);
+    assert.match(source, /pull-request-number[\s\S]*?evidence-pr-attempt-2\.outputs\.pull-request-number/,
+      `${name} must enable auto-merge for the PR created by either attempt`);
+  }
 }
 
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");

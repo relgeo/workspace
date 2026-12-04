@@ -137,13 +137,20 @@ jobs:
         with:
           github-token: ${{ steps.source-token.outputs.token }}
           script: |
-            const { validateWorkflowRun } = require('./scripts/child-ci-sync-policy.cjs');
+            const { retryTransientGitHubRequest, validateWorkflowRun } = require('./scripts/child-ci-sync-policy.cjs');
             const runId = Number(process.env.SUBMODULE_RUN_ID);
-            const { data: run } = await github.rest.actions.getWorkflowRun({
-              owner: 'relgeo',
-              repo: process.env.SOURCE_REPOSITORY,
-              run_id: runId,
-            });
+            const { data: run } = await retryTransientGitHubRequest(
+              () => github.rest.actions.getWorkflowRun({
+                owner: 'relgeo',
+                repo: process.env.SOURCE_REPOSITORY,
+                run_id: runId,
+              }),
+              {
+                onRetry: ({ attempt, backoffMs }) => core.warning(
+                  `Transient GitHub API failure while reading child run; retrying attempt ${attempt + 1}/2 after ${backoffMs} ms.`,
+                ),
+              },
+            );
 
             const result = validateWorkflowRun({
               run,
@@ -156,14 +163,21 @@ jobs:
               return;
             }
 
-            const { data: recentRuns } = await github.rest.actions.listWorkflowRuns({
-              owner: 'relgeo',
-              repo: process.env.SOURCE_REPOSITORY,
-              workflow_id: process.env.SOURCE_WORKFLOW,
-              branch: 'main',
-              status: 'completed',
-              per_page: 100,
-            });
+            const { data: recentRuns } = await retryTransientGitHubRequest(
+              () => github.rest.actions.listWorkflowRuns({
+                owner: 'relgeo',
+                repo: process.env.SOURCE_REPOSITORY,
+                workflow_id: process.env.SOURCE_WORKFLOW,
+                branch: 'main',
+                status: 'completed',
+                per_page: 100,
+              }),
+              {
+                onRetry: ({ attempt, backoffMs }) => core.warning(
+                  `Transient GitHub API failure while checking for newer child runs; retrying attempt ${attempt + 1}/2 after ${backoffMs} ms.`,
+                ),
+              },
+            );
             const newerSuccess = recentRuns.workflow_runs
               .filter(candidate => candidate.event === 'push' &&
                 candidate.head_branch === 'main' &&

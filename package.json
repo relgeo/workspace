@@ -63,6 +63,7 @@
     "capability:evidence:proposal": "node scripts/generate-capability-evidence-proposal.mjs --write",
     "capability:evidence:proposal:check": "node scripts/generate-capability-evidence-proposal.mjs --check",
     "capability:evidence:freshness:test": "node scripts/test-capability-evidence-freshness.mjs",
+    "capability:evidence:source:test": "node scripts/test-capability-evidence-source-scope.mjs",
     "evidence:ledger:immutability:check": "node scripts/check-evidence-ledger-immutability.mjs",
     "release:record:failure": "node scripts/test-release-record-failure.mjs",
     "release:recovery:plan": "node scripts/plan-release-recovery.mjs",

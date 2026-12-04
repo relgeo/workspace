@@ -570,6 +570,9 @@ jobs:
       - name: Test capability evidence freshness classification
         run: pnpm run capability:evidence:freshness:test
 
+      - name: Test capability proposal source scope
+        run: pnpm run capability:evidence:source:test
+
       - name: Check generated capability evidence proposal
         if: needs.scope.outputs.capability_evidence_changed == 'true'
         run: pnpm run capability:evidence:proposal:check

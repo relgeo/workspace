@@ -90,6 +90,21 @@ for (const workflowFile of activeWorkflowFiles) {
   }
 }
 const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
+const capabilityProposalWorkflow = fs.readFileSync(path.join(workflowRoot, "propose-capability-evidence.yml"), "utf8");
+const capabilitySourceScope = fs.readFileSync(path.join(root, "scripts/capability-evidence-source-scope.mjs"), "utf8");
+
+for (const sourcePath of ["playground", "relgeo.github.io", "spec"]) {
+  assert.ok(capabilityProposalWorkflow.includes(`- '${sourcePath}'`),
+    `Capability evidence freshness must be recomputed when ${sourcePath} moves in the accepted root graph`);
+}
+assert.match(capabilityProposalWorkflow, /node scripts\/capability-evidence-source-scope\.mjs/,
+  "capability proposal auto-merge must use the tested source-scope classifier");
+for (const graphMetadataPath of ["docs/integration-baseline.json", "docs/compatibility-matrix.json"]) {
+  assert.ok(capabilitySourceScope.includes(`"${graphMetadataPath}"`),
+    `${graphMetadataPath} changes must be recognized as accepted graph metadata`);
+}
+assert.match(capabilityProposalWorkflow, /currentStatusChange === 'none'/,
+  "freshness proposal auto-merge must never promote capability status");
 
 assert.deepEqual(workflowNames, [
   "audit-github-app-installation-scope.yml",

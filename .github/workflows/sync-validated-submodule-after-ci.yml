@@ -212,6 +212,37 @@ jobs:
           SUBMODULE_SHA: ${{ steps.metadata.outputs.sha }}
         run: |
           set -euo pipefail
+
+          retry_transient_git_fetch() {
+            local label="$1"
+            shift
+            local attempt=1
+            local max_attempts=2
+            local output
+            local status
+
+            while true; do
+              if output="$("$@" 2>&1)"; then
+                printf '%s\n' "$output"
+                return 0
+              else
+                status=$?
+              fi
+
+              printf '%s\n' "$output" >&2
+              if [ "$attempt" -ge "$max_attempts" ] || ! grep -Eiq \
+                '(could not resolve host|temporary failure in name resolution|name or service not known|could not connect to server|failed to connect|couldn.t connect|connection reset by peer|connection refused|connection timed out|operation timed out|network is unreachable|remote end hung up unexpectedly|early EOF|unexpected disconnect|returned error: (429|500|502|503|504)|HTTP/2 stream .* INTERNAL_ERROR)' \
+                <<< "$output"; then
+                echo "$label failed without a retryable network error (attempt $attempt/$max_attempts)." >&2
+                return "$status"
+              fi
+
+              echo "$label encountered a transient network error; retrying once after 10 seconds." >&2
+              sleep 10
+              attempt=$((attempt + 1))
+            done
+          }
+
           test -z "$(git status --porcelain --untracked-files=no)"
           current_sha="$(git ls-tree HEAD "$SUBMODULE_PATH" | awk '{print $3}')"
           if [ "$current_sha" = "$SUBMODULE_SHA" ]; then
@@ -221,12 +252,12 @@ jobs:
           fi
 
           if [ "$(git -C "$SUBMODULE_PATH" rev-parse --is-shallow-repository)" = "true" ]; then
-            git -C "$SUBMODULE_PATH" fetch --no-tags --unshallow origin main
+            retry_transient_git_fetch "Fetch $SUBMODULE_PATH main" git -C "$SUBMODULE_PATH" fetch --no-tags --unshallow origin main
           else
-            git -C "$SUBMODULE_PATH" fetch --no-tags origin main
+            retry_transient_git_fetch "Fetch $SUBMODULE_PATH main" git -C "$SUBMODULE_PATH" fetch --no-tags origin main
           fi
           main_sha="$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)"
-          git -C "$SUBMODULE_PATH" fetch --no-tags origin "$SUBMODULE_SHA"
+          retry_transient_git_fetch "Fetch $SUBMODULE_PATH $SUBMODULE_SHA" git -C "$SUBMODULE_PATH" fetch --no-tags origin "$SUBMODULE_SHA"
           test "$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)" = "$SUBMODULE_SHA"
           if ! git -C "$SUBMODULE_PATH" merge-base --is-ancestor "$current_sha" "$SUBMODULE_SHA"; then
             echo "Rejected stale or divergent $SUBMODULE_PATH revision $SUBMODULE_SHA; accepted revision $current_sha must be its ancestor." >&2

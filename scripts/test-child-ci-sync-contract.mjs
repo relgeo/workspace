@@ -17,6 +17,17 @@ assert.match(syncWorkflow, /repository_dispatch:\s*\n\s*types: \[submodule_ci_su
 assert.match(syncWorkflow, /workflow_dispatch:\s*\n\s*inputs:/);
 assert.match(syncWorkflow, /concurrency:[\s\S]*?sync-submodule-\$\{\{[\s\S]*?cancel-in-progress: false/,
   "root synchronization must not cancel the active per-child sync; stale events are rejected after checkout");
+assert.match(syncWorkflow, /retry_transient_git_fetch\(\)/,
+  "root synchronization must use a bounded retry wrapper for Git fetches");
+const retryWrapperStart = syncWorkflow.indexOf("retry_transient_git_fetch() {");
+const retryWrapperEnd = syncWorkflow.indexOf("\n          }\n\n          test -z", retryWrapperStart);
+const retryWrapper = syncWorkflow.slice(retryWrapperStart, retryWrapperEnd);
+assert.ok(retryWrapper.includes("local max_attempts=2"),
+  "provider fetch retry must have a fixed two-attempt budget");
+assert.ok(retryWrapper.includes("retrying once after 10 seconds"),
+  "provider fetch retry must use a bounded delay and at most one retry");
+assert.ok(retryWrapper.includes("! grep -Eiq") && retryWrapper.includes("returned error: (429|500|502|503|504)"),
+  "provider fetch retry must be limited to classified transient network errors");
 assert.match(syncWorkflow, /permission-actions: read/);
 assert.match(syncWorkflow, /permission-contents: write/);
 assert.match(syncWorkflow, /permission-pull-requests: write/);

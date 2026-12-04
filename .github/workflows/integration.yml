@@ -505,6 +505,12 @@ jobs:
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
 
+      - name: Check joined integration evidence failure handling
+        run: pnpm run integration:evidence:test
+
+      - name: Check partial release recovery failure handling
+        run: pnpm run release:record:failure
+
       - name: Create read-only token for GitHub App scope audit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: app-scope-token

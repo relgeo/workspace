@@ -146,6 +146,10 @@ assert.match(integration, /Check workflow security and scope policy[\s\S]*?pnpm 
   "canonical verify must execute the workflow scope/security contract");
 assert.match(integration, /Check child CI synchronization contract[\s\S]*?pnpm run child-ci:contract:test/,
   "canonical verify must execute the root-sync workflow contract");
+assert.match(integration, /Check joined integration evidence failure handling[\s\S]*?pnpm run integration:evidence:test/,
+  "canonical verify must execute missing provenance/artifact evidence-join injections");
+assert.match(integration, /Check partial release recovery failure handling[\s\S]*?pnpm run release:record:failure/,
+  "canonical verify must execute partial-release recovery failure injections");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);

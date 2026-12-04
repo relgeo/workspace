@@ -505,6 +505,13 @@ jobs:
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
 
+      - name: Test evidence artifact expiry classification
+        run: pnpm run evidence:artifact-retention:test
+
+      - name: Generate evidence artifact retention summary
+        if: always()
+        run: pnpm run evidence:artifact-retention:summary -- --output=.local/evidence-artifact-retention.json
+
       - name: Check joined integration evidence failure handling
         run: pnpm run integration:evidence:test
 
@@ -653,6 +660,15 @@ jobs:
         with:
           name: relgeo-root-pages-stage-summary-${{ github.run_id }}-${{ github.run_attempt }}
           path: .local/root-pages-stage-summary.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload evidence artifact retention summary
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-evidence-artifact-retention-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .local/evidence-artifact-retention.json
           if-no-files-found: warn
           retention-days: 90
 

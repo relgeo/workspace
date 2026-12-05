@@ -148,6 +148,20 @@
       "sourceRevision": "2bedb572d773b40d1f0e3a4f46f892e570c1c5ec",
       "covers": ["lint", "unit tests", "package build", "package boundary"],
       "boundary": "The source version 0.5.3 is merged and CI-verified, but has not been published to npm. Consumer lockfiles and root public-registry evidence remain pending the owner's manual publish."
+    },
+    {
+      "command": "GitHub Actions: Root Integration candidate with package-version sync and 0.5.4 release record 47552272443",
+      "repository": "workspace",
+      "result": "verify-and-platform-jobs-passed-public-registry-blocked",
+      "url": "https://github.com/relgeo/workspace/actions/runs/47552272443",
+      "sourceRevision": "15f4789ad8c707811dd810dc89ae51c52522357f",
+      "covers": [
+        "Root local integration gate and workspace verification",
+        "Automatic package-version matrix sync failure-injection test",
+        "Playground and doc-site candidate build, browser and provenance gates",
+        "Flutter conformance plus macOS, Linux, and Windows builds"
+      ],
+      "boundary": "All verify and platform jobs passed. Public integration failed because npm has not published @relgeo/renderer-svg@0.5.3; registry currently resolves 0.5.2. Pages refresh was correctly skipped. Release candidate 0.5.4 is planned and targets Renderer only."
     }
   ],
   "changedFiles": [
@@ -167,5 +181,5 @@
     "flutter/test/workbench_display_settings_dialog_test.dart",
     "flutter/test/widget_test.dart"
   ],
-  "claimLimit": "Configured point diameter remains 12 CSS px across scene.scale 1:4, view.scale 1:2, and viewport zoom in/out in both the focused test and the full Root Integration browser suite with the aligned accepted dependency tuple. Playground official CI proves Vite production build and unit tests; Renderer 0.5.3 source official CI proves lint, build, and tests; Flutter official CI proves analyzer/tests and native builds on macOS/Linux/Windows. Root candidate/browser/docs-site/provenance/artifact checks pass; public-registry integration and production deployment remain blocked on the owner's manual npm publish of Renderer 0.5.3 and consumer lockfile refresh. Flutter visual parity under varying scales, full cross-surface export conformance, visual/accessibility review, and remaining release checks are still unverified."
+  "claimLimit": "Configured point diameter remains 12 CSS px across scene.scale 1:4, view.scale 1:2, and viewport zoom in/out in both the focused test and full Root Integration browser suite with the aligned accepted dependency tuple. Playground official CI proves Vite production build and unit tests; Renderer 0.5.3 source official CI proves lint, build, and tests; Flutter official CI proves analyzer/tests and native builds on macOS/Linux/Windows. Root candidate verify, browser, doc-site, provenance, and artifact checks pass; public-registry integration explicitly fails because npm still serves Renderer 0.5.2. Production deployment remains blocked pending the owner's manual Renderer 0.5.3 publish, consumer lockfile refresh, and passing public gate. Flutter scale conformance, full cross-surface export conformance, visual/accessibility review, and remaining release checks are still unverified."
 }

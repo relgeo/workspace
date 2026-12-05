@@ -45,7 +45,11 @@ yang telah lulus CI, hanya untuk paket publik yang terdaftar; guard menolak
 compatibility line berbeda, downgrade, dan nama package yang tidak cocok.
 Failure-injection lokal membuktikan update, idempotensi, dan penolakan tersebut.
 Provider event sesudah workflow ini diterima masih diperlukan untuk menandai
-gap ini tertutup.
+gap ini tertutup. Kandidat PR #447/run
+[#47552272443](https://github.com/relgeo/workspace/actions/runs/47552272443)
+meluluskan integration verify termasuk failure-injection test sinkronisasi
+versi matrix; run provider child→root yang memakai workflow baru di `main`
+tetap menunggu setelah PR dan rilis Renderer melewati public gate.
 Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
 indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan

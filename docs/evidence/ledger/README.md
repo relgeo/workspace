@@ -157,8 +157,10 @@ superseded runs on that PR to avoid wasting runner time.
 ## Current limitations
 
 - Root Integration checks record shape, deterministic proof IDs, duplicate IDs,
-  valid `supersedes` references, and rejects modification or deletion of
-  existing ledger JSON records.
+  valid `supersedes` references, and rejects self-links and cycles in the
+  supersession graph. It also rejects modification or deletion of existing
+  ledger JSON records. These structural checks do not yet prove that a
+  supersession represents a valid cross-stage lifecycle transition.
 - Automated ingestion is provider-verified for successful Root Integration
   push runs on `main`, Pages deployment/public smoke, Playground exact-run replay,
   and the natural `spec` workflow-only event. Coverage of other child events

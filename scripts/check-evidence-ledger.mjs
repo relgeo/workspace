@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { findSupersedesCycles } from "./evidence-ledger-supersedes.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ledgerDir = resolve(root, "docs/evidence/ledger");
@@ -159,6 +160,11 @@ try {
   }
   for (const record of records) {
     if (record.supersedes && !seen.has(record.supersedes)) fail(record.file, `superseded proof ${record.supersedes} is missing`);
+  }
+  const recordsByProofId = new Map(records.map((record) => [record.proofId, record]));
+  for (const cycle of findSupersedesCycles(records)) {
+    const record = recordsByProofId.get(cycle[0]);
+    fail(record?.file ?? "ledger", `supersedes cycle detected: ${cycle.join(" -> ")}`);
   }
   if (records.length === 0) fail("ledger", "no evidence records found");
 } catch (error) {

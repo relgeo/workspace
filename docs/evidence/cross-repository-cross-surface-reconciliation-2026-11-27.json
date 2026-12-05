@@ -2,7 +2,7 @@
   "recordType": "cross-repository-cross-surface-reconciliation",
   "schemaVersion": 1,
   "capturedAt": "2026-12-05",
-  "testedRootRevision": "fdf407b05d0915fa8d0535c0ce0f677f73f0bd9a",
+  "testedRootRevision": "786beb21b1510aeb9f373c2cc92d8659a62ed2fc",
   "scope": {
     "repositories": [
       "https://github.com/relgeo/relgeo.github.io.git",
@@ -35,9 +35,9 @@
     {
       "path": "relgeo.github.io",
       "repository": "https://github.com/relgeo/relgeo.github.io.git",
-      "gitlinkRevision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
-      "checkoutRevision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
-      "baselineRevision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
+      "gitlinkRevision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+      "checkoutRevision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+      "baselineRevision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
       "checkoutClean": true,
       "branch": null
     },
@@ -144,7 +144,7 @@
   "childRepositoryCommits": [
     {
       "path": "relgeo.github.io",
-      "revision": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
+      "revision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
       "branch": null,
       "clean": true
     },
@@ -230,7 +230,7 @@
     {
       "id": "root: current revision readable",
       "passed": true,
-      "detail": "fdf407b05d0915fa8d0535c0ce0f677f73f0bd9a"
+      "detail": "786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
     },
     {
       "id": ".gitmodules: registered child count",
@@ -240,12 +240,12 @@
     {
       "id": "baseline: preparation revision is ancestor",
       "passed": true,
-      "detail": "c3ffa5842a9d8e9bfb86a156b8a13559c27f08d1 is not an ancestor of fdf407b05d0915fa8d0535c0ce0f677f73f0bd9a"
+      "detail": "0f6386294b493869840a129dc4607c9be61d8004 is not an ancestor of 786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
     },
     {
       "id": "relgeo.github.io: child commit, gitlink, and baseline align",
       "passed": true,
-      "detail": "bc1652e6a40dbfe736f0bcfa122283109502a9db / bc1652e6a40dbfe736f0bcfa122283109502a9db / bc1652e6a40dbfe736f0bcfa122283109502a9db"
+      "detail": "f5c6535292597045cde43eea872c3fc45b5e1ef0 / f5c6535292597045cde43eea872c3fc45b5e1ef0 / f5c6535292597045cde43eea872c3fc45b5e1ef0"
     },
     {
       "id": "playground: child commit, gitlink, and baseline align",
@@ -315,7 +315,7 @@
     {
       "id": "rebaseline: historical revision is an ancestor",
       "passed": true,
-      "detail": "492c19a875196140fd4a5f86e760153706704e9c is not an ancestor of fdf407b05d0915fa8d0535c0ce0f677f73f0bd9a"
+      "detail": "492c19a875196140fd4a5f86e760153706704e9c is not an ancestor of 786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
     },
     {
       "id": "flutter: successful CI notifier metadata",

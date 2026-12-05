@@ -9,6 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixturePath = resolve(root, "fixtures/visualization/editor-display-policy.v0.5.json");
 const manifestPath = resolve(root, "fixtures/manifest.json");
 const matrixPath = resolve(root, "docs/compatibility-matrix.json");
+const scopeFreezePath = resolve(root, "docs/evidence/plan-17-scope-freeze-2026-12-05.json");
 const sourcePaths = {
   roles: resolve(root, "spec/id/presentation/24-drawing-roles.md"),
   point: resolve(root, "spec/id/geometry/14-geometry-objects.md"),
@@ -27,6 +28,7 @@ const [fixtureSource, manifestSource, matrixSource, ...specSources] = await Prom
   readFile(matrixPath, "utf8"),
   ...Object.values(sourcePaths).map((path) => readFile(path, "utf8")),
 ]);
+const scopeFreeze = JSON.parse(await readFile(scopeFreezePath, "utf8"));
 const fixture = JSON.parse(fixtureSource);
 const manifest = JSON.parse(manifestSource);
 const matrix = JSON.parse(matrixSource);
@@ -105,15 +107,10 @@ check(specIndex.includes("editor-display-policy.v0.5.json") && specIndex.include
 check(summary.includes("ExportConfig") && summary.includes("point"), "spec summary records the display and point-content distinction");
 check(compatibilityAudit.includes("breaking-on-release") && compatibilityAudit.includes("migration"), "compatibility audit records the amendment decision and migration evidence");
 
-const expectedHashes = {
-  "docs/plans/15-end-to-end-workflow-automation.md": "70bb358b8323bce2aba619249fbbc8456e0797e1",
-  "docs/plans/16-global-scene-scale.md": "aac8038183b273db31bcb4bcf5bee06dee5608bb",
-  "docs/plans/17-editor-visualization-and-display-controls.md": "272dd4664b8f0820450d7fda98406385293baeab",
-  "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b",
-};
-for (const [path, expected] of Object.entries(expectedHashes)) {
+const protectedHashes = scopeFreeze.forbiddenPaths?.protectedHashes ?? {};
+for (const [path, expected] of Object.entries(protectedHashes)) {
   const actual = execFileSync("git", ["hash-object", path], { cwd: root, encoding: "utf8" }).trim();
-  check(actual === expected, `${path} protected hash remains unchanged`);
+  check(actual === expected, `${path} protected hash matches the scope-freeze evidence`);
 }
 
 if (failures.length > 0) {

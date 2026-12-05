@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "recordType": "relgeo-workflow-evidence/v2",
+  "proofIdentity": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "47495312004",
+    "headSha": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+    "scope": "pages-deployment:5f661b342cea49dc041cdd6a4f584e8e336f48f8"
+  },
+  "proofId": "sha256:6a077e98e12d7cbbcf4df38f5dc07469f388f3dbfee6db5c1ed7fa3ad4ea552d",
+  "correlationId": "relgeo-pages-5f661b342cea",
+  "recordedAt": "2026-12-05T07:42:23.000Z",
+  "source": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "47495312004",
+    "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/47495312004",
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "headSha": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+    "conclusion": "success"
+  },
+  "acceptedRootRevision": "5f661b342cea49dc041cdd6a4f584e8e336f48f8",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "revision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+      "role": "website-source"
+    },
+    {
+      "repository": "relgeo/playground",
+      "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "role": "embedded-playground"
+    },
+    {
+      "repository": "relgeo/spec",
+      "revision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+      "role": "language-specification"
+    }
+  ],
+  "scope": "Successful GitHub Pages deployment and canonical public smoke test for the exact accepted root baseline.",
+  "evidenceClass": "deployment",
+  "deployment": {
+    "environment": "github-pages",
+    "url": "https://relgeo.github.io/",
+    "publicSmoke": "passed"
+  },
+  "artifacts": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "runId": "47495312004",
+      "artifactId": "15922560560",
+      "name": "pages-deployment-evidence-47495312004-1",
+      "digest": "sha256:d982b05a12405afca4f44c3f6b8b0af38c9453888a4c941c6aa67079c55e712e",
+      "expiresAt": "2027-03-05T07:41:29.000Z"
+    },
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "runId": "47495312004",
+      "artifactId": "15922287096",
+      "name": "github-pages",
+      "digest": "sha256:2b527debcb0bb790ecfa2515659891ce91e9b892a4090b707d16b8891f141611",
+      "expiresAt": "2027-03-05T07:41:29.000Z"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Pages workflow attempt completed deployment and its public smoke test for the recorded baseline. It does not prove every public route, browser, or consumer integration, and the raw provider artifacts expire."
+}

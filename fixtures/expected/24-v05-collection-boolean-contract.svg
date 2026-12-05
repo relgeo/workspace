@@ -30,7 +30,7 @@
     <circle cx="0" cy="15" r="1" id="gridMarks[1,0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <circle cx="10" cy="15" r="1" id="gridMarks[1,1]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
   </g>
-    <path d="M -1.187153453011358 0 L 1.187153453011358 0 M 0 -1.187153453011358 L 0 1.187153453011358" id="polarOrigin" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+
     <g id="polarMarks" data-role="final"  >
     <title>polarMarks</title>
     <circle cx="5" cy="0" r="1" id="polarMarks[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />

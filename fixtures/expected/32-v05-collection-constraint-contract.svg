@@ -17,9 +17,6 @@
     <path d="M 0 0 L 8 0"  id="splitHead[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <g id="divided" data-role="final"  >
     <title>divided</title>
-    <path d="M -0.772334124585985 0 L 0.772334124585985 0 M 0 -0.772334124585985 L 0 0.772334124585985" id="divided[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 9.227665875414015 0 L 10.772334124585985 0 M 10 -0.772334124585985 L 10 0.772334124585985" id="divided[1]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 19.227665875414015 0 L 20.772334124585985 0 M 20 -0.772334124585985 L 20 0.772334124585985" id="divided[2]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
   </g>
     <g id="repeatMarks" data-role="final"  >
     <title>repeatMarks</title>

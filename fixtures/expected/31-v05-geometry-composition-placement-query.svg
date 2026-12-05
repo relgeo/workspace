@@ -8,8 +8,8 @@
     </marker>
   </defs>
   
-    <path d="M -1.4958609561052123 0 L 1.4958609561052123 0 M 0 -1.4958609561052123 L 0 1.4958609561052123" id="origin" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 18.50413904389479 10 L 21.49586095610521 10 M 20 8.504139043894789 L 20 11.495860956105211" id="offset" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+
+
     <line x1="0" y1="0" x2="20" y2="10" id="fromTo" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <line x1="0" y1="0" x2="20" y2="0" id="directed" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <ellipse cx="35" cy="25" rx="5" ry="3" id="oval" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
@@ -35,9 +35,9 @@
   </g>
     <rect x="2" y="17" width="10" height="8" id="insidePanel" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <rect x="59" y="44" width="2" height="2" id="onRoute" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 103.50413904389478 50 L 106.49586095610522 50 M 105 48.50413904389479 L 105 51.49586095610521" id="atHook" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 58.50413904389479 45 L 61.49586095610521 45 M 60 43.50413904389479 L 60 46.49586095610521" id="queryPoint" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 98.50413904389478 0 L 101.49586095610522 0 M 100 -1.4958609561052123 L 100 1.4958609561052123" id="worldPoint" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+
+
+
     
     
   

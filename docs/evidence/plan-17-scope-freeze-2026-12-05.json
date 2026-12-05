@@ -179,6 +179,7 @@
       "scripts/run-conformance-fixtures.mjs",
       "docs/compatibility-matrix.json",
       "docs/compatibility-behavior-audit.md",
+      "docs/integration-baseline.json",
       "fixtures/manifest.json"
     ],
     "surfacePrefixes": [

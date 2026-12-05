@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/renderer-svg",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "47547942546",
+    "headSha": "830e8d0ba03c516574f2663fa34af99971d56821",
+    "scope": "child-ci:renderer-svg:attempt:1"
+  },
+  "proofId": "sha256:6f20f85cb372cae11b183bae1782f701e93fb03aeca6577fa668b52104ea7747",
+  "correlationId": "relgeo-child-ci-renderer-svg-47547942546-1",
+  "recordedAt": "2026-12-05T17:28:07.000Z",
+  "source": {
+    "repository": "relgeo/renderer-svg",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "47547942546",
+    "runUrl": "https://github.com/relgeo/renderer-svg/actions/runs/47547942546",
+    "event": "push",
+    "branch": "main",
+    "headSha": "830e8d0ba03c516574f2663fa34af99971d56821",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "6e42e3ad2ccbeaf951bb74f097b3aac98d50c0cc",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/renderer-svg",
+      "revision": "830e8d0ba03c516574f2663fa34af99971d56821",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. The provider run has no uploaded workflow artifacts.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "Lint, test, and build",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

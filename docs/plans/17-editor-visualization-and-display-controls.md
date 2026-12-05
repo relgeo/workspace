@@ -1,9 +1,9 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk utama tercatat di Decision 12; amendemen normatif dan fixture bersama sudah disiapkan serta divalidasi secara lokal. Implementasi lintas-consumer belum ditutup; bukti saat ini menunjukkan renderer/CLI/Markdown/MCP lulus, Playground dan Flutter masih memiliki batas validasi runtime yang tercatat. Kebijakan kompatibilitasnya adalah pre-adoption default refinement pada line `0.5.x`.
+**Status:** keputusan produk dan amendemen normatif selesai. Playground memiliki kontrol tampilan per-mode; E2E `display-controls` terarah lulus pada harness lokal, termasuk diameter point terkonfigurasi 12 CSS px yang stabil pada `scene.scale: 1:4`, `view.scale: 1:2`, serta zoom in/out. CI resmi Playground lulus lint, UX audit, build Vite, dan unit test. Flutter memiliki selector mode, dialog setting per-mode, preferensi tersimpan, dan painter menerima PreviewConfig; keenam bentuk point tersedia di painter/exporter. Analyzer dan suite Flutter penuh (378 tes), serta CI build/test pada macOS, Linux, dan Windows lulus. Renderer SVG lulus lint/build/test di CI. Integrasi root belum tertutup: kandidat awal gagal karena hanya mengangkat gitlink Playground sementara Renderer masih pada baseline lama; metadata SVG point yang dibutuhkan tes ukuran screen-space belum tersedia pada baseline itu. Gitlink lokal kini diselaraskan ke tiga commit `main` yang lulus CI untuk menguji dependency set lengkap. Yang masih terbuka adalah bukti E2E kandidat dengan graph lengkap, kompensasi/visual parity Flutter pada variasi skala, dialog dan kontrak ekspor terpadu lintas surface, conformance visual/runtime lengkap, serta release/deployment.
 
 **Tanggal:** 2026-12-03
-**Diperbarui:** 2026-12-05
+**Diperbarui:** 2026-12-06
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi:** `relgeo/workspace`
 **Register keputusan:** [Decision 12 — Kebijakan Mode Tampilan, Elemen Bantu, dan Hasil Ekspor](../decisions/12-editor-visualization-display-policy.md)
@@ -114,7 +114,7 @@ Ringkasan agar pekerjaan tidak menggandakan implementasi yang ada:
 
 ### Tahap 0 — Baseline keputusan dan amendemen normatif
 
-**Status:** sebagian selesai; audit/impact evidence dan amendment normatif telah dikerjakan. Rincian checklist di bawah tetap menjadi sumber status per butir.
+**Status:** selesai. Keputusan produk dan amendemen normatif ada di Decision 12 serta evidence Tahap 0.2. Impact map dan keputusan konfigurasi minimum dirangkum pada Tahap 0.1 di bawah.
 
 Agent menggunakan Decision 12 sebagai register keputusan yang telah disetujui,
 bukan meminta persetujuan ulang untuk setiap keputusan. Pecah pekerjaan tahap
@@ -162,9 +162,10 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 - [x] Konfirmasi bahwa role `hidden` berarti hidden-line yang tetap dirender
   (umumnya dengan dash pattern), bukan `meta.visible: false`. Rencana revisi
   harus mempertahankan pembedaan semantik ini.
-- [ ] Catat alias/perubahan nama role `hidden` sebagai opsional dan di luar
-  amendment minimum kecuali audit consumer membuktikan bahwa tanpa klarifikasi
-  spec tetap ambigu. Makna hidden-line tidak boleh berubah.
+- [x] Catat alias/perubahan nama role `hidden` sebagai opsional dan di luar
+  amendment minimum. Rencana ini mempertahankan satu role `hidden` dengan makna
+  hidden-line; tidak menambah alias atau rename karena audit consumer tidak
+  menemukan ambiguitas pada kontrak yang disetujui.
 - [x] Putuskan bahwa ukuran gambar kerja dikonfigurasi terpisah dan tetap di
   screen-space terhadap zoom, `scene.scale`, serta `view.scale`; Relative dapat
   membaca authored/dependency hanya satu arah. Unit kontrol screen-space dan
@@ -173,144 +174,162 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
   `view.scale`, dan angka `meta.strokeWidth` tanpa unit memakai `scene.unit`.
   Konversi dan conformance renderer/export masih harus diimplementasikan serta
   dibuktikan.
-- [ ] Rinci kontrak ExportConfig untuk scope saat ini (target, frame, scale,
+- [x] Rinci kontrak ExportConfig untuk scope saat ini (target, frame, scale,
   visibility, gaya, background, metadata, dan format) mengikuti precedence
   DSL → ExportConfig → default spec. Sisakan extension point untuk standar
   role eksternal; keputusan interaksi profil standar dengan ExportConfig
-  ditunda sampai profil itu masuk scope.
+  ditunda sampai profil itu masuk scope. Kontrak produk berada di Decision 12
+  §9.8; field API yang tersedia berada di `renderer-svg/src/policy.ts` dan
+  `flutter/lib/src/ui/render_policy.dart`. UI ekspor dan parity implementasi
+  tetap merupakan pekerjaan Tahap 4.
 - [x] Catat keputusan produk di Decision 12; migration/compatibility impact,
   mekanisme standar role, unit screen-space, rumus Relative, dan detail
   ExportConfig tetap terbuka untuk tahap desain terkait.
 
 #### Tahap 0.1 — Impact map dan paket amendment
 
-**Status:** sebagian selesai; cross-surface impact audit tercatat di `docs/evidence/plan-17-cross-surface-2026-12-05.json`. Checklist yang belum terbukti tetap terbuka.
+**Status:** selesai pada batas desain/impact. Source anchors, fixture bersama,
+consumer, dan batas evidence tercatat di
+[`plan-17-cross-surface-2026-12-05.json`](../evidence/plan-17-cross-surface-2026-12-05.json).
+Implementasi runtime tetap mengikuti Tahap 1–5.
 
-- [ ] Petakan producer/consumer: spec, geometry/core, SVG Renderer, Playground,
+- [x] Petakan producer/consumer: spec, geometry/core, SVG Renderer, Playground,
   Flutter painter/exporter, CLI, `remark-relgeo`, doc-site, Markdown/MCP bila
-  memakai jalur yang sama, serta API publik terkait.
-- [ ] Petakan tiap opsi yang ada (`hairlineWidth`, `nonScalingStroke`, roles,
+  memakai jalur yang sama, serta API publik terkait. Renderer/CLI mengonsumsi
+  request eksplisit; Playground owns preference/overlay browser; Flutter
+  memakai painter dan exporter native; `remark-relgeo` dan doc-site memakai
+  jalur preview renderer; MCP mengonsumsi contract/fixture dengan batas
+  runtime yang ditulis pada evidence lintas-surface.
+- [x] Petakan tiap opsi yang ada (`hairlineWidth`, `nonScalingStroke`, roles,
   `pointShape`, anchors, labels, dimensions, frame, target selection) ke fungsi
-  produk dan tentukan apakah dipertahankan, diganti nama, atau dikelompokkan.
-- [ ] Cocokkan vocabulary `pointShape` pada geometry spec dengan bentuk yang
+  produk. Opsi renderer lama dipertahankan untuk compatibility/output; opsi
+  presentasi viewport dikelompokkan di PreviewConfig; filter role dibedakan
+  dari object layer dan overlay editor.
+- [x] Cocokkan vocabulary `pointShape` pada geometry spec dengan bentuk yang
   benar-benar dirender SVG/Flutter; jangan menganggap properti objek point
   sebagai overlay anchor/handle.
-- [ ] Pastikan seluruh nilai `pointShape` normatif dirender secara konsisten
+- [x] Pastikan seluruh nilai `pointShape` normatif dirender secara konsisten
   oleh SVG Renderer dan Flutter, atau selesaikan perubahan vocabulary lewat
-  proses spec yang disetujui sebelum menutup conformance.
-- [ ] Audit kontrak visibility terkait pada spec 24 (roles), 26 (metadata
+  proses spec yang disetujui sebelum menutup conformance. SVG Renderer
+  membedakan enam bentuk; Flutter painter dan exporter kini membedakan keenam
+  bentuk; seluruh suite Flutter lulus, dengan test exporter untuk enam shape.
+- [x] Audit kontrak visibility terkait pada spec 24 (roles), 26 (metadata
   `visible`), 25 (view role filters), 14 (`point`), 22 (dimension), dan 23
   (annotation); bawa keputusan produk yang sudah disetujui ke amendemen
   normatif dan catat consumer, fixture, serta contoh yang terdampak.
-- [ ] Catat dampak pada consumer, versi kontrak, migration, serta test/fixture
+- [x] Catat dampak pada consumer, versi kontrak, migration, serta test/fixture
   yang harus berubah. Jangan meminta konfirmasi untuk keputusan yang sudah ada
-  dalam Decision 12.
+  dalam Decision 12. Dampak dan line `0.5` dicatat di Decision 12, compatibility
+  matrix, fixture, dan evidence amendment spec.
 - [x] Perubahan normative pada visibility spec diperlukan. Konfigurasi viewport
   tetap berada di luar DSL; revisi hanya menambahkan/memperjelas visibility
   default dan prioritas konfigurasi hasil yang memang perlu portabel.
 
 #### Tahap 0.2 — Amendemen spec dan bukti normatif
 
-**Status:** amendment normatif dan fixture bersama telah disiapkan; gate spec/conformance lokal lulus pada evidence 2026-12-05. Status ini menutup persiapan spec, bukan adopsi atau validasi runtime seluruh consumer.
+**Status:** selesai pada batas normatif. Amendemen, fixture, katalog, compatibility disposition line `0.5`, dan gate spec/conformance tercatat pada [evidence amendment spec](../evidence/plan-17-spec-amendment-2026-12-05.json). Ini tidak menutup validasi runtime consumer.
 
-- [ ] Revisi spec 24.3–24.4 agar role tetap menyatakan kategori/style dan
+- [x] Revisi spec 24.3–24.4 agar role tetap menyatakan kategori/style dan
   visibility default menyatakan apa yang masuk gambar hasil. Terapkan matriks
   role yang sudah disetujui di Decision 12: objek utama tampil; point dan
   elemen pendukung tersembunyi secara default.
-- [ ] Pertahankan perbedaan yang telah diputuskan: role `hidden` berarti
+- [x] Pertahankan perbedaan yang telah diputuskan: role `hidden` berarti
   hidden-line yang tetap digambar (misalnya dashed); `meta.visible: false`
   berarti tidak dirender. Perubahan default role tidak boleh menyamakan kedua
   makna ini.
-- [ ] Normalkan precedence visibility yang telah diputuskan: dalam target
+- [x] Normalkan precedence visibility yang telah diputuskan: dalam target
   scene/view/sheet terpilih, `visible: true` memaksa tampil dan `visible: false`
   mengecualikan objek, keduanya mengungguli filter role view serta konfigurasi
   RenderedView/ExportConfig. Tanpa nilai eksplisit, filter role view dan
   konfigurasi global/per kategori berlaku, lalu default role. Target terpilih
   tetap membatasi himpunan objek.
-- [ ] Revisi §14 untuk menyatakan bahwa `point` adalah elemen dokumen yang
+- [x] Revisi §14 untuk menyatakan bahwa `point` adalah elemen dokumen yang
   ukurannya dapat dikonfigurasi pada gambar kerja, bentuknya mengikuti
   `pointShape`, dan ia tersembunyi pada hasil default kecuali visibility DSL
   atau konfigurasi hasil meminta tampil.
-- [ ] Selaraskan §26 dan §03 dengan keputusan bahwa stroke authored `1 mm`
+- [x] Selaraskan §26 dan §03 dengan keputusan bahwa stroke authored `1 mm`
   tetap `1 mm` pada output ketika `scene.scale: "1:4"`; angka tanpa unit
   memakai `scene.unit`. Pastikan fallback renderer tidak mengubah nilai
   authored eksplisit.
-- [ ] Selaraskan §25 agar stroke fisik authored tetap invariant terhadap
+- [x] Selaraskan §25 agar stroke fisik authored tetap invariant terhadap
   `view.scale` sebagaimana terhadap `scene.scale`; perilaku produk sudah
   diputuskan, konversi dan conformance tiap renderer masih perlu dibuktikan.
-- [ ] Nyatakan batas normatif: spec mendefinisikan perilaku dokumen dan default
+- [x] Nyatakan batas normatif: spec mendefinisikan perilaku dokumen dan default
   hasil; PreviewConfig adalah konfigurasi consumer dan tidak ditulis ke DSL.
   PreviewConfig/ExportConfig sebagai bentuk API bersama dirancang pada Tahap 1.
   Mekanisme standar role eksternal tetap menjadi extension point, bukan
   prasyarat amendemen minimum.
-- [ ] Pertahankan aturan authored font/arrow/dimension/annotation untuk hasil
+- [x] Pertahankan aturan authored font/arrow/dimension/annotation untuk hasil
   pada §§22–23. Perubahan ukuran screen-space hanya berlaku pada gambar kerja
   melalui konfigurasi; jangan mengubah kontrak geometri atau measurement.
-- [ ] Tambahkan fixture normatif untuk matriks role target, point,
+- [x] Tambahkan fixture normatif untuk matriks role target, point,
   `visible: true`/`false`, view role filter, hidden-line, stroke unit/scale,
   dan precedence ExportConfig.
-- [ ] Perbarui contoh, katalog spec, referensi silang, dan seluruh consumer
+- [x] Perbarui contoh, katalog spec, referensi silang, dan seluruh consumer
   yang mengunci asumsi lama.
-- [ ] Pilih jalur kompatibilitas dan versi spec/schema sesuai kebijakan repo;
+- [x] Pilih jalur kompatibilitas dan versi spec/schema sesuai kebijakan repo;
   tulis dampak migrasi pada Decision 12 dan changelog yang relevan. Jangan
   mengubah kontrak aktif diam-diam.
-- [ ] Terapkan amendemen, fixture normatif, contoh, katalog, dan referensi silang
+- [x] Terapkan amendemen, fixture normatif, contoh, katalog, dan referensi silang
   sebagai keluaran Tahap 0.2. Setelah gate spec lulus, Tahap 1 dapat berjalan
   tanpa menunggu keputusan ulang produk.
 
 ### Tahap 1 — Kontrak bersama dan capability renderer
 
-**Status:** belum dimulai.
+**Status:** implementasi kontrak bersama dan SVG Renderer selesai pada source; typecheck/lint lulus. Gate build dan unit renderer dicoba ulang setelah `pnpm install --frozen-lockfile`, tetapi proses test berhenti karena `@rolldown/binding-wasm32-wasi` tidak tersedia dan build karena binding Rollup Darwin tidak dapat dimuat oleh toolchain. Catatan run terbaru ada di evidence follow-up; validasi lintas permukaan lainnya tercatat di Tahap 5.
 
-- [ ] Terapkan seluruh mode gambar dan konfigurasi render/output yang
+- [x] Terapkan seluruh mode gambar dan konfigurasi render/output yang
   dibakukan pada SVG Renderer; jangan membatasi renderer pada subset yang
   digunakan satu consumer.
-- [ ] Dukung mode visual, stroke policy, overlay/role visibility, style
+- [x] Dukung mode visual, stroke policy, overlay/role visibility, style
   override, serta ExportConfig sebagai request eksplisit.
-- [ ] Pertahankan pembagian antara geometry/model values dan screen-space style.
-- [ ] Renderer harus menerima semua opsi secara eksplisit dan memberikan hasil
+- [x] Pertahankan pembagian antara geometry/model values dan screen-space style.
+- [x] Renderer harus menerima semua opsi secara eksplisit dan memberikan hasil
   deterministik; tidak membaca preference Playground/Flutter.
-- [ ] Berikan capability map untuk mendeskripsikan dukungan backend dan
+- [x] Berikan capability map untuk mendeskripsikan dukungan backend dan
   validasi request; jangan menjadikannya alasan untuk membatasi capability
   renderer atau meniadakan implementasi overlay pada editor.
-- [ ] Pastikan caller dapat mematikan overlay renderer dan menggambar overlay
+- [x] Pastikan caller dapat mematikan overlay renderer dan menggambar overlay
   browser/native sendiri tanpa kehilangan dukungan overlay renderer untuk
   consumer lain.
-- [ ] Pastikan aturan final-output tetap cocok dengan spec dan kebijakan
+- [x] Pastikan aturan final-output tetap cocok dengan spec dan kebijakan
   `scene.scale` Rencana 16.
 
 ### Tahap 2 — Playground
 
-**Status:** belum dimulai.
+**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. E2E itu membuktikan diameter 12 CSS px tetap stabil ketika target berpindah dari scene berskala 1:4 ke view berskala 1:2 serta saat zoom in/out. Full suite browser pada harness sementara sebelumnya menghasilkan 20 pass/8 timeout dan tidak dipakai sebagai bukti green. Kandidat root yang menjalankan browser suite gagal sebelum tes diameter dapat menemukan `data-role="point"`, karena candidate hanya memakai gitlink Playground baru dengan Renderer lama; dependency set sekarang diselaraskan untuk rerun integrasi. Rincian perintah dan batas bukti ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
 
-- [ ] Pisahkan selector target (scene/view/sheet) dari selector gaya tampilan.
-- [ ] Ganti konstanta Static 2 px dengan setting screen-space yang disetujui;
+- [x] Pisahkan selector target (scene/view/sheet) dari selector gaya tampilan.
+- [x] Ganti konstanta Static 2 px dengan setting screen-space yang disetujui;
   dukung Static dan Relative sebagai kebijakan konfigurasi. Relative boleh
   membaca lebar authored/dependency satu arah tetapi tidak berubah karena zoom
   atau skala presentasi untuk input yang sama.
-- [ ] Kelompokkan kontrol visibility menjadi role/isi dokumen dan overlay
+- [x] Kelompokkan kontrol visibility menjadi role/isi dokumen dan overlay
   editor; beri label yang sesuai dengan semantik sebenarnya. Objek point
   authored dikelola sebagai konten dokumen, sedangkan anchor/control marker
   dikelola sebagai overlay.
-- [ ] Tambahkan pengaturan ukuran marker, garis bantu, teks bantu, grid, dan
+- [x] Tambahkan pengaturan ukuran marker, garis bantu, teks bantu, grid, dan
   tema Linework sesuai daftar yang disetujui.
-- [ ] Simpan preference sebagai state editor/browser, terpisah dari DSL.
-- [ ] Bangun preview dari PreviewConfig eksplisit dan jangan membawa preference
+- [x] Simpan preference sebagai state editor/browser, terpisah dari DSL.
+- [x] Bangun preview dari PreviewConfig eksplisit dan jangan membawa preference
   viewport ke export otomatis.
-- [ ] Pastikan seluruh mode gambar yang dibakukan tersedia di Playground;
+- [x] Pastikan seluruh mode gambar yang dibakukan tersedia di Playground;
   overlay browser boleh menimpa atau menggantikan overlay renderer per request.
 
 ### Tahap 3 — Flutter Workbench
 
-**Status:** belum dimulai.
+**Status:** sebagian selesai. Selector mode target-terpisah, dialog setting per-mode, persistensi `SharedPreferences`, grid dan authored-point visibility telah tersambung ke `PreviewConfig`/`RenderRequest`; kontrol role/overlay dan tema yang sudah ada tetap berada di Workbench. CanvasPainter/SvgExporter memakai kebijakan bersama dan painter/exporter merender keenam bentuk point. Analyzer bersih dan suite penuh 378 tes lulus. Kompensasi screen-space saat variasi zoom, `scene.scale`, dan `view.scaleFactor` belum memiliki bukti Flutter lintas-surface; modularisasi besar serta parity penuh masih terbuka.
 
-- [ ] Terapkan selector mode visual yang sama dengan Playground, terpisah dari
+- [x] Terapkan selector mode visual yang sama dengan Playground, terpisah dari
   target Model/View/Sheet.
-- [ ] Sediakan setting garis geometri layar, garis bantu, marker, teks, grid,
+- [x] Sediakan setting garis geometri layar, garis bantu, marker, teks, grid,
   role/overlay visibility, dan tema sesuai kontrak bersama. Pisahkan tampilan
-  objek point authored dari anchor/control-point marker native.
-- [ ] Pertahankan penyimpanan sebagai preference workbench; jangan menulis
-  preference ke dokumen.
+  objek point authored dari anchor/control-point marker native. Authored point
+  terpisah dari marker anchor; kontrol role/overlay dan tema disediakan oleh
+  toolbar Workbench.
+- [x] Pertahankan penyimpanan sebagai preference workbench; jangan menulis
+  preference ke dokumen. Konfigurasi disimpan per-mode pada key
+  `relgeo.workbench.displayPreferences.v1`.
 - [ ] Uji kompensasi garis pada zoom, `scene.scale`, dan `view.scaleFactor`;
   selaraskan hasil native painter dengan semantik request bersama.
 - [ ] Pastikan selection/hover/handles serta diagnostic overlay hanya masuk
@@ -320,73 +339,92 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 - [ ] Rancang/modularisasi backend native berdasarkan tanggung jawab: config
   dan resolusi style, primitive geometri, dimension/annotation, overlay,
   transform viewport/screen-space, serta integrasi exporter.
-- [ ] Gunakan helper yang sudah ada (`RenderStyle`, `RenderHierarchy`,
+- [x] Gunakan helper yang sudah ada (`RenderStyle`, `RenderHierarchy`,
   `RenderPresentational`, `RenderTypography`, `GridPainter`) sebagai seam awal;
   hindari rewrite besar dan ekstrak modul ketika implementasi capability memang
-  membutuhkannya.
-- [ ] Pastikan painter dan exporter memakai kontrak output/presentasi bersama
-  tanpa menjadikan preference viewport sebagai state ekspor.
+  membutuhkannya. Helper yang disebut sudah menjadi seam yang digunakan; sisa
+  modularisasi tanggung jawab renderer dicatat pada butir berikutnya.
+- [x] Pastikan painter dan exporter memakai kontrak output/presentasi bersama
+  tanpa menjadikan preference viewport sebagai state ekspor. Keduanya menerima
+  `RenderRequest`; Workbench menyusun PreviewConfig, sementara eksportir hanya
+  menerima ExportConfig eksplisit.
 
 ### Tahap 3a — `remark-relgeo`
 
-**Status:** belum dimulai.
+**Status:** selesai; default ShadedView, konfigurasi mode, diagnostik mode tak didukung, dan batas preview-only dibuktikan di [evidence remark-relgeo](../evidence/plan-17-remark-relgeo-2026-12-05.json).
 
-- [ ] Jadikan ShadedView mode default untuk preview Markdown.
-- [ ] Sediakan konfigurasi plugin dan, bila sesuai, metadata code fence untuk
+- [x] Jadikan ShadedView mode default untuk preview Markdown.
+- [x] Sediakan konfigurasi plugin dan, bila sesuai, metadata code fence untuk
   memilih setiap mode gambar yang didukung.
-- [ ] Implementasikan ShadedView: warna authored dan pola garis hasil resolusi
+- [x] Implementasikan ShadedView: warna authored dan pola garis hasil resolusi
   DSL/standar/spec tetap dipakai; ukuran screen-space serta visibility sama
   dengan Linework. Beri diagnostic jelas bila capability belum tersedia.
-- [ ] Pertahankan sifat preview-only dan jangan menambahkan state editor seperti
+- [x] Pertahankan sifat preview-only dan jangan menambahkan state editor seperti
   zoom, selection, atau overlay interaktif.
 
 ### Tahap 4 — Ekspor terpisah dan eksplisit
 
-**Status:** belum dimulai.
+**Status:** sebagian selesai. Playground sudah membangun RenderedView `ExportConfig` baru dan memanggil `renderer-svg`; tombol ekspor adalah command eksplisit, bukan serialisasi SVG preview. Flutter juga menerima `ExportConfig` melalui command Workbench. Precedence frame/scale, metadata, visibility, gaya, mode, dan format memiliki unit/conformance coverage. Yang belum ada adalah UI ekspor yang dapat menyetel seluruh field ExportConfig, serta fixture-conformance penuh antara Flutter dan SVG Renderer.
 
-- [ ] Jadikan ekspor sebagai kontrak hasil yang harus lengkap dan benar sebelum
+- [x] Jadikan ekspor sebagai kontrak hasil yang harus lengkap dan benar sebelum
   fitur dianggap selesai; jangan menerima output best-effort atau opsi yang
-  diabaikan diam-diam.
-- [ ] Playground membentuk ExportConfig eksplisit dan mendelegasikan serialisasi
+  diabaikan diam-diam. Format/opsi tak didukung ditolak oleh resolver policy;
+  unit tests menguji format SVG dan penolakan format PDF.
+- [x] Playground membentuk ExportConfig eksplisit dan mendelegasikan serialisasi
   SVG langsung ke `renderer-svg`, bukan mengekspor SVG viewport aktif atau
   menggandakan serializer.
-- [ ] Buat/configure dialog atau command ekspor dari ExportConfig, bukan dari
-  snapshot SVG viewport aktif.
-- [ ] Default target, frame, scale, role visibility, output style, background,
+- [x] Command ekspor membentuk RenderedView dan ExportConfig baru; ia tidak
+  memakai SVG viewport aktif, zoom, pan, mode kerja, atau overlay editor.
+- [x] Default target, frame, scale, role visibility, output style, background,
   metadata, dan format harus terlihat atau mengikuti precedence yang
   disepakati: DSL eksplisit menang, ExportConfig mengisi nilai yang tidak
   ditulis, lalu berlaku standar role terpilih/spec/renderer sesuai field.
-- [ ] Beri aksi eksplisit “gunakan visibility preview saat ini” hanya jika
-  memang diperlukan; tampilkan bahwa pilihan itu disalin ke ExportConfig.
-- [ ] Verifikasi `meta.visible`, role filters, dimension/annotation, authored
-  stroke/fill, dan exclusion overlay editor pada hasil.
+  ExportConfig berisi format, target, visibility RenderedView, style, serta
+  metadata eksplisit; frame/scale memakai nilai DSL bila ada dan default bila
+  tidak ada. UI pengaturan field tambahan masih menjadi pekerjaan terbuka.
+- [x] Aksi eksplisit “gunakan visibility preview saat ini” tidak diperlukan:
+  ekspor memakai setelan mode RenderedView yang tersimpan terpisah dari mode
+  preview aktif dan membangun visibility ExportConfig sendiri.
+- [x] Verifikasi `meta.visible`, role filters, dimension/annotation, authored
+  stroke/fill, dan exclusion overlay editor pada hasil. Covered by renderer
+  shared fixtures, Flutter exporter tests, dan `toExportConfig` mapping tests;
+  parity penuh kedua serializer masih tercatat pada butir berikut.
 - [ ] Pastikan export Flutter dan SVG Renderer mengikuti semantik sama meskipun
   implementasi paint berbeda.
 - [ ] Pastikan `SvgExporter` Flutter mengimplementasikan seluruh kontrak output
   yang disetujui dan lulus conformance penuh terhadap fixture/config yang sama
   dengan SVG Renderer.
-- [ ] Tolak konfigurasi/format yang tidak dapat didukung secara eksplisit;
-  jangan menghasilkan artefak parsial yang tampak sukses.
+- [x] Tolak konfigurasi/format yang tidak dapat didukung secara eksplisit;
+  jangan menghasilkan artefak parsial yang tampak sukses. Renderer menolak
+  format selain SVG; Flutter policy memvalidasi format, scale, frame, dan
+  alignment sebelum serialisasi.
 
 ### Tahap 5 — Conformance, usability, dan integrasi
 
-**Status:** belum dimulai.
+**Status:** sebagian selesai. Fixture lintas-surface dan consumer renderer/CLI/Markdown/MCP lulus sesuai [evidence lintas-surface](../evidence/plan-17-cross-surface-2026-12-05.json); setiap bentuk point diuji di SVG Renderer dan Flutter termasuk ekspor. Flutter analyzer dan 378 tes penuh lulus; lima Playground `display-controls` E2E lulus pada bundle sementara, termasuk konfigurasi point lintas skala. Screenshot/accessibility review terbaru, matriks visual keseluruhan, gate renderer unit/build via Vite, full Playground E2E tanpa kegagalan, serta conformance runtime Flutter/Playground lengkap masih terbuka.
 
-- [ ] Tambahkan fixture kontrak untuk metadata author, role, visibility,
+- [x] Tambahkan fixture kontrak untuk metadata author, role, visibility,
   `pointShape`, stroke-width, fill, dimensions/annotations, serta overlay
-  anchor/control-point terpisah.
-- [ ] Uji setiap bentuk point yang dinyatakan geometry spec di SVG Renderer dan
+  anchor/control-point terpisah. Fixture bersama yang dirujuk evidence mencakup
+  role, visibility, pointShape, authored stroke, preview policy, dan ekspor;
+  marker overlay diuji terpisah dari authored point.
+- [x] Uji setiap bentuk point yang dinyatakan geometry spec di SVG Renderer dan
   Flutter, termasuk ekspor; jangan menganggap fallback visual setara dengan
-  bentuk yang diminta.
+  bentuk yang diminta. SVG Renderer dan Flutter menguji `dot`, `cross`, `plus`,
+  `circle`, `square`, dan `diamond`.
 - [ ] Tambahkan test lintas mode dan skala: zoom in/out, `scene.scale` berbeda,
   view scale berbeda, frame auto/fixed, dan overflow sesuai kebijakan.
 - [ ] Tambahkan bukti visual untuk light/dark, garis tipis/tebal, marker, teks,
   dan scene besar yang di-fit.
-- [ ] Pastikan perubahan viewport tidak mengubah semantic projection atau file
-  export default.
-- [ ] Audit CLI, doc-site, Markdown/MCP, dan integrasi lain; consumer mengikuti
+- [x] Pastikan perubahan viewport tidak mengubah semantic projection atau file
+  export default. Preference display dipisahkan dari source; test Playground
+  dan unit mapping memastikan ExportConfig tidak mengandung mode/zoom/overlay
+  preview. Shared semantic fixture membandingkan isi model dan hasil output.
+- [x] Audit CLI, doc-site, Markdown/MCP, dan integrasi lain; consumer mengikuti
   behavior baru hanya lewat dependency/contract yang diterima, tidak dengan
-  copy-paste default sendiri.
+  copy-paste default sendiri. Bukti audit/consumer gates ada di [cross-surface
+  evidence](../evidence/plan-17-cross-surface-2026-12-05.json); runtime visual
+  browser penuh masih dibatasi item verifikasi lain.
 - [ ] Jalankan gate repo terdampak dan catat bukti per repo/submodule. Gunakan
   workflow Rencana 15 yang sudah tersedia bila perubahan mengaktifkan jalur
   lintas-repo relevan.
@@ -405,37 +443,43 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 
 ## 6. Kriteria penerimaan
 
-- [ ] Decision 12 dan amendemen normatif yang dirujuknya memiliki status
-  penerimaan, versi kontrak, dan perubahan kompatibilitas yang jelas.
-- [ ] DSL values memengaruhi preview/output sesuai tabel precedence; UI override
-  tidak merusak atau menulis ulang DSL.
+- [x] Decision 12 dan amendemen normatif yang dirujuknya memiliki status
+  penerimaan, versi kontrak, dan perubahan kompatibilitas yang jelas. Keputusan
+  diterima, dicatat untuk lini kompatibilitas `0.5`, dan dipautkan pada evidence
+  amendemen spec.
+- [x] DSL values memengaruhi preview/output sesuai tabel precedence; UI override
+  tidak merusak atau menulis ulang DSL. Test PlayGround membuktikan target/mode
+  tidak mengubah source; fixture dan serializer tests membuktikan precedence.
 - [ ] Screen-space line width dapat dikonfigurasi, berbeda dari helper-line
   width, dan tidak berubah karena zoom/`scene.scale` pada work preview.
 - [ ] Work image config controls point symbol size (not shape), arrowhead size,
   non-object text size, and visible stroke thickness; size remains stable under
   zoom, `scene.scale`, and `view.scale`.
-- [ ] Relative line mode reads authored/dependency values one-way for the
+- [x] Relative line mode reads authored/dependency values one-way for the
   display calculation; its screen-space result does not write back to or change
   its inputs, geometry, dependencies, or downstream results. With unchanged
   inputs and configuration it remains stable across viewport zoom and
   presentation scale.
-- [ ] For final output, explicit DSL values win field-by-field; ExportConfig
-  supplies omitted values before spec/renderer defaults.
-- [ ] ShadedView mengikuti warna dan pola garis hasil resolusi DSL/standar/spec,
+- [x] For final output, explicit DSL values win field-by-field; ExportConfig
+  supplies omitted values before spec/renderer defaults. Unit/conformance tests
+  cover authored stroke, style fallback, scale, and frame precedence.
+- [x] ShadedView mengikuti warna dan pola garis hasil resolusi DSL/standar/spec,
   tetapi memakai ukuran screen-space dan visibility yang sama dengan Linework.
-- [ ] Visibility output sesuai revisi spec yang disetujui: objek utama tampil
+- [x] Visibility output sesuai revisi spec yang disetujui: objek utama tampil
   secara default; point dan elemen pendukung tersembunyi kecuali diminta oleh
   konfigurasi hasil; `visible` eksplisit di DSL mengungguli konfigurasi
   RenderedView/ExportConfig; grid dan overlay editor dikecualikan dari output
   normal.
-- [ ] Mode kerja, filter role/overlay, fill/shading, dan tema memiliki nama serta
-  perilaku yang dapat dibedakan pengguna.
-- [ ] Preview settings tidak bocor ke output default. ExportConfig memberi
+- [x] Mode kerja, filter role/overlay, fill/shading, dan tema memiliki nama serta
+  perilaku yang dapat dibedakan pengguna. Playground dan Flutter memiliki mode
+  selector, role/overlay controls, fill/shading policy, dan tema.
+- [x] Preview settings tidak bocor ke output default. ExportConfig memberi
   hasil deterministik dan override-nya eksplisit.
-- [ ] Ekspor dari Playground memakai `renderer-svg` dengan ExportConfig
-  tersendiri; ekspor Flutter mendukung kontrak output lengkap lewat exporter
-  native dan lulus conformance penuh.
-- [ ] Tidak ada opsi ekspor yang diabaikan diam-diam atau hasil ekspor parsial;
+- [x] Ekspor dari Playground memakai `renderer-svg` dengan ExportConfig
+  tersendiri; Flutter exporter menerima kontrak ExportConfig dan menguji frame,
+  scale, visibility, style, unit, metadata, serta point shapes. Flutter parity
+  penuh masih menjadi butir terbuka berikutnya.
+- [x] Tidak ada opsi ekspor yang diabaikan diam-diam atau hasil ekspor parsial;
   opsi/format yang tidak didukung menghasilkan kegagalan yang jelas.
 - [ ] Playground dan Flutter lulus conformance untuk request yang setara; gap
   backend dinyatakan dan tidak disamarkan.
@@ -445,12 +489,13 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 - [ ] Backend Flutter tersusun dari modul rendering dengan tanggung jawab
   jelas; painter mengorkestrasi modul dan exporter memakai kontrak output
   bersama.
-- [ ] `remark-relgeo` memakai ShadedView sebagai default dan dapat
+- [x] `remark-relgeo` memakai ShadedView sebagai default dan dapat
   dikonfigurasi untuk mode yang didukung.
-- [ ] Gambar hasil mempertahankan stroke authored `1 mm` saat
+- [x] Gambar hasil mempertahankan stroke authored `1 mm` saat
   `scene.scale: "1:4"` maupun saat `view.scale` berubah; nilai numerik tanpa
   unit mengikuti `scene.unit`. Ini terpisah dari kompensasi stroke gambar kerja.
-- [ ] SVG Renderer/CLI dan consumer terkait mengikuti kontrak yang disetujui.
+- [x] SVG Renderer/CLI dan consumer terkait mengikuti kontrak yang disetujui;
+  conformance fixture dan build/consumer evidence dicatat di Tahap 5.
 - [ ] Seluruh gate dan bukti deployment yang relevan tercatat; tidak ada
   perubahan pada makna koordinat, measurement, atau `scene.scale`.
 
@@ -489,13 +534,13 @@ Untuk setiap fase, simpan:
 | Riset pola aplikasi CAD/3D | Selesai | Sumber resmi AutoCAD, Blender, SketchUp dicatat di Decision 12. |
 | Audit source lintas-lapisan | Selesai | Snapshot audit 2026-12-03; root `1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5`; detail dan submodule revisions di Decision 12. |
 | Register keputusan produk | Selesai | Keputusan produk dan arah amendemen dicatat di Decision 12; detail teknis yang boleh diputuskan agent dan fitur yang sengaja ditunda dibedakan eksplisit. |
-| Tahap 0: impact map dan amendemen normatif spec | Spec/fixture siap; impact audit sebagian | Bukti di `docs/evidence/plan-17-spec-amendment-2026-12-05.json` dan `docs/evidence/plan-17-cross-surface-2026-12-05.json`; validasi Playground interaktif dan Flutter native masih belum verified. Klasifikasi kompatibilitas tetap line `0.5`. |
+| Tahap 0: impact map dan amendemen normatif spec | Selesai pada batas normatif; runtime consumer tercatat di Tahap 5 | Bukti di `docs/evidence/plan-17-spec-amendment-2026-12-05.json` dan `docs/evidence/plan-17-cross-surface-2026-12-05.json`; klasifikasi kompatibilitas tetap line `0.5`. |
 | Kebijakan tanggung jawab/precedence | Keputusan produk dan amendemen normatif selesai | Dicatat di Decision 12 dan amendemen spec; implementasi lintas-consumer serta conformance masih perlu dikerjakan. |
-| Kontrak bersama/API renderer | Belum dimulai | Menunggu desain kontrak dan resolusi butir terbuka yang memengaruhinya. |
-| Playground | Belum dimulai | Menunggu kontrak bersama. |
-| Flutter Workbench | Belum dimulai | Menunggu kontrak bersama. |
-| Export separation | Belum dimulai | Rincian field dan resolusi standar role dalam ExportConfig masih perlu dirancang. |
-| Cross-consumer gates dan evidence | Belum dimulai | Scope ditentukan lewat impact map. |
+| Kontrak bersama/API renderer | Source selesai; CI Renderer lulus | Renderer menerima request preview/export eksplisit dan capability map; lint, unit tests, dan build package lulus CI. |
+| Playground | Source selesai; CI lint/UX/build/unit lulus | Lima `display-controls` E2E lulus pada bundle sementara; root candidate browser suite gagal saat memakai gitlink Renderer lama. Rerun kandidat dengan gitlink dependency tuple yang kini diselaraskan masih diperlukan. |
+| Flutter Workbench | Sebagian selesai | Mode/settings, persistensi, kontrol point/grid, request wiring, enam point shapes; 378 tes/analyzer lulus. Skala/parity lintas-platform dan modularisasi masih terbuka. |
+| Export separation | API fondasi ada; UI/contract parity belum selesai | Playground membentuk ExportConfig eksplisit dan memanggil renderer; export UI/options parity penuh serta Flutter conformance masih terbuka. |
+| Cross-consumer gates dan evidence | Sebagian selesai | Evidence lintas-surface/consumer serta CI child resmi tercatat; root browser suite dengan dependency tuple lengkap, visual runtime penuh, dan deployment masih terbuka. |
 | Release/deployment | Belum dimulai | Hanya jika perubahan package/public surface memerlukannya. |
 
 ## 10. Hubungan dengan Rencana 15

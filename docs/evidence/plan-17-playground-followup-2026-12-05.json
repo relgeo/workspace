@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "recordType": "plan-17-rendering-followup-evidence",
+  "capturedAt": "2026-12-06",
+  "scope": [
+    "display-controls source and per-mode preference behavior",
+    "screen-space authored point diameter under viewport zoom, scene.scale, and view.scale",
+    "Flutter Workbench per-mode display controls and preference persistence",
+    "all normative point shapes in Flutter canvas and SVG export",
+    "current local test/build boundaries"
+  ],
+  "checks": [
+    {
+      "command": "pnpm exec tsc --noEmit",
+      "repository": "playground",
+      "result": "passed",
+      "covers": ["Playground TypeScript"]
+    },
+    {
+      "command": "pnpm lint",
+      "repository": "playground",
+      "result": "passed",
+      "covers": ["Playground lint"]
+    },
+    {
+      "command": "pnpm lint",
+      "repository": "renderer-svg",
+      "result": "passed",
+      "covers": ["SVG Renderer TypeScript"]
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:4174/playground/ pnpm exec playwright test e2e/display-controls.spec.ts",
+      "repository": "playground",
+      "result": "passed",
+      "outputExcerpt": "5 passed (18.4s)",
+      "harness": "Temporary esbuild bundle and local static server; Vite could not start because Rolldown's native binding is rejected by macOS Team ID validation.",
+      "covers": [
+        "target/mode selector separation",
+        "preference restoration without DSL mutation",
+        "visibility and per-tab reset behavior",
+        "per-mode settings independence",
+        "configured point diameter is 12 CSS px and remains stable under scene.scale 1:4, view.scale 1:2, and zoom in/out"
+      ]
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:4174/playground/ pnpm exec playwright test",
+      "repository": "playground",
+      "result": "inconclusive",
+      "outputExcerpt": "20 passed, 8 timed out (2.7m)",
+      "boundary": "The temporary unminified esbuild bundle and four parallel browser workers exceeded the 20-second per-test budget. This is not a production Vite build and is not used as a green-suite claim.",
+      "covers": ["broad Playground browser behavior"]
+    },
+    {
+      "command": "/Users/agusmade/development/flutter/bin/flutter analyze",
+      "repository": "flutter",
+      "result": "passed",
+      "outputExcerpt": "No issues found!",
+      "covers": ["Flutter static analysis"]
+    },
+    {
+      "command": "/Users/agusmade/development/flutter/bin/flutter test",
+      "repository": "flutter",
+      "result": "passed",
+      "outputExcerpt": "378 tests passed",
+      "covers": [
+        "Flutter full unit/widget/golden suite",
+        "SVG exporter emits six distinct normative point shapes",
+        "Workbench preview mode and per-mode display settings reach RenderRequest",
+        "display preference persistence and reset behavior"
+      ]
+    },
+    {
+      "command": "pnpm build; pnpm test",
+      "repository": "playground and renderer-svg",
+      "result": "blocked-by-local-runtime",
+      "boundary": "Vite/Rolldown native binding fails macOS code-signature Team ID validation in the Codex process; the WASI fallback package is absent. The attempted localhost server startup via Vite failed for the same reason."
+    },
+    {
+      "command": "/Users/agusmade/development/flutter/bin/flutter analyze",
+      "repository": "flutter",
+      "result": "passed",
+      "outputExcerpt": "No issues found!",
+      "covers": ["Workbench display settings implementation"]
+    },
+    {
+      "command": "pnpm install --frozen-lockfile; pnpm build",
+      "repository": "workspace and renderer-svg",
+      "result": "blocked-by-local-runtime",
+      "outputExcerpt": "Lockfile is up to date; pnpm build reports Cannot find module @rollup/rollup-darwin-arm64.",
+      "boundary": "Escalated shell execution and frozen-lockfile reinstall did not make the native binding load. No lockfile changes were made."
+    },
+    {
+      "command": "pnpm test",
+      "repository": "renderer-svg",
+      "result": "blocked-by-local-runtime",
+      "outputExcerpt": "Vitest startup: Cannot find native binding; Cannot find module @rolldown/binding-wasm32-wasi.",
+      "boundary": "The local Vite/Rolldown runtime cannot initialize, so this run did not execute renderer unit tests."
+    },
+    {
+      "command": "GitHub Actions: Lint, build, and test; official main CI run 47547658217",
+      "repository": "playground",
+      "result": "passed",
+      "url": "https://github.com/relgeo/playground/actions/runs/47547658217",
+      "covers": ["Playground lint", "UX contract audit", "Vite production build", "unit tests"],
+      "boundary": "This child workflow does not run the Playwright browser suite; root candidate integration runs it."
+    },
+    {
+      "command": "GitHub Actions: Lint, test, and build; official Renderer PR run 47547790316",
+      "repository": "renderer-svg",
+      "result": "passed",
+      "url": "https://github.com/relgeo/renderer-svg/actions/runs/47547790316",
+      "covers": ["Renderer lint", "unit tests", "package build"]
+    },
+    {
+      "command": "GitHub Actions: Format, analyze, test, and native desktop builds; official Flutter main run 47547958477",
+      "repository": "flutter",
+      "result": "passed",
+      "url": "https://github.com/relgeo/flutter/actions/runs/47547958477",
+      "covers": ["format", "analyze", "Flutter tests", "macOS build", "Linux build", "Windows build"]
+    },
+    {
+      "command": "GitHub Actions: Root Pages candidate for Playground-only gitlink 47547780102",
+      "repository": "workspace",
+      "result": "failed-stale-dependency-baseline",
+      "url": "https://github.com/relgeo/workspace/actions/runs/47547780102",
+      "outputExcerpt": "Playground browser E2E could not find data-role=point because the candidate retained the previous Renderer gitlink.",
+      "boundary": "This candidate did not test the complete current Playground-to-Renderer dependency tuple and was not promoted. The root baseline is being aligned to the accepted main SHA of each changed child before rerunning integration."
+    }
+  ],
+  "changedFiles": [
+    "playground/src/components/Preview.tsx",
+    "playground/src/App.tsx",
+    "playground/e2e/display-controls.spec.ts",
+    "playground/e2e/playground.spec.ts",
+    "flutter/lib/src/ui/canvas_painter.dart",
+    "flutter/lib/src/ui/svg_exporter.dart",
+    "flutter/lib/src/ui/cad_workbench.dart",
+    "flutter/lib/src/ui/workbench_display_preferences.dart",
+    "flutter/lib/src/features/preview/workbench_display_settings_dialog.dart",
+    "flutter/lib/src/features/preview/workbench_viewport_panel.dart",
+    "flutter/lib/src/features/preview/workbench_viewport_toolbar.dart",
+    "flutter/test/svg_exporter_contract_test.dart",
+    "flutter/test/workbench_display_preferences_test.dart",
+    "flutter/test/workbench_display_settings_dialog_test.dart",
+    "flutter/test/widget_test.dart"
+  ],
+  "claimLimit": "Configured point diameter remains 12 CSS px across scene.scale 1:4, view.scale 1:2, and viewport zoom in/out in the focused browser E2E harness. Playground official CI proves Vite production build and unit tests; Renderer official CI proves lint, build, and tests; Flutter official CI proves analyzer/tests and native builds on macOS/Linux/Windows. The root candidate browser suite has not yet passed with the aligned dependency tuple; the stale-dependency failure is recorded and not treated as product evidence. The broad temporary Playground browser suite, Flutter visual parity under varying scales, full cross-surface export conformance, visual/accessibility review, and production deployment remain unverified."
+}

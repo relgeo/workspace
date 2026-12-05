@@ -42,7 +42,11 @@
     "breaking": "A breaking language-contract change moves the coordinated package family to the next compatibility line, for example 0.6.x. Before the 0.5 line is declared adopted/mature, presentation-default refinements that preserve syntax, explicit authored values, and geometry/measurement semantics may remain on 0.5.x after cross-consumer conformance.",
     "preAdoptionDefaultRefinement": {
       "appliesWhile": "0.5 is not yet declared mature/adopted by users",
-      "scope": ["presentation visibility defaults", "presentation style defaults", "editor display defaults"],
+      "scope": [
+        "presentation visibility defaults",
+        "presentation style defaults",
+        "editor display defaults"
+      ],
       "compatibilityLineChange": false,
       "releaseRequirement": "Update affected shared fixtures and consumers, confirm explicit authored DSL values and geometry/measurement semantics are preserved, and document any changed default output.",
       "reassessWhen": "Users are relying on the prior defaults, or a change affects syntax, explicit authored values, geometry, measurement, or another stable contract."
@@ -186,7 +190,7 @@
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

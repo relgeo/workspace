@@ -1,6 +1,6 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk dan amendemen normatif selesai. Playground memiliki kontrol tampilan per-mode; E2E `display-controls` terarah lulus pada harness lokal, termasuk diameter point terkonfigurasi 12 CSS px yang stabil pada `scene.scale: 1:4`, `view.scale: 1:2`, serta zoom in/out. CI resmi Playground lulus lint, UX audit, build Vite, dan unit test. Flutter memiliki selector mode, dialog setting per-mode, preferensi tersimpan, dan painter menerima PreviewConfig; keenam bentuk point tersedia di painter/exporter. Analyzer dan suite Flutter penuh (378 tes), serta CI build/test pada macOS, Linux, dan Windows lulus. Renderer SVG lulus lint/build/test di CI. Integrasi root belum tertutup: kandidat awal gagal karena hanya mengangkat gitlink Playground sementara Renderer masih pada baseline lama; metadata SVG point yang dibutuhkan tes ukuran screen-space belum tersedia pada baseline itu. Gitlink lokal kini diselaraskan ke tiga commit `main` yang lulus CI untuk menguji dependency set lengkap. Yang masih terbuka adalah bukti E2E kandidat dengan graph lengkap, kompensasi/visual parity Flutter pada variasi skala, dialog dan kontrak ekspor terpadu lintas surface, conformance visual/runtime lengkap, serta release/deployment.
+**Status:** keputusan produk dan amendemen normatif selesai. Playground memiliki kontrol tampilan per-mode; browser E2E membuktikan diameter point 12 CSS px tetap stabil pada `scene.scale: 1:4`, `view.scale: 1:2`, serta zoom in/out. CI Playground lulus lint, UX audit, build Vite, dan unit test. Flutter memiliki selector mode, dialog setting per-mode, preferensi tersimpan, dan painter menerima PreviewConfig; keenam bentuk point tersedia di painter/exporter. Analyzer dan suite Flutter penuh (378 tes), serta CI build/test pada macOS, Linux, dan Windows lulus. Renderer SVG lulus lint/build/test di CI. Root Integration PR run 47549751371 lulus gate local, browser E2E, build Playground/doc-site candidate, provenance, dan artifact Pages pada graph dengan gitlink Playground, Renderer, Flutter yang tervalidasi. Public-registry gate masih gagal karena npm `@relgeo/renderer-svg@0.5.2` berasal dari gitHead `c16d0ac` dan belum memuat API/metadata pada source main `830e8d0`; versi paket baru dan refresh lockfile consumer menunggu boundary publish manual. Yang masih terbuka adalah kompensasi/visual parity Flutter pada variasi skala, dialog dan kontrak ekspor terpadu lintas surface, conformance visual/runtime lengkap, serta release/deployment.
 
 **Tanggal:** 2026-12-03
 **Diperbarui:** 2026-12-06
@@ -297,7 +297,7 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 2 — Playground
 
-**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. E2E itu membuktikan diameter 12 CSS px tetap stabil ketika target berpindah dari scene berskala 1:4 ke view berskala 1:2 serta saat zoom in/out. Full suite browser pada harness sementara sebelumnya menghasilkan 20 pass/8 timeout dan tidak dipakai sebagai bukti green. Kandidat root yang menjalankan browser suite gagal sebelum tes diameter dapat menemukan `data-role="point"`, karena candidate hanya memakai gitlink Playground baru dengan Renderer lama; dependency set sekarang diselaraskan untuk rerun integrasi. Rincian perintah dan batas bukti ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
+**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. Root Integration run 47549751371 kini menjalankan seluruh browser suite pada source dan dependency graph yang diselaraskan; browser checks, build Playground, build doc-site, provenance, dan artifact candidate lulus. Full suite browser sementara lama yang menghasilkan 20 pass/8 timeout tidak dipakai sebagai bukti green; run CI root menjadi bukti full suite terkini. Kegagalan candidate awal terjadi karena hanya gitlink Playground yang diperbarui, sementara Renderer masih lama dan tidak mengeluarkan `data-role="point"`; sinkronisasi dependency tuple memperbaiki kegagalan tersebut. Rincian perintah dan batas bukti ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
 
 - [x] Pisahkan selector target (scene/view/sheet) dari selector gaya tampilan.
 - [x] Ganti konstanta Static 2 px dengan setting screen-space yang disetujui;
@@ -431,10 +431,16 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 6 — Release dan penutupan
 
-**Status:** belum dimulai.
+**Status:** sebagian dimulai. Version bump package `@relgeo/renderer-svg@0.5.3`
+telah digabung ke `main` setelah CI child lulus; ini patch release dalam
+compatibility line 0.5 dan mempertahankan sintaks DSL. npm masih menyajikan
+0.5.2, jadi publish manual, lockfile refresh consumer, public-registry gate,
+Pages deployment, dan owner smoke setelah deploy belum selesai.
 
-- [ ] Tentukan package versioning dan dependency refresh berdasarkan impact
-  report serta aturan kompatibilitas.
+- [x] Tentukan package versioning dan dependency refresh berdasarkan impact
+  report serta aturan kompatibilitas: Renderer memakai patch 0.5.3, dependency
+  consumer tetap pada rentang compatibility line `^0.5.0`, lalu lockfile
+  consumer disegarkan setelah npm publish.
 - [ ] Rilis/publish hanya package yang benar-benar berubah; verifikasi registry
   dan provenance sesuai workflow proyek.
 - [ ] Perbarui doc-site/consumer, bukti deployment, dan smoke test visual jika
@@ -537,10 +543,10 @@ Untuk setiap fase, simpan:
 | Tahap 0: impact map dan amendemen normatif spec | Selesai pada batas normatif; runtime consumer tercatat di Tahap 5 | Bukti di `docs/evidence/plan-17-spec-amendment-2026-12-05.json` dan `docs/evidence/plan-17-cross-surface-2026-12-05.json`; klasifikasi kompatibilitas tetap line `0.5`. |
 | Kebijakan tanggung jawab/precedence | Keputusan produk dan amendemen normatif selesai | Dicatat di Decision 12 dan amendemen spec; implementasi lintas-consumer serta conformance masih perlu dikerjakan. |
 | Kontrak bersama/API renderer | Source selesai; CI Renderer lulus | Renderer menerima request preview/export eksplisit dan capability map; lint, unit tests, dan build package lulus CI. |
-| Playground | Source selesai; CI lint/UX/build/unit lulus | Lima `display-controls` E2E lulus pada bundle sementara; root candidate browser suite gagal saat memakai gitlink Renderer lama. Rerun kandidat dengan gitlink dependency tuple yang kini diselaraskan masih diperlukan. |
+| Playground | Source selesai; CI lint/UX/build/unit dan root browser E2E lulus | Root Integration run 47549751371 memakai graph yang diselaraskan; browser suite, build Playground/doc-site, provenance, dan Pages artifact candidate lulus. Public-registry gate menunggu Renderer release/consumer lockfile refresh. |
 | Flutter Workbench | Sebagian selesai | Mode/settings, persistensi, kontrol point/grid, request wiring, enam point shapes; 378 tes/analyzer lulus. Skala/parity lintas-platform dan modularisasi masih terbuka. |
 | Export separation | API fondasi ada; UI/contract parity belum selesai | Playground membentuk ExportConfig eksplisit dan memanggil renderer; export UI/options parity penuh serta Flutter conformance masih terbuka. |
-| Cross-consumer gates dan evidence | Sebagian selesai | Evidence lintas-surface/consumer serta CI child resmi tercatat; root browser suite dengan dependency tuple lengkap, visual runtime penuh, dan deployment masih terbuka. |
+| Cross-consumer gates dan evidence | Sebagian selesai | Evidence lintas-surface/consumer, CI child, dan root candidate/browser gates tercatat; Flutter scale conformance, full visual/runtime matrix, public registry, dan deployment masih terbuka. |
 | Release/deployment | Belum dimulai | Hanya jika perubahan package/public surface memerlukannya. |
 
 ## 10. Hubungan dengan Rencana 15

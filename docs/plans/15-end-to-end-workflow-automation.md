@@ -28,8 +28,24 @@ full.
 Pada 2026-12-06, review kandidat Playground menemukan bahwa browser gate hanya
 berjalan pada scope `pages`, sehingga perubahan gitlink dalam scope `full`
 tidak memeriksa interaksi browser dengan dependency graph terbarunya. Workflow
-kini menjalankan browser checks kandidat pada kedua scope `pages` dan `full`;
-required check akan membuktikan perubahan guard ini sebelum dianggap selesai.
+kini menjalankan browser checks kandidat pada kedua scope `pages` dan `full`.
+PR #447/run [#47549751371](https://github.com/relgeo/workspace/actions/runs/47549751371)
+membuktikan full scope menjalankan dan meluluskan browser suite, build
+Playground/doc-site candidate, provenance, dan artifact verification pada
+gitlink Playground+Renderer+Flutter yang valid. Public-registry gate tetap
+terpisah dan menunggu Renderer package source terbaru dipublish serta lockfile
+consumer di-refresh.
+Stimulus Renderer 0.5.3 kemudian membuktikan satu gap auto-sync lain:
+repository-dispatch diterima, tetapi root sync berhenti di compatibility check
+karena `docs/compatibility-matrix.json` masih menyimpan `renderer-svg@0.5.2`
+sementara checkout source valid sudah `0.5.3` (run
+[#47550668407](https://github.com/relgeo/workspace/actions/runs/47550668407)).
+Root sync kini mengisi versi matrix dari `package.json` pada exact child SHA
+yang telah lulus CI, hanya untuk paket publik yang terdaftar; guard menolak
+compatibility line berbeda, downgrade, dan nama package yang tidak cocok.
+Failure-injection lokal membuktikan update, idempotensi, dan penolakan tersebut.
+Provider event sesudah workflow ini diterima masih diperlukan untuk menandai
+gap ini tertutup.
 Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
 indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan

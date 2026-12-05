@@ -486,6 +486,9 @@ jobs:
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
 
+      - name: Check automatic package-version matrix synchronization
+        run: pnpm run compatibility:package-version:sync:test
+
       - name: Check repository dependency graph
         run: pnpm run dependency:graph:check
 

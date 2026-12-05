@@ -414,7 +414,7 @@ Semua yang berada di repository publik harus aman dibaca umum. Data pribadi, kre
 
 - Seluruh package publik yang mengikuti kontrak DSL saat ini berada pada line 0.5.x.
 - Patch release dapat bergerak mandiri jika tidak mematahkan kontrak.
-- Perubahan kontrak bahasa yang breaking memindahkan seluruh family package yang terdampak ke line berikutnya, misalnya 0.6.x.
+- Perubahan kontrak bahasa yang breaking memindahkan seluruh family package yang terdampak ke line berikutnya, misalnya 0.6.x. Pengecualian pra-adopsi untuk penyempurnaan default presentasi pada line `0.5.x` dijelaskan di [Plan 02](./plans/02-contract-versioning.md) dan compatibility matrix; pengecualian itu tidak mencakup perubahan sintaks, nilai DSL eksplisit, geometri, atau pengukuran.
 - Tidak boleh ada package yang diam-diam memakai kontrak spec berbeda dari line yang dicantumkan pada metadata dan dokumentasinya.
 
 ### 2.5 Kriteria keputusan

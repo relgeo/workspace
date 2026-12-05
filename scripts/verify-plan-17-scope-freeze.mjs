@@ -6,6 +6,10 @@ const root = resolve(new URL("..", import.meta.url).pathname);
 const manifestPath = resolve(root, "docs/evidence/plan-17-scope-freeze-2026-12-05.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const env = { ...process.env, LC_ALL: "C", LANG: "C" };
+const approvedFollowUpHashes = Object.assign(
+  {},
+  ...(manifest.scopeAmendments ?? []).map((amendment) => amendment.approvedPaths ?? {}),
+);
 
 function git(args) {
   return execFileSync("git", args, { cwd: root, env, encoding: "utf8" }).trimEnd();
@@ -31,6 +35,7 @@ function assertEqual(actual, expected, label) {
 
 function pathAllowed(path) {
   return manifest.allowlist.exactPaths.includes(path) ||
+    Object.hasOwn(approvedFollowUpHashes, path) ||
     manifest.allowlist.surfacePrefixes.some((prefix) =>
       path === prefix ||
       path.startsWith(prefix) ||
@@ -39,8 +44,10 @@ function pathAllowed(path) {
 }
 
 function pathForbidden(path) {
-  return manifest.forbiddenPaths.exactPaths.includes(path) ||
-    manifest.forbiddenPaths.segments.some((segment) => path.includes(segment));
+  return !Object.hasOwn(approvedFollowUpHashes, path) && (
+    manifest.forbiddenPaths.exactPaths.includes(path) ||
+    manifest.forbiddenPaths.segments.some((segment) => path.includes(segment))
+  );
 }
 
 if (!/^[0-9a-f]{40}$/.test(manifest.baseline.rootHead ?? "")) {
@@ -57,7 +64,18 @@ for (const [path, expected] of Object.entries(manifest.forbiddenPaths.protectedH
     fail(`${path}: file is missing`);
     continue;
   }
-  assertEqual(actual, expected, `${path} protected hash`);
+  assertEqual(actual, approvedFollowUpHashes[path] ?? expected, `${path} protected hash`);
+}
+
+for (const [path, expected] of Object.entries(approvedFollowUpHashes)) {
+  let actual;
+  try {
+    actual = git(["hash-object", path]);
+  } catch {
+    fail(`${path}: owner-authorized follow-up path is missing`);
+    continue;
+  }
+  assertEqual(actual, expected, `${path} owner-authorized follow-up hash`);
 }
 
 const statusLines = git(["status", "--porcelain=v1"]).split("\n").filter(Boolean);
@@ -85,4 +103,4 @@ for (const path of [
 }
 
 if (process.exitCode) process.exit();
-console.log("Plan 17 scope-freeze guard passed: source hashes, protected paths, allowlist, and scene.scale boundary are intact.");
+console.log("Plan 17 scope-freeze guard passed: original source baseline, owner-authorized follow-up hashes, protected paths, allowlist, and scene.scale boundary are intact.");

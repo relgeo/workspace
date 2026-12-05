@@ -39,7 +39,14 @@
       "parserDiagnosticCode": "UNSUPPORTED_SPEC_VERSION"
     },
     "patch": "A patch release may move independently while the language contract remains compatible.",
-    "breaking": "A breaking language-contract change moves the coordinated package family to the next compatibility line, for example 0.6.x.",
+    "breaking": "A breaking language-contract change moves the coordinated package family to the next compatibility line, for example 0.6.x. Before the 0.5 line is declared adopted/mature, presentation-default refinements that preserve syntax, explicit authored values, and geometry/measurement semantics may remain on 0.5.x after cross-consumer conformance.",
+    "preAdoptionDefaultRefinement": {
+      "appliesWhile": "0.5 is not yet declared mature/adopted by users",
+      "scope": ["presentation visibility defaults", "presentation style defaults", "editor display defaults"],
+      "compatibilityLineChange": false,
+      "releaseRequirement": "Update affected shared fixtures and consumers, confirm explicit authored DSL values and geometry/measurement semantics are preserved, and document any changed default output.",
+      "reassessWhen": "Users are relying on the prior defaults, or a change affects syntax, explicit authored values, geometry, measurement, or another stable contract."
+    },
     "bumpPolicy": {
       "none": {
         "allowedChange": "none"
@@ -48,6 +55,12 @@
         "allowedChange": "patch-only",
         "targetPatchMustIncrease": true,
         "sameCompatibilityLine": true
+      },
+      "pre-adoption-default-refinement": {
+        "allowedChange": "patch-only",
+        "targetPatchMustIncrease": true,
+        "sameCompatibilityLine": true,
+        "requiresCrossConsumerConformance": true
       },
       "breaking": {
         "allowedChange": "next-compatibility-line",
@@ -59,11 +72,13 @@
     "releaseDecision": {
       "requiredWhen": [
         "breaking",
+        "pre-adoption-default-refinement",
         "partial"
       ],
       "allowedContractChanges": [
         "none",
         "patch-compatible",
+        "pre-adoption-default-refinement",
         "breaking"
       ],
       "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
@@ -83,6 +98,7 @@
   },
   "activeContractChange": {
     "id": "plan-16-global-scene-scale",
+    "status": "completed",
     "classification": "patch-compatible",
     "policyRevision": "g8-scene-scale-2026-12-01-r1",
     "rationale": "Global scene scale and explicit scene frame dimensions are additive presentation behavior. The runtime implementation is being prepared as patch releases on 0.5.x; internal ranges remain ^0.5.0. Consumer lockfiles must refresh after manual publication so Playground and doc-site resolve the accepted package versions.",
@@ -92,7 +108,7 @@
       "lockfileChange": true,
       "productionDeploymentRequired": true,
       "noOpRelease": "forbidden",
-      "nextRelease": "0.5.3 planned; manually publish changed packages in dependency order, refresh consumer lockfiles, then rerun public gates and deploy"
+      "nextRelease": "0.5.3 completed on 2026-12-01; see docs/releases/0.5.3.json. Further changes require their own release record."
     },
     "sheetWithoutView": "out-of-scope"
   },
@@ -100,15 +116,16 @@
     {
       "id": "plan-17-editor-visualization-display-policy",
       "status": "amendment-pre-release",
-      "classification": "breaking-on-release",
+      "classification": "pre-adoption-default-refinement",
       "currentCompatibilityLine": "0.5",
-      "targetCompatibilityLine": "0.6",
-      "policyRevision": "plan-17-decision-12-2026-12-05-r1",
+      "targetCompatibilityLine": "0.5",
+      "policyRevision": "plan-17-decision-12-2026-12-05-r2",
       "sourcePaths": [
+        "docs/plans/02-contract-versioning.md",
         "docs/plans/17-editor-visualization-and-display-controls.md",
         "docs/decisions/12-editor-visualization-display-policy.md"
       ],
-      "rationale": "The amendment changes implicit final-output defaults for guide and authored point visibility and introduces explicit consumer precedence. Existing documents with explicit visible values remain semantically direct, but consumers relying on implicit defaults require an explicit migration audit.",
+      "rationale": "This is an owner-approved pre-adoption presentation-default refinement for the still-maturing 0.5 line. It changes the default final-output visibility of guide and authored point objects; it does not remove DSL syntax or alter explicit authored values, geometry, or measurements. The change stays on 0.5.x after affected consumers and shared fixtures conform. Reassess if users begin relying on the prior defaults.",
       "preservedContracts": [
         "scene.scale and views.<id>.scale semantics from Plan 16",
         "world-space geometry, anchors, constraints, and measurement values",
@@ -116,10 +133,10 @@
         "DSL explicit values remain authoritative"
       ],
       "migration": {
-        "required": true,
+        "required": false,
         "actions": [
-          "Audit consumers that relied on implicit guide or point output visibility.",
-          "Add explicit visible or category ExportConfig where legacy output must be retained.",
+          "No bulk migration is required while there are no adopting users.",
+          "Use explicit visible or category ExportConfig only where a consumer needs to retain the previous appearance.",
           "Refresh shared fixtures and renderer/consumer conformance before release.",
           "Do not persist PreviewConfig/editor preference in DSL."
         ]
@@ -128,6 +145,7 @@
         "specAndFixturesMayBePrepared": true,
         "activeV05ConsumersMayClaimAdoption": false,
         "coordinatedPackageFamilyRequired": true,
+        "coordinationScope": "Coordinate only changed packages and consumers that adopt this behavior; unchanged packages do not need version bumps or republication.",
         "releaseDecisionRequired": true,
         "noPartialPublish": true
       }

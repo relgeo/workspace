@@ -1,6 +1,6 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk utama tercatat di Decision 12; paket kerja agent dan amendemen normatif spec belum dimulai. Audit baseline selesai.
+**Status:** keputusan produk utama tercatat di Decision 12; amendemen normatif dan fixture bersama sudah disiapkan serta divalidasi secara lokal. Implementasi lintas-consumer belum ditutup; bukti saat ini menunjukkan renderer/CLI/Markdown/MCP lulus, Playground dan Flutter masih memiliki batas validasi runtime yang tercatat. Kebijakan kompatibilitasnya adalah pre-adoption default refinement pada line `0.5.x`.
 
 **Tanggal:** 2026-12-03
 **Diperbarui:** 2026-12-05
@@ -20,6 +20,22 @@ Dokumen aturan lintas-lapisan berada di Decision 12. Keputusan produk yang
 sudah disetujui menjadi input pekerjaan; butir yang masih terbuka di Decision
 12 tetap harus dirancang sebelum implementasi terkait. Kode dan spec normatif
 tidak boleh mendahului keputusan yang mengubah makna DSL atau output.
+
+### Kebijakan kompatibilitas untuk pematangan `0.5.x`
+
+Pemilik proyek menetapkan bahwa RelGeo belum memiliki pengguna yang mengadopsi
+default tampilan saat ini dan lini `0.5.x` harus menjadi lini yang layak dipakai.
+Karena itu, perubahan default presentasi yang ditemukan saat uji manual
+dipandang sebagai penyempurnaan pra-adopsi dan dapat dibundel dalam `0.5.x`.
+Satu koreksi default tidak memicu kenaikan versi kompatibilitas; beberapa
+penyempurnaan dapat dikumpulkan sebelum rilis.
+
+Kebijakan ini tidak membolehkan perubahan diam-diam pada sintaks, nilai DSL
+eksplisit, geometri, atau pengukuran. Sebelum rilis, fixture bersama dan semua
+consumer yang terdampak tetap harus diperbarui dan lulus conformance. Jika
+pengguna mulai mengandalkan default lama, dampaknya harus dinilai ulang.
+Rinciannya dibakukan dalam [Plan 02](./02-contract-versioning.md) dan
+[`compatibility-matrix.json`](../compatibility-matrix.json).
 
 ## 2. Kondisi awal yang sudah diaudit
 
@@ -98,7 +114,7 @@ Ringkasan agar pekerjaan tidak menggandakan implementasi yang ada:
 
 ### Tahap 0 — Baseline keputusan dan amendemen normatif
 
-**Status:** keputusan produk utama selesai; tahap ini adalah pekerjaan agent pertama dan menjadi prasyarat implementasi.
+**Status:** sebagian selesai; audit/impact evidence dan amendment normatif telah dikerjakan. Rincian checklist di bawah tetap menjadi sumber status per butir.
 
 Agent menggunakan Decision 12 sebagai register keputusan yang telah disetujui,
 bukan meminta persetujuan ulang untuk setiap keputusan. Pecah pekerjaan tahap
@@ -168,7 +184,7 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 
 #### Tahap 0.1 — Impact map dan paket amendment
 
-**Status:** belum dimulai; agent dapat mengerjakannya sebagai task audit mandiri.
+**Status:** sebagian selesai; cross-surface impact audit tercatat di `docs/evidence/plan-17-cross-surface-2026-12-05.json`. Checklist yang belum terbukti tetap terbuka.
 
 - [ ] Petakan producer/consumer: spec, geometry/core, SVG Renderer, Playground,
   Flutter painter/exporter, CLI, `remark-relgeo`, doc-site, Markdown/MCP bila
@@ -195,8 +211,7 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 
 #### Tahap 0.2 — Amendemen spec dan bukti normatif
 
-**Status:** direncanakan; task agent mengubah spec setelah impact map, tanpa
-menunggu tahap implementasi consumer.
+**Status:** amendment normatif dan fixture bersama telah disiapkan; gate spec/conformance lokal lulus pada evidence 2026-12-05. Status ini menutup persiapan spec, bukan adopsi atau validasi runtime seluruh consumer.
 
 - [ ] Revisi spec 24.3–24.4 agar role tetap menyatakan kategori/style dan
   visibility default menyatakan apa yang masuk gambar hasil. Terapkan matriks
@@ -474,8 +489,8 @@ Untuk setiap fase, simpan:
 | Riset pola aplikasi CAD/3D | Selesai | Sumber resmi AutoCAD, Blender, SketchUp dicatat di Decision 12. |
 | Audit source lintas-lapisan | Selesai | Snapshot audit 2026-12-03; root `1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5`; detail dan submodule revisions di Decision 12. |
 | Register keputusan produk | Selesai | Keputusan produk dan arah amendemen dicatat di Decision 12; detail teknis yang boleh diputuskan agent dan fitur yang sengaja ditunda dibedakan eksplisit. |
-| Tahap 0: impact map dan amendemen normatif spec | Belum dimulai | Paket kerja agent pertama; mencakup compatibility, fixtures, contoh, versioning, dan bukti gate spec sebelum implementasi consumer. |
-| Kebijakan tanggung jawab/precedence | Keputusan produk selesai | Dicatat di Decision 12; kontrak normatif dan implementasi masih perlu dikerjakan. |
+| Tahap 0: impact map dan amendemen normatif spec | Spec/fixture siap; impact audit sebagian | Bukti di `docs/evidence/plan-17-spec-amendment-2026-12-05.json` dan `docs/evidence/plan-17-cross-surface-2026-12-05.json`; validasi Playground interaktif dan Flutter native masih belum verified. Klasifikasi kompatibilitas tetap line `0.5`. |
+| Kebijakan tanggung jawab/precedence | Keputusan produk dan amendemen normatif selesai | Dicatat di Decision 12 dan amendemen spec; implementasi lintas-consumer serta conformance masih perlu dikerjakan. |
 | Kontrak bersama/API renderer | Belum dimulai | Menunggu desain kontrak dan resolusi butir terbuka yang memengaruhinya. |
 | Playground | Belum dimulai | Menunggu kontrak bersama. |
 | Flutter Workbench | Belum dimulai | Menunggu kontrak bersama. |

@@ -11,8 +11,23 @@
       "docs/decisions/12-editor-visualization-display-policy.md"
     ],
     "sourceReadStatus": "read-completely-before-freeze",
-    "laterTaskRule": "Every dependent task must retain both exact sourcePaths; neither source document is an implementation target."
+    "laterTaskRule": "Every dependent implementation task must retain both exact sourcePaths; neither source document is an implementation target. A later owner-authorized policy amendment must be recorded as a scopeAmendment with exact approved file hashes."
   },
+  "scopeAmendments": [
+    {
+      "id": "plan-17-pre-adoption-compatibility-policy-2026-12-05-r2",
+      "authorizedBy": "Agus Made (owner instruction in the active task)",
+      "authorizedAt": "2026-12-05",
+      "reason": "Align compatibility policy with the owner's decision to mature RelGeo on 0.5.x and treat presentation-default iteration before adoption as same-line refinement; preserve original sourceBlobs as the frozen pre-amendment baseline.",
+      "approvedPaths": {
+        "docs/plans/02-contract-versioning.md": "d2908f5841758e86150ce599ffb4d4b493f6e571",
+        "docs/plans/17-editor-visualization-and-display-controls.md": "4aa54cf642d298c09a0d393f477711603a7238c9",
+        "docs/decisions/12-editor-visualization-display-policy.md": "305df0683363e7df1f71a8a8c39f5a790dda3a82",
+        "docs/MATURATION-MASTER-PLAN.md": "f30841274f38286f43da39bd6ed5c3aba65425a4",
+        "docs/REPOSITORY-MAP.md": "381fa52f5b97d0df49a31d0fedb316c94299d9e5"
+      }
+    }
+  ],
   "baseline": {
     "rootHead": "1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5",
     "sourceBlobs": {
@@ -231,7 +246,7 @@
       "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
     },
     "segments": [".git/", "node_modules/", ".dart_tool/", "build/", "dist/", ".env", ".env.", ".key", ".pem", ".secret"],
-    "rule": "Any protected hash mismatch or changed forbidden path fails closed. The two source documents are supplied untracked baseline anchors and are accepted only at their exact recorded hashes."
+    "rule": "Any unapproved protected hash mismatch or changed forbidden path fails closed. Original sourceBlobs remain the historical freeze baseline; only paths with an exact owner-authorized scopeAmendment hash may differ."
   },
   "guardCommand": "node scripts/verify-plan-17-scope-freeze.mjs",
   "implementationBoundary": "This freeze records scope and protects boundaries; it does not claim that Plan 17 implementation, browser behavior, export parity, or release/deployment validation is complete."

@@ -62,13 +62,16 @@ check(fixture.compatibilityLine === "0.5", "display-policy fixture stays on the 
 check(JSON.stringify(fixture.sourceAnchors) === JSON.stringify(expectedSourceAnchors), "fixture retains both exact Plan 17 and Decision 12 anchors");
 check(Array.isArray(fixture.cases) && fixture.cases.length === 8, "display-policy fixture contains all eight contract cases");
 check(manifest.editorVisualizationContract?.path === "visualization/editor-display-policy.v0.5.json", "fixture manifest points to the display-policy fixture");
-check(manifest.editorVisualizationContract?.compatibilityDisposition === "breaking-on-release-next-line-0.6", "fixture manifest records the pre-release compatibility disposition");
+check(manifest.editorVisualizationContract?.compatibilityDisposition === "pre-adoption-default-refinement-same-line-0.5", "fixture manifest records the pre-adoption 0.5 compatibility disposition");
 
 const pending = matrix.pendingContractChanges?.find((entry) => entry.id === "plan-17-editor-visualization-display-policy");
 check(pending?.status === "amendment-pre-release", "compatibility matrix keeps the amendment pre-release");
-check(pending?.classification === "breaking-on-release" && pending?.targetCompatibilityLine === "0.6", "compatibility matrix selects the next line for changed implicit defaults");
+check(pending?.classification === "pre-adoption-default-refinement" && pending?.targetCompatibilityLine === "0.5", "compatibility matrix keeps pre-adoption presentation defaults on line 0.5");
+check(matrix.policy?.preAdoptionDefaultRefinement?.compatibilityLineChange === false, "matrix allows pre-adoption presentation refinements without a compatibility-line bump");
+check(matrix.policy?.bumpPolicy?.["pre-adoption-default-refinement"]?.sameCompatibilityLine === true, "release bump policy keeps pre-adoption refinements on the same compatibility line");
+check(matrix.policy?.releaseDecision?.allowedContractChanges?.includes("pre-adoption-default-refinement"), "release records accept the pre-adoption refinement classification");
 check(pending?.releaseBoundary?.activeV05ConsumersMayClaimAdoption === false, "compatibility matrix blocks premature v0.5 adoption claims");
-check(pending?.migration?.required === true && pending.migration.actions.length >= 3, "compatibility matrix records an explicit migration audit");
+check(pending?.migration?.required === false && pending.migration.actions.some((action) => action.includes("No bulk migration")), "compatibility matrix waives bulk user migration while there are no adopting users");
 
 const roleCase = caseById("role-default-target");
 check(roleCase?.defaultHiddenRoles?.includes("guide") && roleCase?.defaultHiddenObjectKinds?.includes("point"), "fixture sets guide and point hidden in target output defaults");
@@ -105,12 +108,16 @@ check(scene.includes("scene.scale") && (scene.includes("resolved geometry") || s
 check(presentationIndex.includes("PreviewConfig") && presentationIndex.includes("authored stroke"), "presentation catalog cross-references the display amendment");
 check(specIndex.includes("editor-display-policy.v0.5.json") && specIndex.includes("scene.scale"), "spec catalog cross-references the fixture and preserved scale contract");
 check(summary.includes("ExportConfig") && summary.includes("point"), "spec summary records the display and point-content distinction");
-check(compatibilityAudit.includes("breaking-on-release") && compatibilityAudit.includes("migration"), "compatibility audit records the amendment decision and migration evidence");
+check(compatibilityAudit.includes("pre-adoption-default-refinement") && compatibilityAudit.includes("No bulk user migration"), "compatibility audit records the pre-adoption disposition and its adoption boundary");
 
 const protectedHashes = scopeFreeze.forbiddenPaths?.protectedHashes ?? {};
+const approvedFollowUpHashes = Object.assign(
+  {},
+  ...(scopeFreeze.scopeAmendments ?? []).map((amendment) => amendment.approvedPaths ?? {}),
+);
 for (const [path, expected] of Object.entries(protectedHashes)) {
   const actual = execFileSync("git", ["hash-object", path], { cwd: root, encoding: "utf8" }).trim();
-  check(actual === expected, `${path} protected hash matches the scope-freeze evidence`);
+  check(actual === (approvedFollowUpHashes[path] ?? expected), `${path} protected or owner-authorized hash matches the scope-freeze evidence`);
 }
 
 if (failures.length > 0) {

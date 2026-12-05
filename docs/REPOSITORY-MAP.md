@@ -180,7 +180,7 @@ Paket TypeScript berikut diterbitkan pada compatibility line `0.5.x`:
 | `@relgeo/remark-relgeo-hl` | `relgeo/remark-relgeo-hl` |
 | `@relgeo/cli` | `relgeo/cli` |
 
-Patch release boleh bergerak mandiri. Perubahan kontrak bahasa yang breaking harus memindahkan seluruh line package secara terkoordinasi ke `0.6.x`.
+Patch release boleh bergerak mandiri. Perubahan kontrak bahasa yang breaking harus memindahkan seluruh line package secara terkoordinasi ke `0.6.x`. Selama `0.5.x` masih dimatangkan sebelum adopsi pengguna, koreksi default presentasi yang menjaga sintaks, nilai DSL eksplisit, geometri, dan pengukuran tetap dapat dirilis dalam line yang sama setelah conformance seluruh consumer; lihat [Plan 02](./plans/02-contract-versioning.md).
 
 ## Ownership Dokumentasi
 

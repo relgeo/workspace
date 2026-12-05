@@ -103,6 +103,24 @@ objek utama dan menyembunyikan elemen pendukung termasuk `point` pada hasil
 default. Visibility eksplisit pada objek DSL mengungguli konfigurasi konsumen;
 sampai amendemen diterapkan dan dirilis, implementasi tetap mengikuti spec aktif.
 
+### Kebijakan kompatibilitas untuk default tampilan
+
+Pemilik proyek menetapkan bahwa RelGeo belum memiliki pengguna yang mengadopsi
+default tampilan yang lama, dan sasaran produk adalah membuat RelGeo layak
+digunakan pada lini `0.5.x`. Maka perubahan default visibility pada keputusan
+ini diperlakukan sebagai **pre-adoption default refinement** pada line `0.5`
+(`plan-17-decision-12-2026-12-05-r2` di compatibility matrix),
+bukan sebagai alasan otomatis untuk menaikkan compatibility line ke `0.6`.
+Penyempurnaan yang ditemukan lewat uji manual dapat dikumpulkan dalam satu
+siklus pematangan; tiap koreksi tidak dihitung sebagai breaking change baru.
+
+Pengecualian ini terbatas pada default presentasi sebelum adopsi pengguna.
+Sintaks, nilai eksplisit yang ditulis author, geometri, dan semantik pengukuran
+tetap dilindungi. Semua fixture dan consumer terdampak harus dikonformansikan
+sebelum rilis. Jika pengguna mulai mengandalkan default lama, klasifikasi harus
+dinilai ulang berdasarkan dampak nyata. Policy machine-readable berada pada
+[`docs/compatibility-matrix.json`](../compatibility-matrix.json).
+
 ### 3.3 Geometri, anotasi, dan overlay editor
 
 - **Geometri** adalah objek nyata dalam model dan memakai koordinat serta

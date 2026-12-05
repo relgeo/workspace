@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/playground",
+    "workflowPath": ".github/workflows/playground-ci.yml",
+    "runId": "47496381841",
+    "headSha": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
+    "scope": "child-ci:playground:attempt:1"
+  },
+  "proofId": "sha256:69e30a2aac08c5e11b8ca8b3ba311e4dddeac45607974cab6055f628dfb0c448",
+  "correlationId": "relgeo-child-ci-playground-47496381841-1",
+  "recordedAt": "2026-12-05T07:54:58.000Z",
+  "source": {
+    "repository": "relgeo/playground",
+    "workflowPath": ".github/workflows/playground-ci.yml",
+    "runId": "47496381841",
+    "runUrl": "https://github.com/relgeo/playground/actions/runs/47496381841",
+    "event": "push",
+    "branch": "main",
+    "headSha": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "cf3354df1f5b3346dd7270392414309d0c56a20b",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/playground",
+      "revision": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. The provider run has no uploaded workflow artifacts.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "Lint, build, and test",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

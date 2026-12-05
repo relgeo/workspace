@@ -433,14 +433,19 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 **Status:** sebagian dimulai. Version bump package `@relgeo/renderer-svg@0.5.3`
 telah digabung ke `main` setelah CI child lulus; ini patch release dalam
-compatibility line 0.5 dan mempertahankan sintaks DSL. npm masih menyajikan
-0.5.2, jadi publish manual, lockfile refresh consumer, public-registry gate,
+compatibility line 0.5 dan mempertahankan sintaks DSL. Root PR #447 menjalankan
+full Integration pada source terbaru: verify dan build/test Flutter semua lulus,
+sementara public gate gagal hanya karena npm masih menyajikan Renderer 0.5.2.
+Kandidat aggregate berikutnya disiapkan sebagai `docs/releases/0.5.4.json` dan
+hanya memuat Renderer 0.5.3; release 0.5.3 yang sudah selesai tetap immutable.
+Publish manual, registry verification, lockfile refresh consumer, public gate,
 Pages deployment, dan owner smoke setelah deploy belum selesai.
 
 - [x] Tentukan package versioning dan dependency refresh berdasarkan impact
   report serta aturan kompatibilitas: Renderer memakai patch 0.5.3, dependency
   consumer tetap pada rentang compatibility line `^0.5.0`, lalu lockfile
-  consumer disegarkan setelah npm publish.
+  consumer disegarkan setelah npm publish. Planned release record 0.5.4 hanya
+  menargetkan Renderer; package versi lainnya tetap.
 - [ ] Rilis/publish hanya package yang benar-benar berubah; verifikasi registry
   dan provenance sesuai workflow proyek.
 - [ ] Perbarui doc-site/consumer, bukti deployment, dan smoke test visual jika

@@ -360,33 +360,31 @@ tetap dipertahankan.
 
 ## Release publication commands
 
-Kandidat aggregate `0.5.3` memerlukan publikasi manual empat package berikut,
-dalam urutan dependency. Jalankan dari terminal dengan autentikasi npm aktif;
-setelah tiap publish, verifikasi versi registry sebelum lanjut. Jangan jalankan
-baris package berikutnya jika publish atau verifikasi saat ini gagal.
+Kandidat aggregate `0.5.3` telah selesai dan tercatat di
+[`docs/releases/0.5.3.md`](../releases/0.5.3.md). Perintah empat package di
+bagian lama sudah tidak boleh dijalankan ulang karena versi-versi tersebut
+sudah dipublikasikan.
+
+Tindak lanjut display-controls yang dibuktikan Plan 17 memerlukan hanya satu
+package baru: `@relgeo/renderer-svg@0.5.3`. Catatan planned-nya adalah
+[`docs/releases/0.5.4.md`](../releases/0.5.4.md). Dari root workspace yang
+bersih, dengan autentikasi npm aktif, jalankan preflight terlebih dahulu:
 
 ```sh
-cd /Users/agusmade/projects/relgeo-workspace/geometry
-npm publish --access public
-npm view @relgeo/geometry@0.5.2 version --json
-
-cd /Users/agusmade/projects/relgeo-workspace/core
-npm publish --access public
-npm view @relgeo/core@0.5.4 version --json
-
-cd /Users/agusmade/projects/relgeo-workspace/renderer-svg
-npm publish --access public
-npm view @relgeo/renderer-svg@0.5.2 version --json
-
-cd /Users/agusmade/projects/relgeo-workspace/cli
-npm publish --access public
-npm view @relgeo/cli@0.5.2 version --json
+scripts/run-manual-npm-release-cycle.sh 0.5.4 renderer-svg
 ```
 
-Publikasi tidak menuntaskan rilis. Sesudah empat versi terverifikasi, jalankan
-refresh lockfile consumer lewat workflow release coordinator, periksa CI
-Playground dan doc-site, lalu tunggu public integration, Pages deployment, dan
-public smoke. Perbarui record release hanya dengan bukti aktual.
+Setelah Anda meninjau hasil preflight, publikasi manual beserta verifikasi
+registry dijalankan dengan:
+
+```sh
+scripts/run-manual-npm-release-cycle.sh --publish 0.5.4 renderer-svg
+```
+
+Jangan publish package lain untuk kandidat ini. Rilis baru selesai setelah
+consumer lockfile refresh, CI Playground/doc-site, public integration, Pages
+deployment, dan smoke publik berhasil; catatan rilis hanya boleh diperbarui
+dengan bukti yang benar-benar terjadi.
 
 Registry verification on 2026-12-01 confirms geometry `0.5.2`, core `0.5.4`,
 renderer-svg `0.5.2`, and CLI `0.5.2`, with npm `gitHead` matching all four source

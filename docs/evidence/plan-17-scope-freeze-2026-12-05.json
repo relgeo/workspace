@@ -20,7 +20,7 @@
       "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
     },
     "protectedBaselineBlobs": {
-      "docs/plans/15-end-to-end-workflow-automation.md": "70bb358b8323bce2aba619249fbbc8456e0797e1",
+      "docs/plans/15-end-to-end-workflow-automation.md": "6dddb66a9da1d395faa87812e37f7d0554c91452",
       "docs/plans/16-global-scene-scale.md": "aac8038183b273db31bcb4bcf5bee06dee5608bb"
     },
     "submodules": {
@@ -225,7 +225,7 @@
       "docs/decisions/12-editor-visualization-display-policy.md"
     ],
     "protectedHashes": {
-      "docs/plans/15-end-to-end-workflow-automation.md": "70bb358b8323bce2aba619249fbbc8456e0797e1",
+      "docs/plans/15-end-to-end-workflow-automation.md": "6dddb66a9da1d395faa87812e37f7d0554c91452",
       "docs/plans/16-global-scene-scale.md": "aac8038183b273db31bcb4bcf5bee06dee5608bb",
       "docs/plans/17-editor-visualization-and-display-controls.md": "272dd4664b8f0820450d7fda98406385293baeab",
       "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"

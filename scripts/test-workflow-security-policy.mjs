@@ -11,12 +11,109 @@ const workflowNames = fs.readdirSync(workflowRoot)
   .filter((name) => /\.ya?ml$/i.test(name))
   .sort();
 
+function listModules(directory) {
+  if (!fs.existsSync(directory)) return [];
+
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory() && [".git", "node_modules"].includes(entry.name)) {
+      return [];
+    }
+    return entry.isDirectory()
+      ? listModules(entryPath)
+      : entry.isFile() && entry.name.endsWith(".mjs") ? [entryPath] : [];
+  });
+}
+
+function assertRevisionDrivenModules(directory) {
+  for (const modulePath of listModules(directory)) {
+    const source = fs.readFileSync(modulePath, "utf8");
+    assert.doesNotMatch(
+      source,
+      /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
+      `${path.relative(root, modulePath)} must resolve repository revisions from evidence/baseline instead of hardcoding commit SHAs`,
+    );
+  }
+}
+
+assertRevisionDrivenModules(path.join(root, "scripts"));
+
+const baseline = JSON.parse(
+  fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"),
+);
+
+for (const entry of baseline.submodules) {
+  assertRevisionDrivenModules(path.join(root, entry.path));
+}
+
+const activeWorkflowFiles = workflowNames.map((name) =>
+  path.join(workflowRoot, name),
+);
+for (const entry of baseline.submodules) {
+  const childWorkflowRoot = path.join(root, entry.path, ".github", "workflows");
+  if (!fs.existsSync(childWorkflowRoot)) continue;
+  const childWorkflowNames = fs.readdirSync(childWorkflowRoot)
+    .filter((file) => /\.ya?ml$/i.test(file));
+  for (const name of childWorkflowNames) {
+    activeWorkflowFiles.push(path.join(childWorkflowRoot, name));
+  }
+}
+
+const frozenEvidenceValidators = [
+  "scripts/check-canonical-orchestration-evidence.mjs",
+  "scripts/check-mcp-residual-audit.mjs",
+  "scripts/check-mcp-setup-operations-compatibility-closure.mjs",
+  "scripts/check-mcp-task-specific-verification.mjs",
+  "scripts/check-mcp-goal-closure-compact.mjs",
+  "canonical:verification:check",
+];
+
+for (const workflowFile of activeWorkflowFiles) {
+  const source = fs.readFileSync(workflowFile, "utf8");
+  // SHA-pinned third-party actions are a separate supply-chain control. A
+  // literal commit SHA elsewhere in a workflow can silently pin a RelGeo
+  // consumer and require a code edit for every upstream revision.
+  const withoutActionPins = source.replace(
+    /^\s*uses:\s*[^@\s]+@[0-9a-f]{40}\s*$/gim,
+    "",
+  );
+  assert.doesNotMatch(
+    withoutActionPins,
+    /(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])/i,
+    `${path.relative(root, workflowFile)} must resolve RelGeo revisions dynamically`,
+  );
+  for (const validator of frozenEvidenceValidators) {
+    assert.ok(
+      !source.includes(validator),
+      `${path.relative(root, workflowFile)} must not run frozen, revision-pinned audit evidence as a live gate`,
+    );
+  }
+}
+const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
+const capabilityProposalWorkflow = fs.readFileSync(path.join(workflowRoot, "propose-capability-evidence.yml"), "utf8");
+const capabilitySourceScope = fs.readFileSync(path.join(root, "scripts/capability-evidence-source-scope.mjs"), "utf8");
+
+for (const sourcePath of ["playground", "relgeo.github.io", "spec"]) {
+  assert.ok(capabilityProposalWorkflow.includes(`- '${sourcePath}'`),
+    `Capability evidence freshness must be recomputed when ${sourcePath} moves in the accepted root graph`);
+}
+assert.match(capabilityProposalWorkflow, /node scripts\/capability-evidence-source-scope\.mjs/,
+  "capability proposal auto-merge must use the tested source-scope classifier");
+for (const graphMetadataPath of ["docs/integration-baseline.json", "docs/compatibility-matrix.json"]) {
+  assert.ok(capabilitySourceScope.includes(`"${graphMetadataPath}"`),
+    `${graphMetadataPath} changes must be recognized as accepted graph metadata`);
+}
+assert.match(capabilityProposalWorkflow, /currentStatusChange === 'none'/,
+  "freshness proposal auto-merge must never promote capability status");
+
 assert.deepEqual(workflowNames, [
+  "audit-github-app-installation-scope.yml",
   "ingest-child-ci-evidence.yml",
   "ingest-pages-deployment-evidence.yml",
   "ingest-release-evidence.yml",
   "ingest-root-integration-evidence.yml",
   "integration.yml",
+  "propose-capability-evidence.yml",
   "refresh-published-consumer-lockfiles.yml",
   "sync-validated-submodule-after-ci.yml",
   "validate-release-record.yml",
@@ -25,11 +122,13 @@ assert.deepEqual(workflowNames, [
 for (const name of workflowNames) {
   const source = fs.readFileSync(path.join(workflowRoot, name), "utf8");
   if ([
+    "audit-github-app-installation-scope.yml",
     "refresh-published-consumer-lockfiles.yml",
     "ingest-child-ci-evidence.yml",
     "ingest-release-evidence.yml",
     "ingest-root-integration-evidence.yml",
     "ingest-pages-deployment-evidence.yml",
+    "propose-capability-evidence.yml",
     "sync-validated-submodule-after-ci.yml",
     "validate-release-record.yml",
   ].includes(name)) {
@@ -51,9 +150,37 @@ for (const name of workflowNames) {
     `${name} must disable checkout credential persistence`);
   assert.doesNotMatch(source, /^\s{2}actions:\s*write/m,
     `${name} must not request Actions write permission`);
+
+  if ([
+    "ingest-child-ci-evidence.yml",
+    "ingest-pages-deployment-evidence.yml",
+    "ingest-release-evidence.yml",
+    "ingest-root-integration-evidence.yml",
+  ].includes(name)) {
+    assert.match(source, /id: evidence-pr-attempt-1[\s\S]*?continue-on-error: true[\s\S]*?peter-evans\/create-pull-request@v7/,
+      `${name} must allow one retry after transient PR branch push failures`);
+    assert.match(source, /Retry opening [^\n]+ once\n\s+if: [^\n]*steps\.evidence-pr-attempt-1\.outcome == 'failure'[\s\S]*?id: evidence-pr-attempt-2[\s\S]*?peter-evans\/create-pull-request@v7/,
+      `${name} must retry PR creation only when the first attempt fails`);
+    assert.match(source, /Fail if [^\n]+ after retry[\s\S]*?steps\.evidence-pr-attempt-2\.outcome == 'failure'[\s\S]*?exit 1/,
+      `${name} must fail visibly when both PR creation attempts fail`);
+    assert.match(source, /pull-request-number[\s\S]*?evidence-pr-attempt-2\.outputs\.pull-request-number/,
+      `${name} must enable auto-merge for the PR created by either attempt`);
+  }
 }
 
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
+assert.match(integration, /if \[ "\$EVENT_NAME" = "pull_request" \]; then[\s\S]*?git merge-base "\$base" "\$HEAD_SHA"/,
+  "PR scope classification must start from the merge-base to ignore unrelated base-only changes");
+assert.match(integration, /git diff --name-only "\$diff_base" "\$HEAD_SHA"/,
+  "scope classification must compare the PR merge-base with the PR head");
+assert.match(integration, /Check workflow security and scope policy[\s\S]*?pnpm run workflow:security:test/,
+  "canonical verify must execute the workflow scope/security contract");
+assert.match(integration, /Check child CI synchronization contract[\s\S]*?pnpm run child-ci:contract:test/,
+  "canonical verify must execute the root-sync workflow contract");
+assert.match(integration, /Check joined integration evidence failure handling[\s\S]*?pnpm run integration:evidence:test/,
+  "canonical verify must execute missing provenance/artifact evidence-join injections");
+assert.match(integration, /Check partial release recovery failure handling[\s\S]*?pnpm run release:record:failure/,
+  "canonical verify must execute partial-release recovery failure injections");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);
@@ -81,6 +208,12 @@ assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repository
 assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
 assert.match(consumerRefresh, /Validate release candidate record/);
 assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
+assert.match(consumerRefresh, /includes\('clean status'\)/,
+  "consumer direct-merge fallback must only handle GitHub's already-clean PR response");
+assert.match(consumerRefresh, /latestPull\.head\.sha !== expectedHead/,
+  "consumer direct-merge fallback must recheck the exact validated PR head");
+assert.match(consumerRefresh, /merge\([\s\S]*?sha:\s*expectedHead/,
+  "consumer direct-merge fallback must pass the validated head SHA to GitHub");
 
 const consumerPlan = fs.readFileSync(path.join(root, "scripts", "plan-consumer-lockfile-refresh.mjs"), "utf8");
 assert.match(consumerPlan, /record\.status === "partial"/);
@@ -99,6 +232,23 @@ const evidenceIngestion = fs.readFileSync(
   path.join(workflowRoot, "ingest-root-integration-evidence.yml"),
   "utf8",
 );
+assert.match(integrationWorkflow, /workflow:root-pages-summary:test/);
+assert.match(integrationWorkflow, /summarize-root-pages-stage-evidence\.mjs[\s\S]*root-pages-stage-summary\.json/);
+assert.match(integrationWorkflow, /Upload root-to-Pages stage summary[\s\S]*?retention-days: 90/);
+assert.match(integrationWorkflow, /Test evidence artifact expiry classification[\s\S]*?evidence:artifact-retention:test/);
+assert.match(integrationWorkflow, /Create read-only token for artifact metadata audit\n\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\n\s+continue-on-error: true[\s\S]*?repositories: workspace,relgeo\.github\.io[\s\S]*?permission-actions: read/);
+assert.match(integrationWorkflow, /Generate evidence artifact retention summary[\s\S]*?RELGEO_ARTIFACT_AUDIT_TOKEN:[\s\S]*?evidence:artifact-retention:summary[\s\S]*?provider-audit=\$\{\{ github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' \}\}[\s\S]*evidence-artifact-retention\.json/);
+assert.match(integrationWorkflow, /Upload evidence artifact retention summary[\s\S]*?evidence-artifact-retention\.json[\s\S]*?retention-days: 90/);
+assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit[\s\S]*?permission-contents: read/);
+assert.match(integrationWorkflow, /Audit GitHub App installation repository scope[\s\S]*?RELGEO_APP_INSTALLATION_TOKEN/);
+assert.match(integrationWorkflow, /Create read-only token for GitHub App scope audit\n\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
+const appScopeWorkflow = fs.readFileSync(path.join(workflowRoot, "audit-github-app-installation-scope.yml"), "utf8");
+assert.match(appScopeWorkflow, /workflow_dispatch:/);
+assert.match(appScopeWorkflow, /if: github\.ref == 'refs\/heads\/main'/);
+assert.match(appScopeWorkflow, /permissions:\s*\n\s*contents:\s*read/);
+assert.match(appScopeWorkflow, /permission-contents: read/);
+assert.match(appScopeWorkflow, /check-github-app-installation-scope\.mjs/);
+assert.match(integrationWorkflow, /workflow:app-scope:test/);
 assert.match(evidenceIngestion, /workflow_run:[\s\S]*?workflows: \[Integration\]/);
 assert.match(evidenceIngestion, /workflow_run\.conclusion == 'success'/);
 assert.match(evidenceIngestion, /workflow_run\.event == 'push'/);
@@ -138,4 +288,4 @@ assert.match(pagesNotifier, /pages_deployment_succeeded/);
 assert.match(pagesNotifier, /permission-actions: read/);
 assert.match(pagesNotifier, /actions\/download-artifact@v8[\s\S]*?digest-mismatch: error/);
 
-console.log("Workflow security policy passed: bounded runs, credential-free checkout, and least-privilege permissions.");
+console.log("Workflow security policy passed: dynamic RelGeo revisions, bounded runs, credential-free checkout, and least-privilege permissions.");

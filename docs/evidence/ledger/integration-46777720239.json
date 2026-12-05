@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46777720239",
+    "headSha": "d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+    "scope": "root-integration:d819f1288419e3b8a09e1c5442d546ae7cf1e528"
+  },
+  "proofId": "sha256:31e29ea54c2b94b4f5838d84ff67f7472f5deafa13edfaeec789e58231662adc",
+  "correlationId": "relgeo-root-integration-46777720239",
+  "recordedAt": "2026-12-02T00:32:15.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46777720239",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/46777720239",
+    "event": "push",
+    "branch": "main",
+    "headSha": "d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+  "relatedRevisions": [],
+  "scope": "Full Root Integration; all required gates passed, with intentionally skipped jobs listed in gates.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46777720239",
+      "artifactId": "15556481551",
+      "name": "relgeo-flutter-linux-x64-d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+      "digest": "sha256:66d8e1eff89ccecde5b3fba9bd97abb365273275875ba43afb299e70bf806931",
+      "expiresAt": "2027-03-02T00:18:29.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46777720239",
+      "artifactId": "15556226110",
+      "name": "relgeo-public-integration-report",
+      "digest": "sha256:d5df7da5e5805a37581c1c1d10b5d38204e31b185da7d50041f2816c36f708e4",
+      "expiresAt": "2027-03-02T00:18:29.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46777720239",
+      "artifactId": "15555631660",
+      "name": "relgeo-integration-gate-report",
+      "digest": "sha256:90b7fbfa63487e24643e6f6fefc1da7af9596a74f801166d0589788e1011419a",
+      "expiresAt": "2027-03-02T00:18:29.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46777720239",
+      "artifactId": "15555412144",
+      "name": "relgeo-flutter-windows-x64-d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+      "digest": "sha256:bebb432bfc2a18d357ed7d06181f29aaf5c14a9b14592be6072c1fa232ef5fdf",
+      "expiresAt": "2027-03-02T00:18:29.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "46777720239",
+      "artifactId": "15554144454",
+      "name": "relgeo-flutter-macos-ARM64-d819f1288419e3b8a09e1c5442d546ae7cf1e528",
+      "digest": "sha256:ae54e95acf4c6a8ec2fdcae325c9f699ae45a33b53b4a57504b0313864f83ea0",
+      "expiresAt": "2027-03-02T00:18:29.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "success"
+    },
+    {
+      "name": "public",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "success"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

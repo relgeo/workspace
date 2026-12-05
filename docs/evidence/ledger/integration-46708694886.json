@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46708694886",
+    "headSha": "351b470cbeb807fabff5d5b83fa37cc8f4fc476b",
+    "scope": "root-integration:351b470cbeb807fabff5d5b83fa37cc8f4fc476b"
+  },
+  "proofId": "sha256:d760c6bc836299ffa7db7b97699911b08135fc7b66ecb1f68bc6f31dc878594d",
+  "correlationId": "relgeo-root-integration-46708694886",
+  "recordedAt": "2026-12-01T17:56:14.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "46708694886",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/46708694886",
+    "event": "push",
+    "branch": "main",
+    "headSha": "351b470cbeb807fabff5d5b83fa37cc8f4fc476b",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "351b470cbeb807fabff5d5b83fa37cc8f4fc476b",
+  "relatedRevisions": [],
+  "scope": "Planning-only Root Integration; static contracts passed, while product, public, and platform gates were skipped.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "public",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

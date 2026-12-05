@@ -102,13 +102,16 @@ for (const row of rows) {
   if (/closed|implemented/i.test(closure)) fail(`${normalizedId} closure condition is already marked closed`);
 }
 
-for (const revision of [
-  "47c8b526dcf67197d0e5546a310b68dafcdf97fc",
-  "824b46eccabd77da37bb37fa72b1c4a0e019442f",
-  "1b894663778af002675e253049c8a793c5cea8b9",
-]) {
-  if (audit.includes(revision) && freeze.includes(revision)) pass(`baseline revision is joined: ${revision}`);
-  else fail(`baseline revision is not joined in audit and freeze: ${revision}`);
+function checkoutRevision(markdown, label) {
+  const row = markdown.split("\n").find((line) => line.startsWith(`| ${label} |`));
+  return row?.match(/`([a-f0-9]{40})`/)?.[1] ?? null;
+}
+
+for (const label of ["Workspace root", "MCP child", "Flutter child"]) {
+  const auditRevision = checkoutRevision(audit, label);
+  const freezeRevision = checkoutRevision(freeze, label);
+  if (auditRevision && auditRevision === freezeRevision) pass(`baseline revision is joined: ${label}`);
+  else fail(`baseline revision is not joined in audit and freeze: ${label}`);
 }
 
 for (const id of expected) {

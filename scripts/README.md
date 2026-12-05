@@ -36,6 +36,17 @@ berbeda menghasilkan step toolchain yang actionable, outcome
 
 ### Evidence schema and freshness rules
 
+`pnpm run evidence:artifact-retention:summary` derives a time-stamped report
+from the ledger's immutable `expiresAt` metadata. It labels artifacts
+`within-declared-retention` or `past-declared-expiry` and leaves records with no
+artifacts visible separately. The report explicitly says that provider
+availability was not queried: it does not detect early deletion or treat a
+digest/run URL as a retained artifact. Root Integration uploads this report as
+a 90-day artifact for each run. Use `--as-of=<ISO timestamp>` for a deterministic
+historical classification and `--ledger-dir=<path>` to inspect a fixture.
+`pnpm run evidence:artifact-retention:test` covers the expiry boundary and
+no-artifact records without modifying production evidence.
+
 ### Deterministic baseline synchronization
 
 `node scripts/check-baseline-synchronization.mjs` is a read-only promotion
@@ -153,14 +164,21 @@ entrypoint atau chunk dari build sebelumnya.
 
 Integration local menjalankan `relgeo-docs-site: provenance:check` sebelum build
 untuk mencocokkan website/Playground/spec dengan `docs/integration-baseline.json`
-dan Pages pins, lalu menjalankan `relgeo-docs-site: provenance:pages` setelah
-assembly. Pages mode tidak memilih revision secara implisit: ia membandingkan
-checkout child dengan pin immutable di workflow dan menulis
+dan memastikan Pages workflow meresolusi checkout child dari accepted baseline,
+lalu menjalankan `relgeo-docs-site: provenance:pages` setelah assembly. Pages
+mode tidak memilih revision secara implisit: ia membandingkan checkout child
+dengan revision dari baseline yang diterima dan menulis
 `dist/relgeo-provenance.json`; `test:pages-artifact` menggagalkan artifact bila
 report tidak synchronized, digest Playground berubah, atau metadata
 canonical/hreflang/sitemap tidak deployment-aware.
 
 JSON report integration memuat mode, workspace revision, baseline revision setiap submodule, compatibility line, metadata package, evidence class, toolchain, limitation, owner/surface, blocker classification, dependency impact/status, dan bounded attempt history. Setiap stage juga memuat `retryPolicy`, `attempts`, `attemptLinks`, dan `firstFailure`; link memakai ID stabil (`attempt-1`, `attempt-2`) sehingga rerun tidak menimpa bukti kegagalan pertama. `decisionRequired` dan alias `decisionNeeded` wajib eksplisit, termasuk `false`. Jika prerequisite Node gagal sebelum stage berjalan, report blocked tetap ditulis saat `--report` dipakai. Report ini aman diunggah sebagai artifact CI karena tidak menyimpan absolute path temporary atau environment privat.
+
+Root Integration juga menghasilkan artifact `root-pages-stage-summary.json` dari evidence ledger dengan kontrak `root-downstream-stage-summary-v2`. Laporan turunan ini memilih revision Root Integration terakhir yang menjalankan scope produk (`full` atau `pages`), mencocokkan deployment Pages lewat exact `acceptedRootRevision`, dan menampilkan run Integration terbaru secara terpisah agar commit planning/evidence-only tidak menghilangkan graph produk terakhir. `generatedFor` mengidentifikasi run yang menghasilkan artifact; `status` menjelaskan graph produk terakhir yang dapat dibuktikan dari ledger, bukan hasil final run pemicu itu. Job `skipped` pada scope planning/evidence dan refresh Pages yang memang tidak berlaku dinormalisasi menjadi `not_applicable`; deployment yang sudah di-dispatch tetapi record-nya belum masuk ledger ditandai `awaiting_evidence`.
+
+Ringkasan memisahkan gate public-registry beserta artifact report-nya dari keseluruhan Root Integration, lalu menampilkan record release terbaru dari `docs/releases` sebagai stage historis tersendiri. Stage release hanya berstatus `pass` jika registry verification, seluruh consumer, PR refresh consumer, PR sinkronisasi gitlink, dan Pages smoke tercatat berhasil. Hubungan release dengan revision Root Integration terpilih dinyatakan eksplisit sebagai `exact`, `different_revision`, atau `not_recorded`; release lama tidak dihitung sebagai bukti untuk root terbaru. Ledger append-only tetap menjadi bukti otoritatif. Ringkasan ini tidak mengklaim npm publication otomatis, runtime Flutter eksternal tervalidasi, atau status capability dipromosikan.
+
+Pada push `main`, Integration membuat installation token berizin `contents: read` saja dan menjalankan `check-github-app-installation-scope.mjs`. Checker membandingkan repo yang tersedia pada App installation dengan seluruh repository node di `docs/repository-dependency-graph.json`, lalu menulis hasil dan daftar repo ke job summary. Token tidak dibuat pada PR, tidak ditampilkan, dan tidak diunggah. Ini membuat drift allowlist App terlihat pada provider; checker tidak mengaudit repository scope organization Actions secret.
 
 Kontrak operasional bersama berada di `scripts/orchestration-contract.mjs`.
 Failure dibedakan sebagai `target-defect`, `transient`,

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "47380729352",
+    "headSha": "8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+    "scope": "root-integration:8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a"
+  },
+  "proofId": "sha256:71b9e724c3dd886818b56b2b092f9b73231401d6d5896f1a08de16a9500d6af1",
+  "correlationId": "relgeo-root-integration-47380729352",
+  "recordedAt": "2026-12-04T16:57:53.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "47380729352",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/47380729352",
+    "event": "push",
+    "branch": "main",
+    "headSha": "8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+  "relatedRevisions": [],
+  "scope": "Full Root Integration; all required gates passed, with intentionally skipped jobs listed in gates.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15864720647",
+      "name": "relgeo-flutter-macos-ARM64-8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+      "digest": "sha256:b6c838dbabc8f730fd0f93477a906d3938c37d530b1a5fb5177c28eea64adb5f",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15864575462",
+      "name": "relgeo-root-pages-stage-summary-47380729352-1",
+      "digest": "sha256:4196d90c6c098fcd653ce586c3d2d52ae43c9b0497595afc57a703f005d59105",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15864255789",
+      "name": "relgeo-integration-gate-report",
+      "digest": "sha256:235c0c3eff4205be63317732813ea24bcc810a0d30399a3a3c1df045484f31cb",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15864027740",
+      "name": "relgeo-public-integration-report",
+      "digest": "sha256:e899ed866ed3d8a78d38ac3183d1dc1ca0e3cdae49ad4df23c9e3f0f673b4850",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15863998597",
+      "name": "relgeo-flutter-windows-x64-8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+      "digest": "sha256:7f06f669435b3161efaaa629fe4872a60c4df31175b2beb5b62b9a853eb6c194",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47380729352",
+      "artifactId": "15863867207",
+      "name": "relgeo-flutter-linux-x64-8cae8dabe3ee5e68f7075dfb634079b55d9c3a0a",
+      "digest": "sha256:e6cae56fe4e2f3b3b766c72b8a1f02447158e7203049e37b5515702eca45a1a5",
+      "expiresAt": "2027-03-04T16:52:04.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "public",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

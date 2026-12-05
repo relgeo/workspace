@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "47404481792",
+    "headSha": "8e925fa71ab6c228613acfc1d0129c0032bac88b",
+    "scope": "root-integration:8e925fa71ab6c228613acfc1d0129c0032bac88b"
+  },
+  "proofId": "sha256:a9eeee310b7e13a877197424fbd920344542752b34cb642f1ced2d598f263731",
+  "correlationId": "relgeo-root-integration-47404481792",
+  "recordedAt": "2026-12-04T19:07:24.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "47404481792",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/47404481792",
+    "event": "push",
+    "branch": "main",
+    "headSha": "8e925fa71ab6c228613acfc1d0129c0032bac88b",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "8e925fa71ab6c228613acfc1d0129c0032bac88b",
+  "relatedRevisions": [],
+  "scope": "Pages-surface-only Root Integration; Playground/doc-site candidate, browser, provenance, and artifact checks passed; unrelated gates were skipped.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "47404481792",
+      "artifactId": "15880185653",
+      "name": "relgeo-root-pages-stage-summary-47404481792-1",
+      "digest": "sha256:1ac190d5b8aa56a00d22484a463e77235d06c6ff3aa732253a11fd1c06d7f9a4",
+      "expiresAt": "2027-03-04T19:04:43.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "public",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

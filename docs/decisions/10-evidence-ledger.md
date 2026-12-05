@@ -21,8 +21,20 @@ subject to each repository's Actions setting and provider limit. Root and
 Pages workflows now set 90 days, confirmed by provider artifact expiry dates
 90 days after upload. The ledger records each
 artifact's repository, run ID, artifact ID/name, digest, and expiry date. It
-must clearly mark evidence as expired when GitHub no longer retains the raw
-artifact; a run URL or digest alone is not represented as a permanent copy.
+must clearly show when an artifact's declared provider expiry has passed; a
+run URL or digest alone is not represented as a permanent copy. Root
+Integration generates a time-stamped retention summary from the immutable
+`expiresAt` metadata. On pushes to `main`, it also uses a short-lived
+GitHub App token with Actions read permission, scoped to the root workspace
+and Pages repositories, to compare ledger references with artifact-list
+metadata. Pull request reports remain metadata-only. Provider query failures
+are reported as unavailable and do not fail Integration. Statuses distinguish
+listed artifacts, items absent before or after declared expiry, and digest or
+expiry mismatches. This list-metadata check does not prove artifact bytes can
+be downloaded, and missing metadata does not establish why an artifact is no
+longer listed. Expiry of a raw artifact does not rewrite or invalidate its
+immutable ledger record, but it limits claims that depend on retrieving the
+artifact bytes.
 
 ## Record contract
 

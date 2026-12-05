@@ -42,6 +42,30 @@ ini menguji classifier dan `verify`; push setelah merge menguji guard Pages.
 Keduanya provider-terverifikasi: PR run memilih `planning` dan lulus `verify`,
 sedangkan main run pascamerge juga memilih `planning`, melewati job Flutter dan
 public, serta menyelesaikan refresh-pages dengan dispatch dilewati.
+Siklus plan-only terbaru mengulang jalur tersebut: PR
+[#193](https://github.com/relgeo/workspace/pull/193) merge pada root `778f4ac`;
+Integration main
+[#46773934792](https://github.com/relgeo/workspace/actions/runs/46773934792)
+memilih `planning`, `verify` lulus, gate Flutter/public/platform dilewati, dan
+Pages dispatch dilewati. Record run otomatis masuk melalui evidence PR
+[#194](https://github.com/relgeo/workspace/pull/194), yang merge setelah
+`verify`. Ini membuktikan ulang jalur dokumentasi → validasi → evidence
+ingestion; karena scope-nya planning, ini tidak menguji independensi gate
+`public` ketika `verify` gagal.
+Kasus itu juga menunjukkan batas classifier: branch PR #195 dibuat sebelum
+record evidence PR #194 masuk ke `main`; run awal
+[#46774886439](https://github.com/relgeo/workspace/actions/runs/46774886439)
+memasukkan file ledger yang hanya ada di base sebagai perubahan PR dan mulai
+menjalankan scope `full`, lalu dibatalkan. Setelah branch di-rebase, run
+[#46775363840](https://github.com/relgeo/workspace/actions/runs/46775363840)
+memilih `planning`, `verify` lulus, dan gate produk dilewati. Perbaikan PR
+[#197](https://github.com/relgeo/workspace/pull/197) menghitung diff PR dari
+merge-base serta memasukkan kontrak scope ke `verify`. Provider test setelah
+perbaikan kini lulus pada PR [#198](https://github.com/relgeo/workspace/pull/198):
+branch dokumentasinya tetap berbasis sebelum PR #197, Integration
+[#46777786053](https://github.com/relgeo/workspace/actions/runs/46777786053)
+memilih scope `planning`, `verify` lulus, sedangkan Flutter, public, seluruh
+platform, dan Pages dilewati; PR #198 lalu merge otomatis.
 Perluasan agar `docs/decisions/*.md` ikut memakai scope ini terbukti lewat PR
 [#118](https://github.com/relgeo/workspace/pull/118): verify lulus, sedangkan
 Flutter, Linux, macOS, Windows, dan public dilewati. Main run
@@ -112,8 +136,8 @@ ledger PR #60; audit terbaru membuktikan pasangan push CI→notifier untuk 12 ch
 Release validation ingestion untuk record completed 0.5.2 kini
 terbukti melalui run #46522335228, intake #46522398071, dan ledger PR #111.
 Pengaman mencegah merge ledger memicu deployment Pages berulang. Perubahan
-normatif `spec`, standardisasi toolchain, dan replay lintas stage masih merupakan
-gap; bukti pasangan CI→notifier child lain bukan bukti semua stage downstream.
+normatif `spec`, standardisasi toolchain, dan replay lintas stage yang menyeluruh masih merupakan
+gap. Satu replay nyata ringkasan Root Integration→public→Pages→release sudah cocok dengan ledger; bukti pasangan CI→notifier child lain bukan bukti semua stage downstream.
 Root Integration kini memilih scope berdasarkan seluruh path yang berubah.
 PR yang hanya menambah record JSON ledger tetap menjalankan classifier dan
 validasi statis (`verify`, termasuk integritas ledger), tetapi melewati build
@@ -188,10 +212,15 @@ sebelumnya tetap berfungsi. Jalur relay `spec` juga diuji sampai merge dan
 Pages. Root menjalankan integration gate lokal/publik serta Flutter lintas platform;
 release/deployment juga memiliki guard tersendiri. Event alami `spec` untuk
 perubahan workflow-only sudah terbukti lewat CI #46438892210, notifier
-#46438950892, intake #46439000043, dan ledger PR #60. Otomasi relay setelah
-perubahan konten normatif `spec` belum dibuktikan provider-end-to-end; consumer
-transitive, provenance artifact jangka panjang, dan capability-map juga masih
-perlu ditutup. Tautan otomatis ke
+#46438950892, intake #46439000043, dan ledger PR #60. Perubahan normatif scene-scale juga memicu CI/notifier `spec`, snapshot Flutter
+otomatis, Flutter CI/notifier, dan root sync exact-SHA #46651055062. Root sync
+berakhir no-op karena accepted graph sudah berisi kedua revision; PR pointer
+update dan deployment yang dipicu oleh relay `spec` tersebut masih menunggu
+perubahan normatif berikutnya. Secara terpisah, perubahan workflow doc-site
+membuktikan PR pointer root dan Pages deployment melalui #357/#359, Integration
+#47405055210, serta Pages #47405596073.
+Consumer transitive, provenance artifact jangka panjang, dan capability-map juga
+masih perlu ditutup. Tautan otomatis ke
 SuClos dapat mempermudah pengelolaan goal/task, tetapi bukan syarat
 alur ini.
 
@@ -240,10 +269,11 @@ dijalankan dan dilanjutkan secara mandiri. Dispatch dan sync PR sudah ada untuk
 empat pilot serta tujuh package child; PR package #24–#30 sudah merge. Audit
 terbaru membuktikan push CI→notifier alami pada semua 12 child. Jalur
 `spec` → Flutter snapshot → root juga telah diimplementasikan dan provider-tested
-pada replay workflow-only; trigger alami dari edit normatif `spec` masih
-menunggu bukti provider end-to-end. Workflow notifier untuk jalur ini sudah
-ada dan mengabaikan commit workflow-only, sementara perubahan sumber memicu
-pembuatan snapshot Flutter. Ledger lintas stage yang durable dan generator
+pada replay workflow-only serta perubahan normatif scene-scale. Trigger alami
+scene-scale mencapai root sync exact-SHA #46651055062, yang selesai no-op karena
+accepted root sudah memuat pointer yang sama; trigger berikutnya perlu menguji
+promosi pointer dan deployment setelah merge. Workflow notifier mengabaikan
+commit workflow-only, sementara perubahan sumber memicu snapshot Flutter. Ledger lintas stage yang durable dan generator
 proposal capability belum lengkap.
 
 **Prioritas operasi saat ini adalah mengejar kelengkapan kapabilitas RelGeo
@@ -267,14 +297,14 @@ pilihan maintainer.
 
 | Fase | Status | Yang sudah | Yang belum / syarat penutupan |
 | --- | --- | --- | --- |
-| 0 — Baseline dan graph | **Sebagian; rekonsiliasi lokal lulus** | Selain bukti provider historis pada root `d34c975`, current root lokal `42fab1c` menyatukan 12 gitlink, checkout, dan baseline; cross-surface 24/24 dan baseline sync 101/101 lulus. Audit 2026-12-01 mencocokkan CI→notifier pada semua 12 child. Candidate root Plan 16 juga lulus strict baseline dan provenance di PR #136/#137. | Candidate graph belum accepted karena sync PR tertahan public-registry gate; consumer/edge transitive dan relay edit normatif `spec` masih perlu ditutup. |
+| 0 — Baseline dan graph | **Sebagian; accepted graph terbaru terverifikasi** | Full Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) lulus pada accepted root `a4e140034986400217fc86e2a1c679de1ce2a569`; Pages deployment/public smoke [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) mencatat root exact yang sama. Records tercatat melalui evidence PR [#262](https://github.com/relgeo/workspace/pull/262)/[#263](https://github.com/relgeo/workspace/pull/263). Audit read-only pada root `c58e6d3` mencocokkan `main` seluruh 12 child dengan gitlink root. Audit ulang GitHub API 2026-12-05 pada root `9a88d23885ee90143dca4da94c039755e0751323` juga cocok 12/12 dan tidak menemukan child `main` yang menunggu sync; `cross-surface:reconciliation` lokal lulus 24/24 dengan `stalePointers=0`, `staleContractReferences=0`, dan `gitlinkUpdateRequired=false`. Ini snapshot saat audit, bukan jaminan metadata selalu bebas drift. | Matriks dependency/consumer transitive tetap menjadi sumber penentuan fan-out. Uji scene-scale awal berakhir sebagai no-op karena root sudah memuat kedua SHA. Perubahan workflow doc-site di PR [#8](https://github.com/relgeo/relgeo.github.io/pull/8)/[#9](https://github.com/relgeo/relgeo.github.io/pull/9) kemudian membuktikan pointer promotion melalui root sync [#357](https://github.com/relgeo/workspace/pull/357)/[#359](https://github.com/relgeo/workspace/pull/359), Root Integration [#47405055210](https://github.com/relgeo/workspace/actions/runs/47405055210), dan Pages deployment/smoke [#47405596073](https://github.com/relgeo/relgeo.github.io/actions/runs/47405596073). Ini membuktikan jalur workflow doc-site sampai deployment, belum semua tipe perubahan/consumer. |
 | 1 — Evidence child | **Sebagian** | Push CI dan notifier `workflow_run` berhasil dengan SHA yang sama pada seluruh 12 child; root mengonsumsi tujuh package candidate serta empat pilot langsung dan relay `spec`. Uji nyata Plan 16 menambahkan Core CI #46652198846 dan renderer-svg CI #46652214717; evidence PR #134/#135 otomatis lulus dan tergabung. | Kontrak evidence seragam (scope, toolchain, attempt, artifact digest); bukti CI/notifier bukan bukti semua downstream consumer selesai. |
-| 2 — Root sync | **Sebagian** | PR #18–#21, #24–#30, dan #31 membuktikan 11 child direct-sync/pilot plus relay `spec` diproses; duplicate no-op dan stale rejection terbukti untuk Playground. Uji Plan 16 otomatis membuat sync PR #136 (core) dan #137 (renderer-svg). | Integration kandidat gagal pada public-registry gate karena dependency Scene Scale belum dipublikasikan; kedua PR belum dapat auto-merge. Retry serta dua SHA berlomba untuk child yang sama dan trigger alami edit normatif `spec` masih belum diuji. |
-| 3 — Root gates dan fan-out | **Sebagian; Playground → root → Pages sebelumnya terbukti** | Perubahan UI Playground `a26b7fd` lulus child CI #46483192176; root sync PR #91 menggabungkannya; deployment #46484406077 dan #46487560971 lulus public smoke serta menyematkan revision Playground tersebut pada accepted root. Pada uji Plan 16, candidate `verify` dan Flutter Linux/macOS/Windows lulus di root Integration #46652491816/#46652559276, tetapi `public` gagal; Pages dispatch/deployment belum berjalan karena sync PR masih terbuka. | Tutup registry/release boundary Plan 16, jalankan deployment dan public smoke pada root yang memuat seluruh pointer; impact closure semua consumer dan downstream lockfile untuk setiap perubahan relevan masih perlu diuji. |
-| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Root run #46487045091 menghasilkan evidence v3 dengan `runAttempt`, status tiap gate, dan artifact yang tersedia; evidence otomatis masuk lewat PR #95. Pages-scope run #46483962888 attempt 2 membuktikan `artifacts: []` dan outcome gate eksplisit; evidence masuk lewat PR #98. Pages deployment #46487560971 masuk lewat PR #94. Child CI Playground masuk lewat PR #90; event alami `spec` workflow-only dibuktikan melalui intake #46439000043 dan PR #60. Audit 2026-12-01 membuktikan pasangan CI→notifier pada semua 12 child. Release 0.5.2 divalidasi pada run #46522335228 dan evidence masuk lewat PR #111. Uji Plan 16 mencatat CI Core/renderer lewat PR #134/#135; root sync #136/#137 tetap menunggu gate registry. Refresh Pages pada merge ledger-only melewati token App/dispatch. | Perubahan normatif `spec`; standardisasi toolchain evidence; replay lintas stage; pemeriksaan digest setelah masa simpan dan status expiry. |
-| 5 — Capability proposal | **Belum** | Catalog, audit, reconciliation, dan closure tooling sudah ada. | Generator proposal berbasis ledger dan reviewable diff dengan validasi proof/revision. |
+| 2 — Root sync | **Sebagian; sync, consumer release 0.5.3, dan satu promosi workflow doc-site diterima** | PR #18–#21, #24–#30, #31 dan sync PR #147/#153 menunjukkan jalur child→root. Release 0.5.3 otomatis membuat consumer PR Playground #6 dan doc-site #7; keduanya lulus child CI dan merge, lalu root baseline accepted. Duplicate no-op dan stale rejection terbukti untuk Playground. Replay provider #46845474456 memvalidasi ulang run CI sukses #46672261683 untuk SHA Playground yang sudah accepted; sync sukses dan berhenti sebagai no-op. Dua replay bersamaan atas run yang sama, [#46850374847](https://github.com/relgeo/workspace/actions/runs/46850374847) dan [#46850381524](https://github.com/relgeo/workspace/actions/runs/46850381524), juga sukses dan tidak membuat PR. Dua SHA berbeda kemudian dikirim serentak: event lama [#46851327237](https://github.com/relgeo/workspace/actions/runs/46851327237) ditolak sebagai stale karena run #36 telah membuktikan SHA baru, sementara event SHA baru [#46851336073](https://github.com/relgeo/workspace/actions/runs/46851336073) sukses sebagai no-op karena pointer sudah accepted. Relay scene-scale `spec`→Flutter→root #46651055062 berakhir no-op karena pointer sudah cocok. | Uji kontrak retry deterministik sudah lulus: PR #325/run #47324849148 mencakup Git fetch 503, ref hilang tanpa retry, dan batas dua percobaan; PR #338/run #47379678257 mencakup API 503/koneksi reset, 403/404 tanpa retry, dan batas dua percobaan. Gangguan transient alami provider belum terjadi sebagai bukti runtime. Perlombaan dua SHA baru yang keduanya belum ada di root masih menunggu perubahan nyata yang mendorong gitlink hingga deployment; fan-out release lain ditentukan dari graph/impact report. |
+| 3 — Root gates dan fan-out | **Sebagian; full-gate, Pages, failure-isolation, package consumers, serta summary lintas-stage v2 provider-terbukti** | Full Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) dan Pages deployment/public smoke [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) memakai accepted root exact `a4e140034986400217fc86e2a1c679de1ce2a569`. Public-registry artifact [#15611024299](https://github.com/relgeo/workspace/actions/runs/46896013550/artifacts/15611024299) mencatat 53/53 lulus pada graph exact itu: tujuh package repos (geometry, core, renderer-svg, language-service, kedua remark plugin, CLI), Playground, dan doc-site. Probe #46781111856 membuktikan public tetap lulus saat `verify` gagal. PR [#291](https://github.com/relgeo/workspace/pull/291) merge pada commit `c1e94a5`; Integration run [#47069365155](https://github.com/relgeo/workspace/actions/runs/47069365155) lulus seluruh required checks dan menghasilkan [summary artifact #15701597883](https://github.com/relgeo/workspace/actions/runs/47069365155/artifacts/15701597883) dengan kontrak `root-downstream-stage-summary-v2`. Artifact itu menampilkan Root Integration, public-registry beserta digest/artifact link, Pages yang dikorelasikan lewat accepted root exact, dan latest release secara terpisah; release 0.5.3 `pass` dengan `relationToSelectedIntegrationRoot: different_revision`. | Summary menghubungkan stage, tetapi tidak menggantikan report detail public 53 checks atau evidence ledger. Ia belum membuktikan causal fan-out dari tiap pemicu sampai deployment terbaru, retry/fallback lintas-stage, maupun klasifikasi unavailable universal. |
+| 4 — Evidence ledger | **Root Integration, Pages-only, Pages deployment, child CI, dan release validation ingestion provider-terverifikasi; schema v3 dan anti-loop terverifikasi** | Selain bukti sebelumnya, release 0.5.3 divalidasi pada run #46704755502 dan evidence otomatis digabung melalui PR #163; Pages deployment/public smoke pada accepted root `1525fe3` dicatat dari run #46705504454 melalui PR #164. Root Integration #46896013550 dan Pages #46896968133 tercatat melalui PR #262/#263 pada accepted root exact `a4e140034986400217fc86e2a1c679de1ce2a569`; artifact ringkasan #46939149192 menghubungkan keduanya dengan `alignment: exact`. Record integration memuat hasil gate per job dan metadata artifact; Pages record memuat root, website, Playground, serta spec yang digunakan. PR #162 merekam konfirmasi smoke visual pemilik pada Playground publik. Perubahan scene-scale mencatat child CI `spec`/Flutter melalui PR #129/#133, dan root Integration #46651055062 sukses pada graph yang sudah memuat revision itu. Ringkasan artifact provider [#15912134711](https://github.com/relgeo/workspace/actions/runs/47472581851/artifacts/15912134711) dari run [#47472581851](https://github.com/relgeo/workspace/actions/runs/47472581851) juga berhasil direplay lokal dari ledger main `7d108c9`; semua field sama kecuali `generatedAt`. | Standardisasi toolchain evidence; pemeriksaan digest setelah masa simpan dan status expiry; replay lintas-stage untuk tipe evidence dan kondisi lain, termasuk supersession. |
+| 5 — Capability proposal | **Sebagian; freshness classifier dan refresh proposal dari ledger provider-terverifikasi; trigger source-graph menunggu perubahan alami** | Binding dan generator deterministik menghasilkan satu PR stabil untuk `ORCH-EVID-004`. PR #405/run [#47445460781](https://github.com/relgeo/workspace/actions/runs/47445460781) menjalankan empat kasus freshness di provider: `current`, `historical`, `unaccepted-root`, dan `unverifiable`. Follow-up PR #411/run [#47447425237](https://github.com/relgeo/workspace/actions/runs/47447425237) menguji graph-path trigger, source-scope guard, serta batas auto-merge yang mensyaratkan satu file proposal dan `currentStatusChange: none`; full CI lulus. Jalur ledger alami kemudian menghasilkan proposal PR #413 yang auto-merge setelah verify #47449170304 lulus; output main menyatakan freshness `current` dan status change `none`. | Belum ada perubahan gitlink alami sejak trigger ditambahkan, jadi pemicuan refresh setelah pointer berubah belum provider-terbukti; binding capability lain belum ada, closure transitive belum dihitung, dan perubahan binding/policy/promosi status tetap memerlukan review maintainer. |
 | Opsional — SuClos | **Digunakan dalam pengembangan; bukan prasyarat runtime RelGeo** | Goal/task dan validasi agent membantu mengorkestrasi pekerjaan. | Konektor evidence/status otomatis boleh ditambahkan jika mengurangi kerja manual; ketiadaannya tidak menghentikan CI, PR, deployment, atau kelanjutan proyek. |
-| 7 — Release/deployment | **Sebagian** | Release guards dan jalur Pages ada; satu deployment dari accepted root terbukti. | Consumer refresh/PR, provenance deploy yang durable, dan alur package lintas consumer; npm publish tetap manual sesuai keputusan. |
+| 7 — Release/deployment | **Sebagian; fan-out paket 0.5.3 diuji lewat registry, lockfile PR hanya untuk consumer yang memiliki lockfile** | Release 0.5.3 melewati package publication manual, consumer lockfile/CI, accepted root, Pages build/deploy/public smoke, release validation, dan evidence ingestion. Record release ada pada PR #162; release validation evidence pada PR #163; Pages deployment evidence pada PR #164. Preview provider [#46986540970](https://github.com/relgeo/workspace/actions/runs/46986540970) membentuk target lockfile PR untuk Playground dan doc-site. Enam repo package lain (core, renderer-svg, language-service, kedua remark plugin, CLI) memang tidak melacak lockfile; dependency RelGeo mereka memakai rentang `^0.5.0`. Itu alasan mereka tidak menerima lockfile PR, bukan alasan untuk melewati validasi: public-registry artifact [#15611024299](https://github.com/relgeo/workspace/actions/runs/46896013550/artifacts/15611024299) menjalankan install, lint/build/test, dan package-boundary checks untuk seluruh tujuh paket serta test/build consumer Playground dan doc-site, 53/53 lulus pada accepted root. | Otomatisasi npm publication tetap di luar kebijakan. Ringkasan downstream lintas-stage, freshness/recovery, provenance durable, dan consumer di luar graph/semver policy yang diterima masih perlu ditutup. |
 
 Pembaruan action sudah merge: [Workspace #6](https://github.com/relgeo/workspace/pull/6),
 [Flutter #2](https://github.com/relgeo/flutter/pull/2),
@@ -288,46 +318,81 @@ checks lulus. Detail bukti provider terbaru ada di §1.2.
 
 | Area | Status pada checkout yang ditinjau | Batas yang diketahui |
 | --- | --- | --- |
-| Child CI → root dispatch | **CI→notifier alami provider-tested untuk 12 child; root sync/evidence diterima untuk 11 direct-sync child dan relay `spec`** — PR #18–#21, #24–#30, #31 dan evidence Playground #56 tersedia. | Audit 2026-12-01 mencocokkan source push CI dan notifier `workflow_run` pada SHA sama untuk setiap child (bukti rinci §1.2). Perubahan normatif `spec` belum dibuktikan; digest/gate manifest belum menjadi kontrak standar. |
+| Child CI → root dispatch | **CI→notifier alami provider-tested untuk 12 child; relay scene-scale `spec`→Flutter→root juga terpicu alami** — PR #18–#21, #24–#30, #31, #129, #133 dan run #46649920324/#46649957009/#46649957052/#46649935719/#46651028708/#46651055062. | Rantai scene-scale memvalidasi exact revisions dan selesai sebagai root no-op karena accepted graph sudah memuat `spec` `ff14e93` dan Flutter `3fc4945`; pointer promotion dan deployment dari relay normatif itu masih menunggu perubahan berikutnya. Secara terpisah, workflow-only doc-site change provider-teruji sampai root sync #357/#359 dan Pages deployment #47405596073. Digest/gate manifest juga belum menjadi kontrak evidence standar. |
 | Validasi event dan child run | **Terverifikasi pada empat pilot, tujuh package sync, serta relay `spec`** — root intake memverifikasi run Flutter dan CI `spec` exact sebelum menerima PR #31. | Payload belum membawa artifact manifest/digest dan schema evidence penuh. `spec` memang tidak diterima lewat sync satu-child; coordinator menggabungkan tiga pointer kontrak dalam satu PR. |
-| Root synchronization PR | **Terbukti di provider untuk sebelas jalur langsung + relay `spec`** — App membuat dan auto-merge PR #7–#10, #18–#21, dan #24–#31 setelah checks. | Duplicate no-op dan stale rejection terbukti untuk Playground; retry dan dua SHA untuk child yang sama belum terbukti. |
-| Root integration | **Provider terbukti pada root terbaru** — Integration #46356636638 lulus `verify`, `public`, Flutter conformance, serta Linux/macOS/Windows pada root `d34c975`. | `public` masih bergantung pada `verify`; status `not_applicable` lintas boundary dan summary terpadu belum tersedia. |
+| Root synchronization PR | **Terbukti di provider untuk sebelas jalur langsung + relay `spec`; kontrak masuk verify** — App membuat dan auto-merge PR #7–#10, #18–#21, dan #24–#31 setelah checks. PR #212/run #46786642263 menambahkan `child-ci:contract:test` ke root `verify`; kontrak memastikan sync aktif per child tidak dibatalkan, sementara validasi menolak event stale. PR [#317](https://github.com/relgeo/workspace/pull/317) menambahkan satu retry setelah jeda 10 detik untuk Git fetch transient; full Integration [#47279128886](https://github.com/relgeo/workspace/actions/runs/47279128886) lulus. PR [#325](https://github.com/relgeo/workspace/pull/325)/run [#47324849148](https://github.com/relgeo/workspace/actions/runs/47324849148) menambahkan failure injection Git fetch. PR [#338](https://github.com/relgeo/workspace/pull/338)/run [#47379678257](https://github.com/relgeo/workspace/actions/runs/47379678257) menambahkan retry terbatas pada dua panggilan GitHub Actions API untuk membaca run child dan mendeteksi run lebih baru. | Fetch Git dan dua panggilan API tersebut diuji deterministik, tetapi recovery pada insiden provider alami belum terpicu. Dua SHA baru pada child yang sama yang keduanya memerlukan root promotion dan retry API/provider stage lain masih belum terbukti. Event child tidak memakai TTL wall-clock: validitas ditentukan oleh exact successful run, stale-run guard, serta duplicate no-op; retry per operasi dibatasi dua percobaan dalam job dengan timeout 30 menit. |
+| Root integration | **Provider-terbukti pada accepted root, failure-isolation, dan summary v2** — Integration #46896013550 lulus seluruh gate pada root `a4e140034986400217fc86e2a1c679de1ce2a569`; Pages deployment #46896968133 memakai root exact yang sama. Probe #46781111856 menunjukkan public lulus 53/53, join dan upload report berjalan saat `verify` gagal terkontrol. Artifact summary #46939149192 menggabungkan pasangan Integration/Pages exact tersebut; record #46791589182 juga membedakan `success` dan job `skipped` dalam scope planning. PR #291 memperbarui kontrak summary; run #47069365155 lulus dan artifact #15701597883 menampilkan public-registry/artifact serta latest release dengan relasi revision eksplisit. | Ringkasan kini menyatukan status Root Integration, public-registry, Pages, dan release record terbaru serta menormalisasi skip yang berlaku menjadi `not_applicable`. Ia tetap berupa indeks ke evidence otoritatif; causal fan-out per trigger, retry/fallback, dan kelas unavailable universal belum tertutup. |
 | Website/Pages | **Provider-terbukti pada graph accepted** — deployment #46416703071 memakai root `3e9ed65`; website/Playground/spec exact, deploy dan public smoke sukses, lalu dicatat lewat PR #50. Deployment #46417754616 juga dicatat lewat PR #51. | Consumer di luar graph Pages dan jalur package lain belum ditutup. |
-| Evidence | **Parsial; Root Integration, Pages, child CI, dan release validation terverifikasi.** Schema v3 mencatat attempt, outcome job, dan metadata artifact provider. Playground terbukti melalui replay; pasangan CI→notifier alami terbukti pada 12 child; `spec` workflow-only sampai PR #60; release 0.5.2 melalui run #46522335228, intake #46522398071, dan PR #111. | Perubahan normatif `spec`, toolchain scope lintas repo, `supersedes` antartahap, expiry lifecycle, dan replay lintas alur belum lengkap. |
-| Capability-map | **Parsial** — katalog, audit, reconciliation, matrix, backlog, dan closure checks ada. | Dokumen/status masih dipelihara dan direkonsiliasi; belum ada proposal diff yang dihitung dari evidence ledger. |
-| Retry/failure handling | **Sudah ada pada kontrak root** — blocker taxonomy dan retry terbatas diuji. | Pengelolaan task SuClos berada di luar gate CI; tidak ada adapter SuClos yang dibutuhkan untuk menjalankan atau melanjutkan workflow repository. |
+| Evidence | **Parsial; Root Integration, Pages, child CI, release validation, satu replay ringkasan, dan validasi struktural supersession provider-terverifikasi.** Schema v3 mencatat attempt, outcome job, dan metadata artifact provider. Playground terbukti melalui replay; pasangan CI→notifier alami terbukti pada 12 child; `spec` workflow-only sampai PR #60; release 0.5.2 melalui run #46522335228, intake #46522398071, dan PR #111. Perubahan scene-scale menambah evidence CI `spec`/Flutter di PR #129/#133. Perubahan workflow doc-site menambahkan bukti pointer promotion/root Integration/Pages deployment melalui PR #357/#359, run #47405055210, dan #47405596073; relay normatif scene-scale sendiri tetap no-op. PR [#424](https://github.com/relgeo/workspace/pull/424), PR verify run [#47477558505](https://github.com/relgeo/workspace/actions/runs/47477558505), Root Integration [#47478176059](https://github.com/relgeo/workspace/actions/runs/47478176059), dan evidence intake PR [#427](https://github.com/relgeo/workspace/pull/427) membuktikan guard `supersedes` menolak self-link/siklus dan berjalan pada main. Artifact summary [#15912134711](https://github.com/relgeo/workspace/actions/runs/47472581851/artifacts/15912134711) cocok dengan replay lokal seluruh field kecuali `generatedAt`. | Standardisasi toolchain lintas repo, replay untuk tipe/keadaan evidence lain, aturan transisi valid untuk `supersedes` antartahap, dan expiry lifecycle masih belum lengkap. |
+| Capability-map | **MVP evidence-only provider-terbukti untuk `ORCH-EVID-004`; freshness classifier dan proposal refresh ledger juga lulus di provider** — PR #405/run #47445460781 menjalankan empat kasus classifier yang membandingkan ancestry accepted-root dan related revisions dengan gitlink root. PR #411/run #47447425237 menguji source-scope guard. Proposal PR #413 auto-merge sesudah verify #47449170304 lulus; hasil main `currentStatusChange: none`, freshness `current`. | Pemicu refresh oleh perubahan gitlink alami belum teruji; binding capability lain, transitive closure, dan artifact-expiry freshness belum otomatis divalidasi; status capability tidak berubah otomatis. |
+| Retry/failure handling | **Terbukti untuk local root-orchestration contract, Git fetch, dan dua GitHub Actions API lookup; bounded failure injection lulus di CI** — PR [#317](https://github.com/relgeo/workspace/pull/317) memasang satu retry setelah 10 detik untuk Git fetch transient; PR [#325](https://github.com/relgeo/workspace/pull/325)/run [#47324849148](https://github.com/relgeo/workspace/actions/runs/47324849148) menguji 503 lalu sukses, missing ref tanpa retry, serta exhaustion dua percobaan. PR [#338](https://github.com/relgeo/workspace/pull/338)/run [#47379678257](https://github.com/relgeo/workspace/actions/runs/47379678257) menguji GitHub API 503 dan koneksi reset pulih sekali; 403/404 fail-closed tanpa retry; 502 berulang berhenti pada dua percobaan. | Bukti ini simulasi deterministik, bukan recovery pada insiden provider nyata. Retry hanya mencakup Git fetch dan lookup GitHub Actions `getWorkflowRun`/`listWorkflowRuns`; tidak mengulang seluruh workflow atau API call/provider stage lain. Setiap operasi retry memiliki maksimum dua percobaan dengan jeda 10 detik, dibatasi lagi oleh timeout job 30 menit. Event child tidak memakai TTL wall-clock karena exact-run validation, stale-run guard, dan duplicate no-op menentukan keabsahan event. Retry untuk API/provider stage lain belum diterapkan. Integrasi SuClos tetap opsional dan tidak diperlukan untuk menjalankan atau melanjutkan workflow repository. |
 | SuClos | **Dipakai sebagai orkestrator pengembangan** | SuClos mengelola alur AI Agent; evidence proyek dapat ditautkan ke validasi/goal SuClos. | Integrasi langsung dengan GitHub/repo adalah kemudahan tambahan, bukan syarat agar RelGeo tetap dapat dikembangkan atau dirilis. |
 | Release/deployment | **Sebagian besar sudah ada** — preflight, tarball audit, registry verification, Pages build/smoke. | npm publish tetap manual sesuai kebijakan; evaluasi OIDC menunggu prasyarat release yang telah disetujui. |
 
 Inventory ini menggabungkan tinjauan source/workflow dengan rollout delapan
 child tambahan, tujuh package sync PR, relay `spec` yang provider-tested sampai
 Pages, dan graph root terbaru. Validasi consumer transitive, pengujian trigger
-alami konten `spec`, capability-map, evidence ledger, dan SuClos masih memiliki
-pekerjaan tersisa.
+alami konten `spec`, capability-map, serta lifecycle evidence ledger masih
+memiliki pekerjaan tersisa. Integrasi SuClos opsional dan bukan blocker.
 
 ## 1.2 Progress implementasi dan bukti provider
 
-Phase 0 sudah dimulai secara lokal. Pada 2026-12-01, root commit `42fab1c`
-menyatukan 12 gitlink yang cocok dengan child checkout dan baseline; checker
-cross-surface lulus **24/24** tanpa stale pointer/contract reference. Root
-baseline sync lulus **101/101**. Bukti current-head ada di
+Audit lanjutan 2026-12-03 membaca `origin/main` workspace pada
+`444d29d1b248ef85e14e4cc0b812c4db49d26619` dan SHA branch `main` semua 12 repo
+child melalui GitHub API. Seluruh SHA child sama dengan gitlink pada root itu;
+tidak ada perubahan child baru yang membuka validasi dalam register tunggu.
+Run Integration [#46901394679](https://github.com/relgeo/workspace/actions/runs/46901394679)
+dan ringkasan tahap [artifact #15612459497](https://github.com/relgeo/workspace/actions/runs/46901394679/artifacts/15612459497)
+berhasil pada commit dokumentasi tersebut. Ringkasan itu secara eksplisit
+menggabungkan full Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550)
+dan Pages deployment/public smoke [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133)
+pada accepted root `a4e140034986400217fc86e2a1c679de1ce2a569`, dengan
+`alignment: exact`. Run #469013 sendiri melewati verify dan pemeriksaan kontrak;
+job Flutter/public yang tidak relevan terhadap perubahan dokumentasi dilewati,
+dan Pages dispatch dilewati karena public surface tidak berubah. Jadi ini bukti
+ringkasan dan penanganan scope terbaru, bukan klaim bahwa perubahan produk child
+baru dipromosikan. PR evidence sebelumnya [#262](https://github.com/relgeo/workspace/pull/262)
+dan [#263](https://github.com/relgeo/workspace/pull/263) telah mencatat run
+full Integration serta Pages tersebut.
+
+Setelah workflow audit read-only digabung melalui PR
+[#276](https://github.com/relgeo/workspace/pull/276), manual audit
+[#46957377372](https://github.com/relgeo/workspace/actions/runs/46957377372)
+sukses. Job summary menunjukkan **PASS** dengan 13 repository expected dan
+actual yang sama. Ini membuktikan secret key saat ini dapat dipakai untuk
+membuat installation token dan allowlist App cocok dengan graph. Audit ini
+tidak membuktikan bahwa scope organization secret dibatasi tepat ke target
+dispatcher, dan belum menguji rotasi ke key baru.
+
+Pada 2026-12-01, root commit `42fab1c` menyatukan 12 gitlink yang cocok dengan
+child checkout dan baseline; checker cross-surface lulus **24/24** dan root
+baseline sync lulus **101/101**. Rekonsiliasi berikutnya lulus **25/25**.
+Accepted root `1525fe3555c66f641768cc35e1583d9a39c23342` menjalankan Integration
+serta memicu Pages deployment untuk graph release 0.5.3; evidence deployment
+dan release validation kemudian masuk melalui PR #163/#164. Bukti rekonsiliasi
+current-head ada di
 [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json).
-Ini menutup rekonsiliasi lokal atas graph tersebut, bukan provider acceptance
-atas perubahan yang belum dipush.
+Baseline lokal tersebut adalah snapshot historis, bukan current provider
+acceptance; current provider acceptance berikutnya adalah root
+`d819f1288419e3b8a09e1c5442d546ae7cf1e528`, yang lulus Integration
+#46777720239 dan Pages deployment/public smoke #46778615194. Kedua record
+tercatat lewat PR #205 dan #202. Rilis 0.5.3 membuktikan jalur nyata lintas package, consumer
+Playground/doc-site, accepted root, Pages deploy, dan public smoke. Run root
+Integration #46704755476 pada root sesudah pembaruan ledger lulus semua job
+selain macOS yang dibatalkan setelah antrean; overall run tetap `failure` dan
+dicatat demikian. Ini tidak membatalkan bukti deployment #46705504454, tetapi
+menyisakan kebutuhan bukti runner macOS yang sehat pada root terbaru.
 
-Uji Plan 16 memberi status yang lebih baru untuk sebagian jalur: child CI,
-evidence intake, dan candidate root gate berjalan di provider, tetapi gitlink
-Core/renderer belum diterima ke root `main` karena registry package yang
-dipakai public gate belum memuat dependency scene-scale. Detailnya dicatat
-setelah ini.
-
-Pada kandidat perubahan normatif scene-scale, relay kini tersusun lokal dari
-`spec` `ff14e93` (direbase ke `spec/main` terbaru) ke snapshot Flutter
-`3fc4945`, lalu ke root `42fab1c`; manifest snapshot, compatibility matrix,
-baseline, dan gitlink cocok. `spec:snapshot:check`, compatibility 301/301,
-strict baseline 87/87, baseline sync 101/101, scene-scale contract check, dan
-cross-surface 24/24 lulus. Ini bukti relay lokal yang sebelumnya belum ada,
-bukan bukti provider CI/notifier/intake/auto-sync untuk perubahan normatif.
+Pada kandidat perubahan normatif scene-scale, relay lokal dari `spec` `ff14e93`
+ke snapshot Flutter `3fc4945`, lalu ke root sudah cocok. Provider kemudian
+membuktikan push CI `spec` #46649920324, notifier #46649957009, snapshot otomatis
+#46649957052, Flutter CI #46649935719, notifier #46651028708, dan root sync
+#46651055062. Root sync sukses tanpa membuka PR karena gitlink `spec`/Flutter
+sudah menunjuk ke SHA yang sama. Jadi trigger, snapshot, dan exact-SHA validation
+alami sudah terbukti; relay scene-scale ini sendiri belum mempromosikan pointer
+karena revision sudah accepted. Promosi pointer dan deployment telah terbukti
+secara terpisah pada perubahan workflow doc-site melalui PR #357/#359 dan Pages
+run #47405596073.
 Audit gate dokumentasi juga menemukan bahwa checker lama mewajibkan dua
 snapshot historis memakai SHA root saat ini. Itu mengubah makna bukti lama dan
 menyebabkan fail palsu. Checker kini mempertahankan SHA masing-masing snapshot,
@@ -381,8 +446,9 @@ manual disetujui dan diverifikasi, atau kontrak gate diubah secara sengaja.
 - owner melaporkan GitHub App dan Actions variable/secret sudah disiapkan; scope
   variable/secret terverifikasi pada 13 repo dan run provider membuktikan
   installation token dapat memverifikasi child run serta membuka PR root.
-  Target repository/permission App belum dapat diaudit dengan hak API yang ada;
-  aturan child `main` sudah diverifikasi;
+  Metadata instalasi mengonfirmasi permission App, dan Integration main
+  #46839486573 membandingkan allowlist App dengan dependency graph: 13/13 repo
+  cocok. Aturan child `main` juga sudah diverifikasi;
 - workflow child-to-root telah dimigrasikan ke App token dan
   `workflow_run` completed-success, agar intake tidak mendahului hasil CI final;
 - Flutter CI dan desktop release mengambil revisi MCP dari baseline workspace
@@ -443,7 +509,21 @@ manual disetujui dan diverifikasi, atau kontrak gate diubah secara sengaja.
   lama `776eac12cf54f77ddb4982d9af426d211c2f62fd` ditolak pada
   [run #46304567340](https://github.com/relgeo/workspace/actions/runs/46304567340)
   karena run sukses lebih baru #25 memvalidasi `508be96…`; tidak ada sync PR
-  terbuka baru. Retry dan dua SHA bersamaan masih belum diuji.
+  terbuka baru. Replay ulang atas run CI Playground yang sama dan sudah accepted
+  kini diuji pada provider [#46845474456](https://github.com/relgeo/workspace/actions/runs/46845474456):
+  job validasi sukses, mendeteksi gitlink cocok, dan tidak membuka PR kedua.
+  Dua replay serentak atas source run yang sama [#46850374847](https://github.com/relgeo/workspace/actions/runs/46850374847)
+  dan [#46850381524](https://github.com/relgeo/workspace/actions/runs/46850381524)
+  keduanya selesai sukses tanpa dibatalkan dan berhenti sebagai no-op. Ini
+  membuktikan concurrent duplicate, bukan dua SHA berbeda yang sama-sama valid
+  untuk dipromosikan. Retry bounded Git fetch kini diuji melalui failure
+  injection di root `verify`, tetapi belum ada insiden provider alami yang
+  menguji recovery. Uji dua SHA berbeda [#46851327237](https://github.com/relgeo/workspace/actions/runs/46851327237)
+  dan [#46851336073](https://github.com/relgeo/workspace/actions/runs/46851336073)
+  memverifikasi event lama ditolak oleh stale guard saat SHA lebih baru sudah
+  memiliki CI sukses; event baru sukses tetapi no-op karena root sudah memuat
+  SHA itu. Uji dua SHA valid yang sama-sama berlomba untuk memajukan root belum
+  terjadi.
 - Workspace [PR #16](https://github.com/relgeo/workspace/pull/16) mencegah
   regresi: intake menolak CI run yang lebih tua daripada successful `main` run
   terbaru; gitlink candidate harus fast-forward dari accepted SHA dan tetap
@@ -586,25 +666,31 @@ yang relevan. **Menunggu perubahan** berarti jangan membuat commit buatan hanya
 untuk menyalakan workflow; ketika perubahan nyata tiba, periksa impact report
 dan jalankan baris yang cocok. CI→notifier alami pada 12 child serta root sync
 langsung untuk 11 child dan relay `spec` sudah punya bukti terpisah di atas.
-Pada kandidat scene-scale, perubahan `spec` dan sinkronisasi snapshot Flutter
-sudah diuji lokal; hasil tersebut dicatat pada baris terkait, sedangkan relay
-provider exact-SHA masih menunggu push dan CI. Daftar edge lengkap dan jenis
+Pada kandidat scene-scale, perubahan `spec` memicu CI/notifier alami
+#46649920324/#46649957009, snapshot Flutter otomatis #46649957052, Flutter CI
+#46649935719, notifier #46651028708, lalu root sync #46651055062. Root saat itu
+sudah menunjuk ke `spec` `ff14e93` dan Flutter `3fc4945`, sehingga workflow
+sukses tanpa membuat PR. Yang masih menunggu stimulus adalah perubahan normatif
+berikutnya yang belum ada di accepted root, agar relay `spec` tersebut benar-benar
+memajukan pointer. Jalur workflow doc-site telah membuktikan promosi pointer dan
+deployment secara terpisah (#357/#359 → #47405055210 → #47405596073). Daftar edge lengkap dan jenis
 impact tetap mengacu ke [dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md#51-change-propagation-matrix).
 
 | Submodule yang menunggu perubahan bermakna | Pengujian saat perubahan muncul | Status bukti khusus |
 | --- | --- | --- |
-| `spec` | Untuk kandidat scene-scale: local contract/conformance, snapshot+digest, Flutter snapshot/conformance/platform, integration gate, gitlink/matrix/baseline, dan Pages candidate build sudah dijalankan. Jalur provider tetap: push CI `spec` → notifier → snapshot/Flutter CI → satu root sync PR → required checks/Integration → Pages deploy/public smoke pada accepted graph. | **Kandidat normatif tersedia lokal (`ff14e93`); validasi lokal lulus.** Rantai provider exact-SHA belum berjalan karena kandidat belum dipush; lakukan untuk perubahan berikutnya yang disetujui. |
-| `geometry` | CI package; impact ke `core` dan `renderer-svg`; jalankan consumer conformance yang ditandai report untuk CLI, Markdown plugin, Playground, Flutter/shared fixtures; bila ada release package, audit tarball/registry lalu lockfile dan CI consumer terdampak. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root sudah terbukti; consumer checks dipilih dari impact report. |
-| `core` | Parser/resolver/package gates; kompatibilitas peer `language-service`; CLI, `remark-relgeo`, dan Playground/browser checks; Flutter/shared-fixture conformance bila perilaku semantik berubah; lockfile/site fan-out hanya setelah versi package dirilis dan tercakup impact report. | **Menunggu perubahan fitur/kontrak berikutnya.** Child→root dan fan-out release 0.5.2 sudah terbukti; kombinasi behavior baru dinilai saat ada perubahan. |
-| `renderer-svg` | Renderer/security/semantic fixture gates; CLI, `remark-relgeo`, Playground/browser checks; website build bila plugin/artifact terkait berubah; lockfile refresh hanya setelah release package yang relevan. | **Menunggu perubahan output/kontrak berikutnya.** Child→root sudah terbukti; verifikasi mengikuti impact report. |
+| `spec` | Untuk kandidat scene-scale: local contract/conformance, snapshot+digest, Flutter snapshot/conformance/platform, integration gate, gitlink/matrix/baseline, dan Pages candidate build sudah dijalankan. Provider alami: push CI #46649920324 → notifier #46649957009 → snapshot Flutter #46649957052 → Flutter CI #46649935719 → notifier #46651028708 → root sync #46651055062. | **Relay trigger dan validasi exact-SHA provider terbukti.** Root sync scene-scale berakhir no-op karena graph sudah memuat `ff14e93`/`3fc4945`; relay ini masih menunggu perubahan normatif yang memajukan pointer. Promosi root dan Pages deployment sudah terbukti secara terpisah dari perubahan workflow doc-site (#357/#359, #47405055210, #47405596073). |
+| Root sync — dua revision nyata pada child yang sama | Saat suatu child menghasilkan dua revision `main` bermakna dengan CI sukses ketika pemrosesan root sync masih berlangsung, biarkan notifier/root menangani keduanya secara alami. Catat urutan run dan sync PR; setelah event selesai, pastikan gitlink dan baseline accepted menunjuk revision successful terbaru, tidak ada PR sync lama tertinggal terbuka, dan replay tidak menggandakan PR. Jika tidak benar-benar overlap atau salah satu candidate menjadi no-op karena sudah accepted, jangan klaim race promotion teruji. | **Menunggu stimulus alami.** Duplicate serentak, stale rejection, dan bounded fetch-retry failure injection sudah terbukti; dua revision baru yang keduanya perlu promosi root belum terjadi. Jangan membuat commit child buatan hanya untuk menjalankan skenario ini. |
+| `geometry` | CI package; impact ke `core` dan `renderer-svg`; consumer conformance untuk CLI, Markdown plugin, Playground, Flutter/shared fixtures; audit tarball/registry lalu lockfile dan CI consumer terdampak. | **Stimulus release 0.5.3 menguji child, root dan consumer yang berubah.** Menunggu perubahan fitur/kontrak berikutnya; cek edge baru dari impact report. |
+| `core` | Parser/resolver/package gates; kompatibilitas peer `language-service`; CLI, `remark-relgeo`, dan Playground/browser checks; Flutter/shared-fixture conformance bila perilaku semantik berubah; lockfile/site fan-out setelah versi dirilis. | **Stimulus release 0.5.3 menguji perubahan versi dan consumer terpilih.** Menunggu perubahan fitur/kontrak berikutnya; belum mengklaim semua kemungkinan consumer diuji. |
+| `renderer-svg` | Renderer/security/semantic fixture gates; CLI, `remark-relgeo`, Playground/browser checks; website build bila plugin/artifact terkait berubah; lockfile refresh setelah release relevan. | **Stimulus release 0.5.3 menguji child dan consumer terdampak.** Menunggu perubahan output/kontrak berikutnya; verifikasi mengikuti impact report. |
 | `language-service` | Language-service gates; kompatibilitas peer `core`; `remark-relgeo-hl`, Playground/browser checks, dan website build bila dependency/artifact site ikut berubah; lockfile refresh setelah release terkait. | **Menunggu perubahan API/diagnostic berikutnya.** Child→root sudah terbukti; kombinasi consumer berikutnya belum dijalankan. |
 | `remark-relgeo` | Plugin tests/content assertions; consumer website build, artifact/provenance, deployment, dan public smoke; lockfile refresh setelah package release yang relevan. | **Menunggu perubahan plugin berikutnya.** Child→root sudah terbukti; consumer site path yang dipicu perubahan baru ditinjau dari impact report. |
 | `remark-relgeo-hl` | Plugin tests/highlighting assertions; kompatibilitas peer `language-service`; consumer website build, artifact/provenance, deployment, dan public smoke; lockfile refresh setelah release terkait. | **Menunggu perubahan plugin berikutnya.** Child→root sudah terbukti; consumer site path yang dipicu perubahan baru ditinjau dari impact report. |
-| `cli` | CLI tests dan shared-fixture conformance; audit compatibility/package/tarball dan registry verification bila ada release. Jangan memicu site/Pages bila graph tidak menunjukkan consumer web. | **Menunggu perubahan CLI berikutnya.** Child→root sudah terbukti; publish tetap pada boundary manual. |
-| `playground` | Child CI dan browser checks; root candidate sync; Pages membangun artifact dari exact Playground SHA pada accepted root; provenance equality, deploy, dan public smoke. | **Tidak menunggu bukti dasar:** jalur perubahan Playground→root→Pages sudah provider-terbukti. Jalankan checks ini lagi untuk regression pada perubahan UI berikutnya. |
-| `relgeo.github.io` | Site build/content assertions; exact accepted graph dan artifact provenance; Pages deployment serta public URL smoke. | **Tidak menunggu bukti dasar:** jalur site→deploy/smoke sudah provider-terbukti. Jalankan kembali untuk regression pada perubahan site berikutnya. |
+| `cli` | CLI tests dan shared-fixture conformance; audit compatibility/package/tarball dan registry verification bila ada release. Jangan memicu site/Pages bila graph tidak menunjukkan consumer web. | **Stimulus release 0.5.3 menguji CLI package/release.** Menunggu perubahan CLI berikutnya; publish tetap pada boundary manual. |
+| `playground` | Child CI dan browser checks; root candidate sync; Pages membangun artifact dari exact Playground SHA pada accepted root; provenance equality, deploy, dan public smoke. | **Stimulus release 0.5.3 menguji perubahan dan tampilan publik dengan/tanpa `scene.scale`.** Jalankan checks ini lagi untuk regression UI berikutnya. |
+| `relgeo.github.io` | Site build/content assertions; exact accepted graph dan artifact provenance; Pages deployment serta public URL smoke. | **Stimulus release 0.5.3 membuktikan pembaruan embedded Playground dari revision valid terbaru**, provenance, deploy, dan public smoke; jalankan ulang untuk regression berikutnya. |
 | `mcp` | MCP protocol/DTO/router tests; Flutter `../mcp` path consumer dan host bridge; shared conformance serta platform gates yang terdampak; root sync pada exact SHA. | **Tidak menunggu bukti dasar:** MCP→Flutter/root sudah provider-terbukti. Perubahan kontrak berikutnya harus menguji affected host path. |
-| `flutter` | Pada snapshot kandidat `3fc4945`, `flutter test` lulus 366/366; snapshot/export lulus 10/10 dan canonical scene-scale conformance 9/9. Root integration gate juga lulus 38/38 dengan 677 shared fixture checks. | **Validasi lokal kandidat lulus; relay/provider acceptance menunggu push.** Untuk perubahan Flutter berikutnya, pilih ulang host/platform tests dari impact report. |
+| `flutter` | Pada snapshot kandidat `3fc4945`, `flutter test` lulus 366/366; snapshot/export lulus 10/10 dan canonical scene-scale conformance 9/9. Root integration gate juga lulus 38/38 dengan 677 shared fixture checks. Provider Flutter CI #46649935719 dan notifier #46651028708 lulus setelah snapshot otomatis `spec`. | **Relay provider exact-SHA terbukti pada graph yang sudah cocok;** PR root yang memajukan Flutter/spec bersama belum dibuat oleh trigger ini. Untuk perubahan berikutnya, pilih host/platform tests dari impact report. |
 
 Jika satu perubahan tidak mengenai edge tertentu, tandai gate itu `not_applicable`
 dengan alasan dan revision dalam report; jangan menjalankan matrix penuh tanpa
@@ -976,11 +1062,20 @@ memastikan graph dan status stage dapat dibaca sebagai satu hasil:
 
 Job yang tidak relevan harus berstatus `not_applicable`, bukan diam-diam tidak
 tercatat. Job yang tidak bisa berjalan harus menyatakan `environment_unavailable`
-beserta boundary-nya. Review perlu menguji dependency `public.needs: verify`:
-independent public evidence sebaiknya tetap terkumpul saat local verify gagal,
-kecuali ada dependency teknis yang terdokumentasi. Pages deployment yang memakai
-pin input terpisah harus menyebut graph/pin yang diuji dan ditautkan ke root
-baseline sebelum dianggap bagian dari evidence sync PR.
+beserta boundary-nya. Workflow saat ini menjalankan `public` sejajar dengan
+`verify` (`public.needs: scope`, bukan `verify`); run #46683361756 meluluskan
+keduanya pada accepted root scene-scale. Isolasi saat `verify` gagal kini
+provider-terbukti melalui run [#46781111856](https://github.com/relgeo/workspace/actions/runs/46781111856):
+probe sementara menginjeksikan kegagalan terkontrol di `verify`; gate `public`
+tetap selesai dengan 53/53 lulus, menghasilkan joined evidence, dan mengunggah
+`relgeo-public-integration-report`. Empat job Flutter dilewati oleh kondisi
+khusus branch probe, dan refresh Pages juga dilewati; probe tidak digabung ke
+`main`. Karena kegagalan `verify` memang disengaja, kesimpulan run tetap
+`failure`. Ini membuktikan pengumpulan report publik yang independen, bukan
+keberhasilan keseluruhan integration run atau promosi evidence probe menjadi
+baseline accepted. Pages deployment yang memakai pin input terpisah harus
+menyebut graph/pin yang diuji dan ditautkan ke root baseline sebelum dianggap
+bagian dari evidence sync PR.
 
 ### 6.5 Evidence ledger
 
@@ -1080,12 +1175,12 @@ goal selesai.
 | Area | Owner | Status | Pekerjaan berikutnya |
 | --- | --- | --- | --- |
 | Child CI contract | Masing-masing submodule | **Sebagian** — dispatch provider berhasil untuk Flutter, Playground, MCP, dan website. | Standarkan evidence scope/toolchain/artifact; validasi setiap child eligible lainnya. |
-| Event intake/sync | `relgeo/workspace` | **Sebagian** — verifier, duplicate/stale guard, dan App sync PR berjalan; empat child awal diterima dan Playground diuji end-to-end. | Tutup retry/concurrency dan audit scope/protection/allowlist seluruh child. |
+| Event intake/sync | `relgeo/workspace` | **Sebagian** — verifier, duplicate/stale guard, dan App sync PR berjalan; intake alami CI→notifier provider-tested untuk 12 child. | Tutup retry/concurrency serta bukti provider untuk beberapa SHA berlomba pada child yang sama. Allowlist App 13/13 repo sudah diverifikasi pada Integration main #46839486573. |
 | Root gates | `relgeo/workspace` | **Sebagian** — final Integration #46285732547 dan seluruh boundary applicable lulus. | Rekonsiliasi freshness/impact closure untuk semua consumer dan status independent stages. |
 | Flutter jobs | `relgeo/flutter` + root workflow | **Provider terverifikasi untuk update action dan baseline MCP** — checkout v7/dispatcher v8 lulus CI main; root conformance/build lintas platform lulus. | Validasi kombinasi child/consumer lain dan release workflow yang tidak tercakup di pilot. |
 | Website/Pages | `relgeo.github.io` + root | **Provider terverifikasi pada baseline empat child** — Pages deployment #46286000234 sukses. | Tautkan hasil ke evidence ledger dan uji kombinasi dependency lainnya. |
 | Consumer lockfile PRs | Root coordinator + owner setiap consumer | **Provider-terbukti untuk fan-out 0.5.2 ke Playground dan doc-site** — PR consumer lulus CI, merge, root sync, dan Pages deployment. | Perluas bukti ke target/versi berikut dan rekonsiliasi scope setiap consumer. |
-| Evidence ledger | `relgeo/workspace` | **Root, Pages, child CI, dan release validation ingestion terimplementasi; bukti provider tersedia** — termasuk Playground replay, event alami workflow-only `spec`, dan release 0.5.2. | Lengkapi event perubahan normatif `spec`, replay lintas stage, dan pemeriksaan ulang artifact setelah expiry. |
+| Evidence ledger | `relgeo/workspace` | **Root, Pages, child CI, dan release validation ingestion terimplementasi; bukti provider tersedia** — termasuk Playground replay, event alami workflow-only `spec`, scene-scale CI `spec`/Flutter, dan release 0.5.2/0.5.3. | Lengkapi replay lintas stage, pemeriksaan ulang artifact setelah expiry, dan evidence root pointer promotion dari relay normatif. |
 | Capability-map | `relgeo/workspace` | **Sebagian** — catalog/audit/reconciliation ada. | Buat proposal generator berbasis ledger dan reviewable diff. |
 | Release readiness | `relgeo/workspace` + `relgeo.github.io` | **Sebagian besar ada** — guard release serta Pages provenance/smoke tersedia; publish manual. | Satukan freshness dan evidence consumer; jaga batas publish manual. |
 | SuClos orchestration | Agus Made / aplikasi SuClos | **Dipakai dalam pengembangan** — mengorkestrasi AI Agent dan task. | Bila berguna, tambahkan tautan evidence PR/run/deploy; jangan jadikan koneksi SuClos syarat CI atau kelanjutan RelGeo. |
@@ -1128,9 +1223,18 @@ itu tetap perlu dibuktikan oleh workflow provider sebelum dianggap operasional:
    membuktikan credential dapat memverifikasi child run dan membuka PR root.
    Branch rules workspace dan `Allow auto-merge` sudah disiapkan; owner/admin
    bypass hanya ruleset status-check, sementara force-push/delete tetap
-   diblokir. Scope instalasi lintas repo masih perlu audit. Input `client-id` kini dipakai
-   pada workflow root yang membuat token; run Integration terbaru masih harus
-   memastikan migrasi menghapus warning deprecation tanpa mengubah auth.
+   diblokir. Run Integration main #46839486573 membuktikan scope App tepat
+   sama dengan 13 repository pada dependency graph. Input `client-id` dipakai
+   pada workflow root pembuat token dan teramati pada run tersebut tanpa warning
+   lama `app-id`. Default API lama pada Pages workflow-dispatch sudah ditangani
+   di PR #254; checker audit scope App juga sudah dipindahkan dari header
+   `2022-11-28` ke `2026-03-10` di PR #260. Keduanya dibuktikan kembali oleh
+   Root Integration #46892996862 dan #46896013550.
+   Audit read-only rutin berjalan pada push `main`. Workflow manual khusus
+   menyediakan verifikasi rotasi key dengan token sementara `contents: read`
+   tanpa menjalankan full Integration. Hasilnya dicatat pada job summary.
+   Prosedur ada di
+   [runbook rotasi GitHub App](../operations/github-app-key-rotation.md).
 4. **Perbarui workflow, gate, dan tooling secara bertahap.** Implementasikan
    kontrak pada satu pilot end-to-end, lalu perluas ke repo/consumer berikutnya
    setelah hasil provider pilot memenuhi acceptance criteria. **Status:** action
@@ -1192,7 +1296,7 @@ test/failure injection yang sudah ada dipakai ulang.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Child dispatch dan validasi run sukses | **CI→notifier alami provider-tested untuk 12 child; sync path/evidence provider-tested untuk 11 direct-sync child dan relay `spec`** | Root menerima tujuh package candidate pada PR #24–#30; pilot Flutter/Playground/MCP/website pada #18–#21; PR #31 membuktikan relay spec→Flutter→root. PR spec #1 memicu CI #46438892210, notifier #46438950892, root intake #46439000043, dan ledger PR #60. Edit konten normatif `spec` masih menunggu proof. |
+| Child dispatch dan validasi run sukses | **CI→notifier alami provider-tested untuk 12 child; relay normatif scene-scale `spec`→Flutter→root sukses sampai no-op** | Root menerima tujuh package candidate pada PR #24–#30; pilot Flutter/Playground/MCP/website pada #18–#21; PR #31 membuktikan relay spec→Flutter→root. PR spec #1 memicu CI #46438892210, notifier #46438950892, root intake #46439000043, dan ledger PR #60. Scene-scale memicu CI/notifier `spec` #46649920324/#46649957009, snapshot otomatis #46649957052, Flutter CI/notifier #46649935719/#46651028708, serta root sync #46651055062. Root sync scene-scale no-op karena pointer sudah cocok; perubahan workflow doc-site kemudian memajukan pointer lewat #357/#359 hingga Pages deployment #47405596073. |
 | Exact repo/path/SHA/workflow/branch/conclusion diverifikasi dari API | **Terbukti pada empat pilot dan tujuh package sync** | Root intake menerima PR #24–#30 setelah validasi run child; schema evidence belum mencakup artifact digest dan seluruh metadata kontrak. |
 | Attempt, scope gate, toolchain, compatibility, artifact name/digest | **Belum seragam** | Payload/provenance belum membawa kontrak evidence lengkap yang diwajibkan §5. |
 | Allowlist dan disposition seluruh child | **Sebagian** | Seluruh 12 child memiliki workflow CI/notifier; relay `spec` menggabungkan pointer terkait secara atomik. Disposition/impact closure semua downstream consumer belum selesai. |
@@ -1218,13 +1322,13 @@ owner dan disposition yang tercatat.
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
 | Sync gitlink + baseline melalui PR reviewable | **Terbukti untuk 11 source paths** | Pilot #7–#10/#18–#21 serta package sync PR [#24](https://github.com/relgeo/workspace/pull/24), [#25](https://github.com/relgeo/workspace/pull/25), [#26](https://github.com/relgeo/workspace/pull/26), [#27](https://github.com/relgeo/workspace/pull/27), [#28](https://github.com/relgeo/workspace/pull/28), [#29](https://github.com/relgeo/workspace/pull/29), dan [#30](https://github.com/relgeo/workspace/pull/30) dibuat oleh App serta auto-merge setelah required checks. |
-| Provider path child → root → accepted root | **Terbukti untuk empat pilot, tujuh package child, dan `spec` relay** | PR #18–#21 dan #24–#30 serta PR #31 auto-merge; root `d34c975` lulus Integration #46356636638 dan Pages #46356974499 deploy/smoke pada graph exact. Jalur `spec` workflow-only berjalan alami, tetapi edit konten normatif belum diuji. |
+| Provider path child → root → accepted root | **Terbukti untuk empat pilot, tujuh package child, relay scene-scale sampai no-op, serta promosi workflow doc-site sampai deployment** | PR #18–#21 dan #24–#30 serta PR #31 auto-merge; root `d34c975` lulus Integration #46356636638 dan Pages #46356974499 deploy/smoke pada graph exact. Relay `spec` scene-scale memvalidasi SHA di root sync #46651055062 tetapi no-op karena pointer sudah accepted. Perubahan workflow doc-site memajukan pointer melalui root sync #357/#359, Integration #47405055210, dan Pages deployment/smoke #47405596073. Perubahan normatif `spec` yang belum accepted masih perlu membuktikan jalurnya sendiri. |
 | Replay event duplikat | **Terbukti no-op pada provider** | Replay event Playground `508be96…` pada run #46303131337 memverifikasi CI, mengenali gitlink sudah sama, melewati penulisan baseline/provenance/PR, dan menghasilkan nol PR terbuka baru. |
 | Event stale | **Terbukti ditolak pada provider** | Replay run lama `776eac…` ditolak oleh run #46304567340 karena workflow menemukan run successful main #25 untuk `508be96…`; PR list tetap kosong. |
-| Multi-child events bersamaan | **Terbukti untuk empat child berbeda; tujuh package candidates diterima** | PR #18–#21 serta #24–#30 merge dan graph final lulus. Dua SHA berlomba untuk child yang sama dan retry masih belum terbukti. |
+| Multi-child events bersamaan | **Terbukti untuk empat child berbeda; tujuh package candidates diterima** | PR #18–#21 serta #24–#30 merge dan graph final lulus. Failure injection bounded retry Git fetch (PR #325/run #47324849148) dan GitHub Actions API lookup (PR #338/run #47379678257) lulus di root `verify`; dua SHA baru pada child yang sama yang sama-sama memerlukan root promotion serta recovery saat insiden provider alami masih belum terbukti. |
 | Trigger Integration dan concurrency per event | **Per-run concurrency provider-terverifikasi; deduplikasi graph belum ada** | PR #75 memberi push/dispatch group unik dan PR-update group per nomor PR. Main run #46469435073 berjalan saat legacy run #46467495084 masih queued dan lulus; run ledger-only #46470547305 juga lulus. Push graph identik masih dapat membuat run baru; deduplikasi semantic belum dibuat. |
-| App permission, credential scope, branch rules, owner fast path | **Sebagian** | Token berhasil lintas seluruh jalur yang diuji; org variable/secret tersedia untuk 13 repo; admin `workspace` dapat direct-push, sementara App sync PR wajib checks. Installation target permissions tetap tidak independently audited; force-push/delete child diblokir. |
-| PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5, #7–#10, #15, #17, dan #18–#21** | Sync PR pilot #5/#7–#10/#15/#17/#18–#21 dan #24–#30 hanya mengubah gitlink, baseline, dan provenance yang diizinkan; retry dan dua SHA untuk child yang sama masih perlu diuji. |
+| App permission, credential scope, branch rules, owner fast path | **Sebagian; permission dan allowlist 13 repo provider-terverifikasi; owner bypass pernah digunakan** | API organisasi pada 2026-12-02 mengonfirmasi instalasi App `relgeo-automation` memakai `repository_selection: selected` dengan `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Run main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan actual App scope sama persis dengan 13 repository pada dependency graph, menggunakan token audit sementara `contents: read`. Org variable/secret tersedia untuk 13 repo; admin `workspace` dapat direct-push, sementara App sync PR wajib checks. Pada PR [#254](https://github.com/relgeo/workspace/pull/254), `verify`, `public`, dan seluruh check selain macOS lulus; check macOS berulang kali antre lalu dibatalkan, sehingga owner memakai bypass Repository Admin yang sudah dikonfigurasi. PR [#260](https://github.com/relgeo/workspace/pull/260) merge melalui auto-merge normal setelah semua required checks lulus. Force-push/delete child tetap diblokir. Checker membuktikan installation allowlist; organization-secret repository scope tetap belum diaudit otomatis. |
+| PR scope terbatas pada gitlink/baseline/provenance | **Selesai untuk PR #5, #7–#10, #15, #17, dan #18–#21** | Sync PR pilot #5/#7–#10/#15/#17/#18–#21 dan #24–#30 hanya mengubah gitlink, baseline, dan provenance yang diizinkan. Retry Git fetch serta dua GitHub Actions API lookup memiliki failure injection deterministik di root `verify` (PR #325/run #47324849148 dan PR #338/run #47379678257); promosi dua SHA baru pada child yang sama dan recovery ketika insiden provider alami terjadi masih menunggu bukti provider. |
 | Version action yang diperbarui | **Selesai untuk lima repo pilot** | Workspace #6 dan child #2 pada Flutter, Playground, MCP, website sudah merge. Required PR checks, child main CI, final root Integration, dan Pages deployment lulus; repo lain belum diaudit. |
 | Auto-merge sync PR setelah gate | **Terbukti untuk 11 source paths** | Child-sync workflow mengaktifkan App auto-merge; PR #18–#21 dan #24–#30 diterima setelah required checks. Tidak ada bypass checks untuk App. |
 
@@ -1250,8 +1354,26 @@ owner dan disposition yang tercatat.
 - run #262 menghasilkan warning penggunaan input `app-id` yang deprecated dan
   runtime Node.js 20 dari `actions/github-script@v7`. Workflow root dan empat
   child dispatcher kini memakai `actions/github-script@v8` (runtime Node.js 24).
-  Migrasi input GitHub App token dari `app-id` ke `client-id` kini disiapkan pada
-  dua workflow root; provider run berikutnya menjadi bukti kompatibilitasnya.
+  Migrasi input GitHub App token ke `client-id` pada workflow root kemudian
+  terbukti pada Integration main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573):
+  kedua langkah pembuat token menggunakan `client-id` dan warning lama `app-id`
+  tidak muncul. Log yang sama memuat warning berbeda untuk perubahan respons
+  endpoint workflow-dispatch pada API default `2022-11-28` yang berakhir pada
+  10 Maret 2028 ([GitHub REST API versions](https://docs.github.com/en/rest/about-the-rest-api/api-versions)). PR [#254](https://github.com/relgeo/workspace/pull/254)
+  mematok header `X-GitHub-Api-Version: 2026-03-10` dan mencatat ID/URL run
+  Pages dari respons dispatch. Root Integration main [#46892996862](https://github.com/relgeo/workspace/actions/runs/46892996862)
+  lulus seluruh job; dispatch job #143503912355 mengirim root
+  `204a9648e0eff52dc92f33b9100aa18098ee3717` ke Pages run
+  [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825),
+  yang lulus build, provenance, artifact, deploy, dan public smoke.
+  PR [#260](https://github.com/relgeo/workspace/pull/260) memindahkan audit
+  scope App yang masih memakai header `2022-11-28` ke `2026-03-10` dan
+  menambahkan assertion kontrak. Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550)
+  lulus seluruh job termasuk audit scope; dispatch job #143515697176 mengirim
+  root `a4e140034986400217fc86e2a1c679de1ce2a569` ke Pages
+  [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133),
+  yang juga lulus build, provenance, artifact, deploy, dan public smoke. Log
+  dispatch dan audit scope tidak lagi menunjukkan warning versi API lama.
   Root #6 dan PR child
   #2 sudah merge. CI main empat child dan final root Integration berhasil;
   Flutter CI dan desktop release menyelaraskan `actions/checkout` v4 ke v7
@@ -1268,8 +1390,11 @@ owner dan disposition yang tercatat.
   membuktikan build/deploy/smoke pada root dan Playground revision yang tepat;
 - sync workflow mengaktifkan auto-merge pada event Playground baru; PR #15 dan
   #17 membuktikan mutation GraphQL, required checks, dan merge oleh GitHub.
-  Duplicate no-op dan stale rejection juga terbukti; retry serta dua SHA
-  bersamaan masih perlu diuji pada provider.
+  Duplicate no-op dan stale rejection terbukti pada provider. Kontrak retry
+  deterministik untuk Git fetch dan lookup GitHub Actions API kini diuji melalui
+  PR #325/#338 dan dijalankan oleh root `verify` melalui PR #344. Gangguan
+  transient alami provider belum terjadi; perlombaan dua SHA baru yang
+  bersamaan masih menunggu perubahan nyata.
 
 **Exit:** satu event/revision menghasilkan satu PR dengan perubahan terbatas;
 event yang sama tidak menggandakan side effect; event stale/failed ditolak;
@@ -1282,17 +1407,18 @@ failure downstream.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Root integration, public, Flutter conformance/build | **Sudah ada; provider terbukti pada graph terbaru** | Root Integration [#46359553216](https://github.com/relgeo/workspace/actions/runs/46359553216) pada root `db90936` lulus `verify`, `public`, Flutter conformance, serta build/test Linux/macOS/Windows. |
+| Root integration, public, Flutter conformance/build | **Provider-terbukti; summary lintas-stage v2 sudah tersedia** | Root Integration [#46777720239](https://github.com/relgeo/workspace/actions/runs/46777720239) lulus `verify`, `public`, Flutter conformance, dan job platform pada accepted root `d819f1288419e3b8a09e1c5442d546ae7cf1e528`; Pages deployment [#46778615194](https://github.com/relgeo/relgeo.github.io/actions/runs/46778615194) untuk root yang sama sukses beserta public smoke. Run probe [#46781111856](https://github.com/relgeo/workspace/actions/runs/46781111856) membuktikan `public` tetap lulus 53/53 dan report terunggah ketika `verify` gagal terkontrol. Implementasi summary v2 merge lewat PR #291 dan provider-tested pada #47069365155; artifact #15701597883 menghubungkan accepted root, public-registry artifact, Pages, dan release 0.5.3 (`different_revision`). Gap yang tersisa adalah causal fan-out, retry/fallback, dan klasifikasi unavailable universal. |
 | Semua job menggunakan graph/revision yang sama | **Sebagian** | Baseline exact dipakai pilot; status tuple dan konsistensi seluruh job/child belum menjadi satu kontrak summary. |
 | Transitive impact closure dan alasan fan-out per edge | **Sebagian; report dan summary provider-tested** | Integration menghasilkan `repository-impact-report.json` dan menyertakannya dalam artifact; #46359553216 memetakan node `workspace`, sepuluh consumer, actions, dan graph edge dengan checker 287/287 lulus. PR #105 memisahkan path otomasi/rencana/evidence dari graph produk. Pada Root Integration penuh [#46517936242](https://github.com/relgeo/workspace/actions/runs/46517936242), artifact menunjukkan `.github/workflows/integration.yml` dan file rencana sebagai `metadataPaths`, sedangkan perubahan report script tetap mengidentifikasi `workspace`, sepuluh consumer terdampak, dan actions graf. Evidence masuk lewat PR #107. Pages deploy [#46518507802](https://github.com/relgeo/relgeo.github.io/actions/runs/46518507802) dengan public smoke lulus dan dicatat lewat PR #106. Ringkasan run menyebut bahwa graph actions adalah rencana, bukan bukti stage downstream; workflow belum menjalankan downstream consumer refresh/PR langsung dari report. |
-| Stage status `not_applicable` / unavailable / fail / pass | **Sebagian** | Classification/evidence helpers ada; belum ada status summary menyeluruh di setiap boundary. |
-| Public gate tetap mengumpulkan hasil bila `verify` gagal | **Provider-terbukti paralel; failure path belum teramati** | Public-registry gate hanya bergantung pada classifier scope dan berjalan paralel dengan `verify`; keduanya tetap required sehingga kegagalan salah satu tetap menggagalkan Integration. PR #74/run #46466495342 membuktikan keduanya berjalan dan lulus; penyelesaian gate publik saat `verify` gagal secara alami belum teramati. |
+| Stage status `not_applicable` / unavailable / fail / pass | **Sebagian; root→Pages dinormalisasi pada laporan turunan** | Evidence Integration menyimpan conclusion per job. Generator mengubah skip yang memang tidak berlaku menjadi `not_applicable` dan menggabungkan hasil root dengan Pages lewat exact accepted root. Artifact provider-tested pada [Integration #46835427449](https://github.com/relgeo/workspace/actions/runs/46835427449), yang mengikat Root #46790437561 dan Pages #46791101271 ke accepted root yang sama. Belum ada klasifikasi universal untuk kegagalan/unavailable, consumer PR, release, dan capability. |
+| Public gate tetap mengumpulkan hasil bila `verify` gagal | **Provider-terbukti dengan failure injection** | Run [#46781111856](https://github.com/relgeo/workspace/actions/runs/46781111856) sengaja menggagalkan satu step `verify`; job `public` tetap berjalan, lulus 53/53, menjalankan join evidence, dan mengunggah report. Kegagalan `verify` adalah injeksi pada branch sementara yang kemudian dihapus; run tidak digabung dan tidak dianggap baseline sukses. |
 | Candidate Playground + doc-site sebelum menerima root gitlink | **Terbukti pada PR #14, #15, dan #17** | `verify` membangun Playground + doc-site dari graph kandidat dan provenance/artifact lulus pada #46298362256, #46301165407, dan #46305148319. |
 | Auto-merge sync PR setelah seluruh required checks | **Terbukti pada event child Playground** | Workflow child-sync mengaktifkan GraphQL auto-merge pada PR #15 dan #17; enam checks lulus dan GitHub merge otomatis. Tidak ada bypass required checks untuk App. |
-| Accepted root → Pages refresh dan deployment | **Terbukti** | Integration #46359553216 memicu Pages [#46359864456](https://github.com/relgeo/relgeo.github.io/actions/runs/46359864456) dengan root SHA exact `db909361672c6e9acdf1ebdf1ad196f07a986a55`; build, provenance, deploy, dan public smoke sukses. |
+| Accepted root → Pages refresh dan deployment | **Terbukti pada accepted root terbaru** | Root Integration [#46790437561](https://github.com/relgeo/workspace/actions/runs/46790437561) lulus pada `a4b228c9ec9d081b2f1f061204ae0e58d882ee36`; Pages deployment [#46791101271](https://github.com/relgeo/relgeo.github.io/actions/runs/46791101271) mencatat accepted root exact yang sama, membangun provenance/artifact, deploy, dan lulus public smoke. Pembaruan dispatch API PR #254 diverifikasi pada root `204a9648e0eff52dc92f33b9100aa18098ee3717`: Root Integration #46892996862 dan Pages [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825) sukses. Pembaruan audit scope App PR #260 juga lulus pada Root Integration #46896013550 dan Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133). |
+| Versi GitHub REST API untuk Pages dispatch dan audit scope App | **Selesai dan provider-terbukti** | PR [#254](https://github.com/relgeo/workspace/pull/254) memakai `2026-03-10` untuk Pages dispatch, mengembalikan serta mencatat run ID/URL; Root Integration #46892996862 dan Pages [#46893631825](https://github.com/relgeo/relgeo.github.io/actions/runs/46893631825) sukses pada root `204a9648e0eff52dc92f33b9100aa18098ee3717`. PR [#260](https://github.com/relgeo/workspace/pull/260) memigrasikan checker scope App dan mengunci versi pada kontrak test; Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) lulus termasuk audit scope, lalu job dispatch #143515697176 mencatat Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) untuk root `a4e140034986400217fc86e2a1c679de1ce2a569`. Pages kedua run lulus build, provenance, artifact, deploy, dan public smoke; log yang diperiksa tidak menunjukkan warning versi API lama. |
 | Pages/Flutter memilih child revision dari accepted root, tanpa SHA literal | **Terverifikasi pada graph terakhir; kombinasi lain masih parsial** | Pages #46356974499 membangun website `7a147c…`, Playground `8a50d2…`, spec `ad96e32…` dari root `d34c975`; Integration #46356636638 menguji Flutter pada root yang sama. Belum semua trigger/perubahan child dicakup provider. |
 | Downstream lockfile PRs dan refresh consumer | **Selesai untuk release 0.5.2; cakupan umum masih parsial** | Preview [#46368967651](https://github.com/relgeo/workspace/actions/runs/46368967651) dan fan-out [#46377086889](https://github.com/relgeo/workspace/actions/runs/46377086889) menghasilkan target Playground dan doc-site. [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3) lulus CI dan tergabung; root sync PR #32/#33 juga lulus checks. [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) lulus build, deployment, dan public smoke. Enam consumer tanpa lockfile tetap dilewati oleh desain. |
-| Target permission, summary, tautan artifact per stage | **Sebagian** | App refresh Pages bekerja; fan-out target lain dan satu summary end-to-end belum ada. |
+| Target permission, summary, tautan artifact per stage | **Sebagian; summary root/public/Pages/release dan tautan artifact provider-terbukti** | Integration mengunggah artifact per-run 90 hari; [artifact kanonis #46835427449](https://github.com/relgeo/workspace/actions/runs/46835427449/artifacts/15581447706) merujuk run Root #46790437561 dan Pages #46791101271 yang terikat ke root exact yang sama. PR #291 dan artifact summary [#15701597883](https://github.com/relgeo/workspace/actions/runs/47069365155/artifacts/15701597883) menambahkan stage public-registry dengan digest/link, Pages exact-root, serta release record dengan consumer PR dan root-sync PR. Audit permission target lintas seluruh fan-out belum digabung; report public terperinci tetap artifact terpisah. |
 
 - pertahankan integration gate, local/public gate, serta Flutter Linux/macOS/
   Windows yang sudah ada;
@@ -1304,9 +1430,12 @@ failure downstream.
 - gunakan graph registry tervalidasi sebagai input closure dan hasilkan report
   explainable: edge mana yang menyebabkan setiap consumer/gate masuk fan-out;
   edge unknown menghentikan klaim closure lengkap;
-- jalankan public-registry gate sejajar dengan local `verify`; simpan report
-  publik meski local gate gagal, dan biarkan status keseluruhan Integration
-  tetap gagal bila salah satu required gate gagal;
+- public-registry gate berjalan sejajar dengan local `verify` melalui dependency
+  `scope` bersama; simpan report publik meski local gate gagal, dan biarkan
+  status keseluruhan Integration tetap gagal bila salah satu required gate gagal.
+  Provider run #46683361756 membuktikan kedua job lulus bersama; failure-isolation
+  kini juga terbukti lewat probe #46781111856: `verify` gagal terkontrol, public
+  lulus 53/53, dan report diunggah. Probe tidak digabung ke `main`;
 - catat `not_applicable`, `environment_unavailable`, `deferred`, `fail`, dan
   `pass` secara eksplisit per stage;
 - hubungkan Pages pin/provenance dan deployment smoke ke graph root yang
@@ -1337,14 +1466,15 @@ conformance yang relevan.
 
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
-| Report dan CI artifact | **Tersedia; retensi 90 hari terverifikasi** | Lima artifact root pada run [#46389305170](https://github.com/relgeo/workspace/actions/runs/46389305170) dan Pages artifact pada run [#46387134843](https://github.com/relgeo/relgeo.github.io/actions/runs/46387134843) tercatat berakhir 90 hari setelah upload. |
+| Report dan CI artifact | **Provider metadata audit terverifikasi pada main** | PR [#382](https://github.com/relgeo/workspace/pull/382) menambahkan report v2 dan pemeriksaan metadata API Actions hanya pada push main; report PR tetap offline. Root Integration [#47436147328](https://github.com/relgeo/workspace/actions/runs/47436147328) lulus seluruh job dan mengunggah report [#15895867794](https://github.com/relgeo/workspace/actions/runs/47436147328/artifacts/15895867794), digest sha256:656992027d5c802f0335b6cb773a1ce423137e207da0a3ea17a9eb6e170c02b9, expiry 2027-03-04T22:13:32Z. Report mengaudit 201 record dan 375 referensi: 349 terdaftar aktif, 26 github-pages dari Pages tidak ditemukan sebelum expiry ledger, 0 listed expired, 0 digest/expiry mismatch, 50 record tanpa artifact. Kedua repository berhasil dikueri. Temuan ini hanya metadata daftar provider; unduhan bytes dan penyebab ketiadaan belum diketahui. PR [#383](https://github.com/relgeo/workspace/pull/383) membuat token audit fail-open dan semua check lulus sebelum merge.
 | Storage/retention ledger durable | **Implementasi awal** | Ledger JSON dan schema ada di `docs/evidence/ledger/`; root Integration menjalankan checker. Root dan Pages retention 90 hari sudah diterapkan serta dibuktikan melalui metadata provider. |
-| Proof ID, digest, correlation, `supersedes`, replay | **Validator dasar; Root Integration, Pages, child, dan release validation provider-terbukti** | Checker menghitung proof ID deterministik, menolak ID duplikat dan referensi `supersedes` yang yatim; root CI menolak edit/delete record JSON lama. Root PR #40, Pages PR #50/#51, Playground PR #56, spec PR #60, dan release PR #111 mencatat bukti provider. Release run [#46522335228](https://github.com/relgeo/workspace/actions/runs/46522335228) memvalidasi record 0.5.2 dan versi npm; intake [#46522398071](https://github.com/relgeo/workspace/actions/runs/46522398071) menulis evidence yang lolos root `verify`. Pemeriksaan setelah masa simpan dan replay lintas stage masih belum ada. |
+| Proof ID, digest, correlation, supersedes, replay | **Validator struktural supersession provider-terverifikasi; lifecycle/replay masih terbuka** | Checker menghitung proof ID deterministik, menolak ID duplikat, referensi supersedes yatim, self-link, dan siklus; root CI juga menolak edit/delete record JSON lama. Tes ini berjalan sebagai bagian `evidence:ledger:check`. PR [#424](https://github.com/relgeo/workspace/pull/424) dan PR verify run [#47477558505](https://github.com/relgeo/workspace/actions/runs/47477558505) lulus seluruh required checks; Root Integration pada main [#47478176059](https://github.com/relgeo/workspace/actions/runs/47478176059) dan evidence intake PR [#427](https://github.com/relgeo/workspace/pull/427) juga lulus/tergabung. Bukti historis mencakup root PR #40, Pages PR #50/#51, Playground PR #56, spec PR #60, dan release PR #111. Release run [#46522335228](https://github.com/relgeo/workspace/actions/runs/46522335228) memvalidasi record 0.5.2 dan versi npm; intake [#46522398071](https://github.com/relgeo/workspace/actions/runs/46522398071) menulis evidence yang lolos root verify. Report provider v2 pada Root Integration [#47436147328](https://github.com/relgeo/workspace/actions/runs/47436147328) mencakup 201 record/375 artifact refs dan mengamati 26 metadata Pages github-pages yang tidak terdaftar sebelum declared expiry. PR #382 dan fail-open PR #383 lulus full CI; observasi tidak menguji byte download maupun menjelaskan ketiadaan. Replay clean yang merekonstruksi graph bukti lintas-stage dan aturan validitas transisi supersession masih belum ada.
 | Record sensitif/credential di luar artifact publik | **Guardrail terdokumentasi; belum ada redaction audit menyeluruh** | Skema membatasi data yang dicatat dan tidak menyediakan tempat bagi secret. Redaction otomatis serta validasi data sensitif tetap perlu. |
 
 - lengkapi storage/retention di [Decision 10](../decisions/10-evidence-ledger.md)
-  dengan pencatatan artifact expiry otomatis dan status evidence saat artifact
-  kedaluwarsa;
+  dengan pemeriksaan ketersediaan provider berkala bila API/permission tersedia;
+  expiry report berbasis metadata sudah ada, tetapi tidak mendeteksi
+  penghapusan dini;
 - lengkapi proof ID, artifact content digest, correlation ID, `supersedes`,
   owner, scope, dan freshness rules dari kontrak yang ditetapkan;
 - perluas ingestion untuk menghubungkan child run, sync PR, root run, Pages
@@ -1361,8 +1491,11 @@ ada dan record baru hanya menggantikannya melalui supersession yang tervalidasi.
 | Pekerjaan | Status | Bukti / sisa pekerjaan |
 | --- | --- | --- |
 | Catalog, audit, reconciliation, matrix, backlog, closure | **Sebagian tersedia** | Tooling status/capability ada dan digunakan untuk rekonsiliasi. |
-| Proposal diff berbasis ledger dan review melalui PR | **Belum** | Ledger awal dan root-run ingestion tersedia; generator proposal belum dibuat. |
-| Validasi proof/revision/owner/status dan larangan promosi tanpa bukti | **Belum sebagai alur otomatis** | Atur sebagai validator proposal setelah ledger tersedia. |
+| Binding evidence → capability/acceptance criterion/owner | **MVP tersedia untuk `ORCH-EVID-004`** | Registry [`evidence-bindings.json`](../capability-map/cross-repository/evidence-bindings.json) menetapkan selector Pages, owner, acceptance criterion, dan kebijakan memilih record valid terbaru. |
+| Proposal deterministik tanpa mutasi status | **MVP tersedia** | [`generate-capability-evidence-proposal.mjs`](../../scripts/generate-capability-evidence-proposal.mjs) menghasilkan [`cross-repository-evidence-proposal.json`](../capability-map/proposals/cross-repository-evidence-proposal.json); command `capability:evidence:proposal:check` memeriksa reproduksibilitas. Proposal provider-terbaru pada PR #185 memilih Pages record #46745724259 dari ledger yang tervalidasi; `currentStatusChange` tetap `none`. |
+| Review PR otomatis | **Workflow provider-terbukti membuka, memperbarui, dan auto-merge proposal evidence-only** | Pages run #46713868976 → PR evidence #168 → proposal PR #169; Pages #46719620990 melalui PR #172 dan Pages #46728799214 melalui PR #179 memperbarui PR stabil yang sama. Setelah owner merge PR #169 sebagai baseline, Pages #46745724259 melalui PR #184 menghasilkan proposal PR #185. Proposal run #46746241250 mengklasifikasikan sumber `ledger-only`, mengaktifkan auto-merge, dan Integration `verify` #46746306688 lulus; App lalu menggabungkan PR #185. PR itu hanya mengubah proposal JSON dan mempertahankan `currentStatusChange: none`. |
+| Validasi status/freshness/closure lengkap | **Belum** | Status matrix, expiry, stale accepted graph, transitive closure, dan promosi tetap memerlukan validator/review tambahan. |
+| Scope validasi PR proposal | **Planning-only; verify proposal ikut menjadi gate** | Proposal JSON/binding menjalankan pemeriksaan reproduksibilitas pada `verify`; perubahan panduan saja tetap `planning` dan tidak menjalankan generator proposal. Proposal PR #169 lulus pada #46729470707; Flutter, public, dan Pages refresh dilewati untuk scope itu. |
 
 - petakan evidence ledger ke capability ID dan acceptance criterion yang
   memiliki owner;
@@ -1372,6 +1505,8 @@ ada dan record baru hanya menggantikannya melalui supersession yang tervalidasi.
   unsupported promotion;
 - jangan menurunkan angka summary atau menyembunyikan residual gap tanpa
   disposition yang diterima maintainer.
+- perluas binding hanya dengan acceptance criterion, owner, selector revision,
+  dan claim limit yang eksplisit; default tetap evidence-only.
 
 **Exit:** proposal dapat direproduksi dari ledger dan tidak mempromosikan status
 di luar criterion, scope, atau revision evidence-nya.
@@ -1510,21 +1645,20 @@ revision/provenance yang cocok tidak dianggap sebagai health signal yang valid.
 
 | Kriteria | Status saat ini | Bukti / pekerjaan tersisa |
 | --- | --- | --- |
-| Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Lulus pada graph lokal; provider acceptance belum diperbarui** | Root `42fab1c` dan report [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json) mencatat 24/24 checks, 12 child, tanpa stale pointer/contract reference; strict baseline lulus 87/87 dan baseline sync 101/101. Ini bukan bukti fresh-clone atau provider CI untuk commit lokal terbaru. |
-| Evidence contract dan disposition seluruh child | **Sebagian** | Workflow CI/notifier ada di 12 child; audit provider 2026-12-01 mencocokkan push CI→notifier pada SHA sama di semua child. Schema v3 mencatat attempt, job outcomes, dan artifact metadata. Replay Playground tercatat di PR #56; event alami spec workflow-only tercatat dari CI #46438892210, notifier #46438950892, intake #46439000043 hingga ledger [PR #60](https://github.com/relgeo/workspace/pull/60). Edit normatif spec dan standardisasi toolchain masih perlu. |
-| Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian** | Exact SHA, perubahan terbatas, duplicate no-op, stale rejection, serta sebelas source events terbukti; retry dan dua SHA untuk child sama belum. |
-| Root gate pada clean checkout dengan stage status eksplisit | **Sebagian** | Seluruh job root terbaru lulus pada Integration #46356636638; summary status terpadu dan independensi `public` dari `verify` belum lengkap. |
-| Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian** | Classification helpers ada; ledger/freshness penuh dan replay belum tersedia. |
-| Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian** | Integration #46356636638 dan Pages #46356974499 sukses pada accepted graph `d34c975`; Pages deployment #46416703071 juga memiliki record ledger tersendiri untuk root `3e9ed65`, deployment, dan public smoke. Konsolidasi summary lintas stage dengan revision/scope yang sama belum tuntas. |
-| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Sync child→root dan Pages juga lulus. Perubahan normatif scene-scale kini punya relay lokal lengkap `spec`→Flutter snapshot→root, dengan semua revision dan manifest cocok; provider CI/notifier/intake/root sync untuk perubahan normatif tersebut, MCP, dan seluruh kombinasi capability masih perlu diuji end-to-end. |
+| Rekonsiliasi root HEAD, 12 gitlink/checkout, dan baseline | **Sebagian; accepted graph provider-terverifikasi, rekonsiliasi penuh root terbaru belum diulang** | Root accepted `a4e140034986400217fc86e2a1c679de1ce2a569` lulus full Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) dan Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) pada graph exact. Audit baca-saja GitHub API 2026-12-05 pada root `9a88d23885ee90143dca4da94c039755e0751323` mencocokkan 12/12 SHA child `main` dengan gitlink; tidak ada child drift pada snapshot tersebut. Report lokal historis [`cross-repository-cross-surface-reconciliation-2026-12-01-current.json`](../evidence/cross-repository-cross-surface-reconciliation-2026-12-01-current.json) mencatat 24/24 checks; strict baseline 87/87 dan baseline sync 101/101 berlaku pada snapshot tersebut, bukan fresh-clone validation untuk main saat ini. |
+| Sync root exact SHA, perubahan terbatas, idempotent | **Sebagian; replay duplikat, stale ordering dua SHA berbeda, retry Git fetch/API teruji dengan failure injection** | Exact SHA, perubahan terbatas, duplicate no-op, dan stale rejection terbukti. `child-ci:contract:test` kini bagian dari root `verify` (PR #212, run #46786642263), memastikan active sync tidak dibatalkan dan stale-event guard tetap ada. Replay provider #46845474456 serta dua replay identik bersamaan [#46850374847](https://github.com/relgeo/workspace/actions/runs/46850374847)/[#46850381524](https://github.com/relgeo/workspace/actions/runs/46850381524) sukses tanpa PR duplikat atau pembatalan. Uji dua SHA berbeda [#46851327237](https://github.com/relgeo/workspace/actions/runs/46851327237)/[#46851336073](https://github.com/relgeo/workspace/actions/runs/46851336073) menolak event lama dan menerima event baru sebagai no-op. Git fetch transient teruji pada PR #325/run #47324849148; GitHub Actions API `getWorkflowRun`/`listWorkflowRuns` teruji pada PR #338/run #47379678257 untuk 503 dan koneksi reset, error 403/404 fail-closed, serta exhaustion dua percobaan. Perlombaan dua SHA baru yang sama-sama memerlukan root promotion dan recovery pada insiden alami masih belum diuji. |
+| Root gate pada clean checkout dengan stage status eksplisit | **Sebagian; summary lintas-stage v2 provider-terbukti** | Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) dan Pages deployment [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) terikat ke root exact `a4e140034986400217fc86e2a1c679de1ce2a569`. Stage summary lama [artifact #15639806121](https://github.com/relgeo/workspace/actions/runs/46939149192/artifacts/15639806121) menghubungkan pasangan itu. PR #291 merge dan CI #47069365155 menghasilkan [artifact #15701597883](https://github.com/relgeo/workspace/actions/runs/47069365155/artifacts/15701597883) dengan root/public-registry/Pages/latest-release stage; artifact membedakan release 0.5.3 dari selected root sebagai `different_revision`, bukan mengklaim release sebagai bukti root terbaru. Failure-isolation public saat verify gagal tetap terbukti pada #46781111856. |
+| Kelas evidence local/canonical/public/unavailable/deferred/superseded | **Sebagian; ledger dan freshness evidence tersedia, replay lifecycle masih terbuka** | Evidence ledger, proposal freshness, dan klasifikasi `current`, `historical`, `unaccepted-root`, serta `unverifiable` sudah tersedia dan diuji provider melalui PR #405/run [#47445460781](https://github.com/relgeo/workspace/actions/runs/47445460781). Root `verify` pada main terbaru juga lulus pemeriksaan ledger (221 record) dan proposal deterministik; run #47450193446 dilewati oleh intake karena commit accepted tersebut sudah memuat ledger. Satu replay artifact ringkasan lintas-stage sudah cocok; replay tipe evidence/keadaan lain, supersession lintas-stage, dan pemeriksaan ulang setelah masa retensi tetap belum tersedia. |
+| Integration/public/Pages/Flutter evidence tetap terpisah | **Sebagian; summary root/public/Pages/release provider-terbukti** | Root Integration [#46896013550](https://github.com/relgeo/workspace/actions/runs/46896013550) dan Pages [#46896968133](https://github.com/relgeo/relgeo.github.io/actions/runs/46896968133) terikat pada accepted root exact yang sama. Summary v2 PR #291 provider-tested pada #47069365155; [artifact #15701597883](https://github.com/relgeo/workspace/actions/runs/47069365155/artifacts/15701597883) menunjukkan stage Root Integration, public-registry, Pages exact-root, dan release 0.5.3 secara terpisah, termasuk revision relation. Probe [#46781111856](https://github.com/relgeo/workspace/actions/runs/46781111856) membuktikan public tetap terkumpul saat verify gagal. Flutter external runtime dan capability promotion tetap di luar cakupan summary; ledger dan artifact per-stage tetap sumber bukti. |
+| Perubahan package/spec/MCP/Playground mencapai semua consumer | **Sebagian** | Playground dan doc-site menerima versi npm 0.5.2 melalui lockfile PR otomatis. Scene-scale memicu relay provider alami `spec`→Flutter→root, tetapi berakhir no-op karena graph sudah berisi revision yang sama. Secara terpisah, perubahan workflow doc-site membuktikan child CI→root sync PR #357/#359→Root Integration #47405055210→Pages deployment/public smoke #47405596073 pada accepted root exact. Fan-out MCP dan seluruh kombinasi capability/perubahan produk yang mengubah pointer masih perlu diuji end-to-end. |
 | Impact closure dari graph tervalidasi dan explainable | **Sebagian** | Checker menghitung closure transitif; Integration #46359553216 mengunggah report berbasis path perubahan yang mencatat changed nodes, consumer, actions, dan edge penyebabnya, dengan 287/287 checks lulus. Release 0.5.2 membuktikan closure graph memetakan target lockfile consumer Playground dan doc-site. |
 | PR downstream dengan provenance dan gate consumer | **Selesai untuk release 0.5.2** | Coordinator #46377086889 membuat [Playground PR #5](https://github.com/relgeo/playground/pull/5) dan [doc-site PR #3](https://github.com/relgeo/relgeo.github.io/pull/3); CI keduanya lulus dan PR tergabung. Root gitlink tersinkron lewat [PR #33](https://github.com/relgeo/workspace/pull/33) dan [PR #32](https://github.com/relgeo/workspace/pull/32). [Pages #46379482289](https://github.com/relgeo/relgeo.github.io/actions/runs/46379482289) memakai root `4554246` dan build, deploy, serta smoke test publik lulus. |
-| Pages/Flutter memilih exact revision dari accepted graph | **Sebagian** | Pages #46356974499 memverifikasi root `d34c975` dan website/Playground/spec yang sama persis; Integration #46356636638 menguji Flutter pada root tersebut. Validasi semua trigger dan consumer lain masih perlu. |
-| Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian** | Org variable/secret terlingkup pada 13 repo dan App token berhasil di jalur provider; installation permission audit dan jalur handoff seluruh target belum dilakukan. |
-| Tidak ada pin SHA/package set manual di consumer | **Sebagian** | Workflow Pages dan Flutter memakai resolver baseline; inventaris semua consumer dan provenance run belum ditutup. |
-| Artifact memiliki digest, provenance, retention, supersession | **Sebagian** | Root Integration dan Pages menyimpan digest/retention metadata; record Pages #46416703071 dan #46417754616 menautkan deployment ke provider artifact. Pemeriksaan ulang setelah expiry, supersession lintas stage, dan cakupan semua artifact belum selesai. |
-| Capability-map hanya berubah melalui proposal dengan proof cocok | **Belum** | Proposal generator belum ada; menunggu evidence ledger. |
-| Failure injection duplicate/stale/failed/missing artifact/partial publish | **Sebagian** | Duplicate no-op dan stale rejection terbukti di provider untuk Playground; retry, missing artifact, dan partial publish belum lengkap. |
+| Pages/Flutter memilih exact revision dari accepted graph | **Sebagian; guard accepted-root Pages dan deployment provider-terbukti, Flutter tetap parsial** | PR doc-site [#8](https://github.com/relgeo/relgeo.github.io/pull/8)/[#9](https://github.com/relgeo/relgeo.github.io/pull/9) membuat workflow checkout seluruh history workspace dan menolak root yang bukan ancestor `main`, lalu tetap memeriksa gitlink/baseline. Kandidat Pages PR #9 lulus build penuh pada run [#47404205762](https://github.com/relgeo/relgeo.github.io/actions/runs/47404205762). PR doc-site [#10](https://github.com/relgeo/relgeo.github.io/pull/10) menambahkan regression test terisolasi: accepted ancestor diterima dan revision unmerged ditolak; test dan kandidat build penuh lulus pada [run #47407327534](https://github.com/relgeo/relgeo.github.io/actions/runs/47407327534). PR #10 merge menjadi website revision `f5c6535292597045cde43eea872c3fc45b5e1ef0`; child CI [#47407532588](https://github.com/relgeo/relgeo.github.io/actions/runs/47407532588) lulus. Root sync PR [#369](https://github.com/relgeo/workspace/pull/369) kemudian lulus `verify` pada [#47407865347](https://github.com/relgeo/workspace/actions/runs/47407865347) dan tergabung ke root `ecce091`. Root Integration pascamerge [#47408367833](https://github.com/relgeo/workspace/actions/runs/47408367833) lulus; Pages refresh dilewati karena perubahan workflow/test tidak mengubah public surface. Deployment/smoke untuk graph sebelumnya tetap tercatat pada [#47405596073](https://github.com/relgeo/relgeo.github.io/actions/runs/47405596073), dengan accepted root `c7fca54efcbc28854044a493dff5673ddac099bb`, website `7fa37f769019296018d12cf3480dc2721ec8de07`, Playground `a3c0aa33015645df8e048bd2c263bbfb4aa64900`, dan spec `ff14e939c3a88eca779d20084b7698eb127ab4b0`; public smoke lulus. Jalur pemilihan Flutter dan kombinasi trigger/consumer lain masih perlu dibuktikan. |
+| Cross-repo token least privilege tanpa bypass; permission failure actionable | **Sebagian; permission App dan allowlist 13 repo provider-terverifikasi** | API organisasi pada 2026-12-02 mengonfirmasi instalasi `relgeo-automation` memakai `repository_selection: selected` dengan `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Provider membuktikan token bekerja pada workspace, Flutter, tujuh package child, dan jalur consumer yang diuji. Audit read-only Integration main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membandingkan daftar aktual App installation dengan dependency graph; seluruh 13 repo sama persis. Setelah workflow audit manual digabung lewat PR #276, run [#46957377372](https://github.com/relgeo/workspace/actions/runs/46957377372) sukses dengan 13/13 expected dan actual. Ini membuktikan secret key saat ini dapat dipakai workflow dan installation allowlist cocok dengan graph; bukan audit scope secret organization atau bukti rotasi key baru. Pemeriksaan ini memakai token sementara `contents: read`, tanpa menambah scope login user. Scope organization secret/variable pernah dikonfirmasi lewat pengaturan organisasi, tetapi belum diaudit otomatis. Endpoint daftar repo terpilih untuk secret dan variable memerlukan permission organisasi GitHub App `Secrets: read` dan `Variables: read` ([endpoint secrets](https://docs.github.com/en/rest/actions/secrets#list-selected-repositories-for-an-organization-secret), [endpoint variables](https://docs.github.com/en/rest/actions/variables#list-selected-repositories-for-an-organization-variable)); permission tambahan itu belum diberikan dan bukan prasyarat runtime workflow saat ini. |
+| Tidak ada pin SHA/package set manual di consumer | **Sebagian; workflow dan skrip revision-driven provider-terverifikasi** | PR [#282](https://github.com/relgeo/workspace/pull/282) menambahkan pemeriksaan workflow root dan seluruh child berdasarkan accepted baseline: SHA commit literal untuk dependency RelGeo ditolak, pin SHA action pihak ketiga tetap diizinkan, dan validator evidence historis tidak dijalankan sebagai gate live. PR [#298](https://github.com/relgeo/workspace/pull/298) menghapus seluruh SHA commit literal dari `scripts/**/*.mjs`, mengganti checker artifact Playground agar memastikan Pages checkout memakai `steps.baseline.outputs.*_revision`, dan menjaga validasi evidence historis dengan membaca revision dari record/freeze yang dibandingkan. Regression guard itu lulus pada Integration PR run [#47074103601](https://github.com/relgeo/workspace/actions/runs/47074103601), bersama public dan Flutter Linux/macOS/Windows. Sesudah merge, Root Integration main [#47075299248](https://github.com/relgeo/workspace/actions/runs/47075299248) pada commit `b678b8c` kembali lulus `verify` (termasuk security/revision contract), public, Flutter conformance, macOS/Linux/Windows, dan pembangunan kandidat Pages; dispatch deployment dilewati karena public surface tidak berubah. Ini membuktikan guard dan alur kandidat Pages pascamerge, bukan perubahan visual/deployment situs. PR [#307](https://github.com/relgeo/workspace/pull/307) memperluas guard SHA agar memindai `.mjs` di seluruh revision submodule accepted, bukan hanya `workspace/scripts`; audit baca-saja pada graph yang diuji menemukan 12 file child `.mjs` di Playground, doc-site, dan dua remark plugin tanpa pin SHA 40 karakter. Full CI [#47276650985](https://github.com/relgeo/workspace/actions/runs/47276650985) lulus `verify`, public, Flutter conformance, dan build/test Linux/macOS/Windows; Pages dispatch dilewati karena perubahan tidak mengubah surface situs. Audit baca-saja pada accepted root `7e6feb6` tidak menemukan dependency `@relgeo` berbasis Git/GitHub dalam `package.json` maupun lockfile; tautan GitHub yang tampak di `package.json` adalah metadata repository. SHA pada Flutter spec snapshot manifest adalah provenance yang dihasilkan dari `SPEC_SHA` keluaran snapshot tervalidasi: coordinator mencocokkan gitlink, memastikan revision reachable dari `spec/main`, lalu menjalankan generator manifest, bukan membaca konstanta SHA dari script. Regression guard PR [#431](https://github.com/relgeo/workspace/pull/431) kini memajukan HEAD repo spec tanpa mengubah `spec/id`; check harus menolak manifest revision lama dan menerima manifest yang diperbarui. PR verify [#47479562255](https://github.com/relgeo/workspace/actions/runs/47479562255), Root Integration main [#47480112413](https://github.com/relgeo/workspace/actions/runs/47480112413), dan intake evidence PR [#433](https://github.com/relgeo/workspace/pull/433) lulus/tergabung. Ini menutup gap regression guard manifest, sedangkan seluruh kombinasi fan-out masih belum ditutup. |
+| Artifact memiliki digest, provenance, retention, supersession | **Sebagian; expiry dan metadata listing provider terbukti, replay/supersession lintas-stage masih terbuka** | Root Integration dan Pages menyimpan digest/retention metadata; record Pages #46416703071 dan #46417754616 menautkan deployment ke provider artifact. Audit Root Integration [#47442068348](https://github.com/relgeo/workspace/actions/runs/47442068348), report [#15898376609](https://github.com/relgeo/workspace/actions/runs/47442068348/artifacts/15898376609), memeriksa snapshot 211 record/410 referensi: 381 terdaftar aktif, 29 artifact `github-pages` tidak ditemukan sebelum expiry ledger, 0 listed expired, dan 0 mismatch digest/expiry. Snapshot terbaru di main setelah PR #417 memiliki 221 record dan lolos `evidence:ledger:check`; hitungan ini tidak mengubah temuan audit historis. Untuk contoh [run Pages #46671819048](https://github.com/relgeo/relgeo.github.io/actions/runs/46671819048), run tetap tersedia dan sukses tetapi artifact ID `15501448717` tidak tercantum pada daftar artifact run; tidak ada cleanup eksplisit di workflow repository. Ini membuktikan metadata artifact hilang sebelum expiry yang tercatat, tetapi tidak membuktikan bytes tak dapat diunduh atau penyebab penghapusan. Sebagai bukti replay, artifact ringkasan [#15912134711](https://github.com/relgeo/workspace/actions/runs/47472581851/artifacts/15912134711) diregenerasi dari ledger pada main `7d108c9`; seluruh report cocok setelah field volatil `generatedAt` diabaikan. Ini membuktikan satu replay ringkasan Root Integration→public→Pages→release pada graph yang sama, bukan semua tipe evidence atau kondisi expired/unavailable. Replay supersession lintas-stage dan pemeriksaan digest/bytes setelah masa retensi masih belum selesai.
+| Capability-map hanya berubah melalui proposal dengan proof cocok | **MVP; auto-merge evidence-only dan freshness classifier provider-terbukti; status capability tetap tidak dipromosikan** | Owner menggabungkan PR #169 sebagai baseline evidence. Pages record #46745724259 → PR #184 memperbarui proposal PR #185; workflow hanya mengaktifkan auto-merge karena PR memuat satu file proposal dan `currentStatusChange: none`. Required verify #46746306688 lulus sebelum App merge PR #185. Freshness classifier empat keadaan lulus di PR #405/run [#47445460781](https://github.com/relgeo/workspace/actions/runs/47445460781); ledger evidence alami memicu PR #413, lalu auto-merge setelah verify #47449170304 lulus dengan freshness `current` dan status `none`. Pemeriksaan pada main terbaru tetap menunjukkan satu proposal yang cocok dengan ledger; trigger source-graph belum memiliki perubahan gitlink alami sebagai bukti provider. | Validasi provider setelah gitlink berubah alami, closure transitive, artifact-expiry freshness, dan binding untuk capability lain belum selesai. |
+| Failure injection duplicate/stale/failed/missing artifact/partial publish | **Sebagian; retry Git fetch/API, missing-evidence join, dan partial-release recovery kini diuji di root verify** | Duplicate no-op dan stale rejection terbukti di provider untuk Playground; public gate tetap mengumpulkan report saat `verify` gagal terkontrol pada run #46781111856. Replay ulang CI sukses yang sama #46845474456 dan dua replay serentak [#46850374847](https://github.com/relgeo/workspace/actions/runs/46850374847)/[#46850381524](https://github.com/relgeo/workspace/actions/runs/46850381524) selesai sebagai no-op tanpa PR duplikat atau pembatalan. Uji dua SHA berbeda #46851327237/#46851336073 membuktikan stale rejection dan penerimaan event current, tetapi bukan dua SHA baru yang berlomba memajukan root. PR #325/run #47324849148 menguji Git fetch 503 recovery, missing ref tanpa retry, dan exhaustion dua percobaan. PR #338/run #47379678257 menguji API 503/koneksi reset recovery, 403/404 tanpa retry, dan exhaustion 502 pada dua percobaan. PR #344/run #47382316131 menambahkan ke root `verify` `integration:evidence:test` (stale/historical evidence, missing provenance/artifact/source diagnostics) serta `release:record:failure` (versi forward-fix yang aman, urutan package, planner read-only); kedua step lulus. PR #344 di-merge dengan owner bypass karena macOS tetap queued sekitar tujuh menit; `verify`, public, Flutter, Linux, dan Windows sudah lulus. Failure injection tetap deterministik dan tidak menghapus artifact provider atau melakukan partial npm publish sungguhan. Observasi langsung Pages evidence intake run [#47438560288](https://github.com/relgeo/workspace/actions/runs/47438560288) gagal saat push branch PR karena GitHub mengembalikan Internal Server Error. Rerun idempotent berhasil, membuka Pages ledger PR [#391](https://github.com/relgeo/workspace/pull/391), lalu auto-merge setelah verify lulus. PR [#394](https://github.com/relgeo/workspace/pull/394) menambahkan satu retry otomatis untuk pembukaan PR pada intake Root Integration, Pages, child CI, dan release; full CI lulus. Jalur retry otomatis belum diuji dengan fault injection live, dan kegagalan kedua tetap membuat intake gagal. Audit terbaru Root Integration [#47442068348](https://github.com/relgeo/workspace/actions/runs/47442068348) mencatat 29 metadata artifact Pages `github-pages` tidak ditemukan sebelum expiry; satu run sukses masih ada tetapi artifact-nya tak tercantum. Report tidak mengunduh bytes dan penyebabnya belum diketahui, sehingga ini temuan observabilitas yang belum terjelaskan, bukan bukti kegagalan deployment. Perlombaan dua SHA baru serta recovery saat insiden alami masih belum terbukti; publish tetap manual. Kontrak concurrency root-sync masuk `verify` melalui PR #212/run #46786642263. |
 | RelGeo dapat berlanjut tanpa SuClos | **Batas wajib** | GitHub/repository workflow dan fallback manual harus tetap berfungsi sendiri. Integrasi evidence otomatis ke SuClos adalah opsional dan tidak masuk acceptance gate inti. |
 | Publish npm dan exception tetap pada human boundary | **Selesai sebagai kebijakan** | Publish manual dan batas exception terdokumentasi; OIDC/auto-publish tidak termasuk rollout saat ini. |
 | Fallback manual terdokumentasi tanpa menghapus histori | **Selesai sebagai prosedur** | §14 menjelaskan alur manual; evaluasi ulang setelah ledger tersedia. |
@@ -1547,22 +1681,16 @@ atau baru dibutuhkan pada fase berikutnya.
    dan Pages; checker ledger sudah ada. Append-only dan Root Integration
    ingestion sudah diterapkan. Ingestion lintas stage dan replay otomatis
    masih menjadi pekerjaan Phase 4.
-2. **Perlu keputusan maintainer sebelum Phase 5.** Apakah capability-map proposal selalu berupa PR review maintainer? Draft ini
-   merekomendasikan PR; auto-merge/auto-promotion tetap di luar scope.
-3. **Belum diputuskan untuk seluruh provider path.** Apa TTL dan retry budget provider untuk child event dan root gate, serta
-   bagaimana aturan ini dipetakan ke kontrak retry root yang sudah ada?
+2. **Kebijakan MVP Phase 5 diputuskan dan auto-merge evidence-only sudah provider-terbukti.** PR #185 menunjukkan workflow hanya mengaktifkan auto-merge pada penambahan record ledger, PR satu file proposal, dan setiap item `currentStatusChange: none`; GitHub menunggu required checks sebelum merge. Perubahan binding/policy, dispatch manual, file PR tambahan, atau klaim promosi tetap memerlukan review maintainer. PR #169 menjadi baseline yang diterima owner; tidak ada status capability yang dipromosikan.
+3. **Diputuskan dan diterapkan untuk root sync.** Event child tidak memiliki TTL berbasis umur: workflow menerima hanya run sukses exact dari repo/workflow/branch yang tervalidasi, menolak event stale jika ada run `main` sukses yang lebih baru, dan membuat replay duplikat sebagai no-op. Ini menghindari expiry arbitrer saat runner/provider antre. Git fetch (PR #317) dan dua lookup GitHub Actions API (PR #338) hanya mencoba ulang pola transient yang dikenali satu kali setelah 10 detik; maksimum dua percobaan per operasi dan keseluruhan job dibatasi 30 menit. 401/403/404 serta kegagalan deterministik tidak diulang. Retry untuk API/provider stage lain tetap belum diterapkan.
 4. **Belum diputuskan.** Kapan `deferred` dapat diterima sebagai closure exception, dan siapa yang
    berwenang menyetujuinya?
 5. **Tidak memblokir rollout.** SuClos sudah digunakan owner untuk orkestrasi AI
    Agent. Keputusan yang tersisa hanya apakah tautan evidence RelGeo ke goal/task
    SuClos perlu diotomatisasi; jika belum, pengembangan tetap berjalan melalui
    GitHub, repository, CI, PR, dan fallback manual.
-6. **Belum diputuskan (tidak menghalangi Phase 0–3).** Di mana ringkasan periodik disimpan: root docs, CI artifact, atau layanan
-   observability? Pilihan ini tidak boleh menggantikan ledger sebagai proof.
-7. **Sebagian.** GitHub App, variable/secret, dan token pilot sudah disiapkan; siapa owner operasional, siapa yang mengelola instalasi/rotasi,
-   dan repository mana yang boleh dipasang? Rencana merekomendasikan App
-   berumur pendek dan scope per target; audit scope dan aturan tiap repo masih
-   perlu dilakukan.
+6. **Diputuskan untuk ringkasan per-run root→Pages; periodik lintas-workflow masih terbuka.** Root Integration menghasilkan artifact CI 90 hari untuk korelasi root→Pages. Artifact ini turunan, bukan pengganti ledger. Pilihan penyimpanan ringkasan periodik yang mencakup consumer/release masih belum diputuskan.
+7. **Sebagian; permission App, allowlist, aturan repo, dan prosedur owner terdokumentasi.** Audit GitHub API 2026-12-02 mengonfirmasi App `relgeo-automation`, `repository_selection: selected`, permission `Actions: write`, `Contents: write`, `Pull requests: write`, dan `Metadata: read`. Run main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan 13 repo App terpilih tepat sama dengan dependency graph. Workflow audit khusus yang ditambahkan melalui PR #276 lulus pada [run #46957377372](https://github.com/relgeo/workspace/actions/runs/46957377372) dengan hasil 13/13. Ini menguji current key dan installation allowlist; rotasi key baru belum dijalankan. Aturan branch/ruleset aktif telah diaudit pada workspace dan seluruh 12 child. [Runbook rotasi key](../operations/github-app-key-rotation.md) kini mendokumentasikan pemilik, langkah rotasi tanpa downtime, verifikasi read-only, dan jalur pemulihan. Rekonsiliasi otomatis scope organization secret terhadap dispatcher tetap belum dilakukan karena permission `Secrets: read`/`Variables: read` belum diberikan.
 8. **Selesai untuk fan-out release 0.5.2; rollout umum sebagian.** Jalur App PR
    consumer ber-lockfile berjalan dengan scope satu repo. PR Playground/doc-site
    lulus CI dan ter-merge; doc-site deployment/public smoke lulus. GitHub
@@ -1572,17 +1700,11 @@ atau baru dibutuhkan pada fase berikutnya.
    fallback tersebut belum dieksekusi oleh fan-out consumer provider. Aturan
    branch/required check target tetap ditegakkan GitHub dan tidak diubah
    coordinator.
-9. **Sebagian.** Pages menerima exact root SHA pada run #49 dan memeriksa
-   konsistensi baseline/gitlink di revision itu. Namun workflow belum secara
-   independen membuktikan bahwa revision yang diberikan pemanggil adalah root
-   yang accepted/diizinkan. Tetapkan entry point dan pemeriksaan accepted-root
-   sebelum menerima arbitrary `workflow_dispatch` input sebagai graph produksi.
+9. **Guard diterapkan dan jalur accepted-root provider-terbukti.** PR doc-site
+   [#8](https://github.com/relgeo/relgeo.github.io/pull/8)/[#9](https://github.com/relgeo/relgeo.github.io/pull/9) mengambil history workspace penuh dan mensyaratkan root checkout menjadi ancestor `origin/main`; workflow tetap memvalidasi gitlink terhadap manifest. Ini menerima revision yang pernah masuk main dan menolak commit yang belum diterima. Regression test terisolasi untuk kedua kasus ditambahkan lewat PR [#10](https://github.com/relgeo/relgeo.github.io/pull/10) dan lulus bersama kandidat build pada [run #47407327534](https://github.com/relgeo/relgeo.github.io/actions/runs/47407327534); child CI [#47407532588](https://github.com/relgeo/relgeo.github.io/actions/runs/47407532588) dan root sync `verify` PR [#47407865347](https://github.com/relgeo/workspace/actions/runs/47407865347) juga lulus. PR #10 sudah masuk root melalui PR [#369](https://github.com/relgeo/workspace/pull/369). Deployment/public smoke sebelumnya lulus pada Pages #47405596073 untuk root exact `c7fca54efcbc28854044a493dff5673ddac099bb`. Root Integration pascamerge #47408367833 lulus dan Pages refresh dilewati karena perubahan ini hanya workflow/test dan tidak mengubah public surface. Uji negatif diuji pada fixture Git terisolasi, bukan dengan memicu deployment produksi memakai revision yang tidak accepted. Jalur pemilihan Flutter dan kombinasi trigger/consumer lain masih perlu dibuktikan.
 10. **Sebagian.** Registry machine-readable dan checker sudah ada. Edge non-package mana yang menjadi sumber registry graph machine-readable,
    dan siapa owner perubahan registry serta generator Mermaid/matriksnya?
-11. **Selesai untuk pilot; audit scope masih perlu.** Organization Actions
-    variable/secret sudah dikonfigurasi dan token berhasil dipakai provider.
-    Pastikan daftar repository yang dapat mengakses secret sesuai allowlist
-    dispatcher; jangan memasukkan nilainya ke dokumen.
+11. **Sebagian; setting credential, permission, dan allowlist App terverifikasi.** Organization Actions variable/secret tersedia untuk 13 repo dan token berhasil dipakai provider. Permission App dibaca melalui metadata instalasi; run Integration [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan allowlist App sama dengan 13 repo dependency graph. Rekonsiliasi otomatis scope organization secret versus dispatcher masih perlu; nilai credential tidak boleh masuk dokumen.
 12. **Preferensi solo-owner sudah ditetapkan; rollout parsial.** `workspace`
     mengizinkan push langsung owner, melarang force-push/penghapusan branch,
     dan menjalankan required checks pada PR. Generated sync PR boleh
@@ -1624,8 +1746,9 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    branch protection, dan disposition seluruh 12 repo.
 2. **Pilih autentikasi — Selesai untuk pilot.** GitHub App dan installation
    token berumur pendek digunakan; PAT fallback tidak dipakai.
-3. **Siapkan setting repo — Sebagian.** Owner melaporkan App serta Actions
-   variable/secret sudah dibuat dan token terbukti bekerja pada Flutter → root.
+3. **Siapkan setting repo — Setting repository terverifikasi; permission App sebagian.**
+   Owner melaporkan App serta Actions variable/secret sudah dibuat dan token
+   terbukti bekerja pada Flutter → root.
    Audit awal baca-saja 2026-11-30 menemukan seluruh 13 branch `main` tidak
    protected dan tidak memiliki repository ruleset. Setelah audit, satu
    guardrail `PR optional` aktif diterapkan pada 12 child: hanya mencegah
@@ -1633,35 +1756,65 @@ status merujuk pada konfigurasi dan bukti provider yang tersedia.
    checks. Push fast-forward biasa tetap diperbolehkan. Workspace mengizinkan
    admin direct-push dengan bypass status-check, membatasi force-push/
    penghapusan, dan mewajibkan enam checks untuk GitHub App sync PR.
-   Scope instalasi App masih belum dapat diaudit lewat token user; jalur provider
-   membuktikan credential bekerja pada pilot dan tujuh package child. Pada 2026-11-30,
-   owner memperluas cakupan `RELGEO_AUTOMATION_APP_ID` dan
+   Audit read-only GitHub API pada 2026-12-02 mengonfirmasi App
+   `relgeo-automation` terpasang pada organisasi dengan `repository_selection:
+   selected` dan permission `Actions: write`, `Contents: write`,
+   `Pull requests: write`, serta `Metadata: read`. Token provider terbukti
+   bekerja pada pilot, tujuh package child, dan jalur consumer yang diuji.
+   Endpoint metadata user yang dicoba secara langsung meminta scope
+   `read:user`; scope user tidak ditambahkan. Sebagai gantinya, Integration
+   main [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573)
+   memakai token App sementara dengan `contents: read` dan membandingkan daftar
+   instalasi aktual terhadap dependency graph: seluruh 13 repo cocok. Pada
+   2026-11-30, owner memperluas cakupan
+   `RELGEO_AUTOMATION_APP_ID` dan
    `RELGEO_AUTOMATION_PRIVATE_KEY` dari lima repo pilot ke seluruh 13 repo;
    visibility keduanya diverifikasi di pengaturan organisasi. `Allow auto-merge`
    pada workspace telah diaktifkan pada 2026-11-30.
    Fitur yang sama kini aktif pada `playground` dan `relgeo.github.io`;
    coordinator lockfile menunggu semua check PR berhasil sebelum meminta
    auto-merge. Scope App token setiap job dibatasi ke satu repo consumer.
+   Audit ulang baca-saja melalui GitHub API pada 2026-12-02 mengonfirmasi
+   ruleset aktif di workspace dan seluruh 12 child: child tetap PR-optional,
+   hanya melarang deletion/non-fast-forward; workspace tetap mewajibkan enam
+   checks untuk sync PR dan memberi Repository Admin bypass untuk owner fast
+   path. Tidak ada setting repo yang perlu diubah. Permission App diverifikasi
+   lewat metadata instalasi; allowlist terpilih diverifikasi 13/13 lewat run
+   #46839486573. Audit otomatis scope Organization Actions secret terhadap
+   kebutuhan dispatcher masih merupakan pekerjaan terpisah. Runbook
+   [rotasi key GitHub App](../operations/github-app-key-rotation.md) menjelaskan
+   proses manual serta cara menjalankan audit khusus yang dibatasi ke `main`.
 4. **Perbarui workflow/gate — Sebagian besar selesai untuk source-to-root dan siklus Playground-to-website.**
    Workspace dan empat pilot awal sudah merge; CI/notifier kemudian dipasang
    pada delapan child tambahan. Tujuh package sync PR #24–#30 auto-merge
    setelah required checks; coordinator `spec` juga melewati replay provider,
-   lalu PR #31 dan Pages #46356974499 berhasil pada graph terbaru. Trigger
-   alami edit konten spec masih menunggu bukti. Perubahan icon `Wrap lines`
+   lalu PR #31 dan Pages #46356974499 berhasil pada graph terbaru. Scene-scale
+   membuktikan trigger alami `spec`→Flutter snapshot/CI→root sync; root sync no-op
+   karena pointer sudah sama. Update pointer dan deployment dari perubahan baru
+   masih perlu dibuktikan. Perubahan icon `Wrap lines`
    membuktikan Playground → root sync PR #91 → Pages deployment
    #46484406077/#46487560971 dengan public smoke sukses. Release 0.5.2 juga
    membuktikan fan-out lockfile ke Playground dan doc-site, sync gitlink root,
-   serta deployment Pages.
+   serta deployment Pages. PR #212 memasukkan tes kontrak child-sync ke setiap
+   root `verify`; full Integration, public, Flutter conformance, dan Linux,
+   macOS, Windows lulus pada run #46786642263.
 5. **Perluas validasi provider — Sebagian.** Jalur child→root→Pages,
    duplicate no-op, stale-event rejection, dan package release→consumer lockfile
    PR→CI→merge→deployment terbukti. GitHub menolak auto-merge consumer ketika PR
    sudah `clean`; owner menyelesaikan dua PR setelah CI hijau, lalu fallback
-   merge dengan head recheck ditambahkan pada `de2b794`. Masih perlu retry,
-   beberapa SHA bersamaan untuk child yang sama, uji fallback itu di provider,
-   dan bukti coordinated `spec` change.
-6. **Bangun evidence ledger — Root Integration v3, Pages-only, Pages deployment, child CI, dan release validation provider-terbukti.** Schema, checker, append-only gate, record otomatis Root Integration dan Pages, release validation 0.5.2, dan bukti retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Root Integration penuh #46487045091 dicatat lewat PR #95; Pages-scope run #46483962888 attempt 2 dengan `artifacts: []` dicatat lewat PR #98; Pages deployment #46487560971 masuk lewat PR #94; child CI Playground masuk lewat PR #90; release 0.5.2 divalidasi di run #46522335228 dan dicatat lewat PR #111. Gate metadata terkait ke run attempt/head commit. PR #49 menambahkan anti-loop Pages; post-merge run #46417915626 dan #46419203858 melewati dispatch untuk perubahan ledger-only. Batas yang tersisa: perubahan normatif `spec`, standardisasi toolchain lintas child, pemeriksaan ulang artifact yang kedaluwarsa, dan replay lintas stage.
-7. **Capability proposal — Belum dimulai.** Mulai setelah ledger dapat
-   merekonstruksi proof dan revision dengan stabil.
+   merge dengan head recheck ditambahkan pada `de2b794`. Kontrak retry terbatas kini sudah diuji dan masuk root `verify`. Gangguan
+   transient alami provider, beberapa SHA baru yang bersamaan untuk child yang
+   sama, dan uji fallback merge itu di provider masih menunggu pemicu nyata.
+   Perubahan normatif `spec` berikutnya yang benar-benar memajukan pointer root
+   dan memicu deployment juga masih perlu dibuktikan; scene-scale sudah
+   membuktikan trigger alami dan
+   root exact-SHA no-op saat pointer telah cocok. Kontrak `workflow:security:test`
+   kini juga memeriksa bahwa fallback hanya dipakai untuk respons `clean status`,
+   memvalidasi ulang head PR yang sama, dan mengirim SHA itu ke operasi merge;
+   ini menjaga syarat keselamatan di verify, tetapi belum menggantikan uji fallback
+   provider.
+6. **Bangun evidence ledger — ingestion inti provider-terbukti, lifecycle belum lengkap.** Schema, checker, append-only gate, record otomatis Root Integration, Pages, child CI, release validation 0.5.2/0.5.3, serta bukti retention 90 hari ada di [`docs/evidence/ledger/`](../evidence/ledger/). Root Integration penuh #46487045091 dicatat lewat PR #95; Pages-scope run #46483962888 attempt 2 dicatat lewat PR #98; Pages deployment #46487560971 masuk lewat PR #94; child CI Playground masuk lewat PR #90; release 0.5.2 melalui PR #111 dan release 0.5.3 melalui run #46704755502/PR #163; deployment 0.5.3 melalui run #46705504454/PR #164. Gate metadata terkait ke run attempt/head commit. Batas yang tersisa: standardisasi toolchain lintas child, pemeriksaan ulang artifact yang kedaluwarsa, replay lintas-stage untuk jenis/kondisi evidence lain, supersession, dan pencatatan root pointer promotion/deployment dari relay normatif alami. Satu replay lokal artifact ringkasan Root Integration→public→Pages→release dari ledger main sudah cocok kecuali timestamp generasi.
+7. **Capability proposal — freshness classifier dan refresh ledger provider-terbukti; refresh dari source-graph menunggu perubahan alami.** Binding `ORCH-EVID-004`, generator deterministik, pemeriksaan reproduksibilitas, dan pembaruan PR stabil sudah berjalan. PR #405/run #47445460781 membuktikan empat klasifikasi freshness. Follow-up PR #411/run #47447425237 menguji source-scope guard dan full CI lulus. Ledger evidence terbaru memicu proposal PR #413 yang auto-merge sesudah verify #47449170304 lulus; output main membuktikan freshness `current` dan `currentStatusChange: none`. Belum ada perubahan gitlink alami sejak trigger graph ditambahkan. Binding capability lain, transitive closure, artifact-expiry freshness, dan fallback/ineligible trigger masih terbuka. Perubahan binding/policy atau promosi status tetap untuk maintainer.
 8. **SuClos — Opsional.** Pertahankan sebagai orkestrator agent saat tersedia;
    integrasi evidence otomatis boleh dikerjakan jika mengurangi kerja manual.
    Ketiadaan atau gangguan SuClos tidak boleh menahan fase RelGeo lainnya.
@@ -1679,6 +1832,10 @@ dibuat dan diverifikasi aktif pada setiap `main`. API organization rulesets
 tidak dapat dibaca oleh token saat ini karena scope `admin:org` tidak tersedia;
 karena itu, audit ini mencatat konfigurasi tingkat repository yang bisa
 diverifikasi dan tidak menyimpulkan ketiadaan aturan tingkat organisasi.
+
+Audit ulang baca-saja pada 2026-12-02 mengonfirmasi ulang semua ruleset di
+bawah masih `active` dan menargetkan `refs/heads/main`; aturan dan bypass
+tidak berubah sejak pemeriksaan awal.
 
 Workspace pilot sudah aktif:
 
@@ -1716,7 +1873,7 @@ Matriks setting yang perlu dipakai saat rollout lanjutan:
 | `playground` | **Guardrail aktif; push normal diizinkan** | `Lint, build, and test` | PR/check tidak wajib. CI memberi bukti setelah push; sinkronisasi valid ke website mengikuti root graph terbaru. |
 | `mcp` | **Guardrail aktif; push normal diizinkan** | `Format, analyze, test, and protocol conformance` | PR/check tidak wajib. CI memberi bukti setelah push; sync PR otomatis tetap dinilai oleh checks root. |
 | `relgeo.github.io` | **Guardrail aktif; push normal diizinkan** | `build` (deploy diskip untuk PR) | PR/check tidak wajib. Build/deploy mengikuti graph root yang diterima. |
-| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | **Guardrail aktif; push normal diizinkan; CI/notifier tersedia** | Audit provider mencocokkan push CI→notifier pada SHA yang sama untuk seluruh repo ini; root `Integration` menjadi gate sync; `spec` juga memperbarui snapshot Flutter | PR/check/approval child tidak wajib. Trigger/relay akibat perubahan konten normatif `spec` masih perlu dibuktikan. |
+| `spec`, `geometry`, `core`, `renderer-svg`, `language-service`, `remark-relgeo`, `remark-relgeo-hl`, `cli` | **Guardrail aktif; push normal diizinkan; CI/notifier tersedia** | Audit provider mencocokkan push CI→notifier pada SHA yang sama untuk seluruh repo ini; root `Integration` menjadi gate sync; `spec` juga memperbarui snapshot Flutter | PR/check/approval child tidak wajib. Relay scene-scale normatif sudah membuktikan CI/notifier dan snapshot otomatis; perubahan berikutnya masih perlu memajukan pointer root serta memicu deployment. |
 
 Target untuk maintainer tunggal adalah tidak menambah merge ceremony yang tidak
 diperlukan: owner boleh meneruskan perubahan produk langsung ke `main`, dan CI
@@ -1735,7 +1892,8 @@ perubahan kompatibel: child CI → root gitlink/baseline → verifikasi kandidat
 publikasi package manual → registry verification → refresh lockfile Playground
 dan doc-site → CI consumer → public integration → Pages deployment dan smoke.
 
-Kandidat `docs/releases/0.5.3.json` saat ini berstatus `planned`. Bump package
+Kandidat `docs/releases/0.5.3.json` telah berstatus `completed` setelah validasi
+release dan consumer/deployment evidence tergabung. Bump package
 `geometry@0.5.2`, `core@0.5.4`, `renderer-svg@0.5.2`, dan `cli@0.5.2` telah
 dipush ke repo package masing-masing. Child CI lulus pada run #46658348532,
 #46658369738, #46658369752, dan #46658370253; notifier mengirim evidence yang
@@ -1761,14 +1919,15 @@ checkout root `main` terbaru (dispatch replay tetap memakai workflow definition
 asal, sehingga intake doc-site dijalankan sekali melalui `workflow_dispatch`).
 Pages boundary menunggu kedua consumer berstatus `verified`, bukan record
 `completed`, sehingga deployment dapat berjalan sebelum release ditutup. Root
-Integration #46683361756 pada accepted root
-`72f96eaea663706ed0ec09b0fb765e95fa833ea7` otomatis men-dispatch Pages run
-[#46683879167](https://github.com/relgeo/relgeo.github.io/actions/runs/46683879167).
+Integration #46777720239 pada accepted root
+`d819f1288419e3b8a09e1c5442d546ae7cf1e528` otomatis men-dispatch Pages run
+[#46778615194](https://github.com/relgeo/relgeo.github.io/actions/runs/46778615194).
 Build, provenance, deploy, dan public smoke lulus untuk doc-site
 `bc1652e6a40dbfe736f0bcfa122283109502a9db`, Playground
 `a3c0aa33015645df8e048bd2c263bbfb4aa64900`, dan spec
-`ff14e939c3a88eca779d20084b7698eb127ab4b0`. Workspace PR
-[#157](https://github.com/relgeo/workspace/pull/157) berhasil mencatat provider
+`ff14e939c3a88eca779d20084b7698eb127ab4b0`. Evidence root Integration dan Pages
+terbaru tercatat masing-masing pada PR #205 dan #202. Sebelumnya Workspace PR
+[#157](https://github.com/relgeo/workspace/pull/157) juga mencatat provider
 artifact sebagai [`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json).
 Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pages
 deployment dan provider smoke kini terbukti pada perubahan nyata. Pemilik juga

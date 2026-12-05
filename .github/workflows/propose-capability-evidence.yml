@@ -1,0 +1,147 @@
+name: Propose capability evidence update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/evidence/ledger/*.json'
+      - 'docs/capability-map/cross-repository/evidence-bindings.json'
+      # Recompute freshness when a source tracked by ORCH-EVID-004 moves in
+      # the accepted root graph.
+      - 'playground'
+      - 'relgeo.github.io'
+      - 'spec'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capability-evidence-proposal
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout accepted main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify source change for auto-merge
+        id: source-scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_REVISION: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          eligible="$(node scripts/capability-evidence-source-scope.mjs)"
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          echo "Evidence or accepted-graph-only auto-merge source: $eligible"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Regenerate and verify proposal
+        run: |
+          node scripts/generate-capability-evidence-proposal.mjs --write
+          node scripts/generate-capability-evidence-proposal.mjs --check
+
+      - name: Test capability proposal source scope
+        run: node scripts/test-capability-evidence-source-scope.mjs
+
+      - name: Create app token for review PR
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update capability evidence proposal PR
+        id: proposal-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          base: main
+          branch: automation/capability-evidence-proposal
+          delete-branch: false
+          title: 'docs: propose capability evidence update'
+          commit-message: 'docs: refresh capability evidence proposal'
+          body: |
+            Automatically refreshes the evidence-only capability proposal from the append-only evidence ledger.
+
+            - Generated from the explicit binding registry and accepted ledger records.
+            - Capability status is not changed by this PR.
+            - Ledger additions and accepted source gitlink updates may auto-merge after required checks pass.
+            - Freshness is recalculated against accepted root history and source gitlinks.
+            - Binding/policy changes and capability status decisions remain under maintainer review.
+
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          add-paths: |
+            docs/capability-map/proposals/cross-repository-evidence-proposal.json
+
+      - name: Enable auto-merge for evidence or accepted-graph-only proposal
+        if: steps.proposal-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.proposal-pr.outputs.pull-request-number }}
+          EVIDENCE_ONLY_SOURCE: ${{ steps.source-scope.outputs.eligible }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const fs = require('node:fs');
+            const number = Number(process.env.PR_NUMBER);
+            if (!Number.isInteger(number) || number < 1) {
+              throw new Error(`Invalid capability proposal PR number: ${process.env.PR_NUMBER}`);
+            }
+
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || pr.head.ref !== 'automation/capability-evidence-proposal') {
+              throw new Error(`Capability proposal PR #${number} is not the expected open review PR.`);
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: 'relgeo', repo: 'workspace', pull_number: number, per_page: 100
+            });
+            const onlyProposalFile = files.length === 1
+              && files[0].filename === 'docs/capability-map/proposals/cross-repository-evidence-proposal.json'
+              && ['added', 'modified'].includes(files[0].status);
+            const proposal = JSON.parse(fs.readFileSync('docs/capability-map/proposals/cross-repository-evidence-proposal.json', 'utf8'));
+            const evidenceOnly = Array.isArray(proposal.proposals)
+              && proposal.proposals.length > 0
+              && proposal.proposals.every((item) => item.proposedAction === 'attach-evidence-reference-for-maintainer-review'
+                && item.currentStatusChange === 'none');
+            const eligible = process.env.EVIDENCE_ONLY_SOURCE === 'true' && onlyProposalFile && evidenceOnly;
+
+            const { node } = await github.graphql(`query($id: ID!) {
+              node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt mergeMethod } } }
+            }`, { id: pr.node_id });
+
+            if (eligible) {
+              if (!node.autoMergeRequest) {
+                await github.graphql(`mutation($id: ID!) {
+                  enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) {
+                    pullRequest { number }
+                  }
+                }`, { id: node.id });
+              }
+              core.info(`Enabled auto-merge for evidence or accepted-graph-only capability proposal PR #${number}; required checks still gate merge.`);
+              return;
+            }
+
+            if (node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) {
+                disablePullRequestAutoMerge(input: { pullRequestId: $id }) { pullRequest { number } }
+              }`, { id: node.id });
+            }
+            core.info(`Auto-merge is disabled for capability proposal PR #${number}; source or proposal includes a maintainer-review boundary.`);

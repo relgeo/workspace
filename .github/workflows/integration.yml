@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       integration_scope: ${{ steps.detect.outputs.integration_scope }}
+      capability_evidence_changed: ${{ steps.detect.outputs.capability_evidence_changed }}
     steps:
       - name: Checkout workspace history
         uses: actions/checkout@v7
@@ -39,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           integration_scope=full
+          capability_evidence_changed=false
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "Manual Integration runs always execute the full gate."
@@ -48,67 +50,88 @@ jobs:
                 ! [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
               echo "Could not resolve an exact base/head revision; keeping the full gate."
             else
-              mapfile -t changed_paths < <(git diff --name-only "$base" "$HEAD_SHA")
-              if [ "${#changed_paths[@]}" -eq 0 ]; then
-                echo "No changed paths were resolved; keeping the full gate."
+              diff_base="$base"
+              if [ "$EVENT_NAME" = "pull_request" ]; then
+                if ! diff_base="$(git merge-base "$base" "$HEAD_SHA")"; then
+                  diff_base=""
+                fi
+              fi
+              if ! [[ "$diff_base" =~ ^[0-9a-f]{40}$ ]]; then
+                echo "Could not resolve the PR merge base; keeping the full gate."
               else
-                only_ledger_records=true
-                only_pages_surfaces=true
-                only_plan_docs=true
-                saw_pages_surface=false
-                for path in "${changed_paths[@]}"; do
-                  case "$path" in
-                    docs/evidence/ledger/schema-v*.json)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      break
-                      ;;
-                    docs/evidence/ledger/*.json)
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      ;;
-                    docs/integration-baseline.json)
-                      only_ledger_records=false
-                      only_plan_docs=false
-                      ;;
-                    playground|relgeo.github.io)
-                      only_ledger_records=false
-                      only_plan_docs=false
-                      saw_pages_surface=true
-                      ;;
-                    docs/plans/*.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/decisions/*.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    docs/evidence/ledger/README.md)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      ;;
-                    *)
-                      only_ledger_records=false
-                      only_pages_surfaces=false
-                      only_plan_docs=false
-                      break
-                      ;;
-                  esac
-                done
-                if [ "$only_ledger_records" = "true" ]; then
-                  integration_scope=evidence
-                elif [ "$only_plan_docs" = "true" ]; then
-                  integration_scope=planning
-                elif [ "$only_pages_surfaces" = "true" ] && [ "$saw_pages_surface" = "true" ]; then
-                  integration_scope=pages
+                echo "Diff base: $diff_base"
+                mapfile -t changed_paths < <(git diff --name-only "$diff_base" "$HEAD_SHA")
+                if [ "${#changed_paths[@]}" -eq 0 ]; then
+                  echo "No changed paths were resolved; keeping the full gate."
+                else
+                  only_ledger_records=true
+                  only_pages_surfaces=true
+                  only_plan_docs=true
+                  saw_pages_surface=false
+                  for path in "${changed_paths[@]}"; do
+                    case "$path" in
+                      docs/evidence/ledger/schema-v*.json)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        break
+                        ;;
+                      docs/evidence/ledger/*.json)
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        ;;
+                      docs/integration-baseline.json)
+                        only_ledger_records=false
+                        only_plan_docs=false
+                        ;;
+                      playground|relgeo.github.io)
+                        only_ledger_records=false
+                        only_plan_docs=false
+                        saw_pages_surface=true
+                        ;;
+                      docs/plans/*.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/decisions/*.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/evidence/ledger/README.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/capability-map/cross-repository/evidence-proposal.md)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        ;;
+                      docs/capability-map/proposals/*.json|docs/capability-map/cross-repository/evidence-bindings.json)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        capability_evidence_changed=true
+                        ;;
+                      *)
+                        only_ledger_records=false
+                        only_pages_surfaces=false
+                        only_plan_docs=false
+                        break
+                        ;;
+                    esac
+                  done
+                  if [ "$only_ledger_records" = "true" ]; then
+                    integration_scope=evidence
+                  elif [ "$only_plan_docs" = "true" ]; then
+                    integration_scope=planning
+                  elif [ "$only_pages_surfaces" = "true" ] && [ "$saw_pages_surface" = "true" ]; then
+                    integration_scope=pages
+                  fi
                 fi
               fi
             fi
           fi
 
           echo "integration_scope=$integration_scope" >> "$GITHUB_OUTPUT"
+          echo "capability_evidence_changed=$capability_evidence_changed" >> "$GITHUB_OUTPUT"
           echo "Integration scope: $integration_scope"
 
   flutter:
@@ -414,6 +437,16 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Fetch accepted root history for capability freshness
+        if: needs.scope.outputs.capability_evidence_changed == 'true'
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+            git fetch --no-tags --unshallow origin +refs/heads/main:refs/remotes/origin/main
+          else
+            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          fi
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -444,11 +477,22 @@ jobs:
           curl -fsSIL --max-time 10 https://registry.npmjs.org/
           test -z "$(git status --porcelain)"
 
+      - name: Check workflow security and scope policy
+        run: pnpm run workflow:security:test
+
+      - name: Check child CI synchronization contract
+        run: pnpm run child-ci:contract:test
+
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
 
       - name: Check repository dependency graph
         run: pnpm run dependency:graph:check
+
+      - name: Check workflow revision and child sync contracts
+        run: |
+          pnpm run workflow:security:test
+          pnpm run child-ci:contract:test
 
       - name: Resolve candidate repository impact
         env:
@@ -470,6 +514,68 @@ jobs:
 
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check
+
+      - name: Test evidence artifact expiry classification
+        run: pnpm run evidence:artifact-retention:test
+
+      - name: Create read-only token for artifact metadata audit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        id: artifact-audit-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace,relgeo.github.io
+          permission-actions: read
+
+      - name: Generate evidence artifact retention summary
+        if: always()
+        env:
+          RELGEO_ARTIFACT_AUDIT_TOKEN: ${{ steps.artifact-audit-token.outputs.token }}
+        run: >-
+          pnpm run evidence:artifact-retention:summary --
+          --output=.local/evidence-artifact-retention.json
+          --provider-audit=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+      - name: Check joined integration evidence failure handling
+        run: pnpm run integration:evidence:test
+
+      - name: Check partial release recovery failure handling
+        run: pnpm run release:record:failure
+
+      - name: Create read-only token for GitHub App scope audit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: app-scope-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          permission-contents: read
+
+      - name: Audit GitHub App installation repository scope
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          RELGEO_APP_INSTALLATION_TOKEN: ${{ steps.app-scope-token.outputs.token }}
+        run: node scripts/check-github-app-installation-scope.mjs
+
+      - name: Test root-to-Pages stage summary
+        run: pnpm run workflow:root-pages-summary:test
+
+      - name: Test GitHub App installation scope audit
+        run: pnpm run workflow:app-scope:test
+
+      - name: Test capability evidence freshness classification
+        run: pnpm run capability:evidence:freshness:test
+
+      - name: Test capability proposal source scope
+        run: pnpm run capability:evidence:source:test
+
+      - name: Check generated capability evidence proposal
+        if: needs.scope.outputs.capability_evidence_changed == 'true'
+        run: pnpm run capability:evidence:proposal:check
 
       - name: Protect accepted evidence ledger records
         if: github.event_name != 'workflow_dispatch'
@@ -574,6 +680,30 @@ jobs:
         if: needs.scope.outputs.integration_scope != 'evidence' && needs.scope.outputs.integration_scope != 'planning'
         working-directory: relgeo.github.io
         run: pnpm run test:pages-artifact
+
+      - name: Generate root-to-Pages stage summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: node scripts/summarize-root-pages-stage-evidence.mjs --output=.local/root-pages-stage-summary.json
+
+      - name: Upload root-to-Pages stage summary
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-root-pages-stage-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .local/root-pages-stage-summary.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload evidence artifact retention summary
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relgeo-evidence-artifact-retention-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .local/evidence-artifact-retention.json
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Upload integration gate report
         if: always() && needs.scope.outputs.integration_scope == 'full'
@@ -706,7 +836,7 @@ jobs:
             exit 1
           fi
           changed_files="$(git diff --name-only "${SOURCE_SHA}^1" "$SOURCE_SHA")"
-          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/evidence/ledger/README\.md|docs/plans/[^/]+\.md|docs/decisions/[^/]+\.md)$'; then
+          if [[ -n "$changed_files" ]] && ! printf '%s\n' "$changed_files" | grep -Evq '^(docs/evidence/ledger/[^/]+\.json|docs/evidence/ledger/README\.md|docs/plans/[^/]+\.md|docs/decisions/[^/]+\.md|docs/capability-map/proposals/[^/]+\.json|docs/capability-map/cross-repository/evidence-bindings\.json|docs/capability-map/cross-repository/evidence-proposal\.md)$'; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
             echo 'Accepted commit changes only evidence ledger records or planning/evidence index documents; Pages output is unchanged, so deployment is skipped.'
           else
@@ -762,11 +892,12 @@ jobs:
         with:
           github-token: ${{ steps.pages-token.outputs.token }}
           script: |
-            await github.rest.actions.createWorkflowDispatch({
+            const { data: pagesRun } = await github.rest.actions.createWorkflowDispatch({
               owner: 'relgeo',
               repo: 'relgeo.github.io',
               workflow_id: 'pages.yml',
               ref: 'main',
               inputs: { root_revision: process.env.ROOT_REVISION },
+              headers: { 'X-GitHub-Api-Version': '2026-03-10' },
             });
-            core.info(`Dispatched Pages for accepted root revision ${process.env.ROOT_REVISION}.`);
+            core.info(`Dispatched Pages run ${pagesRun.workflow_run_id} (${pagesRun.html_url}) for accepted root revision ${process.env.ROOT_REVISION}.`);

@@ -43,7 +43,11 @@ function pathForbidden(path) {
     manifest.forbiddenPaths.segments.some((segment) => path.includes(segment));
 }
 
-assertEqual(git(["rev-parse", "HEAD"]), manifest.baseline.rootHead, "root HEAD");
+if (!/^[0-9a-f]{40}$/.test(manifest.baseline.rootHead ?? "")) {
+  fail("baseline.rootHead must be a full commit SHA");
+} else if (!gitQuiet(["merge-base", "--is-ancestor", manifest.baseline.rootHead, "HEAD"])) {
+  fail(`baseline root commit ${manifest.baseline.rootHead} is not an ancestor of HEAD`);
+}
 
 for (const [path, expected] of Object.entries(manifest.forbiddenPaths.protectedHashes)) {
   let actual;

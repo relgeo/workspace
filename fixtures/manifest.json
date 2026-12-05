@@ -59,6 +59,18 @@
     "schemaVersion": 1,
     "contractRevision": "mcp-contract-2026-11-12-r2"
   },
+  "editorVisualizationContract": {
+    "path": "visualization/editor-display-policy.v0.5.json",
+    "schema": "relgeo-editor-visualization-display-policy-fixture",
+    "schemaVersion": 1,
+    "policyId": "plan-17-decision-12-display-policy",
+    "status": "normative-amendment-pre-release",
+    "compatibilityDisposition": "breaking-on-release-next-line-0.6",
+    "sourceAnchors": [
+      "docs/plans/17-editor-visualization-and-display-controls.md",
+      "docs/decisions/12-editor-visualization-display-policy.md"
+    ]
+  },
   "cliContractCoverage": {
     "input": {
       "pathPrecedence": "explicit path wins over unrelated stdin",

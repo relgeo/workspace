@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-12-01",
-  "rootRevision": "1821bb955b93e5bb4f02c8b1d8414bca6cf88179",
+  "capturedAt": "2026-12-05",
+  "rootRevision": "1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "revision": "cda469299a9e580b1d9d38f3ae20bd92ed2676c9",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -43,11 +43,11 @@
     },
     {
       "path": "spec",
-      "revision": "ff14e939c3a88eca779d20084b7698eb127ab4b0"
+      "revision": "85e0b0390686d50b311f23d1db3727a43b3da952"
     },
     {
       "path": "core",
-      "revision": "c722028596fe3bc9c68f2013659b4a3432100e22",
+      "revision": "c02cfe586109f291ee8e799de46753fab9ca4c42",
       "package": {
         "name": "@relgeo/core",
         "version": "0.5.4"
@@ -55,7 +55,7 @@
     },
     {
       "path": "geometry",
-      "revision": "1723c6cf5844cc3cee5a135939d7111f8f7583f7",
+      "revision": "09c83cc56d7f99c6525b5b4db521e82f9db2cdcc",
       "package": {
         "name": "@relgeo/geometry",
         "version": "0.5.2"
@@ -71,7 +71,7 @@
     },
     {
       "path": "renderer-svg",
-      "revision": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+      "revision": "db789c04e4fee25c0e8df3bddee537d1217a2ed2",
       "package": {
         "name": "@relgeo/renderer-svg",
         "version": "0.5.2"
@@ -87,7 +87,7 @@
     },
     {
       "path": "remark-relgeo",
-      "revision": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+      "revision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
       "package": {
         "name": "@relgeo/remark-relgeo",
         "version": "0.5.1"
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8"
+      "revision": "6caaacbaf0a70d145aae0302b65bf1232cbb66fe"
     },
     {
       "path": "mcp",

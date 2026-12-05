@@ -12,6 +12,26 @@ Kesimpulan audit: tidak ditemukan consumer yang sengaja memakai dependency packa
 
 Inventory ini dapat diulang dengan `pnpm run compatibility:audit`. Command bersifat read-only dan menampilkan warning untuk gap yang memang masih menunggu keputusan kontrak.
 
+## Plan 17 display amendment — pre-release compatibility decision
+
+The Plan 17 / Decision 12 amendment is recorded as `breaking-on-release` from
+the current `0.5` line to a coordinated `0.6` line. The reason is not a new
+syntax requirement alone: implicit final-output defaults change for authored
+`point` and `guide`, while explicit `meta.visible` values remain authoritative.
+The amendment is prepared in the normative spec and shared contract fixture,
+but active `0.5` consumers must not claim adoption before migration, package
+coordination, and conformance evidence are complete.
+
+Migration must audit consumers that relied on implicit role defaults, add
+explicit visibility or category `ExportConfig` where legacy output is required,
+and keep `PreviewConfig` out of the DSL. The `hidden` role remains rendered
+hidden-line, authored `strokeWidth` without a unit follows `scene.unit`, and an
+authored physical stroke remains invariant under `scene.scale` and
+`views.<id>.scale`. The compatibility record is machine-readable in
+[`docs/compatibility-matrix.json`](./compatibility-matrix.json), and the
+contract fixture is
+[`fixtures/visualization/editor-display-policy.v0.5.json`](../fixtures/visualization/editor-display-policy.v0.5.json).
+
 ## Evidence yang diperiksa
 
 | Area | Evidence | Hasil |

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "recordType": "plan-17-svg-renderer-evidence",
+  "capturedAt": "2026-12-05",
+  "sourceAnchors": [
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "implementation": {
+    "package": "renderer-svg",
+    "contract": [
+      "renderer-svg/src/policy.ts",
+      "renderer-svg/src/types.ts"
+    ],
+    "renderer": [
+      "renderer-svg/src/index.ts",
+      "renderer-svg/src/utils.ts",
+      "renderer-svg/src/primitives.ts"
+    ],
+    "capabilities": [
+      "Linework",
+      "ShadedView",
+      "RenderedView",
+      "PreviewConfig",
+      "ExportConfig",
+      "Static",
+      "Relative",
+      "scene/view/sheet targets",
+      "renderer-controlled overlays",
+      "SVG format"
+    ]
+  },
+  "policyProofs": [
+    "Linework recolors stroke/fill with configurable contrast and fill opacity while retaining dash pattern and authored opacity.",
+    "ShadedView preserves resolved authored color/pattern and uses screen-space width policy.",
+    "RenderedView applies DSL style before ExportConfig and converts authored physical stroke units without multiplying by presentation scale.",
+    "Explicit meta.visible wins over role configuration; hidden role remains dashed rendered content; editor diagnostics/anchors are opt-in overlays.",
+    "Theme and zoom values on the scene are not read by the renderer."
+  ],
+  "validation": [
+    {
+      "command": "pnpm lint",
+      "cwd": "renderer-svg",
+      "result": "passed",
+      "outputExcerpt": "> @relgeo/renderer-svg@0.5.2 lint\n> tsc --noEmit"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": "renderer-svg",
+      "result": "passed",
+      "outputExcerpt": "Test Files  9 passed (9)\nTests  125 passed (125)"
+    },
+    {
+      "command": "pnpm test -- src/__tests__/display_policy.test.ts",
+      "cwd": "renderer-svg",
+      "result": "passed",
+      "outputExcerpt": "Test Files  9 passed (9)\nTests  125 passed (125)"
+    }
+  ],
+  "boundary": "This task implements the SVG Renderer/shared request boundary only. Playground, Flutter, remark-relgeo, and generated dist artifacts are not claimed as updated by this task."
+}

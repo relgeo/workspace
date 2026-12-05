@@ -1,0 +1,30 @@
+Plan 17 scope-freeze pre-change repository/submodule status snapshot
+Captured: 2026-12-05
+Workspace: /Users/agusmade/projects/relgeo-workspace
+
+$ git rev-parse HEAD
+1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5
+
+$ git status --porcelain=v1
+?? docs/decisions/12-editor-visualization-display-policy.md
+?? docs/plans/17-editor-visualization-and-display-controls.md
+
+$ git diff --name-status
+(empty)
+
+$ git diff --cached --name-status
+(empty)
+
+$ git submodule status --recursive
+ 27aead6df31c3650ccdd76c6b14e30b69b6a30ce cli (v0.5.0-11-g27aead6)
+ c722028596fe3bc9c68f2013659b4a3432100e22 core (v0.5.0-20-gc722028)
+ 3fc4945c7ccc09ea883a508529d9297ff8cdd1d8 flutter (desktop-v1.0.1-22-g3fc4945)
+ 1723c6cf5844cc3cee5a135939d7111f8f7583f7 geometry (v0.5.0-14-g1723c6c)
+ 43b7b39b6853c5e5b7b2d01939f4ae3f804b677e language-service (v0.5.0-12-g43b7b39)
+ 9a96f8767de9fcc6f66faa78435198c81d64610b mcp (heads/scene-scale-audit)
+ a3c0aa33015645df8e048bd2c263bbfb4aa64900 playground (staging-2026-09-11-130-ga3c0aa3)
+ bc1652e6a40dbfe736f0bcfa122283109502a9db relgeo.github.io (staging-2026-09-11-75-gbc1652e)
+ 22f88d407242bea3291b8f87ebe67d8b702cc734 remark-relgeo (v0.5.0-9-g22f88d4)
+ a79dfbad546e29916cfcc3d5668838e89b2c2412 remark-relgeo-hl (v0.5.0-8-ga79dfbad)
+ c16d0ac2337f82550273f76c6da85403d9fb66ad renderer-svg (v0.5.0-17-gc16d0ac)
+ ff14e939c3a88eca779d20084b7698eb127ab4b0 spec (staging-2026-09-11-9-gff14e939)

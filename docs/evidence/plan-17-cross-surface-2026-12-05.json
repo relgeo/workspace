@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-plan-17-cross-surface-conformance-evidence",
+  "capturedAt": "2026-12-05",
+  "taskId": "close-cross-surface-conformance-visual-export-regression-and-integration-evidence--4415385159",
+  "policy": "plan-17-decision-12-display-policy",
+  "sourceAnchors": [
+    {
+      "path": "docs/plans/17-editor-visualization-and-display-controls.md",
+      "sections": ["5", "7", "8"]
+    },
+    {
+      "path": "docs/decisions/12-editor-visualization-display-policy.md",
+      "sections": ["9.10", "12"]
+    }
+  ],
+  "protectedPaths": [
+    "docs/plans/15-end-to-end-workflow-automation.md",
+    "docs/plans/16-global-scene-scale.md",
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "revisions": {
+    "root": "1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5",
+    "children": {
+      "core": "c722028596fe3bc9c68f2013659b4a3432100e22",
+      "renderer-svg": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+      "playground": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "flutter": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+      "remark-relgeo": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+      "spec": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+      "language-service": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e"
+    }
+  },
+  "sharedFixture": {
+    "path": "fixtures/visualization/editor-display-policy.v0.5.json",
+    "sha256": "66f18b46858babdd69deeb33e058f6addbd04ca23956fc239256112fa3409152",
+    "compatibilityLine": "0.5",
+    "cases": [
+      "role-default-target",
+      "explicit-visible-overrides-consumer",
+      "hidden-role-remains-rendered",
+      "point-is-document-content",
+      "authored-stroke-unit-and-scale",
+      "preview-screen-space-policy",
+      "export-config-precedence",
+      "mode-style-policy"
+    ]
+  },
+  "requestConfig": {
+    "preview": {
+      "mode": "ShadedView",
+      "target": "scene",
+      "frame": {"padding": 0},
+      "overlays": {"renderer": false},
+      "source": "remark-relgeo explicit preview request"
+    },
+    "crossSurfaceInputs": {
+      "modes": ["Linework", "ShadedView", "RenderedView"],
+      "targets": ["scene", "view", "sheet"],
+      "screenSpace": ["Static", "Relative"],
+      "sceneScale": ["1:1", "1:4", 0.25],
+      "viewScale": ["1:1", "2:1", "1:2"],
+      "overlayDefault": "excluded",
+      "previewPreferenceLeak": false
+    },
+    "comparisonRule": "semantic projection compares resolved authored content, visibility, role/pattern, pointShape, authored stroke, and export overlay exclusion; viewport preferences are not part of default export"
+  },
+  "checks": [
+    {
+      "command": "pnpm conformance:fixtures 2>&1 | tail -n 12",
+      "result": "passed",
+      "outputExcerpt": "[PASS] v05-presentation-metadata-serialization: CLI output exactly matches the shared fixture SVG\n summary: 677 passed, 0 failed across 33 fixtures",
+      "covers": [
+        "SVG Renderer and CLI shared-fixture replay",
+        "visibility/role/hidden-line/pointShape/stroke/scene-scale/view-scale cases",
+        "remark-relgeo ShadedView preview semantic comparison",
+        "overlay/diagnostic exclusion snapshot"
+      ]
+    },
+    {
+      "command": "node --input-type=module <<'NODE' ... renderToSVG(resolveGeometry(parseRelGeo(runtimeFixture))) ... NODE",
+      "result": "passed",
+      "outputExcerpt": "true 531 531",
+      "covers": ["runtime diagnostic overlay is excluded from normal SVG export without partial output"]
+    },
+    {
+      "command": "node scripts/validate-markdown-preview-contract.mjs",
+      "result": "passed",
+      "outputExcerpt": "PASS markdown-preview-contract-v1 rendererMetadata=escaped pluginSafety=bounded assetStrategy=inline-data-uri accessibility=figure-label-alt websiteAssertions=present changeRecord=present",
+      "covers": ["Markdown preview API, accessibility, safety, deterministic asset boundary, doc-site assertions"]
+    },
+    {
+      "command": "node scripts/validate-markdown-static-build.mjs",
+      "result": "passed",
+      "outputExcerpt": "PASS markdown-static-build-v1 command=npm-run-build pages=141 output=Complete",
+      "covers": ["doc-site static build"]
+    },
+    {
+      "command": "node scripts/validate-markdown-package-boundary.mjs",
+      "result": "passed",
+      "outputExcerpt": "PASS markdown-package-boundary-v2 consumer=fresh-temp install=offline packages=@relgeo/remark-relgeo:esm+cjs+types,@relgeo/remark-relgeo-hl:esm+cjs+types packedDependencies=16 siblingSourcePaths=none",
+      "covers": ["published Markdown package boundary and sibling-source isolation"]
+    },
+    {
+      "command": "node scripts/check-mcp-contract-closure.mjs",
+      "result": "passed",
+      "outputExcerpt": "MCP contract closure checks passed: DTO, provenance, compatibility, fixture, and evidence boundaries are joined.\ncontract closure checks: PASS checks=17",
+      "covers": ["MCP contract, fixture, provenance, compatibility, and evidence boundary"]
+    },
+    {
+      "command": "mcp__suclos_browser__browser_navigate({url:\"http://127.0.0.1:4173/playground/\"})",
+      "result": "inconclusive",
+      "boundary": "Codex App Server managed sandbox isolated browser; local preview server was unavailable",
+      "outputExcerpt": "Error: browserBackend.callTool: net::ERR_CONNECTION_REFUSED",
+      "covers": ["interactive browser screenshot and accessibility runtime only"]
+    }
+  ],
+  "surfaceEvidence": {
+    "rendererSvgCli": {
+      "status": "passed",
+      "artifact": "fixtures/expected/14-v05-runtime-align-violation.svg",
+      "artifactSha256": "259c5746e86e20052539e08cdbff46cbaa5b4a1856f95f77f8c0cd1946d59667"
+    },
+    "remarkRelgeo": {
+      "status": "passed",
+      "evidence": "docs/evidence/plan-17-remark-relgeo-2026-12-05.json",
+      "artifactContract": "default ShadedView, preview-only=true, explicit Linework, unsupported mode diagnostic"
+    },
+    "playground": {
+      "status": "partially verified",
+      "evidence": "docs/evidence/plan-17-playground-2026-12-05.json",
+      "verified": ["unit tests", "lint", "build", "explicit preview/export separation"],
+      "notVerified": ["managed-sandbox E2E server bind", "interactive screenshot/accessibility runtime"]
+    },
+    "flutter": {
+      "status": "partially verified",
+      "evidence": "docs/evidence/plan-17-flutter-2026-12-05.json",
+      "verified": ["Dart analyzer", "policy/export implementation evidence"],
+      "notVerified": ["post-correction Flutter test runner due managed-sandbox Flutter SDK cache permission", "native host/platform visual golden runtime"]
+    },
+    "mcp": {
+      "status": "passed at structural contract boundary",
+      "evidence": "docs/evidence/mcp-contract-alignment-2026-11-12.json",
+      "notVerified": ["external packaged desktop MCP runtime"]
+    }
+  },
+  "changedArtifacts": [
+    "scripts/run-conformance-fixtures.mjs",
+    "fixtures/expected/14-v05-runtime-align-violation.svg",
+    "fixture snapshot whitespace normalization in scripts/run-conformance-fixtures.mjs",
+    "docs/evidence/plan-17-cross-surface-2026-12-05.json"
+  ],
+  "claimLimit": "Semantic parity is demonstrated for the shared fixture and verified renderer/CLI/Markdown/MCP boundaries. Playground interactive browser and Flutter native runtime remain explicitly not verified at their named managed-sandbox boundaries; no screenshot or host-platform green claim is made."
+}

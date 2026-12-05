@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+    "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -96,6 +96,43 @@
     },
     "sheetWithoutView": "out-of-scope"
   },
+  "pendingContractChanges": [
+    {
+      "id": "plan-17-editor-visualization-display-policy",
+      "status": "amendment-pre-release",
+      "classification": "breaking-on-release",
+      "currentCompatibilityLine": "0.5",
+      "targetCompatibilityLine": "0.6",
+      "policyRevision": "plan-17-decision-12-2026-12-05-r1",
+      "sourcePaths": [
+        "docs/plans/17-editor-visualization-and-display-controls.md",
+        "docs/decisions/12-editor-visualization-display-policy.md"
+      ],
+      "rationale": "The amendment changes implicit final-output defaults for guide and authored point visibility and introduces explicit consumer precedence. Existing documents with explicit visible values remain semantically direct, but consumers relying on implicit defaults require an explicit migration audit.",
+      "preservedContracts": [
+        "scene.scale and views.<id>.scale semantics from Plan 16",
+        "world-space geometry, anchors, constraints, and measurement values",
+        "role hidden remains rendered hidden-line",
+        "DSL explicit values remain authoritative"
+      ],
+      "migration": {
+        "required": true,
+        "actions": [
+          "Audit consumers that relied on implicit guide or point output visibility.",
+          "Add explicit visible or category ExportConfig where legacy output must be retained.",
+          "Refresh shared fixtures and renderer/consumer conformance before release.",
+          "Do not persist PreviewConfig/editor preference in DSL."
+        ]
+      },
+      "releaseBoundary": {
+        "specAndFixturesMayBePrepared": true,
+        "activeV05ConsumersMayClaimAdoption": false,
+        "coordinatedPackageFamilyRequired": true,
+        "releaseDecisionRequired": true,
+        "noPartialPublish": true
+      }
+    }
+  ],
   "repositoryBoundaries": {
     "mcp": {
       "repositoryPath": "mcp",

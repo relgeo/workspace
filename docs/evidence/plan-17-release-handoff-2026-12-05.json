@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-plan-17-scoped-release-handoff",
+  "capturedAt": "2026-12-05",
+  "taskId": "reconcile-scoped-capability-evidence-compatibility-and-release-handoff--4415385159",
+  "sourceAnchors": [
+    {
+      "path": "docs/plans/17-editor-visualization-and-display-controls.md",
+      "sections": ["6", "8", "9", "10"]
+    },
+    {
+      "path": "docs/decisions/12-editor-visualization-display-policy.md",
+      "sections": ["9.10", "12"]
+    }
+  ],
+  "sourceRevision": {
+    "rootHead": "1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5",
+    "plan17Blob": "272dd4664b8f0820450d7fda98406385293baeab",
+    "decision12Blob": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
+  },
+  "handoffStatus": "ready-with-explicit-held-boundaries",
+  "scopeDisposition": {
+    "manifest": "docs/evidence/plan-17-scope-freeze-2026-12-05.json",
+    "guardCommand": "node scripts/verify-plan-17-scope-freeze.mjs",
+    "guardResult": "passed",
+    "allowlistRule": "Only the recorded root compatibility/fixture/script paths, declared child surface prefixes, and docs/evidence records are in scope.",
+    "capabilityMapDisposition": {
+      "status": "referenced-without-rewrite",
+      "reason": "Canonical docs/capability-map files are outside the active Plan 17 allowlist. Their current rows remain the authoritative pre-existing catalog; this handoff does not relabel them green or edit them outside scope.",
+      "references": [
+        "docs/capability-map/renderer-svg/status-matrix.md",
+        "docs/capability-map/playground/final-closure-report.md",
+        "docs/capability-map/flutter-workbench/implementation-audit.md",
+        "docs/capability-map/markdown-surfaces/cross-surface-impact-register.md",
+        "docs/capability-map/cross-repository/reconciliation.md"
+      ]
+    }
+  },
+  "scopedDeliverables": {
+    "compatibility": {
+      "status": "updated-and-verified",
+      "paths": [
+        "docs/compatibility-matrix.json",
+        "docs/compatibility-behavior-audit.md",
+        "fixtures/manifest.json"
+      ],
+      "decision": "Plan 17 / Decision 12 remains amendment-pre-release and breaking-on-release from 0.5 to coordinated 0.6; active 0.5 consumers may not claim adoption.",
+      "preserved": [
+        "scene.scale and views.<id>.scale semantics from Plan 16",
+        "DSL explicit values remain authoritative",
+        "hidden role remains rendered hidden-line",
+        "no PreviewConfig/editor preference persistence in DSL"
+      ]
+    },
+    "evidence": {
+      "status": "updated-and-verified",
+      "paths": [
+        "docs/evidence/plan-17-cross-surface-2026-12-05.json",
+        "docs/evidence/plan-17-release-handoff-2026-12-05.json",
+        "docs/evidence/cross-repository-cross-surface-reconciliation-2026-11-27.json"
+      ],
+      "ledger": {
+        "command": "pnpm run evidence:ledger:check",
+        "result": "passed",
+        "outputExcerpt": "Evidence ledger check passed (79 records).",
+        "newCanonicalRecord": false,
+        "reason": "No provider workflow run or canonical artifact exists for this local Plan 17 handoff; local evidence is not promoted to canonical CI/public/deployment proof."
+      }
+    },
+    "finalDiff": {
+      "rootTrackedPaths": [
+        "docs/compatibility-behavior-audit.md",
+        "docs/compatibility-matrix.json",
+        "docs/evidence/cross-repository-cross-surface-reconciliation-2026-11-27.json",
+        "fixtures/expected/14-v05-runtime-align-violation.svg",
+        "fixtures/manifest.json",
+        "flutter",
+        "playground",
+        "remark-relgeo",
+        "renderer-svg",
+        "scripts/run-conformance-fixtures.mjs",
+        "spec"
+      ],
+      "untrackedEvidenceAndAnchors": [
+        "docs/evidence/plan-17-cross-surface-2026-12-05.json",
+        "docs/evidence/plan-17-release-handoff-2026-12-05.json",
+        "docs/evidence/plan-17-flutter-2026-12-05.json",
+        "docs/evidence/plan-17-playground-2026-12-05.json",
+        "docs/evidence/plan-17-remark-relgeo-2026-12-05.json",
+        "docs/evidence/plan-17-scope-freeze-2026-12-05.json",
+        "docs/evidence/plan-17-spec-amendment-2026-12-05.json",
+        "docs/evidence/plan-17-svg-renderer-2026-12-05.json",
+        "docs/plans/17-editor-visualization-and-display-controls.md",
+        "docs/decisions/12-editor-visualization-display-policy.md"
+      ],
+      "protectedPaths": {
+        "status": "unchanged",
+        "paths": [
+          "docs/plans/15-end-to-end-workflow-automation.md",
+          "docs/plans/16-global-scene-scale.md",
+          "docs/plans/17-editor-visualization-and-display-controls.md",
+          "docs/decisions/12-editor-visualization-display-policy.md"
+        ],
+        "proof": "Plan 17 scope-freeze guard passed: source hashes, protected paths, allowlist, and scene.scale boundary are intact."
+      }
+    }
+  },
+  "packageAndConsumerImpact": {
+    "changedOrPrepared": [
+      {
+        "surface": "renderer-svg",
+        "package": "@relgeo/renderer-svg",
+        "status": "local-source-changed-not-published",
+        "evidence": "docs/evidence/plan-17-svg-renderer-2026-12-05.json"
+      },
+      {
+        "surface": "remark-relgeo",
+        "package": "@relgeo/remark-relgeo",
+        "status": "local-source-changed-not-published",
+        "evidence": "docs/evidence/plan-17-remark-relgeo-2026-12-05.json"
+      },
+      {
+        "surface": "playground",
+        "package": "relgeo-playground",
+        "status": "local-consumer-changed-not-deployed",
+        "evidence": "docs/evidence/plan-17-playground-2026-12-05.json"
+      },
+      {
+        "surface": "flutter",
+        "package": "relgeo_flutter",
+        "status": "local-consumer-changed-native-runtime-not-verified",
+        "evidence": "docs/evidence/plan-17-flutter-2026-12-05.json"
+      },
+      {
+        "surface": "spec",
+        "package": "relgeo-spec",
+        "status": "normative-source-changed-local-not-published",
+        "evidence": "docs/evidence/plan-17-spec-amendment-2026-12-05.json"
+      }
+    ],
+    "unchangedOrNotReleaseTargets": [
+      "@relgeo/geometry",
+      "@relgeo/core",
+      "@relgeo/language-service",
+      "@relgeo/remark-relgeo-hl",
+      "@relgeo/cli"
+    ],
+    "publication": {
+      "published": [],
+      "manualPublishRequired": true,
+      "decision": "No package was published: the amendment is pre-release/breaking-on-release, child worktrees are not clean release commits, and host/browser gates remain held."
+    }
+  },
+  "checks": [
+    {
+      "command": "pnpm run compatibility:check",
+      "result": "passed",
+      "outputExcerpt": "RelGeo compatibility matrix (0.5)\nsummary: 301 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run compatibility:audit",
+      "result": "passed",
+      "outputExcerpt": "RelGeo compatibility behavior audit\nsummary: 10 passed, 0 warnings, 0 failed"
+    },
+    {
+      "command": "pnpm run release:record:check -- 0.5.3",
+      "result": "passed",
+      "outputExcerpt": "RelGeo release record (0.5)\nsummary: 36 passed, 0 failed"
+    },
+    {
+      "command": "NPM_CONFIG_CACHE=/private/tmp/relgeo-npm-cache-plan17 pnpm run release:audit",
+      "result": "passed",
+      "outputExcerpt": "RelGeo release readiness (0.5)\nsummary: 106 passed, 0 failed"
+    },
+    {
+      "command": "pnpm run evidence:ledger:check",
+      "result": "passed",
+      "outputExcerpt": "Evidence ledger check passed (79 records)."
+    },
+    {
+      "command": "pnpm run cross-surface:reconciliation",
+      "result": "inconclusive",
+      "outputExcerpt": "Cross-surface reconciliation: FAIL (19/24 checks; 12 child commits; stalePointers=5; staleContractReferences=0; gitlinkUpdateRequired=false)",
+      "boundary": "Local workspace reconciliation; five allowed child worktrees are dirty from the Plan 17 implementation. The failure is retained as a handoff gate, not relabeled green."
+    }
+  ],
+  "remainingGates": [
+    {
+      "gate": "clean child commits and root baseline synchronization",
+      "status": "not verified",
+      "owner": "child repository owners / release integrator",
+      "evidence": "cross-surface reconciliation reports five dirty child worktrees"
+    },
+    {
+      "gate": "Playground interactive browser/E2E and screenshot evidence",
+      "status": "environment-unavailable",
+      "boundary": "Codex App Server managed sandbox local server/browser",
+      "evidence": "ERR_CONNECTION_REFUSED recorded in docs/evidence/plan-17-cross-surface-2026-12-05.json"
+    },
+    {
+      "gate": "Flutter native host/platform runtime and golden evidence",
+      "status": "environment-unavailable",
+      "boundary": "Codex App Server managed sandbox Flutter SDK cache/native host",
+      "evidence": "docs/evidence/plan-17-flutter-2026-12-05.json"
+    },
+    {
+      "gate": "provider CI, registry publication, Pages deployment, and public smoke for this amendment",
+      "status": "not run",
+      "owner": "release integrator",
+      "evidence": "No canonical Plan 17 workflow ledger record or publication was created"
+    }
+  ],
+  "claimLimit": "This is a scoped local handoff. It proves compatibility/release-record/ledger checks and records the changed surfaces, but it does not claim package publication, clean child synchronization, provider CI, deployment, interactive browser runtime, or Flutter native runtime."
+}

@@ -1,0 +1,60 @@
+{
+  "evidenceType": "playground-visualization-controls",
+  "recordedAt": "2026-12-05",
+  "sourceAnchors": [
+    {
+      "path": "docs/plans/17-editor-visualization-and-display-controls.md",
+      "sections": ["2", "4", "5", "7"]
+    },
+    {
+      "path": "docs/decisions/12-editor-visualization-display-policy.md",
+      "sections": ["6.1", "6.2", "6.3", "6.5", "9.4", "9.8"]
+    }
+  ],
+  "implementation": {
+    "previewBoundary": "playground/src/display-policy.ts",
+    "previewRequest": "WorkerRequest.renderRequest -> renderer-svg PreviewConfig",
+    "exportBoundary": "App.handleExport -> renderer-svg RenderedView + explicit ExportConfig",
+    "browserPreferenceKey": "relgeo_playground_display_preferences_v1",
+    "separation": [
+      "scene/view/sheet target is separate from Linework/ShadedView/RenderedView mode",
+      "document role visibility is separate from editor overlay visibility",
+      "Static/Relative screen-space policy is separate from authored DSL values",
+      "viewport zoom/pan and browser preferences are not copied into default export",
+      "authored DSL point remains distinct from anchor/control/selection overlay"
+    ]
+  },
+  "tests": {
+    "unit": {
+      "command": "pnpm test -- --runInBand",
+      "result": "passed",
+      "outputExcerpt": "Test Files  21 passed (21)\nTests  139 passed (139)"
+    },
+    "lint": {
+      "command": "pnpm lint",
+      "result": "passed",
+      "outputExcerpt": "> relgeo-playground@0.4.0 lint\n> eslint ."
+    },
+    "build": {
+      "command": "pnpm build",
+      "result": "passed",
+      "outputExcerpt": "✓ built in 649ms\nPlayground build provenance written for a3c0aa33015645df8e048bd2c263bbfb4aa64900 (3 entry assets)."
+    },
+    "e2e": {
+      "command": "pnpm test:e2e -- display-controls.spec.ts",
+      "result": "inconclusive",
+      "boundary": "Codex App Server managed sandbox",
+      "outputExcerpt": "Error: listen EPERM: operation not permitted 127.0.0.1:4173"
+    },
+    "browser": {
+      "command": "suclos_browser browser_navigate http://127.0.0.1:4173/playground/",
+      "result": "inconclusive",
+      "boundary": "Codex App Server managed sandbox local server unavailable",
+      "outputExcerpt": "Error: browserBackend.callTool: net::ERR_CONNECTION_REFUSED"
+    }
+  },
+  "visualArtifacts": {
+    "status": "not-recorded",
+    "reason": "The managed sandbox rejected the local preview server bind; no browser screenshot is claimed."
+  }
+}

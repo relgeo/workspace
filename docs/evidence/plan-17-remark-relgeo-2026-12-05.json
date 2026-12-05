@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "recordType": "plan-17-remark-relgeo-evidence",
+  "capturedAt": "2026-12-05",
+  "sourceAnchors": [
+    {
+      "path": "docs/plans/17-editor-visualization-and-display-controls.md",
+      "sections": ["3a", "4", "5", "7"]
+    },
+    {
+      "path": "docs/decisions/12-editor-visualization-display-policy.md",
+      "sections": ["3.1", "3.2", "3.3", "5", "6.1", "9.5.3"]
+    }
+  ],
+  "protectedPaths": [
+    "docs/plans/15-end-to-end-workflow-automation.md",
+    "docs/plans/16-global-scene-scale.md",
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "implementation": {
+    "package": "remark-relgeo",
+    "source": [
+      "remark-relgeo/src/index.ts",
+      "remark-relgeo/src/runtime-shims.d.ts"
+    ],
+    "api": [
+      "RemarkRelgeoOptions.previewMode",
+      "RemarkRelgeoRenderMode",
+      "REMARK_RELGEO_RENDERER_CAPABILITIES",
+      "fence metadata mode=Linework|ShadedView|RenderedView"
+    ],
+    "precedence": "explicit fence mode -> plugin/site previewMode -> ShadedView",
+    "rendererBoundary": "renderToSVG receives an explicit RenderRequest.preview with mode, target sheet, and frame padding",
+    "previewOnly": [
+      "does not read zoom, selection, theme, or editor overlay state",
+      "does not create ExportConfig or copy viewport preference into export",
+      "emits data-relgeo-preview-only=true and renderer capability metadata"
+    ],
+    "unsupported": "Unsupported site mode is an INVALID_PREVIEW_OPTIONS configuration error; unsupported fence mode emits UNSUPPORTED_PREVIEW_MODE in tolerant mode and throws RemarkRelgeoError in strict mode."
+  },
+  "changedArtifacts": [
+    "remark-relgeo/src/index.ts",
+    "remark-relgeo/src/runtime-shims.d.ts",
+    "remark-relgeo/test/remark-relgeo.test.mjs",
+    "remark-relgeo/test/render-preview-artifact.mjs",
+    "remark-relgeo/test/preview-policy-proof.mjs",
+    "remark-relgeo/README.md",
+    "remark-relgeo/DEVELOPMENT-PLAN.md"
+  ],
+  "validation": [
+    {
+      "command": "pnpm build",
+      "cwd": "remark-relgeo",
+      "result": "passed",
+      "outputExcerpt": "DTS ⚡️ Build success in 1791ms\nDTS dist/index.d.mts 2.91 KB\nDTS dist/index.d.ts  2.91 KB"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": "remark-relgeo",
+      "result": "passed",
+      "outputExcerpt": "1..22\n# tests 22\n# pass 22\n# fail 0"
+    },
+    {
+      "command": "node test/render-preview-artifact.mjs",
+      "cwd": "remark-relgeo",
+      "result": "passed",
+      "outputExcerpt": "defaultShadedView: mode ShadedView, previewOnly true, authoredStroke stroke=\"#64748b\"; explicitLinework: mode Linework, lineworkStroke stroke=\"#1f2937\"; unsupportedFenceMode: kind preview-error, diagnostic code UNSUPPORTED_PREVIEW_MODE"
+    },
+    {
+      "command": "node test/preview-policy-proof.mjs",
+      "cwd": "remark-relgeo",
+      "result": "passed",
+      "outputExcerpt": "criterion-1-remark-relgeo-memakai-shadedview-sebagai-default PASS command:node test/preview-policy-proof.mjs file:remark-relgeo/src/index.ts:278 file:renderer-svg/src/policy.ts:7 default=ShadedView capabilities=Linework,ShadedView,RenderedView\ncriterion-2-default-preview-is-truly-shadedview-and-never-si PASS command:node test/preview-policy-proof.mjs file:remark-relgeo/src/index.ts:393 preview-only=true authored-stroke=1mm-preserved fence-over-site=ShadedView\ncriterion-3-unsupported-mode-is-surfaced-clearly-or-uses-doc PASS command:node test/preview-policy-proof.mjs file:remark-relgeo/src/index.ts:224 tolerant=UNSUPPORTED_PREVIEW_MODE strict=RemarkRelgeoError"
+    },
+    {
+      "command": "node scripts/verify-plan-17-scope-freeze.mjs",
+      "cwd": ".",
+      "result": "passed",
+      "outputExcerpt": "Plan 17 scope-freeze guard passed: source hashes, protected paths, allowlist, and scene.scale boundary are intact."
+    }
+  ],
+  "artifact": {
+    "command": "node test/render-preview-artifact.mjs",
+    "markdown": {
+      "defaultTag": "figure",
+      "defaultKind": "preview",
+      "defaultMode": "ShadedView",
+      "previewOnly": "true",
+      "renderer": "@relgeo/renderer-svg"
+    },
+    "svg": {
+      "defaultStartsWithSvg": true,
+      "defaultHasAccessibleTitle": true,
+      "defaultAuthoredStroke": "stroke=\"#64748b\"",
+      "lineworkStroke": "stroke=\"#1f2937\""
+    },
+    "unsupported": {
+      "kind": "preview-error",
+      "code": "UNSUPPORTED_PREVIEW_MODE",
+      "phase": "validate"
+    }
+  },
+  "boundary": "This task implements the Markdown preview consumer. Browser editor UI, interactive overlays, and export commands remain outside this consumer boundary."
+}

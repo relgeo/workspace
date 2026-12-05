@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-12-04",
-  "rootRevision": "4c96158d99c592bb243ced658faabf4b819ebc68",
+  "capturedAt": "2026-12-05",
+  "rootRevision": "9a769f1b4f7cb21e9b2ae431770fb3ae85474b31",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -55,7 +55,7 @@
     },
     {
       "path": "geometry",
-      "revision": "1723c6cf5844cc3cee5a135939d7111f8f7583f7",
+      "revision": "09c83cc56d7f99c6525b5b4db521e82f9db2cdcc",
       "package": {
         "name": "@relgeo/geometry",
         "version": "0.5.2"

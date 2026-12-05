@@ -25,6 +25,11 @@ Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
 browser checks Playground, dan memeriksa build, provenance, serta artifact
 Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
 full.
+Pada 2026-12-06, review kandidat Playground menemukan bahwa browser gate hanya
+berjalan pada scope `pages`, sehingga perubahan gitlink dalam scope `full`
+tidak memeriksa interaksi browser dengan dependency graph terbarunya. Workflow
+kini menjalankan browser checks kandidat pada kedua scope `pages` dan `full`;
+required check akan membuktikan perubahan guard ini sebelum dianggap selesai.
 Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
 indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan

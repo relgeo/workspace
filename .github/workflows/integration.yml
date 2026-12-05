@@ -629,12 +629,12 @@ jobs:
         run: pnpm build
 
       - name: Install Chromium for Pages-surface browser checks
-        if: needs.scope.outputs.integration_scope == 'pages'
+        if: needs.scope.outputs.integration_scope == 'pages' || needs.scope.outputs.integration_scope == 'full'
         working-directory: playground
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playground browser checks for Pages candidate
-        if: needs.scope.outputs.integration_scope == 'pages'
+        if: needs.scope.outputs.integration_scope == 'pages' || needs.scope.outputs.integration_scope == 'full'
         working-directory: playground
         run: pnpm run test:e2e
 

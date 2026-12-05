@@ -181,6 +181,10 @@ assert.match(integration, /Check joined integration evidence failure handling[\s
   "canonical verify must execute missing provenance/artifact evidence-join injections");
 assert.match(integration, /Check partial release recovery failure handling[\s\S]*?pnpm run release:record:failure/,
   "canonical verify must execute partial-release recovery failure injections");
+assert.match(integration, /Install Chromium for Pages-surface browser checks\s+if: needs\.scope\.outputs\.integration_scope == 'pages' \|\| needs\.scope\.outputs\.integration_scope == 'full'/,
+  "candidate Chromium must be installed for both Pages-only and full product changes");
+assert.match(integration, /Run Playground browser checks for Pages candidate\s+if: needs\.scope\.outputs\.integration_scope == 'pages' \|\| needs\.scope\.outputs\.integration_scope == 'full'/,
+  "the current Playground candidate must receive browser verification for every product-graph integration run");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
 assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);

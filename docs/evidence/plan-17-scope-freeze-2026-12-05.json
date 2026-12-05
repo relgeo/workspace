@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "recordType": "plan-17-editor-visualization-scope-freeze",
+  "capturedAt": "2026-12-05",
+  "owner": "relgeo/workspace",
+  "task": {
+    "title": "Freeze Plan 17 and Decision 12 scope before implementation",
+    "taskId": "freeze-plan-17-and-decision-12-scope-before-implementation--4415385159",
+    "sourcePaths": [
+      "docs/plans/17-editor-visualization-and-display-controls.md",
+      "docs/decisions/12-editor-visualization-display-policy.md"
+    ],
+    "sourceReadStatus": "read-completely-before-freeze",
+    "laterTaskRule": "Every dependent implementation task must retain both exact sourcePaths; neither source document is an implementation target. A later owner-authorized policy amendment must be recorded as a scopeAmendment with exact approved file hashes."
+  },
+  "scopeAmendments": [
+    {
+      "id": "plan-17-pre-adoption-compatibility-policy-2026-12-05-r2",
+      "authorizedBy": "Agus Made (owner instruction in the active task)",
+      "authorizedAt": "2026-12-05",
+      "reason": "Align compatibility policy with the owner's decision to mature RelGeo on 0.5.x and treat presentation-default iteration before adoption as same-line refinement; preserve original sourceBlobs as the frozen pre-amendment baseline.",
+      "approvedPaths": {
+        "docs/plans/02-contract-versioning.md": "d2908f5841758e86150ce599ffb4d4b493f6e571",
+        "docs/plans/17-editor-visualization-and-display-controls.md": "4aa54cf642d298c09a0d393f477711603a7238c9",
+        "docs/decisions/12-editor-visualization-display-policy.md": "305df0683363e7df1f71a8a8c39f5a790dda3a82",
+        "docs/MATURATION-MASTER-PLAN.md": "f30841274f38286f43da39bd6ed5c3aba65425a4",
+        "docs/REPOSITORY-MAP.md": "381fa52f5b97d0df49a31d0fedb316c94299d9e5"
+      }
+    }
+  ],
+  "baseline": {
+    "rootHead": "1f5ae2955f15afefdc1ed42a7316a3ab7fad79e5",
+    "sourceBlobs": {
+      "docs/plans/17-editor-visualization-and-display-controls.md": "272dd4664b8f0820450d7fda98406385293baeab",
+      "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
+    },
+    "protectedBaselineBlobs": {
+      "docs/plans/15-end-to-end-workflow-automation.md": "6dddb66a9da1d395faa87812e37f7d0554c91452",
+      "docs/plans/16-global-scene-scale.md": "aac8038183b273db31bcb4bcf5bee06dee5608bb"
+    },
+    "submodules": {
+      "cli": "27aead6df31c3650ccdd76c6b14e30b69b6a30ce",
+      "core": "c722028596fe3bc9c68f2013659b4a3432100e22",
+      "flutter": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8",
+      "geometry": "1723c6cf5844cc3cee5a135939d7111f8f7583f7",
+      "language-service": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+      "mcp": "9a96f8767de9fcc6f66faa78435198c81d64610b",
+      "playground": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "relgeo.github.io": "bc1652e6a40dbfe736f0bcfa122283109502a9db",
+      "remark-relgeo": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+      "remark-relgeo-hl": "a79dfbad546e29916cfcc3d5668838e89b2c2412",
+      "renderer-svg": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+      "spec": "ff14e939c3a88eca779d20084b7698eb127ab4b0"
+    }
+  },
+  "preChangeRepositorySnapshot": {
+    "statusCommand": "git status --porcelain=v1",
+    "statusOutput": "?? docs/decisions/12-editor-visualization-display-policy.md\n?? docs/plans/17-editor-visualization-and-display-controls.md",
+    "trackedDiffCommand": "git diff --name-status",
+    "trackedDiffOutput": "",
+    "stagedDiffCommand": "git diff --cached --name-status",
+    "stagedDiffOutput": "",
+    "submoduleCommand": "git submodule status --recursive",
+    "submoduleOutput": " 27aead6df31c3650ccdd76c6b14e30b69b6a30ce cli (v0.5.0-11-g27aead6)\n c722028596fe3bc9c68f2013659b4a3432100e22 core (v0.5.0-20-gc722028)\n 3fc4945c7ccc09ea883a508529d9297ff8cdd1d8 flutter (desktop-v1.0.1-22-g3fc4945)\n 1723c6cf5844cc3cee5a135939d7111f8f7583f7 geometry (v0.5.0-14-g1723c6c)\n 43b7b39b6853c5e5b7b2d01939f4ae3f804b677e language-service (v0.5.0-12-g43b7b39)\n 9a96f8767de9fcc6f66faa78435198c81d64610b mcp (heads/scene-scale-audit)\n a3c0aa33015645df8e048bd2c263bbfb4aa64900 playground (staging-2026-09-11-130-ga3c0aa3)\n bc1652e6a40dbfe736f0bcfa122283109502a9db relgeo.github.io (staging-2026-09-11-75-gbc1652e)\n 22f88d407242bea3291b8f87ebe67d8b702cc734 remark-relgeo (v0.5.0-9-g22f88d4)\n a79dfbad546e29916cfcc3d5668838e89b2c2412 remark-relgeo-hl (v0.5.0-8-ga79dfbad)\n c16d0ac2337f82550273f76c6da85403d9fb66ad renderer-svg (v0.5.0-17-gc16d0ac)\n ff14e939c3a88eca779d20084b7698eb127ab4b0 spec (staging-2026-09-11-9-gff14e939)"
+  },
+  "productDecisions": [
+    "Linework is a preview mode: contrast color, same-color fill with default 50% opacity, authored opacity preserved, authored line patterns preserved, and editor overlays keep a separate palette; it does not change export.",
+    "ShadedView preserves resolved authored/spec color and line pattern, while sharing Linework screen-space sizing and visibility semantics.",
+    "RenderedView is the final-output view shown on screen and is distinct from an export command or hidden export state.",
+    "Visibility is separate from editor overlays. Authored DSL point is document content; anchors, handles, selection, grid, and diagnostics are editor overlays.",
+    "Target output defaults to main objects visible and point/supporting elements hidden. The approved role target keeps dimension, annotation, centerline, hidden-line, section, cut, and fold visible; construction and guide are hidden; explicit visible is authoritative.",
+    "Role hidden remains a rendered hidden-line, not visibility-off. meta.visible false excludes the object.",
+    "RenderedView/ExportConfig visibility is global or per category/role only, with tri-state null/true/false and reset returning to default; no consumer per-object visibility config.",
+    "Preview sizing controls stroke, authored point symbol size (not pointShape), arrowhead, non-object text, markers, and helper lines independently in screen space.",
+    "Static uses configured screen-space size directly. Relative may read authored/dependency values one-way but never writes back or changes geometry, dependencies, or downstream results.",
+    "Final output precedence is explicit DSL value, then ExportConfig for omitted fields, then selected standard/spec/renderer default. Preview preference never leaks into default export.",
+    "Authored line patterns/styles are not ad-hoc viewport overrides. Future external role standards remain an extension point; registry/profiles and aliasing hidden are deferred.",
+    "Every accepted export option must be applied or fail explicitly; no silent fallback or partial artifact."
+  ],
+  "technicalDetailsAgentMayDecide": [
+    "Screen-space control units, technical defaults, bounds, and Static/Relative formula using existing repository conventions.",
+    "Complete ExportConfig fields and validation, preserving DSL precedence and keeping viewport preference out of DSL/export.",
+    "Linework contrast palette and style fallback resolution per backend while preserving semantic parity.",
+    "Internal renderer/export modularization and native Flutter seams, without a broad rewrite.",
+    "UI layout, labels, tooltips, keyboard access, and preference persistence per platform, provided shared semantics stay aligned."
+  ],
+  "openOrDeferred": [
+    "Normative spec amendment/versioning/compatibility impact is implementation work, not reopened product approval.",
+    "Exact screen-space unit/default and Relative formula are open technical details until recorded with the shared contract.",
+    "Complete ExportConfig shape and unsupported-format diagnostics are open technical details until recorded with the shared contract.",
+    "All normative pointShape values must be rendered consistently; current distinct rendering coverage is incomplete and must be evidenced.",
+    "External standards catalog/profile/registry, selected standard scope, and role alias hidden are deferred and must not block the minimum scope.",
+    "Backend capability gaps must be named and diagnosed; they must not be hidden by cosmetic deferred/paused status."
+  ],
+  "sceneScaleInvariant": {
+    "authority": "docs/plans/16-global-scene-scale.md",
+    "invariants": [
+      "scene.scale is presentation scale for the whole scene, not object/group resize.",
+      "A matching viewId uses views.<id>.scale; absent or non-matching viewId uses scene.scale; the two scales are never multiplied.",
+      "scene.scale does not change resolved geometry, world coordinates, anchors, constraints, or dimension values.",
+      "Explicit SVG width/height remain frame dimensions; autoSize computes bounds after scale; origin scales and padding is applied after scale with unchanged padding size.",
+      "Sheet-without-view behavior remains outside Plan 16 and must not be inferred from scene.scale."
+    ],
+    "guard": "The four protected documents are hash-checked; no implementation task may reinterpret or edit the Plan 16 contract."
+  },
+  "impactMap": [
+    {
+      "surface": "spec/DSL",
+      "role": "producer",
+      "paths": ["spec/id/core/03-scene.md", "spec/id/geometry/14-geometry-objects.md", "spec/id/presentation/22-dimension.md", "spec/id/presentation/23-annotation.md", "spec/id/presentation/24-drawing-roles.md", "spec/id/presentation/25-views-sheets.md", "spec/id/presentation/26-metadata.md"],
+      "impact": "Normative visibility defaults, explicit-visible precedence, pointShape, authored units, and the boundary between document values and consumer configuration."
+    },
+    {
+      "surface": "geometry/core",
+      "role": "producer",
+      "paths": ["geometry/src/", "core/src/", "docs/fixtures/"],
+      "impact": "Resolved metadata, point shapes, scene/view scale semantics, shared request/config types, and semantic fixtures; must not mutate model geometry or measurements for viewport presentation."
+    },
+    {
+      "surface": "renderer-svg/CLI",
+      "role": "producer-and-consumer",
+      "paths": ["renderer-svg/src/", "renderer-svg/src/__tests__/", "cli/src/", "cli/src/__tests__/"],
+      "impact": "Explicit PreviewConfig/ExportConfig, all approved modes, deterministic output, capability diagnostics, physical authored stroke conversion, and target selection."
+    },
+    {
+      "surface": "Playground",
+      "role": "consumer-and-export-producer",
+      "paths": ["playground/src/", "playground/e2e/", "playground/scripts/"],
+      "impact": "Separate target selector from visual mode, editor preferences from export, overlay/document visibility, screen-space controls, and renderer-svg delegation for export."
+    },
+    {
+      "surface": "Flutter Workbench",
+      "role": "consumer-and-export-producer",
+      "paths": ["flutter/lib/", "flutter/test/"],
+      "impact": "Native parity, grid/overlay controls, screen-space compensation through zoom/scene/view scale, modular painter orchestration, and complete native SVG exporter."
+    },
+    {
+      "surface": "remark-relgeo",
+      "role": "consumer",
+      "paths": ["remark-relgeo/", "remark-relgeo-hl/"],
+      "impact": "ShadedView default, explicit supported-mode configuration, preview-only behavior, and diagnostics for unavailable capability."
+    },
+    {
+      "surface": "docs/site/MCP and other consumers",
+      "role": "impact-assessment consumers",
+      "paths": ["relgeo.github.io/", "mcp/", "docs/"],
+      "impact": "Audit only when the shared path is actually consumed; adopt accepted contract/dependency evidence, do not copy defaults or expand workflow gates."
+    },
+    {
+      "surface": "workflow automation",
+      "role": "protected boundary",
+      "paths": ["docs/plans/15-end-to-end-workflow-automation.md"],
+      "impact": "Rencana 17 may provide consumer/evidence input but must not change Plan 15 scope or add cross-repo gates solely for this feature."
+    }
+  ],
+  "dependencyGraph": {
+    "nodes": [
+      {"id": "decision-register", "source": "Decision 12 approved product policy"},
+      {"id": "scope-freeze", "dependsOn": ["decision-register", "plan-17", "plan-16-invariant", "plan-15-boundary"]},
+      {"id": "normative-spec-amendment", "dependsOn": ["scope-freeze"]},
+      {"id": "shared-preview-export-contract", "dependsOn": ["normative-spec-amendment"]},
+      {"id": "shared-fixtures-conformance", "dependsOn": ["normative-spec-amendment", "shared-preview-export-contract"]},
+      {"id": "renderer-svg-cli", "dependsOn": ["shared-preview-export-contract"]},
+      {"id": "playground", "dependsOn": ["shared-preview-export-contract", "renderer-svg-cli"]},
+      {"id": "flutter-workbench", "dependsOn": ["shared-preview-export-contract", "shared-fixtures-conformance"]},
+      {"id": "remark-relgeo", "dependsOn": ["renderer-svg-cli", "shared-preview-export-contract"]},
+      {"id": "integration-release-evidence", "dependsOn": ["shared-fixtures-conformance", "playground", "flutter-workbench", "remark-relgeo"]}
+    ],
+    "edges": [
+      ["decision-register", "scope-freeze"],
+      ["plan-17", "scope-freeze"],
+      ["plan-16-invariant", "scope-freeze"],
+      ["plan-15-boundary", "scope-freeze"],
+      ["scope-freeze", "normative-spec-amendment"],
+      ["normative-spec-amendment", "shared-preview-export-contract"],
+      ["shared-preview-export-contract", "renderer-svg-cli"],
+      ["renderer-svg-cli", "playground"],
+      ["shared-preview-export-contract", "flutter-workbench"],
+      ["shared-fixtures-conformance", "flutter-workbench"],
+      ["renderer-svg-cli", "remark-relgeo"],
+      ["shared-preview-export-contract", "remark-relgeo"],
+      ["shared-fixtures-conformance", "integration-release-evidence"],
+      ["playground", "integration-release-evidence"],
+      ["flutter-workbench", "integration-release-evidence"],
+      ["remark-relgeo", "integration-release-evidence"]
+    ]
+  },
+  "allowlist": {
+    "exactPaths": [
+      "docs/evidence/plan-17-scope-freeze-2026-12-05.json",
+      "docs/evidence/plan-17-pre-change-status-2026-12-05.txt",
+      "scripts/verify-plan-17-scope-freeze.mjs",
+      "scripts/check-editor-visualization-contract.mjs",
+      "scripts/run-conformance-fixtures.mjs",
+      "docs/compatibility-matrix.json",
+      "docs/compatibility-behavior-audit.md",
+      "docs/integration-baseline.json",
+      "fixtures/manifest.json"
+    ],
+    "surfacePrefixes": [
+      "spec/id/core/03-scene.md",
+      "spec/id/geometry/14-geometry-objects.md",
+      "spec/id/presentation/22-dimension.md",
+      "spec/id/presentation/23-annotation.md",
+      "spec/id/presentation/24-drawing-roles.md",
+      "spec/id/presentation/25-views-sheets.md",
+      "spec/id/presentation/26-metadata.md",
+      "spec/id/syntax/07-type-system.md",
+      "spec/id/README.md",
+      "spec/id/presentation/README.md",
+      "spec/id/appendix/27-summary.md",
+      "fixtures/",
+      "geometry/src/",
+      "geometry/src/__tests__/",
+      "core/src/",
+      "core/src/__tests__/",
+      "renderer-svg/src/",
+      "renderer-svg/src/__tests__/",
+      "cli/src/",
+      "cli/src/__tests__/",
+      "playground/src/",
+      "playground/e2e/",
+      "playground/scripts/",
+      "flutter/lib/",
+      "flutter/test/",
+      "remark-relgeo/",
+      "remark-relgeo-hl/",
+      "mcp/lib/",
+      "mcp/test/",
+      "docs/fixtures/",
+      "docs/evidence/"
+    ],
+    "rule": "Implementation tasks must narrow changes to the relevant listed files and retain both source paths in task context; broad generated/build/vendor directories are never implied by a source prefix."
+  },
+  "forbiddenPaths": {
+    "exactPaths": [
+      "docs/plans/15-end-to-end-workflow-automation.md",
+      "docs/plans/16-global-scene-scale.md",
+      "docs/plans/17-editor-visualization-and-display-controls.md",
+      "docs/decisions/12-editor-visualization-display-policy.md"
+    ],
+    "protectedHashes": {
+      "docs/plans/15-end-to-end-workflow-automation.md": "6dddb66a9da1d395faa87812e37f7d0554c91452",
+      "docs/plans/16-global-scene-scale.md": "aac8038183b273db31bcb4bcf5bee06dee5608bb",
+      "docs/plans/17-editor-visualization-and-display-controls.md": "272dd4664b8f0820450d7fda98406385293baeab",
+      "docs/decisions/12-editor-visualization-display-policy.md": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
+    },
+    "segments": [".git/", "node_modules/", ".dart_tool/", "build/", "dist/", ".env", ".env.", ".key", ".pem", ".secret"],
+    "rule": "Any unapproved protected hash mismatch or changed forbidden path fails closed. Original sourceBlobs remain the historical freeze baseline; only paths with an exact owner-authorized scopeAmendment hash may differ."
+  },
+  "guardCommand": "node scripts/verify-plan-17-scope-freeze.mjs",
+  "implementationBoundary": "This freeze records scope and protects boundaries; it does not claim that Plan 17 implementation, browser behavior, export parity, or release/deployment validation is complete."
+}

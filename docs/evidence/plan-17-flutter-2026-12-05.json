@@ -1,0 +1,68 @@
+{
+  "recordType": "relgeo-plan-17-flutter-render-policy-evidence",
+  "schemaVersion": 1,
+  "taskId": "implement-flutter-visualization-parity-modular-painter-seams-and-exporter-contract--4415385159",
+  "sourceAnchors": [
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "protectedPaths": [
+    "docs/plans/15-end-to-end-workflow-automation.md",
+    "docs/plans/16-global-scene-scale.md",
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "compatibilityLine": "0.5",
+  "implementation": {
+    "policy": "flutter/lib/src/ui/render_policy.dart",
+    "painter": [
+      "flutter/lib/src/ui/canvas_painter.dart",
+      "flutter/lib/src/ui/render_style.dart",
+      "flutter/lib/src/ui/render_hierarchy.dart",
+      "flutter/lib/src/ui/render_presentational.dart",
+      "flutter/lib/src/ui/render_typography.dart",
+      "flutter/lib/src/ui/grid_painter.dart"
+    ],
+    "exporter": "flutter/lib/src/ui/svg_exporter.dart",
+    "explicitExportBoundary": "flutter/lib/src/ui/cad_workbench.dart",
+    "preferenceBoundary": "flutter/lib/src/ui/workbench_preferences.dart",
+    "targetBoundary": "flutter/lib/src/features/preview/workbench_viewport_panel.dart",
+    "fixtureConformance": "flutter/test/render_policy_conformance_test.dart"
+  },
+  "contract": {
+    "modes": ["Linework", "ShadedView", "RenderedView"],
+    "targets": ["scene", "view", "sheet"],
+    "screenSpace": ["Static", "Relative"],
+    "authoredStroke": "contextual scene.unit; explicit authored width is independent of scene.scale and view.scaleFactor",
+    "visibility": "explicit DSL visible=false excludes and visible=true wins over role/consumer filters within the selected target; default point/construction/guide handling is consumer policy",
+    "export": "ExportConfig is explicit, diagnostic and editor overlays are excluded, and unsupported format fails before SVG generation"
+  },
+  "checks": [
+    {
+      "command": "/Users/agusmade/development/flutter/bin/cache/dart-sdk/bin/dart --suppress-analytics analyze",
+      "result": "passed",
+      "outputExcerpt": "Analyzing flutter...\nNo issues found!"
+    },
+    {
+      "command": "flutter test test/render_policy_conformance_test.dart",
+      "result": "inconclusive",
+      "outputExcerpt": "00:00 +5: All tests passed!",
+      "scope": "Flutter package test runner before the subsequent policy visibility correction; retained as historical evidence only"
+    },
+    {
+      "command": "flutter --suppress-analytics test test/render_policy_conformance_test.dart test/svg_exporter_contract_test.dart",
+      "result": "inconclusive",
+      "outputExcerpt": "/Users/agusmade/development/flutter/bin/internal/update_engine_version.sh: line 64: /Users/agusmade/development/flutter/bin/cache/engine.stamp: Operation not permitted",
+      "boundary": "Codex App Server managed sandbox Flutter SDK cache; test process did not start after the policy correction"
+    },
+    {
+      "command": "node scripts/verify-plan-17-scope-freeze.mjs",
+      "result": "passed",
+      "outputExcerpt": "Plan 17 scope-freeze guard passed: source hashes, protected paths, allowlist, and scene.scale boundary are intact."
+    }
+  ],
+  "runtimeBoundary": {
+    "status": "not verified",
+    "reason": "Native host/platform runtime and visual golden execution were not available in the managed sandbox; no green claim is made for that boundary."
+  }
+}

@@ -25,6 +25,31 @@ Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
 browser checks Playground, dan memeriksa build, provenance, serta artifact
 Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
 full.
+Pada 2026-12-06, review kandidat Playground menemukan bahwa browser gate hanya
+berjalan pada scope `pages`, sehingga perubahan gitlink dalam scope `full`
+tidak memeriksa interaksi browser dengan dependency graph terbarunya. Workflow
+kini menjalankan browser checks kandidat pada kedua scope `pages` dan `full`.
+PR #447/run [#47549751371](https://github.com/relgeo/workspace/actions/runs/47549751371)
+membuktikan full scope menjalankan dan meluluskan browser suite, build
+Playground/doc-site candidate, provenance, dan artifact verification pada
+gitlink Playground+Renderer+Flutter yang valid. Public-registry gate tetap
+terpisah dan menunggu Renderer package source terbaru dipublish serta lockfile
+consumer di-refresh.
+Stimulus Renderer 0.5.3 kemudian membuktikan satu gap auto-sync lain:
+repository-dispatch diterima, tetapi root sync berhenti di compatibility check
+karena `docs/compatibility-matrix.json` masih menyimpan `renderer-svg@0.5.2`
+sementara checkout source valid sudah `0.5.3` (run
+[#47550668407](https://github.com/relgeo/workspace/actions/runs/47550668407)).
+Root sync kini mengisi versi matrix dari `package.json` pada exact child SHA
+yang telah lulus CI, hanya untuk paket publik yang terdaftar; guard menolak
+compatibility line berbeda, downgrade, dan nama package yang tidak cocok.
+Failure-injection lokal membuktikan update, idempotensi, dan penolakan tersebut.
+Provider event sesudah workflow ini diterima masih diperlukan untuk menandai
+gap ini tertutup. Kandidat PR #447/run
+[#47552272443](https://github.com/relgeo/workspace/actions/runs/47552272443)
+meluluskan integration verify termasuk failure-injection test sinkronisasi
+versi matrix; run provider child→root yang memakai workflow baru di `main`
+tetap menunggu setelah PR dan rilis Renderer melewati public gate.
 Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
 indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan
@@ -1926,9 +1951,11 @@ Build, provenance, deploy, dan public smoke lulus untuk doc-site
 `bc1652e6a40dbfe736f0bcfa122283109502a9db`, Playground
 `a3c0aa33015645df8e048bd2c263bbfb4aa64900`, dan spec
 `ff14e939c3a88eca779d20084b7698eb127ab4b0`. Evidence root Integration dan Pages
-tercatat masing-masing pada PR #205 dan #202. Dengan demikian rantai package →
-consumer lockfile/CI → root baseline → Pages deployment dan provider smoke
-kini terbukti pada perubahan nyata. Pemilik juga
+terbaru tercatat masing-masing pada PR #205 dan #202. Sebelumnya Workspace PR
+[#157](https://github.com/relgeo/workspace/pull/157) juga mencatat provider
+artifact sebagai [`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json).
+Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pages
+deployment dan provider smoke kini terbukti pada perubahan nyata. Pemilik juga
 mengonfirmasi smoke visual pada Playground publik dengan membandingkan gambar
 yang sama tanpa scale dan dengan `scene.scale: "1:4"`; perbedaannya terlihat.
 Smoke tersebut memverifikasi perubahan nyata pada consumer publik, dan record

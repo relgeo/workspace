@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "recordType": "relgeo-editor-visualization-display-policy-fixture",
+  "compatibilityLine": "0.5",
+  "policyId": "plan-17-decision-12-display-policy",
+  "sourceAnchors": [
+    "docs/plans/17-editor-visualization-and-display-controls.md",
+    "docs/decisions/12-editor-visualization-display-policy.md"
+  ],
+  "status": "normative-amendment-pre-release",
+  "cases": [
+    {
+      "id": "role-default-target",
+      "kind": "visibility",
+      "target": "RenderedView",
+      "defaultVisibleRoles": ["final", "dimension", "annotation", "centerline", "hidden", "section", "cut", "fold"],
+      "defaultHiddenRoles": ["construction", "guide"],
+      "defaultHiddenObjectKinds": ["point"]
+    },
+    {
+      "id": "explicit-visible-overrides-consumer",
+      "kind": "visibility-precedence",
+      "precedence": ["dsl.visible", "view.role-filter-and-consumer-config", "role-default"],
+      "explicitVisible": {"true": "included-in-selected-target", "false": "excluded-from-selected-target"},
+      "consumerScope": ["global", "category"],
+      "perObjectConsumerConfig": false,
+      "targetBoundary": "visible-true-does-not-add-object-outside-selected-scene-view-sheet"
+    },
+    {
+      "id": "hidden-role-remains-rendered",
+      "kind": "hidden-line",
+      "role": "hidden",
+      "rendered": true,
+      "meaning": "hidden-line drawing, normally with a dashed role pattern",
+      "differentFrom": "meta.visible=false"
+    },
+    {
+      "id": "point-is-document-content",
+      "kind": "point-overlay-separation",
+      "pointShapeValues": ["dot", "cross", "plus", "circle", "square", "diamond"],
+      "pointShapeOwner": "dsl.geometry.point",
+      "pointSizeOwner": "PreviewConfig",
+      "overlayExamples": ["anchor", "control-point", "handle", "selection-marker", "grid"],
+      "overlayIsExportedByDefault": false
+    },
+    {
+      "id": "authored-stroke-unit-and-scale",
+      "kind": "output-stroke",
+      "strokeWidthType": "contextual-length",
+      "unitlessUses": "scene.unit",
+      "explicitExample": "1mm",
+      "expectedOutputWidth": "1mm",
+      "sceneScaleExamples": ["1:1", "1:4", 0.25],
+      "viewScaleExamples": ["1:1", "2:1", "1:2"],
+      "invariant": "authored output stroke width does not change with scene.scale or views.<id>.scale"
+    },
+    {
+      "id": "preview-screen-space-policy",
+      "kind": "preview-config",
+      "configOwner": "consumer",
+      "persistedToDsl": false,
+      "static": "uses configured screen-space size directly",
+      "relative": "may read authored/dependency size one-way; unchanged inputs remain stable across zoom and presentation scale",
+      "doesNotMutate": ["dsl", "geometry", "dependency", "downstream-result"],
+      "separateControls": ["geometry-stroke", "helper-line", "point-size", "arrowhead-size", "non-object-text-size", "marker-size"]
+    },
+    {
+      "id": "export-config-precedence",
+      "kind": "export-config",
+      "precedence": ["dsl-explicit", "ExportConfig-omitted-dsl-fields", "selected-standard-or-spec-renderer-default"],
+      "previewPreferenceInput": false,
+      "acceptedOptionsMustBe": "applied-or-explicitly-rejected",
+      "partialOutput": false,
+      "overlayDefault": "excluded",
+      "visibilityConfigScope": ["global", "category"]
+    },
+    {
+      "id": "mode-style-policy",
+      "kind": "visual-mode",
+      "linework": {"color": "contrast", "fillOpacityDefault": 0.5, "preserveRolePattern": true},
+      "shadedView": {"preserveResolvedColor": true, "preserveResolvedPattern": true, "shareLineworkSizingAndVisibility": true},
+      "renderedView": {"isFinalOutputView": true, "distinctFromExportCommand": true}
+    }
+  ]
+}

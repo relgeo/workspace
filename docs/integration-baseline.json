@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-05",
-  "rootRevision": "cf3354df1f5b3346dd7270392414309d0c56a20b",
+  "rootRevision": "a54ff10a93152ea42d39f5e337401f59425c3c9c",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+      "revision": "9358a4ec09ec0250ffc06373614b55a66f5c5e96",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -43,7 +43,7 @@
     },
     {
       "path": "spec",
-      "revision": "ff14e939c3a88eca779d20084b7698eb127ab4b0"
+      "revision": "85e0b0390686d50b311f23d1db3727a43b3da952"
     },
     {
       "path": "core",
@@ -71,10 +71,10 @@
     },
     {
       "path": "renderer-svg",
-      "revision": "c16d0ac2337f82550273f76c6da85403d9fb66ad",
+      "revision": "2bedb572d773b40d1f0e3a4f46f892e570c1c5ec",
       "package": {
         "name": "@relgeo/renderer-svg",
-        "version": "0.5.2"
+        "version": "0.5.3"
       }
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "path": "remark-relgeo",
-      "revision": "22f88d407242bea3291b8f87ebe67d8b702cc734",
+      "revision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
       "package": {
         "name": "@relgeo/remark-relgeo",
         "version": "0.5.1"
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "3fc4945c7ccc09ea883a508529d9297ff8cdd1d8"
+      "revision": "0fa817fdfb940b87045228e17a409eaec53732fb"
     },
     {
       "path": "mcp",

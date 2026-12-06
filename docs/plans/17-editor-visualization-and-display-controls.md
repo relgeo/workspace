@@ -1,6 +1,6 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk dan amendemen normatif selesai. Playground memiliki kontrol tampilan per-mode; E2E fokus dan Root Integration browser suite membuktikan diameter point 12 CSS px stabil pada `scene.scale: 1:4`, `view.scale: 1:2`, serta zoom in/out. CI Playground lulus lint, UX audit, build Vite, dan unit test. Flutter memiliki selector mode, dialog setting per-mode, preferensi tersimpan, dan painter menerima PreviewConfig; keenam bentuk point tersedia di painter/exporter. Analyzer dan suite Flutter penuh (378 tes), serta CI build/test pada macOS, Linux, dan Windows lulus. Renderer SVG 0.5.3 lulus lint/build/test di CI. Root Integration PR run 47552272443 meluluskan verify, browser/candidate build, provenance/artifact checks, dan seluruh job Flutter. Public-registry gate gagal karena npm masih menyediakan `@relgeo/renderer-svg@0.5.2`, bukan source 0.5.3; kandidat planned aggregate 0.5.4 hanya menargetkan Renderer. Production deployment menunggu publish manual, lockfile refresh consumer, dan public gate. Yang masih terbuka adalah kompensasi/visual parity Flutter pada variasi skala, kontrak ekspor terpadu lintas surface, conformance visual/runtime lengkap, serta release/deployment.
+**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Linework/ShadedView di Playground sebelumnya dinilai layak, sedangkan RenderedView masih memerlukan peninjauan. Validasi visual Flutter, conformance lintas-platform, export parity, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
 
 **Tanggal:** 2026-12-03
 **Diperbarui:** 2026-12-06
@@ -132,10 +132,12 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
 - [x] Tegaskan bahwa tanggung jawab tidak membatasi capability atau melarang
   tumpang-tindih; pemanggil boleh mengaktifkan, menonaktifkan, atau mengganti
   overlay/rendering pada lapisan lain.
-- [x] Nama dan perilaku warna dasar **Linework** disetujui pemilik produk dan
-  dicatat di Decision 12: warna kontras, fill senada transparan default
-  50%, `meta.opacity` tetap berpengaruh, annotation dokumen mengikuti warna
-  mode, overlay editor mempertahankan palet tersendiri, ekspor tidak berubah.
+- [x] Perilaku warna dasar **Linework** disetujui pemilik produk dan dicatat di
+  Decision 12: garis serta teks gambar kerja mengikuti warna foreground theme;
+  kontrol warna manual dihapus. Fill hanya diwarnai bila DSL memang
+  menentukan fill, memakai opacity Linework default 50% yang dikalikan
+  `meta.opacity`; `fill` yang tidak ditentukan tetap tidak ada. Overlay editor
+  mempertahankan palet tersendiri dan ekspor tidak berubah.
 - [x] Kerangka prioritas nilai disepakati: konfigurasi memilih dan menentukan
   ukuran gambar kerja; Relative boleh membaca authored/dependency satu arah
   sebagai input presentasi, tanpa menulis balik atau mengubah hasil downstream.
@@ -145,8 +147,9 @@ terblokir beserta bukti konflik dan opsi penyelesaiannya.
   bentuknya), arrowhead, marker lain, font text non-object, dan ketebalan garis
   secara terpisah; semua ukuran tetap terhadap zoom, `scene.scale`, dan
   `view.scale`. Nilai default tiap setting boleh ditentukan kemudian.
-- [x] Tetapkan perilaku **ShadedView**: warna authored mengikuti DSL,
-  sedangkan ukuran screen-space dan visibility sama dengan Linework.
+- [x] Tetapkan perilaku **ShadedView**: warna authored eksplisit dan pola garis
+  mengikuti DSL; stroke yang tidak ditentukan memakai foreground theme yang
+  sama dengan Linework. Ukuran screen-space dan visibility sama dengan Linework.
 - [x] Tetapkan **RenderedView** sebagai nama tampilan gambar hasil/akhir di
   layar, terpisah dari perintah dan konfigurasi ekspor.
 - [x] Audit menemukan default visibility spec 24.4 yang aktif: objek tanpa
@@ -297,7 +300,11 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 2 — Playground
 
-**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. Root Integration run 47549751371 kini menjalankan seluruh browser suite pada source dan dependency graph yang diselaraskan; browser checks, build Playground, build doc-site, provenance, dan artifact candidate lulus. Full suite browser sementara lama yang menghasilkan 20 pass/8 timeout tidak dipakai sebagai bukti green; run CI root menjadi bukti full suite terkini. Kegagalan candidate awal terjadi karena hanya gitlink Playground yang diperbarui, sementara Renderer masih lama dan tidak mengeluarkan `data-role="point"`; sinkronisasi dependency tuple memperbaiki kegagalan tersebut. Rincian perintah dan batas bukti ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
+**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. Root Integration run 47549751371 kini menjalankan seluruh browser suite pada source dan dependency graph yang diselaraskan; browser checks, build Playground, build doc-site, provenance, dan artifact candidate lulus. Full suite browser sementara lama yang menghasilkan 20 pass/8 timeout tidak dipakai sebagai bukti green; run CI root menjadi bukti full suite terkini. Kegagalan candidate awal terjadi karena hanya gitlink Playground yang diperbarui, sementara Renderer masih lama dan tidak mengeluarkan `data-role="point"`; sinkronisasi dependency tuple memperbaiki kegagalan tersebut. Pada 2026-12-06, default Linework/ShadedView diperbarui sesuai tabel Decision 12 §6.3.1 (semua role tampil; dimensions/annotations/grid aktif; ukuran Static 2/1/8/8/6 px dan teks 8 pt). Default ShadedView `remark-relgeo` memakai konfigurasi SVG statis yang relevan tanpa grid/editor overlays. Perubahan default ini belum memiliki hasil CI baru. Rincian bukti sebelumnya ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
+
+Overlay **Indices** menampilkan nomor segmen `path`/`polygon`; saat diaktifkan,
+teks dan badge indeks kini dipertahankan di screen-space dan teksnya memakai
+ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 - [x] Pisahkan selector target (scene/view/sheet) dari selector gaya tampilan.
 - [x] Ganti konstanta Static 2 px dengan setting screen-space yang disetujui;
@@ -318,7 +325,19 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 3 — Flutter Workbench
 
-**Status:** sebagian selesai. Selector mode target-terpisah, dialog setting per-mode, persistensi `SharedPreferences`, grid dan authored-point visibility telah tersambung ke `PreviewConfig`/`RenderRequest`; kontrol role/overlay dan tema yang sudah ada tetap berada di Workbench. CanvasPainter/SvgExporter memakai kebijakan bersama dan painter/exporter merender keenam bentuk point. Analyzer bersih dan suite penuh 378 tes lulus. Kompensasi screen-space saat variasi zoom, `scene.scale`, dan `view.scaleFactor` belum memiliki bukti Flutter lintas-surface; modularisasi besar serta parity penuh masih terbuka.
+**Status:** sebagian selesai. Flutter kini memiliki dialog display settings tiga-tab per mode, konfigurasi tersendiri untuk tiap mode, warna foreground theme untuk Linework dan fallback stroke ShadedView, tanpa pemilih warna Linework tetap, serta tanpa fill baru jika DSL tidak menentukannya. Default Linework/ShadedView telah diselaraskan dengan Decision 12 §6.3.1, termasuk role visibility, overlay per mode, dan ukuran. Indices belum didukung Flutter dan tetap mati. Tab awal mengikuti mode preview aktif; memilih tab tidak mengganti mode preview dan reset hanya mengatur tab aktif. RenderedView tidak memakai overlay editor. Pemilik produk menerima pengelolaan Linework/ShadedView Flutter sebagai cukup untuk tahap ini, tanpa melakukan pemeriksaan manual Flutter. `flutter analyze` dan dua suite tertarget (8 test) lulus sebelum pembaruan default terbaru; verifikasi perubahan terbaru masih terbuka. Review RenderedView, validasi visual/runtime, kompensasi screen-space terhadap zoom, `scene.scale`, dan `view.scaleFactor`, modularisasi besar, serta parity export masih terbuka.
+
+- [x] Selaraskan dialog Flutter dengan pola dialog Playground: tiga tab
+  per-mode, tab awal mengikuti mode aktif, mengganti tab tidak mengganti mode
+  preview, dan reset hanya untuk tab terpilih. Setiap mode menyimpan role dan
+  preferensinya sendiri; dimensi/anotasi/grid menjadi overlay dua mode kerja.
+- [x] Hapus pemilih warna Linework tetap; gunakan foreground theme untuk
+  Linework dan sebagai fallback stroke ShadedView, serta jangan membuat fill
+  jika DSL tidak menentukannya. RenderedView tidak memakai overlay editor.
+- [x] Jalankan `flutter analyze` dan dua suite tertarget dialog/render policy;
+  keduanya lulus pada 2026-12-06 (8 test).
+- [ ] Periksa runtime visual Flutter dan parity visual terhadap Playground;
+  validasi manual ini belum dilakukan.
 
 - [x] Terapkan selector mode visual yang sama dengan Playground, terpisah dari
   target Model/View/Sheet.
@@ -351,7 +370,7 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 3a — `remark-relgeo`
 
-**Status:** selesai; default ShadedView, konfigurasi mode, diagnostik mode tak didukung, dan batas preview-only dibuktikan di [evidence remark-relgeo](../evidence/plan-17-remark-relgeo-2026-12-05.json).
+**Status:** implementasi dasar serta bukti sebelumnya selesai. Default screen-space/visibility baru sudah ditulis di source, tetapi build, lint, dan test untuk perubahan itu belum dijalankan; lihat checklist terakhir. Bukti baseline ada di [evidence remark-relgeo](../evidence/plan-17-remark-relgeo-2026-12-05.json).
 
 - [x] Jadikan ShadedView mode default untuk preview Markdown.
 - [x] Sediakan konfigurasi plugin dan, bila sesuai, metadata code fence untuk
@@ -361,6 +380,10 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
   dengan Linework. Beri diagnostic jelas bila capability belum tersedia.
 - [x] Pertahankan sifat preview-only dan jangan menambahkan state editor seperti
   zoom, selection, atau overlay interaktif.
+- [x] Terapkan default screen-space dan role visibility ShadedView dari
+  Decision 12 §6.3.1 untuk SVG statis; grid serta overlay editor tetap mati.
+- [ ] Build, lint, dan uji ulang implementasi default/config baru pada
+  `remark-relgeo` setelah perubahan terbaru.
 
 ### Tahap 4 — Ekspor terpisah dan eksplisit
 
@@ -474,8 +497,9 @@ Pages deployment, dan owner smoke setelah deploy belum selesai.
 - [x] For final output, explicit DSL values win field-by-field; ExportConfig
   supplies omitted values before spec/renderer defaults. Unit/conformance tests
   cover authored stroke, style fallback, scale, and frame precedence.
-- [x] ShadedView mengikuti warna dan pola garis hasil resolusi DSL/standar/spec,
-  tetapi memakai ukuran screen-space dan visibility yang sama dengan Linework.
+- [x] ShadedView mempertahankan warna authored eksplisit dan pola garis; stroke
+  tanpa warna authored memakai foreground theme yang sama dengan Linework.
+  Ukuran screen-space dan visibility sama dengan Linework.
 - [x] Visibility output sesuai revisi spec yang disetujui: objek utama tampil
   secara default; point dan elemen pendukung tersembunyi kecuali diminta oleh
   konfigurasi hasil; `visible` eksplisit di DSL mengungguli konfigurasi

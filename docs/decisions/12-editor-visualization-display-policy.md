@@ -3,7 +3,7 @@
 **Status:** keputusan produk disetujui; amendemen kontrak normatif dan implementasinya dikerjakan melalui Rencana 17. Spec aktif tetap berlaku sampai amendemen diterapkan dan dirilis.
 
 **Tanggal penyusunan:** 2026-12-03
-**Diperbarui:** 2026-12-05
+**Diperbarui:** 2026-12-06
 **Pemilik keputusan produk:** Agus Made
 
 **Owner koordinasi:** `relgeo/workspace`
@@ -66,15 +66,18 @@ Gambar kerja adalah tampilan untuk membantu pengguna menyusun, memeriksa, dan
 mengedit dokumen. Dua bentuk yang dibahas:
 
 - **Linework:** mode kerja RelGeo yang mengutamakan struktur garis. Ia
-  mengganti warna authored pada stroke dan fill dengan warna kontras terhadap
-  latar, mempertahankan pola garis dari DSL/spec, dan memakai fill transparan
-  dengan warna senada garis. Ini bukan wireframe murni yang hanya menampilkan
-  edges.
-- **ShadedView:** gambar kerja berwarna. Warna fill, stroke, dan warna authored
-  lain serta pola/bentuk garis mengikuti DSL/spec. Ukuran garis mengikuti
-  konfigurasi screen-space gambar kerja yang sama dengan Linework agar tetap
-  jelas saat mengedit. Nama ini tidak menjanjikan material atau shading
-  kompleks.
+  mengganti warna authored pada stroke dan fill yang memang ditentukan dengan
+  warna foreground theme yang kontras terhadap latar, mempertahankan pola garis
+  DSL/spec, dan memakai fill transparan hanya untuk fill authored. Objek tanpa
+  fill tetap tidak memiliki fill; `fill: none` dan `stroke: none` dihormati.
+  Pemilih warna Linework manual tidak disediakan agar warna mengikuti light/dark
+  theme. Ini bukan wireframe murni yang hanya menampilkan edges.
+- **ShadedView:** gambar kerja berwarna. Warna authored eksplisit pada fill,
+  stroke, dan style lain serta pola/bentuk garis mengikuti DSL/spec. Stroke
+  yang tidak ditentukan memakai foreground theme yang sama dengan Linework.
+  Ukuran garis mengikuti konfigurasi screen-space gambar kerja yang sama
+  dengan Linework agar tetap jelas saat mengedit. Nama ini tidak menjanjikan
+  material atau shading kompleks.
 
 Pengguna mengacu pada pemisahan mode kerja dan hasil yang dikenal dari aplikasi
 CAD/3D. Nama **Linework** dan perilaku warna dasarnya sudah disetujui. Nama
@@ -266,9 +269,9 @@ kontrak.
     menjadi perilaku normatif.
 19. Gambar kerja menyediakan konfigurasi terpisah untuk ketebalan garis,
     ukuran simbol point, ukuran arrowhead, ukuran marker lain, dan ukuran font
-    teks non-object. Nilai default tiap konfigurasi dapat ditetapkan kemudian.
-    Semua ukuran tersebut tetap di screen-space dan tidak berubah oleh zoom,
-    `scene.scale`, atau `view.scale`.
+    teks non-object. Default keduanya ditetapkan pada tabel §6.3.1. Semua ukuran
+    tersebut tetap di screen-space dan tidak berubah oleh zoom, `scene.scale`,
+    atau `view.scale`.
 20. Stroke authored `1 mm` tidak berubah oleh `scene.scale` maupun `view.scale`.
     Angka `meta.strokeWidth` tanpa unit menggunakan `scene.unit`; renderer dan
     exporter harus mengonversinya dengan benar ke satuan fisik output.
@@ -332,8 +335,8 @@ Sediakan satu pemilih mode untuk cara geometri digambar. Kandidat konsep:
 
 | Mode konsep | Tujuan |
 | --- | --- |
-| **Linework** | Memeriksa struktur garis dengan warna kontras dan fill transparan senada; warna authored diabaikan pada preview ini. |
-| **ShadedView** | Gambar kerja berwarna. Warna serta pola garis mengikuti DSL/spec; ukuran screen-space dan visibility sama dengan Linework. |
+| **Linework** | Memeriksa struktur garis dengan foreground theme aktif. Warna stroke authored diabaikan; hanya fill yang ditentukan DSL diwarnai dengan opacity khusus. |
+| **ShadedView** | Gambar kerja berwarna. Warna authored eksplisit dan pola garis mengikuti DSL/spec; stroke tanpa warna authored memakai foreground theme aktif. Ukuran screen-space dan visibility sama dengan Linework. |
 | **RenderedView** | Gambar hasil/akhir yang ditampilkan di layar; mengikuti precedence gambar hasil dan tetap berbeda dari perintah/konfigurasi ekspor. |
 
 Penerapan style garis per mode:
@@ -348,8 +351,11 @@ Penerapan style garis per mode:
 Aturan ini membakukan pilihan presentasi gambar kerja yang diizinkan spec; ia
 tidak mengharuskan gambar kerja sama dengan gambar hasil. Default warna dan
 pola role dari spec nantinya harus dapat diganti melalui standar yang dipilih
-pengguna. `ShadedView` mengikuti warna/pola hasil resolusi DSL dan standar;
-`Linework` memakai pola hasil resolusi yang sama tetapi mengganti warna.
+pengguna. `ShadedView` mempertahankan warna authored eksplisit dan pola/bentuk
+garis hasil resolusi DSL/spec; stroke tanpa warna authored menggunakan
+foreground theme aktif. `Linework` memakai pola hasil resolusi yang sama,
+mengganti warna stroke dengan foreground theme, dan hanya mewarnai fill yang
+memang ditetapkan DSL.
 Ukuran garis dan elemen lain pada kedua mode kerja tetap memakai konfigurasi
 screen-space, dan visibility mengikuti kebijakan gambar kerja. Perbedaan mode
 kerja hanya dibatasi sesuai properti yang tercantum pada tabel.
@@ -460,20 +466,57 @@ Linework dan mode kerja berwarna, serta tidak berubah karena zoom,
 `scene.scale`, atau `view.scale`.
 
 Rekomendasi ini mengikuti pembedaan SketchUp antara screen text dan entitas
-terhubung model serta pembedaan ukuran anotasi AutoCAD. Namun, definisi satuan,
-default, minimum/maksimum, dan daftar elemen yang memakai masing-masing aturan
-masih harus diputuskan.
+terhubung model serta pembedaan ukuran anotasi AutoCAD. Nilai default editor
+yang disetujui ditetapkan pada §6.3.1.
+
+### 6.3.1 Default gambar kerja
+
+Default berikut berlaku terpisah tetapi bernilai sama untuk tab **Linework**
+dan **ShadedView** pada editor Playground dan Flutter. Reset tab mengembalikan
+nilai ini. Preferensi pengguna yang sudah tersimpan tetap dipertahankan.
+
+| Pengaturan | Default |
+| --- | --- |
+| Object roles: `point`, `final`, `construction`, `guide`, `centerline`, `hidden`, `section`, `cut`, `fold` | Semua tampil |
+| Indices | Mati |
+| Anchor points | Mati |
+| Labels | Mati |
+| Bounding boxes | Mati |
+| Dimensions | Tampil |
+| Annotations | Tampil |
+| Grid | Tampil |
+| Line rendering | Static |
+| Geometry stroke | 2 px |
+| Helper stroke | 1 px |
+| Point diameter | 8 px |
+| Arrowhead size | 8 px |
+| Marker size | 6 px |
+| Auxiliary text size | 8 pt |
+| Linework fill opacity | 50% (khusus Linework) |
+
+`Indices` belum tersedia sebagai kontrol Flutter; karena itu Flutter tetap
+menampilkan indeks dalam keadaan mati/default. `remark-relgeo` memakai
+**ShadedView** sebagai default dan menerapkan seluruh nilai yang relevan untuk
+SVG statis: semua object roles tampil, termasuk dimensions dan annotations;
+screen-space memakai ukuran pada tabel. Editor overlays, termasuk anchors,
+labels, bounding boxes, indices, dan grid, tidak dimasukkan. Skala teks 8 pt
+dikonversi ke logical/CSS pixel (`8 × 96/72`) pada Flutter dan renderer SVG
+karena jalur gambar tersebut mengonsumsi ukuran teks dalam pixel.
+
+Saat **Indices** diaktifkan di Playground, nomor segmen memakai ukuran font
+label dan ukuran badge yang tetap di screen-space terhadap zoom serta skala
+presentasi. Indeks tetap overlay debug dan default-nya mati.
 
 ### 6.4 Tema Linework
 
-Linework memilih warna utama berdasarkan kontras terhadap latar kanvas aktif.
-Light/dark theme menjadi default pemilihan; profil latar khusus tetap harus
-menghasilkan kontras yang baik. Warna authored untuk stroke dan fill diabaikan
-pada preview ini; stroke memakai warna utama penuh. Fill yang memang ada
-memakai warna utama yang sama dengan opacity Linework, default 50%. Opacity
-efektif fill adalah opacity Linework dikalikan `meta.opacity` jika metadata itu
-ada. `fill: none` dan `stroke: none` tetap dihormati agar Linework tidak
-menciptakan fill atau garis yang tidak dimaksud author.
+Linework memakai foreground theme aktif sebagai warna garis, sehingga warna
+berubah bersama light/dark theme dan profil kanvas. Tidak ada pemilih warna
+manual di display settings. Warna authored pada stroke diabaikan untuk preview;
+stroke eksplisit dan stroke default memakai foreground theme, kecuali DSL
+menetapkan `stroke: none`. Fill authored diwarnai dengan foreground theme dan
+opacity Linework default 50%, dikalikan `meta.opacity` bila ada. Jika DSL tidak
+menetapkan fill, renderer tidak boleh menambahkan fill. `fill: none` dan
+`stroke: none` tetap dihormati.
 
 Warna kontras Linework berlaku juga untuk garis dan teks pada objek dokumen
 `dimension` dan `annotation`, sehingga informasi ukur tetap terbaca dalam mode
@@ -484,7 +527,10 @@ overlay tersendiri.
 
 Aturan ini hanya mengganti warna/opacity presentasi dalam viewport Linework.
 Ia tidak menulis ulang metadata dan tidak memengaruhi hasil ekspor. Ekspor
-mengikuti nilai authored dan ExportConfig yang eksplisit.
+mengikuti nilai authored dan ExportConfig yang eksplisit. Pada ShadedView,
+warna DSL eksplisit tetap dipakai; stroke tanpa warna DSL menggunakan
+foreground theme aktif. Perubahan theme tidak mengubah warna authored atau
+keluaran RenderedView.
 
 ### 6.5 Batas kontrol editor dan gambar hasil
 
@@ -859,14 +905,13 @@ Kebijakan gambar kerja yang telah disepakati:
   tampilan itu tidak memengaruhi kembali sumbernya atau hasil downstream;
 - untuk input dan konfigurasi yang sama, ukuran screen-space pada Static maupun
   Relative tidak berubah akibat zoom, `scene.scale`, atau `view.scale`;
-- Linework mengabaikan warna authored stroke/fill untuk viewport. Garis dan teks
-  objek dokumen, termasuk dimension dan annotation, memakai warna kontras
-  terhadap latar; fill authored memakai warna yang sama dengan opacity Linework
-  (default 50%) dikalikan `meta.opacity` jika ada. Pola garis DSL/spec tetap
-  dipertahankan;
-- ShadedView mengikuti warna authored/fallback role spec dan pola garis
-  DSL/spec, tetapi memakai aturan ukuran screen-space dan visibility gambar
-  kerja yang sama dengan Linework;
+- Linework memakai foreground theme untuk stroke dan teks objek dokumen,
+  termasuk dimension dan annotation; fill hanya diwarnai bila DSL menentukan
+  fill. Opacity fill adalah nilai Linework (default 50%) dikalikan
+  `meta.opacity` bila ada. Pola garis DSL/spec tetap dipertahankan;
+- ShadedView mempertahankan warna DSL eksplisit serta pola garis DSL/spec.
+  Stroke tanpa warna DSL memakai foreground theme yang sama dengan Linework.
+  Ukuran screen-space dan visibility kedua mode tetap sama;
 - `fill: none` dan `stroke: none` tetap berlaku. Selection, anchor, handles, dan
   overlay editor lain memakai palet overlay tersendiri;
 - perubahan style Linework hanya berlaku pada preview dan tidak mengubah DSL,
@@ -948,7 +993,7 @@ bersama.
 | --- | --- |
 | Geometri dan makna dokumen | Nilai DSL tervalidasi → hasil resolver. UI tidak boleh mengubahnya. |
 | Gambar kerja: ukuran keterbacaan | Konfigurasi mode/editor → ukuran screen-space. Static memakai nilai layar secara langsung; Relative boleh membaca ukuran authored/dependency sebagai input satu arah. Input yang sama menghasilkan ukuran tetap terhadap zoom atau `scene.scale`/`view.scale`. Hasil tampilan tidak menulis balik atau mengubah dependency/downstream. |
-| Gambar kerja: properti lain | Kebijakan mode hanya mengoverride properti yang ditetapkan: Linework mengganti warna tetapi mempertahankan pola garis DSL/spec; ShadedView mempertahankan warna dan pola garis DSL/spec. Ukuran garis mengikuti konfigurasi screen-space editor pada kedua mode. Tidak ada konfigurasi untuk mengganti pola role. Visibility keduanya sama. |
+| Gambar kerja: properti lain | Linework memakai foreground theme untuk stroke dan fill authored, tanpa menambah fill yang tidak ditentukan DSL; pola garis DSL/spec dipertahankan. ShadedView mempertahankan warna DSL eksplisit dan pola garis; stroke yang tidak ditentukan memakai foreground theme yang sama. Ukuran garis mengikuti konfigurasi screen-space editor pada kedua mode. Tidak ada konfigurasi untuk mengganti pola role. Visibility keduanya sama. |
 | Gambar hasil | Nilai DSL eksplisit → ExportConfig jika DSL tidak menuliskannya → default spec/renderer. ExportConfig tidak mengalahkan nilai DSL yang ada. `scene.scale` dan `view.scale` mengubah geometri/frame, bukan ukuran fisik stroke authored. |
 | Tema/palette aplikasi | Pilihan theme/profile editor → palette default aplikasi; tidak mengubah DSL atau output authored kecuali diminta lewat ExportConfig. |
 | Visibility | Current v0.5: default role spec + `meta.visible` + filter role view. Target: `visible` eksplisit per objek dari DSL mengalahkan filter role view dan konfigurasi konsumen; tanpa nilai itu, filter role view dan konfigurasi RenderedView global/per kategori berlaku, lalu default objek utama tampil dan elemen pendukung tersembunyi. Tidak ada config konsumen per objek. Reset menghapus override konfigurasi. Grid/selection/handle editor tidak diekspor pada output normal; objek di luar target terpilih tidak ditambahkan oleh `visible: true`. |
@@ -1146,6 +1191,39 @@ yang disetujui; bagian 12 mencatat implementasi aktual, termasuk gap terhadap
 kebijakan tersebut. Sebelum menyatakan perilaku benar secara visual, buat kasus
 uji konkret untuk skala scene, zoom, target model, target view/sheet, serta SVG
 hasil pada setiap jalur ekspor.
+
+### 12.4 Tindak lanjut setelah tinjauan manual (2026-12-06)
+
+Pemilik produk menyatakan Linework dan ShadedView pada Playground sudah cukup
+baik untuk tahap ini; RenderedView tetap memerlukan peninjauan tersendiri.
+Keputusan warna kerja kini dibakukan: Linework memakai foreground theme aktif,
+tidak menyediakan pemilih warna tetap, dan tidak menambah fill yang tidak
+ditulis di DSL. ShadedView mempertahankan warna DSL eksplisit; stroke yang
+warnanya tidak ditentukan memakai foreground theme yang sama. `fill: none` dan
+`stroke: none` tetap dihormati.
+
+Flutter Workbench harus memakai keputusan yang sama dan dialog display settings
+dengan tiga tab Linework, ShadedView, dan RenderedView. Tab awal mengikuti mode
+preview aktif; berpindah tab hanya memilih konfigurasi yang diedit, bukan
+mengganti mode preview. Reset berlaku untuk tab terpilih. Anchor points, labels,
+bounding boxes, dimensions, annotations, dan grid tersimpan per mode kerja;
+RenderedView tidak menggunakan overlay editor. Nilai default gambar kerja dan
+konfigurasi statis `remark-relgeo` ditetapkan pada §6.3.1. `remark-relgeo`
+tidak menyertakan grid atau overlay editor karena outputnya SVG statis.
+Pemilik produk menerima bahwa pengelolaan Linework/ShadedView pada Flutter
+sudah cukup untuk tahap ini karena kedua mode memiliki dialog/config terpisah
+seperti Playground. Flutter belum ditinjau manual, jadi penerimaan ini bukan
+bukti validasi visual. RenderedView tetap terbuka untuk tinjauan dan parity
+export.
+
+Implementasi Flutter terbaru mengubah fallback warna sesuai tema, memisahkan
+setting per mode, dan mengisolasi overlay editor dari RenderedView. Pada
+2026-12-06, `flutter analyze` lulus dan dua suite tertarget untuk dialog serta
+render policy lulus (8 test) sebelum default terbaru ditambahkan. Perubahan
+default dan kontrol overlay per-mode terbaru belum diverifikasi ulang. Flutter
+belum diperiksa manual; Playground telah diperiksa manual untuk Linework dan
+ShadedView. Bagian 12.1–12.3 di atas tetap merupakan audit historis per
+2026-12-03, bukan gambaran implementasi terbaru.
 
 ## 13. Referensi
 

@@ -3,7 +3,7 @@
 **Status:** keputusan produk disetujui; amendemen kontrak normatif dan implementasinya dikerjakan melalui Rencana 17. Spec aktif tetap berlaku sampai amendemen diterapkan dan dirilis.
 
 **Tanggal penyusunan:** 2026-12-03
-**Diperbarui:** 2026-12-06
+**Diperbarui:** 2026-12-07
 **Pemilik keputusan produk:** Agus Made
 
 **Owner koordinasi:** `relgeo/workspace`
@@ -947,7 +947,7 @@ overlay editor tidak masuk ke output. Kelompok opsi yang dapat ditawarkan:
 | Frame | Width/height, unit, padding, alignment, dan ukuran lain yang ditetapkan eksplisit dalam DSL menang. Jika tidak ditetapkan dalam DSL, ExportConfig berlaku sebelum default spec/renderer. |
 | Skala | Nilai `scene.scale`/`view.scale` yang ditulis eksplisit di DSL menang; jika DSL tidak menuliskannya, ExportConfig berlaku sebelum default skala spec. |
 | Visibilitas | Baseline v0.5 mengikuti default role spec 24.4. Target keputusan: `visible` eksplisit pada objek DSL mengalahkan filter role view dan konfigurasi konsumen; bila tidak ada, filter view dan konfigurasi `RenderedView`/ExportConfig global atau per kategori berlaku, lalu default objek utama tampil dan elemen pendukung tersembunyi. Config state memakai `null` (default), `true` (tampil), atau `false` (tersembunyi); reset menghapus override ke `null`. Tidak ada konfigurasi konsumen per objek. Grid/overlay editor tidak termasuk output normal. |
-| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, pengaturan style RenderedView yang sama untuk preview dan ekspor berlaku sebelum default spec/renderer; aplikasi meneruskannya melalui ExportConfig. Transformasi seperti monochrome memerlukan keputusan terpisah. |
+| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, arrowhead, ukuran point/marker, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, pengaturan style RenderedView yang sama untuk preview dan ekspor berlaku sebelum default spec/renderer; aplikasi meneruskannya melalui ExportConfig. Lebar stroke geometry/helper, diameter point, ukuran arrowhead, dan marker memakai `mm`; font size memakai `pt`. Point diameter berlaku untuk bentuk point bundar/area (`dot`, `circle`, `square`, `diamond`), sedangkan marker size berlaku untuk glyph `plus`/`cross`. Transformasi seperti monochrome memerlukan keputusan terpisah. |
 | Anotasi dan diagnostic | Default visibility dimension/annotation/point mengikuti role spec 24.4 (`dimension` dan `annotation` terlihat; point tanpa role efektif `final`). Grid, anchor/control-point handles, bounding inspector, selection, dan debug labels dikecualikan dari output normal. Override role untuk inspection/debug/work mode harus eksplisit. |
 | Metadata file | Title/description aksesibilitas, nama file, dan format-specific metadata. |
 
@@ -1229,6 +1229,23 @@ default dan kontrol overlay per-mode terbaru belum diverifikasi ulang. Flutter
 belum diperiksa manual; Playground telah diperiksa manual untuk Linework dan
 ShadedView. Bagian 12.1–12.3 di atas tetap merupakan audit historis per
 2026-12-03, bukan gambaran implementasi terbaru.
+
+### 12.5 Fallback ukuran RenderedView (2026-12-07)
+
+Jika DSL tidak menetapkan nilai style, display settings RenderedView dapat
+memberi fallback geometry stroke, helper stroke, point diameter, arrowhead
+size, marker size, dan font size. Ukuran fisik menggunakan `mm`, sedangkan
+font size menggunakan `pt` pada UI dan dikonversi oleh consumer ke unit font
+renderer. Nilai style yang ditulis eksplisit di DSL tetap lebih diutamakan.
+Settings yang sama berlaku pada preview RenderedView dan SVG export; pengaturan
+ini bukan editor preview overlay.
+
+`Point diameter` mengatur bentuk point yang memiliki area (`dot`, `circle`,
+`square`, `diamond`); `Marker size` mengatur glyph `plus` dan `cross`. Jika
+hanya satu dari keduanya yang diisi, nilainya menjadi fallback untuk bentuk
+kelompok lain. Kontrol ini kini tersedia pada Playground dan Flutter, tetapi
+keputusan implementasi ini belum dianggap tervalidasi sampai pemeriksaan
+manual, conformance preview/export, dan CI terbaru dicatat.
 
 ## 13. Referensi
 

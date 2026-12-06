@@ -1,9 +1,9 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Audit RenderedView menemukan style pada tab sebelumnya hanya diteruskan ke ekspor, bukan preview. Kode Playground dan Flutter kini meneruskan style RenderedView yang sama ke preview dan ekspor; validasi visual, pemeriksaan manual, conformance lintas-platform, export parity penuh, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
+**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Audit RenderedView menemukan style pada tab sebelumnya hanya diteruskan ke ekspor, bukan preview. Kode Playground dan Flutter kini meneruskan style RenderedView yang sama ke preview dan ekspor, dengan fallback geometry/helper stroke, point diameter, arrowhead, marker, dan font; ukuran fisik memakai mm, font memakai pt, dan DSL eksplisit tetap menang. Validasi visual, pemeriksaan manual, conformance lintas-platform, export parity penuh, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
 
 **Tanggal:** 2026-12-03
-**Diperbarui:** 2026-12-06
+**Diperbarui:** 2026-12-07
 **Pemilik keputusan produk:** Agus Made
 **Owner koordinasi:** `relgeo/workspace`
 **Register keputusan:** [Decision 12 — Kebijakan Mode Tampilan, Elemen Bantu, dan Hasil Ekspor](../decisions/12-editor-visualization-display-policy.md)
@@ -574,10 +574,25 @@ Untuk setiap fase, simpan:
 | Kebijakan tanggung jawab/precedence | Keputusan produk dan amendemen normatif selesai | Dicatat di Decision 12 dan amendemen spec; implementasi lintas-consumer serta conformance masih perlu dikerjakan. |
 | Kontrak bersama/API renderer | Source selesai; CI Renderer lulus | Renderer menerima request preview/export eksplisit dan capability map; lint, unit tests, dan build package lulus CI. |
 | Playground | Source selesai; CI lint/UX/build/unit dan root browser E2E lulus | Root Integration run 47549751371 memakai graph yang diselaraskan; browser suite, build Playground/doc-site, provenance, dan Pages artifact candidate lulus. Public-registry gate menunggu Renderer release/consumer lockfile refresh. |
-| Flutter Workbench | Sebagian selesai | Mode/settings, persistensi, kontrol point/grid, request wiring, enam point shapes; 378 tes/analyzer lulus. Skala/parity lintas-platform dan modularisasi masih terbuka. |
+| Flutter Workbench | Sebagian selesai | Mode/settings, persistensi, kontrol point/grid, request wiring, enam point shapes; 378 tes/analyzer lulus pada bukti sebelumnya. Fallback RenderedView untuk geometry/helper stroke, point diameter, arrowhead, marker, dan font kini wired ke preview serta ekspor dengan satuan mm/pt; perubahan terbaru belum diverifikasi. Skala/parity lintas-platform dan modularisasi masih terbuka. |
 | Export separation | API fondasi ada; UI/contract parity belum selesai | Playground membentuk ExportConfig eksplisit dan memanggil renderer; export UI/options parity penuh serta Flutter conformance masih terbuka. |
 | Cross-consumer gates dan evidence | Sebagian selesai | Evidence lintas-surface/consumer, CI child, dan root candidate/browser gates tercatat; Flutter scale conformance, full visual/runtime matrix, public registry, dan deployment masih terbuka. |
 | Release/deployment | Belum dimulai | Hanya jika perubahan package/public surface memerlukannya. |
+
+### 9.1 Pembaruan kontrol style RenderedView (2026-12-07)
+
+Playground dan Flutter kini menyediakan fallback style RenderedView untuk
+geometry stroke, helper stroke, diameter point, ukuran arrowhead, marker, dan
+font. Ukuran fisik diterima dalam `mm`; font size ditampilkan dalam `pt` lalu
+diubah ke unit font renderer. Nilai DSL eksplisit tetap menang. Pengaturan yang
+sama diteruskan ke preview RenderedView dan ekspor SVG. Bentuk point `plus`/
+`cross` memakai Marker size; bentuk area (`dot`, `circle`, `square`, `diamond`)
+memakai Point diameter. Jika hanya salah satu nilai ukuran point diatur, nilai
+itu menjadi fallback bagi kedua kelompok bentuk.
+
+Perubahan source dan dokumen sudah disiapkan pada submodule terkait. Pemeriksaan
+visual/manual, conformance, dan CI untuk perubahan ini belum dilakukan; jangan
+anggap bagian RenderedView selesai sebelum bukti tersebut dicatat.
 
 ## 10. Hubungan dengan Rencana 15
 

@@ -337,7 +337,7 @@ Sediakan satu pemilih mode untuk cara geometri digambar. Kandidat konsep:
 | --- | --- |
 | **Linework** | Memeriksa struktur garis dengan foreground theme aktif. Warna stroke authored diabaikan; hanya fill yang ditentukan DSL diwarnai dengan opacity khusus. |
 | **ShadedView** | Gambar kerja berwarna. Warna authored eksplisit dan pola garis mengikuti DSL/spec; stroke tanpa warna authored memakai foreground theme aktif. Ukuran screen-space dan visibility sama dengan Linework. |
-| **RenderedView** | Gambar hasil/akhir yang ditampilkan di layar; mengikuti precedence gambar hasil dan tetap berbeda dari perintah/konfigurasi ekspor. |
+| **RenderedView** | Gambar hasil/akhir yang ditampilkan di layar; pengaturan RenderedView dipakai bersama oleh preview dan ekspor. Memilih mode ini sendiri tidak memulai ekspor. |
 
 Penerapan style garis per mode:
 
@@ -928,14 +928,17 @@ Pada gambar hasil, geometri mengikuti skala scene/view tetapi ukuran stroke
 authored tetap sesuai satuan output: `1 mm` tidak menjadi `0.25 mm` pada
 `scene.scale: "1:4"` atau karena view diskalakan. Ukuran text, arrowhead, dan
 annotation pada output tetap mengikuti nilai DSL yang eksplisit, atau
-ExportConfig bila DSL tidak menentukannya; preference gambar kerja tidak
-menjadi input output. Angka `meta.strokeWidth` tanpa unit mengikuti
+konfigurasi RenderedView yang sama untuk preview dan ekspor bila DSL tidak
+menentukannya. Preference Linework/ShadedView tidak menjadi input output.
+Angka `meta.strokeWidth` tanpa unit mengikuti
 `scene.unit`, lalu dikonversi renderer ke satuan fisik output.
 
 ### 9.8 Konfigurasi ekspor
 
-Ekspor memakai **ExportConfig terpisah** dari preference viewport. Kelompok
-opsi yang dapat ditawarkan:
+Perintah ekspor memakai **ExportConfig** untuk target, frame, skala, metadata,
+dan format. Pengaturan style dan visibility RenderedView digunakan bersama
+oleh preview RenderedView serta ekspor; pengaturan Linework/ShadedView dan
+overlay editor tidak masuk ke output. Kelompok opsi yang dapat ditawarkan:
 
 | Kelompok | Opsi yang termasuk |
 | --- | --- |
@@ -944,15 +947,16 @@ opsi yang dapat ditawarkan:
 | Frame | Width/height, unit, padding, alignment, dan ukuran lain yang ditetapkan eksplisit dalam DSL menang. Jika tidak ditetapkan dalam DSL, ExportConfig berlaku sebelum default spec/renderer. |
 | Skala | Nilai `scene.scale`/`view.scale` yang ditulis eksplisit di DSL menang; jika DSL tidak menuliskannya, ExportConfig berlaku sebelum default skala spec. |
 | Visibilitas | Baseline v0.5 mengikuti default role spec 24.4. Target keputusan: `visible` eksplisit pada objek DSL mengalahkan filter role view dan konfigurasi konsumen; bila tidak ada, filter view dan konfigurasi `RenderedView`/ExportConfig global atau per kategori berlaku, lalu default objek utama tampil dan elemen pendukung tersembunyi. Config state memakai `null` (default), `true` (tampil), atau `false` (tersembunyi); reset menghapus override ke `null`. Tidak ada konfigurasi konsumen per objek. Grid/overlay editor tidak termasuk output normal. |
-| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, ExportConfig berlaku sebelum default spec/renderer; transformasi seperti monochrome memerlukan keputusan terpisah. |
+| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, pengaturan style RenderedView yang sama untuk preview dan ekspor berlaku sebelum default spec/renderer; aplikasi meneruskannya melalui ExportConfig. Transformasi seperti monochrome memerlukan keputusan terpisah. |
 | Anotasi dan diagnostic | Default visibility dimension/annotation/point mengikuti role spec 24.4 (`dimension` dan `annotation` terlihat; point tanpa role efektif `final`). Grid, anchor/control-point handles, bounding inspector, selection, dan debug labels dikecualikan dari output normal. Override role untuk inspection/debug/work mode harus eksplisit. |
 | Metadata file | Title/description aksesibilitas, nama file, dan format-specific metadata. |
 
 Aturan prioritas output umum: nilai yang ditulis eksplisit di DSL menang atas
 nilai konfigurasi yang berbeda untuk field yang sama. Jika DSL tidak menulis
-field itu, ExportConfig berlaku sebelum default spec/renderer. ExportConfig
-juga mengatur pilihan output yang tidak memiliki padanan di DSL, seperti format
-berkas atau nama berkas. Khusus visibility `RenderedView`, `visible` eksplisit
+field itu, pengaturan RenderedView berlaku sebelum default spec/renderer dan
+diteruskan ke ExportConfig oleh aplikasi. ExportConfig juga mengatur pilihan
+output yang tidak memiliki padanan di DSL, seperti format berkas atau nama
+berkas. Khusus visibility `RenderedView`, `visible` eksplisit
 pada objek bersifat otoritatif dan tidak dapat dioverride oleh konfigurasi
 konsumen. Jika `visible` tidak ditulis, konfigurasi global atau per kategori
 berlaku, lalu default per kategori. Konfigurasi per objek tidak disediakan.
@@ -994,7 +998,7 @@ bersama.
 | Geometri dan makna dokumen | Nilai DSL tervalidasi → hasil resolver. UI tidak boleh mengubahnya. |
 | Gambar kerja: ukuran keterbacaan | Konfigurasi mode/editor → ukuran screen-space. Static memakai nilai layar secara langsung; Relative boleh membaca ukuran authored/dependency sebagai input satu arah. Input yang sama menghasilkan ukuran tetap terhadap zoom atau `scene.scale`/`view.scale`. Hasil tampilan tidak menulis balik atau mengubah dependency/downstream. |
 | Gambar kerja: properti lain | Linework memakai foreground theme untuk stroke dan fill authored, tanpa menambah fill yang tidak ditentukan DSL; pola garis DSL/spec dipertahankan. ShadedView mempertahankan warna DSL eksplisit dan pola garis; stroke yang tidak ditentukan memakai foreground theme yang sama. Ukuran garis mengikuti konfigurasi screen-space editor pada kedua mode. Tidak ada konfigurasi untuk mengganti pola role. Visibility keduanya sama. |
-| Gambar hasil | Nilai DSL eksplisit → ExportConfig jika DSL tidak menuliskannya → default spec/renderer. ExportConfig tidak mengalahkan nilai DSL yang ada. `scene.scale` dan `view.scale` mengubah geometri/frame, bukan ukuran fisik stroke authored. |
+| Gambar hasil | Nilai DSL eksplisit → pengaturan RenderedView bersama untuk preview/ekspor jika DSL tidak menuliskannya → default spec/renderer. ExportConfig membawa pengaturan itu dan tidak mengalahkan nilai DSL yang ada. `scene.scale` dan `view.scale` mengubah geometri/frame, bukan ukuran fisik stroke authored. |
 | Tema/palette aplikasi | Pilihan theme/profile editor → palette default aplikasi; tidak mengubah DSL atau output authored kecuali diminta lewat ExportConfig. |
 | Visibility | Current v0.5: default role spec + `meta.visible` + filter role view. Target: `visible` eksplisit per objek dari DSL mengalahkan filter role view dan konfigurasi konsumen; tanpa nilai itu, filter role view dan konfigurasi RenderedView global/per kategori berlaku, lalu default objek utama tampil dan elemen pendukung tersembunyi. Tidak ada config konsumen per objek. Reset menghapus override konfigurasi. Grid/selection/handle editor tidak diekspor pada output normal; objek di luar target terpilih tidak ditambahkan oleh `visible: true`. |
 
@@ -1012,7 +1016,8 @@ bersama.
   Flutter sendiri.
 - Bukti visual memeriksa screen-space thickness pada zoom berbeda, scene scale
   berbeda, serta view scale; bukti output membandingkan hasil ekspor dengan
-  ExportConfig dan memastikan preference preview tidak bocor.
+  ExportConfig, memastikan style/visibility RenderedView cocok dengan preview,
+  dan memastikan pengaturan Linework/ShadedView serta overlay editor tidak bocor.
 - Setiap opsi harus menyatakan apakah didukung, diabaikan, atau tidak tersedia
   oleh backend; ketidaksamaan tidak boleh tersembunyi di default implisit.
 - Ekspor baru dianggap lengkap bila seluruh opsi ExportConfig yang diterima

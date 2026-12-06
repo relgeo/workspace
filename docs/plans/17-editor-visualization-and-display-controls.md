@@ -1,6 +1,6 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Linework/ShadedView di Playground sebelumnya dinilai layak, sedangkan RenderedView masih memerlukan peninjauan. Validasi visual Flutter, conformance lintas-platform, export parity, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
+**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Audit RenderedView menemukan style pada tab sebelumnya hanya diteruskan ke ekspor, bukan preview. Kode Playground dan Flutter kini meneruskan style RenderedView yang sama ke preview dan ekspor; validasi visual, pemeriksaan manual, conformance lintas-platform, export parity penuh, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
 
 **Tanggal:** 2026-12-03
 **Diperbarui:** 2026-12-06
@@ -325,7 +325,7 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 ### Tahap 3 — Flutter Workbench
 
-**Status:** sebagian selesai. Flutter kini memiliki dialog display settings tiga-tab per mode, konfigurasi tersendiri untuk tiap mode, warna foreground theme untuk Linework dan fallback stroke ShadedView, tanpa pemilih warna Linework tetap, serta tanpa fill baru jika DSL tidak menentukannya. Default Linework/ShadedView telah diselaraskan dengan Decision 12 §6.3.1, termasuk role visibility, overlay per mode, dan ukuran. Indices belum didukung Flutter dan tetap mati. Tab awal mengikuti mode preview aktif; memilih tab tidak mengganti mode preview dan reset hanya mengatur tab aktif. RenderedView tidak memakai overlay editor. Pemilik produk menerima pengelolaan Linework/ShadedView Flutter sebagai cukup untuk tahap ini, tanpa melakukan pemeriksaan manual Flutter. `flutter analyze` dan dua suite tertarget (8 test) lulus sebelum pembaruan default terbaru; verifikasi perubahan terbaru masih terbuka. Review RenderedView, validasi visual/runtime, kompensasi screen-space terhadap zoom, `scene.scale`, dan `view.scaleFactor`, modularisasi besar, serta parity export masih terbuka.
+**Status:** sebagian selesai. Flutter kini memiliki dialog display settings tiga-tab per mode, konfigurasi tersendiri untuk tiap mode, warna foreground theme untuk Linework dan fallback stroke ShadedView, tanpa pemilih warna Linework tetap, serta tanpa fill baru jika DSL tidak menentukannya. Default Linework/ShadedView telah diselaraskan dengan Decision 12 §6.3.1, termasuk role visibility, overlay per mode, dan ukuran. Indices belum didukung Flutter dan tetap mati. Tab awal mengikuti mode preview aktif; memilih tab tidak mengganti mode preview dan reset hanya mengatur tab aktif. RenderedView tidak memakai overlay editor; style RenderedView kini diteruskan ke preview dan ekspor. Pemilik produk menerima pengelolaan Linework/ShadedView Flutter sebagai cukup untuk tahap ini, tanpa melakukan pemeriksaan manual Flutter. Perubahan RenderedView terbaru belum diverifikasi. Review visual/runtime, kompensasi screen-space terhadap zoom, `scene.scale`, dan `view.scaleFactor`, modularisasi besar, serta parity export masih terbuka.
 
 - [x] Selaraskan dialog Flutter dengan pola dialog Playground: tiga tab
   per-mode, tab awal mengikuti mode aktif, mengganti tab tidak mengganti mode
@@ -363,10 +363,10 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
   hindari rewrite besar dan ekstrak modul ketika implementasi capability memang
   membutuhkannya. Helper yang disebut sudah menjadi seam yang digunakan; sisa
   modularisasi tanggung jawab renderer dicatat pada butir berikutnya.
-- [x] Pastikan painter dan exporter memakai kontrak output/presentasi bersama
-  tanpa menjadikan preference viewport sebagai state ekspor. Keduanya menerima
-  `RenderRequest`; Workbench menyusun PreviewConfig, sementara eksportir hanya
-  menerima ExportConfig eksplisit.
+- [x] Pastikan painter dan exporter memakai kontrak output/presentasi bersama.
+  Keduanya menerima `RenderRequest`; pengaturan RenderedView dibagi antara
+  PreviewConfig dan ExportConfig, sedangkan pengaturan Linework/ShadedView serta
+  overlay editor tidak menjadi state ekspor.
 
 ### Tahap 3a — `remark-relgeo`
 
@@ -387,7 +387,7 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 ### Tahap 4 — Ekspor terpisah dan eksplisit
 
-**Status:** sebagian selesai. Playground sudah membangun RenderedView `ExportConfig` baru dan memanggil `renderer-svg`; tombol ekspor adalah command eksplisit, bukan serialisasi SVG preview. Flutter juga menerima `ExportConfig` melalui command Workbench. Precedence frame/scale, metadata, visibility, gaya, mode, dan format memiliki unit/conformance coverage. Yang belum ada adalah UI ekspor yang dapat menyetel seluruh field ExportConfig, serta fixture-conformance penuh antara Flutter dan SVG Renderer.
+**Status:** sebagian selesai. Playground membangun RenderedView `ExportConfig` baru dan memanggil `renderer-svg`; tombol ekspor adalah command eksplisit, bukan serialisasi SVG preview. Style dan visibility RenderedView dari display settings kini juga diteruskan ke preview layar dan ExportConfig. Flutter menerima style RenderedView yang sama di preview dan command ekspor. Precedence frame/scale, metadata, visibility, gaya, mode, dan format memiliki unit/conformance coverage sebelum wiring terbaru. UI ekspor belum menyediakan seluruh field ExportConfig, perubahan wiring terbaru belum diverifikasi, dan fixture-conformance penuh antara Flutter dan SVG Renderer tetap terbuka.
 
 - [x] Jadikan ekspor sebagai kontrak hasil yang harus lengkap dan benar sebelum
   fitur dianggap selesai; jangan menerima output best-effort atau opsi yang
@@ -508,8 +508,9 @@ Pages deployment, dan owner smoke setelah deploy belum selesai.
 - [x] Mode kerja, filter role/overlay, fill/shading, dan tema memiliki nama serta
   perilaku yang dapat dibedakan pengguna. Playground dan Flutter memiliki mode
   selector, role/overlay controls, fill/shading policy, dan tema.
-- [x] Preview settings tidak bocor ke output default. ExportConfig memberi
-  hasil deterministik dan override-nya eksplisit.
+- [x] Pengaturan Linework/ShadedView dan overlay editor tidak bocor ke output.
+  Pengaturan style/visibility RenderedView memang dipakai bersama oleh preview
+  hasil dan ekspor; ExportConfig membawa pengaturan itu pada command ekspor.
 - [x] Ekspor dari Playground memakai `renderer-svg` dengan ExportConfig
   tersendiri; Flutter exporter menerima kontrak ExportConfig dan menguji frame,
   scale, visibility, style, unit, metadata, serta point shapes. Flutter parity

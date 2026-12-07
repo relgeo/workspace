@@ -384,10 +384,20 @@ jobs:
         if: steps.stage.outputs.changed == 'true'
         run: pnpm install --frozen-lockfile
 
+      - name: Synchronize a published package version into the compatibility matrix
+        if: steps.stage.outputs.changed == 'true'
+        env:
+          SUBMODULE_PATH: ${{ steps.metadata.outputs.path }}
+        run: |
+          set -euo pipefail
+          node scripts/sync-compatibility-package-version.mjs --path="$SUBMODULE_PATH"
+          git add docs/compatibility-matrix.json
+
       - name: Regenerate and validate the integration baseline
         if: steps.stage.outputs.changed == 'true'
         run: |
           set -euo pipefail
+          node scripts/test-compatibility-package-version-sync.mjs
           node scripts/verify-baseline.mjs --write
           git add docs/integration-baseline.json
           pnpm run verify:baseline:strict

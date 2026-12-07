@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.4",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-06",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Publish only the new renderer-svg 0.5.3 patch needed by the editor display-controls implementation. The completed aggregate release 0.5.3 remains immutable; all other npm package versions are retained.",
+    "approvalStatus": "approved",
+    "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "The owner merged Renderer PR #3 and published only @relgeo/renderer-svg@0.5.3 with npm 2FA on 2026-12-07 after preflight. Publication is verified by registry gitHead and the post-publish public integration gate; downstream consumer refresh and Pages deployment remain open."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.2"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.4"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.2"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.2"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.2"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.2",
+      "status": "retained"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.4",
+      "status": "retained"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "published"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.2",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.2",
+      "status": "retained"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "renderer-svg",
+      "revision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "summary": "RenderedView physical style fallback and explicit physical SVG stroke units, with scene-unit preview behavior; compatible patch release."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554 and was merged via Renderer PR #3. The owner published 0.5.3 with npm 2FA on 2026-12-07. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876; Flutter source PR #4 passed child CI run 47753193299. Root local Integration passed 38/38. The post-publish root provider run 47770743530 passed verify, public, Flutter conformance, and Flutter Linux/macOS/Windows; the PR-only Pages refresh job was skipped as expected.",
+      "ciRuns": [
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 47750159554,
+          "revision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+          "status": "passed"
+        }
+      ]
+    },
+    "compatibilityCheck": {
+      "command": "pnpm run compatibility:check",
+      "status": "passed",
+      "passed": 301,
+      "failed": 0
+    },
+    "localIntegration": {
+      "command": "node scripts/run-integration-gate.mjs --local",
+      "status": "passed",
+      "passed": 38,
+      "failed": 0,
+      "note": "Completed on the current workspace after a clean dependency restore; strict baseline, package and consumer builds/tests, 33 Playground E2E, Pages artifact provenance, and shared fixtures all passed. Root provider run 47760675287 passed verify and Flutter Linux/macOS/Windows but ran before Renderer publication. The owner later ran the public gate after publish and reported 53/53 passed, including Pages artifact assertions."
+    },
+    "conformanceFixtures": {
+      "command": "pnpm run conformance:fixtures",
+      "status": "passed",
+      "passed": 677,
+      "failed": 0
+    },
+    "crossSurfaceReconciliation": {
+      "command": "pnpm run cross-surface:reconciliation",
+      "status": "passed",
+      "passed": 24,
+      "failed": 0
+    },
+    "baselineSynchronization": {
+      "command": "pnpm run baseline:sync:check",
+      "status": "passed",
+      "passed": 101,
+      "failed": 0
+    },
+    "publicIntegration": {
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "fixtures": 33,
+      "ciRun": 47770743530,
+      "testedRootRevision": "e16b4a2e6aa37615dd15ab3645e498fe4521ef6a",
+      "note": "Owner-reported post-publish public gate on 2026-12-07 passed 53/53. The output included relgeo-docs-site provenance:pages (public registry) and test:pages-artifact; Pages artifact assertions passed for all three Playground assets. Root provider run 47770743530 also passed its public job against this root revision. Earlier provider run 47760675287 failed before the package was available."
+    },
+    "releaseAudit": {
+      "command": "pnpm run release:audit",
+      "status": "passed",
+      "passed": 106,
+      "failed": 0
+    },
+    "registryVerification": {
+      "command": "npm view @relgeo/renderer-svg@0.5.3 version gitHead dist.integrity --json",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "version": "0.5.3",
+      "gitHead": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "gitHeadMatchesSourceChange": true,
+      "distIntegrity": "sha512-F1JdwtkkJlLoWzzmFVgG3Nr4THJkYTC5FaJKRcKYMN/Qv31vZOoNtvXUYhdPybMpZHVst3t8eCvm2t8TPm9jRw==",
+      "verifiedAt": "2026-12-07"
+    },
+    "publicPlaygroundSmoke": {
+      "automated": false,
+      "status": "pending",
+      "url": "https://relgeo.github.io/playground/",
+      "checks": []
+    },
+    "downstreamRefresh": {
+      "status": "pending",
+      "targets": [
+        "relgeo/playground",
+        "relgeo/relgeo.github.io"
+      ]
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "consumer lockfile refresh and CI",
+      "owner review and merge of root PR #447",
+      "Pages deployment and owner smoke"
+    ]
+  }
+}

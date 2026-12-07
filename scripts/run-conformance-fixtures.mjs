@@ -52,6 +52,10 @@ function normalizePreviewSvg(svg) {
   return svg.replace(/\s*<title>[\s\S]*?<\/title>\s*<desc>[\s\S]*?<\/desc>/, "");
 }
 
+function normalizeReviewSvg(svg) {
+  return svg.replace(/[ \t]+$/gm, "").trimEnd();
+}
+
 function checkResolvedSceneSnapshot(fixtureId, actualScene, expectedScene, label) {
   const comparison = core.compareResolvedSceneReplay(
     core.projectResolvedScene(expectedScene),
@@ -292,7 +296,7 @@ for (const fixture of manifest.fixtures) {
     check(!/<script\b/i.test(runtimeSvg) && !/\son[a-z]+\s*=/i.test(runtimeSvg), `${fixture.id}: runtime-diagnostic SVG has no executable markup`);
     if (fixture.expectedOutputPath) {
       const expectedSvg = await readFile(resolve(root, manifest.fixtureRoot, fixture.expectedOutputPath), "utf8");
-      check(runtimeSvg === expectedSvg.trimEnd(), `${fixture.id}: renderer output matches the runtime-diagnostic snapshot`);
+      check(normalizeReviewSvg(runtimeSvg) === normalizeReviewSvg(expectedSvg), `${fixture.id}: renderer output matches the runtime-diagnostic snapshot`);
     }
     if (fixture.expectedResolvedPath) {
       const expectedScene = JSON.parse(await readFile(resolve(root, manifest.fixtureRoot, fixture.expectedResolvedPath), "utf8"));
@@ -430,7 +434,50 @@ for (const fixture of manifest.fixtures) {
     if (typeof previewSource === "string" && previewSource.startsWith("data:image/svg+xml")) {
       const previewSvg = decodeURIComponent(previewSource.split(",", 2)[1]);
       const previewScene = core.compileRelGeo(source, { targetUnit: "px" });
-      const expectedPreviewSvg = renderer.renderToSVG(previewScene, { padding: 0 });
+      // remark-relgeo owns a preview boundary whose default is explicitly
+      // ShadedView. Compare it with the same explicit renderer request rather
+      // than the renderer's final-output default, RenderedView.
+      const expectedPreviewSvg = renderer.renderToSVG(previewScene, {
+        request: {
+          mode: "ShadedView",
+          preview: {
+            mode: "ShadedView",
+            screenSpace: {
+              policy: "Static",
+              strokeWidth: 2,
+              helperStrokeWidth: 1,
+              pointSize: 4,
+              arrowheadSize: 8,
+              markerSize: 6,
+              // Editor controls are points; the renderer consumes CSS px.
+              nonObjectTextSize: 8 * (96 / 72),
+            },
+            visibility: {
+              roles: {
+                point: true,
+                final: true,
+                construction: true,
+                guide: true,
+                centerline: true,
+                hidden: true,
+                section: true,
+                cut: true,
+                fold: true,
+                dimension: true,
+                annotation: true,
+              },
+              overlays: {
+                enabled: false,
+                anchors: false,
+                labels: false,
+                bounds: false,
+                diagnostics: false,
+              },
+            },
+            frame: { padding: 0 },
+          },
+        },
+      });
       check(
         normalizePreviewSvg(previewSvg) === normalizePreviewSvg(expectedPreviewSvg),
         `${fixture.id}: Markdown preview image matches the preview pipeline semantic SVG`,
@@ -445,7 +492,9 @@ for (const fixture of manifest.fixtures) {
     encoding: "utf8",
     env: process.env,
   });
-  check(cli.status === 0 && cli.stdout.trimEnd() === svg, `${fixture.id}: CLI output exactly matches the shared fixture SVG`);
+  const cliScene = core.compileRelGeo(source, { targetUnit: fixture.cliUnit ?? "px" });
+  const cliSvg = renderer.renderToSVG(cliScene);
+  check(cli.status === 0 && cli.stdout.trimEnd() === cliSvg.trimEnd(), `${fixture.id}: CLI output exactly matches the shared fixture SVG`);
 }
 
 const summary = {

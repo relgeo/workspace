@@ -355,6 +355,11 @@ Setelah publish manual, verifikasi bahwa versi yang diharapkan benar-benar terse
 pnpm run release:verify-published
 ~~~
 
+`scripts/run-manual-npm-release-cycle.sh --publish ...` menjalankan `npm publish`
+langsung di terminal agar prompt OTP/2FA npm tetap interaktif. Output publish
+ditampilkan langsung dan tidak disalin ke log `tee`; log langkah preflight dan
+verifikasi sesudah publish tetap disimpan di `.local/release-<version>/`.
+
 Verifier hanya membaca registry dan tidak memerlukan token publish. Checklist urutan publish dan recovery partial release ada di [03-npm-release-guard.md](../docs/plans/03-npm-release-guard.md).
 
 Decision record release lintas-repo disimpan di [`docs/releases/`](../docs/releases/). Validasi snapshot machine-readable baseline dapat dijalankan dengan:

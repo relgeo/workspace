@@ -12,6 +12,29 @@ Kesimpulan audit: tidak ditemukan consumer yang sengaja memakai dependency packa
 
 Inventory ini dapat diulang dengan `pnpm run compatibility:audit`. Command bersifat read-only dan menampilkan warning untuk gap yang memang masih menunggu keputusan kontrak.
 
+## Plan 17 display amendment — pre-adoption default refinement
+
+The original Plan 17 handoff classified the default visibility changes for
+authored `point` and `guide` as breaking from `0.5` to `0.6`. The owner has
+since clarified that RelGeo has no adopting users and that the `0.5.x` line is
+still being matured for practical use. Under the aligned policy, this is a
+`pre-adoption-default-refinement` on the existing `0.5` line, not a syntax or
+geometry break. Repeated manual visual refinements can be collected into a
+`0.5.x` release; they do not each advance the compatibility line.
+
+This disposition does not remove validation: shared fixtures and affected
+consumers must conform before release, explicit authored DSL values and
+geometry/measurement semantics must remain intact, and the changed defaults
+must be documented. No bulk user migration is required while there are no
+adopting users. If users begin relying on the previous defaults, reassess the
+impact before changing them again. The `hidden` role remains rendered
+hidden-line, authored `strokeWidth` without a unit follows `scene.unit`, and an
+authored physical stroke remains invariant under `scene.scale` and
+`views.<id>.scale`. The current disposition is machine-readable in
+[`docs/compatibility-matrix.json`](./compatibility-matrix.json), and the
+contract fixture is
+[`fixtures/visualization/editor-display-policy.v0.5.json`](../fixtures/visualization/editor-display-policy.v0.5.json).
+
 ## Evidence yang diperiksa
 
 | Area | Evidence | Hasil |

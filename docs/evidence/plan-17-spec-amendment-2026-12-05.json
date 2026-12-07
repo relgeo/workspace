@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "recordType": "plan-17-spec-amendment-evidence",
+  "capturedAt": "2026-12-05",
+  "sourceAnchors": [
+    {
+      "path": "docs/plans/17-editor-visualization-and-display-controls.md",
+      "blob": "272dd4664b8f0820450d7fda98406385293baeab"
+    },
+    {
+      "path": "docs/decisions/12-editor-visualization-display-policy.md",
+      "blob": "f6e9c8437aa4a903ab52c0212ecdda6544e6f59b"
+    }
+  ],
+  "protectedContracts": [
+    {
+      "path": "docs/plans/15-end-to-end-workflow-automation.md",
+      "blob": "70bb358b8323bce2aba619249fbbc8456e0797e1"
+    },
+    {
+      "path": "docs/plans/16-global-scene-scale.md",
+      "blob": "aac8038183b273db31bcb4bcf5bee06dee5608bb"
+    }
+  ],
+  "amendment": {
+    "policyId": "plan-17-decision-12-2026-12-05-r1",
+    "compatibilityDisposition": "breaking-on-release-next-line-0.6",
+    "status": "normative-amendment-pre-release",
+    "decisions": [
+      "DSL explicit visible wins over role filters and consumer configuration for the selected target.",
+      "Hidden role remains rendered hidden-line; visibility-off is distinct.",
+      "Point geometry is authored document content and pointShape is distinct from editor overlay markers.",
+      "PreviewConfig owns screen-space presentation preferences; ExportConfig applies only after explicit DSL fields and does not persist editor preferences.",
+      "Authored strokeWidth is a contextual length; explicit physical units remain invariant under scene.scale and views.<id>.scale."
+    ],
+    "migration": [
+      "Audit consumers that relied on the former guide/point implicit defaults.",
+      "Keep active 0.5 consumers on the pre-release line until the coordinated 0.6 package family is published.",
+      "Re-run the display-policy fixture and consumer conformance before adoption claims."
+    ]
+  },
+  "changedArtifacts": [
+    "spec/id/presentation/24-drawing-roles.md",
+    "spec/id/presentation/25-views-sheets.md",
+    "spec/id/presentation/26-metadata.md",
+    "spec/id/presentation/README.md",
+    "spec/id/geometry/14-geometry-objects.md",
+    "spec/id/README.md",
+    "spec/id/appendix/27-summary.md",
+    "docs/compatibility-matrix.json",
+    "docs/compatibility-behavior-audit.md",
+    "fixtures/visualization/editor-display-policy.v0.5.json",
+    "fixtures/manifest.json",
+    "scripts/check-editor-visualization-contract.mjs"
+  ],
+  "validation": [
+    {
+      "command": "node scripts/check-editor-visualization-contract.mjs",
+      "result": "passed",
+      "outputExcerpt": "Editor visualization contract checks passed: fixture, spec amendment, compatibility disposition, and protected invariants are aligned."
+    },
+    {
+      "command": "pnpm run conformance:fixtures",
+      "result": "passed",
+      "outputExcerpt": "summary: 677 passed, 0 failed across 33 fixtures"
+    },
+    {
+      "command": "pnpm run compatibility:check",
+      "result": "passed",
+      "outputExcerpt": "summary: 301 passed, 0 failed"
+    },
+    {
+      "command": "node scripts/verify-plan-17-scope-freeze.mjs",
+      "result": "passed",
+      "outputExcerpt": "Plan 17 scope-freeze guard passed: source hashes, protected paths, allowlist, and scene.scale boundary are intact."
+    }
+  ],
+  "implementationBoundary": "This task freezes the normative spec and shared fixtures. Renderer/editor behavior for every pointShape value and consumer runtime wiring remains a dependent implementation task; this evidence does not claim those runtime surfaces are complete."
+}

@@ -24,6 +24,9 @@ Package aplikasi tidak harus memiliki nomor versi yang sama dengan DSL. Playgrou
 - Package publik yang mengikuti kontrak tersebut berada pada line `0.5.x`.
 - Patch release dapat bergerak mandiri selama tidak mengubah kontrak bahasa atau compatibility surface secara breaking.
 - Perubahan kontrak bahasa yang breaking memindahkan family package yang terdampak ke line berikutnya, misalnya `0.6.x`.
+- Selama compatibility line `0.5` belum dinyatakan matang/adopted oleh pengguna, penyempurnaan default presentasi yang tidak mengubah sintaks, makna geometri/pengukuran, atau nilai eksplisit author dapat dibundel pada line `0.5.x` sebagai **pre-adoption default refinement**. Perubahan berulang dalam satu siklus pematangan tidak masing-masing memicu kenaikan line.
+- Untuk refinement tersebut, semua consumer dan fixture yang terdampak tetap harus diperbarui dan dikonformansikan sebelum rilis. Catat perubahan output dan cara meminta tampilan lama secara eksplisit bila diperlukan. Jika pengguna sudah mengandalkan default itu, evaluasi dampak aktual sebelum menetapkan klasifikasi kompatibilitas; jangan otomatis menyebut setiap perubahan default breaking.
+- Pengecualian pre-adoption ini tidak berlaku untuk sintaks/field yang dihapus atau diubah maknanya, perubahan geometri/pengukuran, atau perubahan nilai DSL eksplisit. Perubahan tersebut tetap melalui aturan breaking dan decision record.
 - Dependency internal `@relgeo/*` pada line sekarang memakai range `^0.5.0`, sehingga patch release kompatibel tetap dapat diambil tanpa mencampur line `0.6`.
 - Peer dependency dan dev dependency yang menunjuk package internal harus memakai line yang sama.
 - Website dan Playground menyatakan compatibility line secara terpisah dari versi aplikasi mereka.
@@ -178,3 +181,4 @@ Jika hanya ada patch release, update package entry dan baseline yang relevan tan
 | 2026-09-16 | Language-service schema diselaraskan dengan parser version policy | enum string/number `0.1`–`0.5` dan default `0.5` ditambahkan; lint, test `66/66`, dan build lulus; package npm publik masih `0.5.0` sampai release patch manual |
 | 2026-09-16 | Decision record enforcement ditambahkan | matrix dan validator memeriksa klasifikasi contract change, rationale, approval status, serta partial-release policy; publish transaction atomik belum diaktifkan |
 | 2026-12-01 | G8 Plan 16 ditutup untuk compatibility boundary | `g8-scene-scale-2026-12-01-r1`; additive `patch-compatible` pada line `0.5`; spec-only freeze tanpa package release, lockfile refresh, atau production deployment; diagnostic contract test ditambahkan |
+| 2026-12-05 | Pengecualian pematangan default presentasi `0.5.x` ditetapkan | Sebelum ada adopsi pengguna, penyempurnaan default presentasi dapat dibundel pada line yang sama; perubahan sintaks, nilai eksplisit, geometri, dan pengukuran tetap mengikuti aturan breaking. Plan17 ditargetkan ke `0.5`; fixture/consumer conformance tetap wajib. |

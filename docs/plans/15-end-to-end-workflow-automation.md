@@ -25,6 +25,31 @@ Scope Pages tetap membangun package dependency yang diperlukan, menjalankan
 browser checks Playground, dan memeriksa build, provenance, serta artifact
 Pages kandidat. Perubahan baseline tanpa perubahan pointer tetap memilih scope
 full.
+Pada 2026-12-06, review kandidat Playground menemukan bahwa browser gate hanya
+berjalan pada scope `pages`, sehingga perubahan gitlink dalam scope `full`
+tidak memeriksa interaksi browser dengan dependency graph terbarunya. Workflow
+kini menjalankan browser checks kandidat pada kedua scope `pages` dan `full`.
+PR #447/run [#47549751371](https://github.com/relgeo/workspace/actions/runs/47549751371)
+membuktikan full scope menjalankan dan meluluskan browser suite, build
+Playground/doc-site candidate, provenance, dan artifact verification pada
+gitlink Playground+Renderer+Flutter yang valid. Public-registry gate tetap
+terpisah dan menunggu Renderer package source terbaru dipublish serta lockfile
+consumer di-refresh.
+Stimulus Renderer 0.5.3 kemudian membuktikan satu gap auto-sync lain:
+repository-dispatch diterima, tetapi root sync berhenti di compatibility check
+karena `docs/compatibility-matrix.json` masih menyimpan `renderer-svg@0.5.2`
+sementara checkout source valid sudah `0.5.3` (run
+[#47550668407](https://github.com/relgeo/workspace/actions/runs/47550668407)).
+Root sync kini mengisi versi matrix dari `package.json` pada exact child SHA
+yang telah lulus CI, hanya untuk paket publik yang terdaftar; guard menolak
+compatibility line berbeda, downgrade, dan nama package yang tidak cocok.
+Failure-injection lokal membuktikan update, idempotensi, dan penolakan tersebut.
+Provider event sesudah workflow ini diterima masih diperlukan untuk menandai
+gap ini tertutup. Kandidat PR #447/run
+[#47552272443](https://github.com/relgeo/workspace/actions/runs/47552272443)
+meluluskan integration verify termasuk failure-injection test sinkronisasi
+versi matrix; run provider child→root yang memakai workflow baru di `main`
+tetap menunggu setelah PR dan rilis Renderer melewati public gate.
 Scope planning berlaku untuk `docs/plans/*.md`, `docs/decisions/*.md`, dan
 indeks naratif ledger `docs/evidence/ledger/README.md`: ia tetap menjalankan validasi statis `verify`,
 tetapi tidak membangun produk atau memicu Pages karena file tersebut bukan
@@ -1882,6 +1907,13 @@ dan dapat auto-merge sesudahnya. Jangan menerapkan PR wajib ke seluruh repo
 tanpa kebutuhan contributor/protection yang jelas. CI child memberi bukti setelah push tanpa mengubah alur owner menjadi PR wajib;
 required checks root tetap berlaku pada sync PR yang dibuat otomatis.
 
+Pemeriksaan visibilitas registry pascapublish pada release runner kini
+mem-poll `npm view` tiap 30 detik hingga 12 percobaan (sekitar 5,5 menit), agar
+propagasi/validasi npm yang terlambat tidak langsung dianggap gagal. Mode tunggu
+hanya dipakai oleh siklus publish manual; gate public biasa tetap one-shot supaya
+release yang belum dipublikasikan gagal cepat. Batas waktu ini belum punya bukti
+provider dari publish nyata.
+
 
 
 ## Release 0.5.3 sebagai stimulus perubahan lintas-submodule
@@ -1926,11 +1958,119 @@ Build, provenance, deploy, dan public smoke lulus untuk doc-site
 `bc1652e6a40dbfe736f0bcfa122283109502a9db`, Playground
 `a3c0aa33015645df8e048bd2c263bbfb4aa64900`, dan spec
 `ff14e939c3a88eca779d20084b7698eb127ab4b0`. Evidence root Integration dan Pages
-tercatat masing-masing pada PR #205 dan #202. Dengan demikian rantai package →
-consumer lockfile/CI → root baseline → Pages deployment dan provider smoke
-kini terbukti pada perubahan nyata. Pemilik juga
+terbaru tercatat masing-masing pada PR #205 dan #202. Sebelumnya Workspace PR
+[#157](https://github.com/relgeo/workspace/pull/157) juga mencatat provider
+artifact sebagai [`pages-deployment-46683879167.json`](../evidence/ledger/pages-deployment-46683879167.json).
+Dengan demikian rantai package → consumer lockfile/CI → root baseline → Pages
+deployment dan provider smoke kini terbukti pada perubahan nyata. Pemilik juga
 mengonfirmasi smoke visual pada Playground publik dengan membandingkan gambar
 yang sama tanpa scale dan dengan `scene.scale: "1:4"`; perbedaannya terlihat.
 Smoke tersebut memverifikasi perubahan nyata pada consumer publik, dan record
 release 0.5.3 kini `completed`. Rincian command package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).
+
+## Perubahan nyata berikutnya: RenderedView dan ekspor (2026-12-07)
+
+Perubahan RenderedView di Rencana 17 sekarang menjadi stimulus berikutnya untuk
+menguji alur source → CI child → root integration → release/consumer:
+
+| Repo | Commit branch | Bukti terbaru | Tahap berikutnya |
+| --- | --- | --- | --- |
+| `renderer-svg` | `7f477dc9fd688b05ae0dbb5f79493d64afb802a9` | Child CI run [47750159554](https://github.com/relgeo/renderer-svg/actions/runs/47750159554) lulus setelah assertion lama yang mengharapkan stroke tanpa unit diperbarui agar menguji `mm`. | Root gitlink/integration, merge ke `main`, dan publish npm manual. |
+| `playground` | `900bcbdb77aafb0dfc8d86256edf638d87ca6a1c` | CI child [run 47754037535](https://github.com/relgeo/playground/actions/runs/47754037535) lulus (lint, build, 33 E2E), termasuk nama ekspor setelah rename dan ukuran font SVG bersatuan. | Root Integration pada pointer terbaru; setelah paket tersedia, refresh consumer/deployment. |
+| `flutter` | `5defac8f51bb62d957912baf800090fd58962479` | Full suite lokal `387/387`, `flutter analyze` bersih; seluruh job PR [#4](https://github.com/relgeo/flutter/pull/4) dan dispatch [run 47753092734](https://github.com/relgeo/flutter/actions/runs/47753092734) lulus di Linux, Windows, dan macOS. | Root Integration pada pointer terbaru; inspeksi visual Flutter masih oleh pemilik. |
+
+Pemilik produk telah menyatakan preview dan ekspor RenderedView di Playground
+benar secara visual di Chrome. Ini bukan uji cetak 100%. Perubahan hanya berada
+pada branch sumber dan belum dipromosikan ke `main`; karena itu jangan klaim
+relay child-CI main → root intake selesai untuk stimulus ini sebelum source
+digabung ke main dan intake root untuk commit yang sama lulus. Release record
+[`0.5.4`](../releases/0.5.4.md) menetapkan satu-satunya package yang perlu
+diterbitkan: `@relgeo/renderer-svg@0.5.3`. Owner melakukan preflight dan publish
+npm dengan 2FA secara manual; setelah publikasi, coordinator dapat menguji
+registry, menyegarkan lockfile consumer, menjalankan public gate, dan memicu
+deployment Pages.
+
+### Audit lanjutan setelah CI kandidat pertama
+
+Root candidate lama [run 47750714559](https://github.com/relgeo/workspace/actions/runs/47750714559)
+menguji baseline dan gitlink lama: verifier gagal pada empat pointer drift dan
+job Flutter memakai commit sebelum koreksi test/golden. Temuan itu sudah
+ditangani dengan generator resmi `node scripts/verify-baseline.mjs --write`;
+strict baseline kini lulus `89/89`. Local conformance fixture suite lulus
+`677/677` pada workspace kandidat. Playground commit
+`900bcbdb77aafb0dfc8d86256edf638d87ca6a1c` dan Flutter commit
+`5defac8f51bb62d957912baf800090fd58962479` kini menjadi gitlink root; CI child
+terbaru keduanya lulus.
+
+Root PR [#447](https://github.com/relgeo/workspace/pull/447) telah diperbarui
+dengan baseline dan pointer itu; hasil root CI untuk kandidat baru masih perlu
+ditunggu sebelum dihitung sebagai bukti lintas-repo. `public` tetap menunggu
+owner menerbitkan `@relgeo/renderer-svg@0.5.3` secara manual; registry masih
+menyediakan `0.5.2`. Source PR renderer, Playground, dan Flutter belum digabung
+ke `main`, sehingga relay alami `main` → root/Pages untuk stimulus ini belum
+terbukti. Uji cetak fisik pada actual size/100% juga belum dilakukan.
+
+### Validasi ulang setelah koreksi renderer dan fixture (2026-12-07)
+
+Root Integration candidate [run #47755074582](https://github.com/relgeo/workspace/actions/runs/47755074582)
+masih mereferensikan gitlink Playground `900bcbdb`; run itu gagal pada verify
+karena E2E belum menerima suffix fisik `mm` dan pembanding Markdown belum
+memakai seluruh konfigurasi preview plugin. Perbaikannya sekarang ada pada
+branch: assertion ekspor menerima bentuk lama unitless dan bentuk baru `mm`,
+serta fixture runner menyamakan target unit CLI dan konfigurasi `screenSpace`/
+visibility Markdown. Snapshot SVG baseline kini mencatat stroke fisik eksplisit.
+
+Bukti setelah koreksi: Playground commit
+`45e3a7576880b54382a8daedd9288bb002cf6db2` lulus child CI
+[#47757231876](https://github.com/relgeo/playground/actions/runs/47757231876)
+(lint, build, dan 33 E2E). Root workspace local Integration gate lulus `38/38`
+setelah dependencies pulih, shared fixtures lulus `677/677`, strict baseline
+lulus `87/87`, release audit `106/106`, compatibility check `301/301`, dan
+release record `0.5.4` `20/20`. Cross-surface reconciliation lulus `24/24`,
+baseline sync `101/101`, dependency graph `286/286`, dan evidence ledger memuat
+246 record valid. Flutter Linux/macOS/Windows lulus di root run
+#47755074582; perubahan Flutter child CI juga lulus pada #47753193299.
+
+Root PR [#447](https://github.com/relgeo/workspace/pull/447) telah menjalankan
+provider candidate terbaru [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
+pada pointer dan fixture yang telah dikoreksi. `verify` lulus; Flutter Linux,
+macOS, dan Windows juga lulus. `public` gagal dengan 25/30 stage lulus karena
+kelima instalasi consumer tidak menemukan `@relgeo/renderer-svg@0.5.3`; npm
+masih menyediakan `0.5.2`. Pages sengaja diskip sampai public dependency ada.
+Source PR Renderer [#3](https://github.com/relgeo/renderer-svg/pull/3), Flutter
+[#4](https://github.com/relgeo/flutter/pull/4), dan Playground
+[#8](https://github.com/relgeo/playground/pull/8) masih terbuka dan CI child
+masing-masing lulus. Langkah manual tersisa untuk menutup rantai:
+maintainer menggabungkan source PR tersebut, menjalankan preflight rilis dari
+workspace bersih, lalu owner mempublish satu package `@relgeo/renderer-svg@0.5.3`
+dengan npm 2FA. Gate `public` memang belum dapat lulus sebelum versi package
+tersedia; ia bukan prasyarat untuk memulai preflight/publish. Setelah registry
+memverifikasinya, coordinator dapat melanjutkan refresh consumer, public gate,
+dan Pages. Uji cetak aktual 100% masih belum dilakukan.
+
+### Bukti pascapublikasi Renderer 0.5.3 (2026-12-07)
+
+Owner menyelesaikan merge Renderer PR [#3](https://github.com/relgeo/renderer-svg/pull/3)
+dan memublikasikan `@relgeo/renderer-svg@0.5.3` dengan npm 2FA. Pemeriksaan
+registry mengembalikan `gitHead` `7f477dc9fd688b05ae0dbb5f79493d64afb802a9`,
+sesuai source change pada release record, dan integrity
+`sha512-F1JdwtkkJlLoWzzmFVgG3Nr4THJkYTC5FaJKRcKYMN/Qv31vZOoNtvXUYhdPybMpZHVst3t8eCvm2t8TPm9jRw==`.
+Owner kemudian melaporkan gate publik pascapublikasi `53/53` lulus. Output
+mencakup provenance Pages melalui public registry dan assertion artifact untuk
+tiga aset Playground. Ini menutup bukti bahwa package yang dipublikasikan dapat
+dikonsumsi oleh full public integration graph dan artifact site dapat dibangun.
+
+Provider candidate [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
+berjalan sebelum publikasi; kegagalan public di sana adalah hasil historis yang
+benar untuk registry saat itu, bukan hasil gate pascapublikasi. Setelah package
+terbit, root provider Integration [#47770743530](https://github.com/relgeo/workspace/actions/runs/47770743530)
+lulus pada revision `e16b4a2e6aa37615dd15ab3645e498fe4521ef6a`: `verify`,
+`public`, Flutter conformance, serta build Flutter Linux/macOS/Windows. Pages
+refresh dilewati karena run ini berasal dari PR. Sesudah pemilik meninjau dan
+menggabungkan root PR #447, consumer lockfile refresh/CI, Pages deployment, dan
+smoke publik tetap perlu dikonfirmasi.
+Release record `0.5.4` diperbarui dengan bukti publikasi, registry, dan gate;
+status release tetap belum selesai sampai fan-out consumer dan deployment
+terbukti. Pengalaman EOTP juga memperbaiki script release: `npm publish` kini
+berjalan langsung di terminal agar prompt OTP/2FA tidak tertutup oleh `tee`.

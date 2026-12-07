@@ -2074,3 +2074,36 @@ Release record `0.5.4` diperbarui dengan bukti publikasi, registry, dan gate;
 status release tetap belum selesai sampai fan-out consumer dan deployment
 terbukti. Pengalaman EOTP juga memperbaiki script release: `npm publish` kini
 berjalan langsung di terminal agar prompt OTP/2FA tidak tertutup oleh `tee`.
+
+### Evidence release 0.5.4 sampai Pages (2026-12-07)
+
+Rantai nyata pascapublikasi `@relgeo/renderer-svg@0.5.3` kini selesai sampai
+deployment. Coordinator run `47773073376` membuat consumer PR Playground
+[#9](https://github.com/relgeo/playground/pull/9) dan doc-site
+[#11](https://github.com/relgeo/relgeo.github.io/pull/11); keduanya lulus CI,
+merge, dan website revision `939585650f88c8074207a46e5dff838f9088626a`
+diterima sebagai gitlink root.
+
+Masih ada langkah manual yang mengungkap gap otomasi release: maintainer harus
+mengubah consumer dan `downstreamRefresh` pada release record lewat root PR
+[#478](https://github.com/relgeo/workspace/pull/478) agar gate Pages terbuka.
+Sesudah PR itu masuk, Root Integration
+[#47776238225](https://github.com/relgeo/workspace/actions/runs/47776238225)
+lulus pada root `52e0c07c21e24e25512d11aad718a90d1433ee4d` dan memicu Pages.
+Deployment [#47776824015](https://github.com/relgeo/relgeo.github.io/actions/runs/47776824015)
+lulus beserta canonical public smoke. Root intake otomatis memvalidasi provider
+run/artifact dan mencatat ledger
+[`pages-deployment-47776824015.json`](../evidence/ledger/pages-deployment-47776824015.json);
+PR evidence [#480](https://github.com/relgeo/workspace/pull/480) auto-merge
+setelah 8/8 checks. Browser smoke langsung juga mengamati Playground publik
+mencapai `READY` dan memuat contoh `scene.scale: 1:4`.
+
+Rantai source/package → consumer lockfile dan CI → root gate → Pages deployment
+dan smoke kini punya bukti provider untuk stimulus rilis 0.5.4. Ini belum
+menghapus pekerjaan manual pada awal fan-out: saat ini tidak ada intake yang
+secara otomatis mengubah status consumer dan `downstreamRefresh` pada release
+record dari hasil coordinator/consumer PR. PR #478 adalah pembaruan manual yang
+membuka gate; pengotomatisasian status terverifikasi tersebut menjadi gap
+lanjutan Plan 15. Manual npm publication dengan 2FA juga tetap kebijakan yang
+disengaja. Uji cetak fisik actual-size tidak dilakukan dan bukan klaim workflow
+ini.

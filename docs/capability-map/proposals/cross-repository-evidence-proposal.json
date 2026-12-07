@@ -67,6 +67,7 @@
       "freshness": {
         "status": "historical",
         "staleRoles": [
+          "website-source",
           "embedded-playground",
           "language-specification"
         ],

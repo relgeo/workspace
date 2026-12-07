@@ -92,7 +92,7 @@ for (const node of nodes) {
 const repositoryIds = new Map(nodes.map((node) => [node.repository, node.id]));
 for (const node of nodes) {
   for (const workflowFile of listWorkflowFiles(node)) {
-    const workflowPath = path.relative(root, workflowFile).split(path.sep).join("/");
+    const workflowPath = path.relative(repositoryRoot(node.id), workflowFile).split(path.sep).join("/");
     const source = fs.readFileSync(workflowFile, "utf8");
     for (const reference of externalWorkflowRepositoryReferences(source)) {
       const targetId = repositoryIds.get(reference.repository);

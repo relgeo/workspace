@@ -198,6 +198,10 @@ assert.match(syncWorkflow, /git -C "\$SUBMODULE_PATH" checkout --detach "\$SUBMO
 assert.match(syncWorkflow, /git -C "\$SUBMODULE_PATH" status --porcelain/);
 assert.match(syncWorkflow, /git ls-tree HEAD "\$SUBMODULE_PATH" \| awk '\{print \$3\}'/);
 assert.match(syncWorkflow, /git add "\$SUBMODULE_PATH"/);
+assert.doesNotMatch(syncWorkflow, /merge-base --is-ancestor "\$current_sha" "\$SUBMODULE_SHA"/,
+  "a successful current main revision may replace a squash-divergent accepted gitlink");
+assert.match(syncWorkflow, /merge-base --is-ancestor "\$SUBMODULE_SHA" "\$main_sha"/,
+  "the synchronized child revision must still be reachable from child main");
 assert.match(syncWorkflow, /changed=false/);
 assert.match(syncWorkflow, /node scripts\/verify-baseline\.mjs --write/);
 assert.match(syncWorkflow, /pnpm run verify:baseline:strict/);

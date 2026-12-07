@@ -1907,6 +1907,13 @@ dan dapat auto-merge sesudahnya. Jangan menerapkan PR wajib ke seluruh repo
 tanpa kebutuhan contributor/protection yang jelas. CI child memberi bukti setelah push tanpa mengubah alur owner menjadi PR wajib;
 required checks root tetap berlaku pada sync PR yang dibuat otomatis.
 
+Pemeriksaan visibilitas registry pascapublish pada release runner kini
+mem-poll `npm view` tiap 30 detik hingga 12 percobaan (sekitar 5,5 menit), agar
+propagasi/validasi npm yang terlambat tidak langsung dianggap gagal. Mode tunggu
+hanya dipakai oleh siklus publish manual; gate public biasa tetap one-shot supaya
+release yang belum dipublikasikan gagal cepat. Batas waktu ini belum punya bukti
+provider dari publish nyata.
+
 
 
 ## Release 0.5.3 sebagai stimulus perubahan lintas-submodule

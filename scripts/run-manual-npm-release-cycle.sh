@@ -114,7 +114,7 @@ for package_dir in "${package_dirs[@]}"; do
   ) 2>&1 | tee "${report_dir}/publish-${package_dir//\//-}.log"
 done
 
-run_step "registry-verification" pnpm run release:verify-published
+run_step "registry-verification" pnpm run release:verify-published -- --wait
 run_step "public-integration" pnpm run integration:public
 
 echo

@@ -2048,3 +2048,26 @@ dengan npm 2FA. Gate `public` memang belum dapat lulus sebelum versi package
 tersedia; ia bukan prasyarat untuk memulai preflight/publish. Setelah registry
 memverifikasinya, coordinator dapat melanjutkan refresh consumer, public gate,
 dan Pages. Uji cetak aktual 100% masih belum dilakukan.
+
+### Bukti pascapublikasi Renderer 0.5.3 (2026-12-07)
+
+Owner menyelesaikan merge Renderer PR [#3](https://github.com/relgeo/renderer-svg/pull/3)
+dan memublikasikan `@relgeo/renderer-svg@0.5.3` dengan npm 2FA. Pemeriksaan
+registry mengembalikan `gitHead` `7f477dc9fd688b05ae0dbb5f79493d64afb802a9`,
+sesuai source change pada release record, dan integrity
+`sha512-F1JdwtkkJlLoWzzmFVgG3Nr4THJkYTC5FaJKRcKYMN/Qv31vZOoNtvXUYhdPybMpZHVst3t8eCvm2t8TPm9jRw==`.
+Owner kemudian melaporkan gate publik pascapublikasi `53/53` lulus. Output
+mencakup provenance Pages melalui public registry dan assertion artifact untuk
+tiga aset Playground. Ini menutup bukti bahwa package yang dipublikasikan dapat
+dikonsumsi oleh full public integration graph dan artifact site dapat dibangun.
+
+Provider candidate [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
+berjalan sebelum publikasi; kegagalan public di sana adalah hasil historis yang
+benar untuk registry saat itu, bukan hasil gate pascapublikasi. Root provider
+Integration harus dijalankan ulang pada candidate terbaru untuk memperoleh
+bukti GitHub CI pascapublikasi. Sesudah root PR diterima, consumer lockfile
+refresh/CI, Pages deployment, dan smoke publik masih perlu dikonfirmasi.
+Release record `0.5.4` diperbarui dengan bukti publikasi, registry, dan gate;
+status release tetap belum selesai sampai fan-out consumer dan deployment
+terbukti. Pengalaman EOTP juga memperbaiki script release: `npm publish` kini
+berjalan langsung di terminal agar prompt OTP/2FA tidak tertutup oleh `tee`.

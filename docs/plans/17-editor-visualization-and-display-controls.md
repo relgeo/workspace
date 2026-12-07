@@ -752,3 +752,16 @@ untuk workflow automation lintas repo. Otomasi Rencana 15 digunakan untuk
 mengirim, memeriksa, dan mempromosikan perubahan sesuai dependency graph serta
 aturan accepted gate. Ia tidak menentukan semantik mode tampilan atau
 menggantikan keputusan produk dalam kebijakan ini.
+
+### 10.1 Renderer terbit dan gate publik pascapublish (2026-12-07)
+
+Renderer PR #3 telah digabung dan owner menerbitkan
+`@relgeo/renderer-svg@0.5.3` dengan npm 2FA. Registry memverifikasi versi,
+`gitHead` yang cocok dengan source `7f477dc9fd688b05ae0dbb5f79493d64afb802a9`,
+dan tarball integrity; detail tercatat di release record
+[`0.5.4.json`](../releases/0.5.4.json). Owner melaporkan public Integration
+pascapublish lulus `53/53`, termasuk pemeriksaan provenance Pages dan tiga
+Playground assets. Root provider candidate yang tercatat pada bagian 12.9
+berjalan sebelum package diterbitkan, sehingga perlu rerun untuk bukti provider
+CI pascapublish. Consumer refresh, Pages deployment, inspeksi visual Flutter,
+dan print aktual 100% masih belum dikonfirmasi.

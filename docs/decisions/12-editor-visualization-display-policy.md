@@ -1372,6 +1372,18 @@ menjalankan preflight lalu npm publish dengan 2FA setelah source diterima.
 Preview dan ekspor Playground sudah ditinjau manual oleh pemilik, tetapi belum
 ada uji cetak fisik actual size/100% maupun inspeksi visual Flutter.
 
+### 12.10 Status publikasi dan gate pascapublish (2026-12-07)
+
+Renderer PR #3 telah digabung dan owner menerbitkan
+`@relgeo/renderer-svg@0.5.3` dengan npm 2FA. Registry mengonfirmasi source
+`gitHead` `7f477dc9fd688b05ae0dbb5f79493d64afb802a9` dan integrity tarball.
+Owner melaporkan public Integration pascapublish lulus `53/53`, termasuk
+provenance Pages dan assertion tiga aset Playground. Root provider CI yang
+dirujuk bagian sebelumnya berjalan sebelum publish; rerun dibutuhkan untuk
+membuktikan keadaan registry baru di provider. Consumer refresh dan Pages
+deployment tetap belum dibuktikan. Release record terperinci ada di
+[`0.5.4.json`](../releases/0.5.4.json).
+
 ## 13. Referensi
 
 Semua referensi berikut adalah dokumentasi resmi vendor, diperiksa pada

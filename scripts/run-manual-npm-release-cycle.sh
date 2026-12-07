@@ -107,11 +107,11 @@ for package_dir in "${package_dirs[@]}"; do
   fi
 
   echo
-  echo "==> Publishing ${package_dir}"
+  echo "==> Publishing ${package_dir} (interactive npm authentication)"
   (
     cd "$package_dir"
     npm publish --access public
-  ) 2>&1 | tee "${report_dir}/publish-${package_dir//\//-}.log"
+  )
 done
 
 run_step "registry-verification" pnpm run release:verify-published -- --wait

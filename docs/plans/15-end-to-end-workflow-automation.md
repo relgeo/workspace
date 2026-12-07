@@ -2255,5 +2255,18 @@ workspace; token default workflow tetap read-only.
 
 Policy branch parsing, identitas PR bot/change set, serta hasil compare
 fail-closed diuji melalui `child-ci:contract:test`; cakupan token dan timeout
-diuji melalui `workflow:security:test`. Validasi CI dan uji pascamerge akan
-ditambahkan setelah PR perubahan ini diproses.
+diuji melalui `workflow:security:test`. Kedua pemeriksaan lokal lulus. PR
+[#551](https://github.com/relgeo/workspace/pull/551) merge sebagai root
+`e347c12fda6a07ace58f691581b2dbf220601d32` setelah seluruh required checks pada
+[Integration PR run #47827768571](https://github.com/relgeo/workspace/actions/runs/47827768571)
+lulus, termasuk Flutter seluruh platform, public integration, verify, dan
+candidate Pages browser/build checks.
+
+Job cleanup berjalan pada Integration `main`
+[#47829200979](https://github.com/relgeo/workspace/actions/runs/47829200979),
+selesai sukses dalam 5 detik, dan melaporkan `0 closed, 0 retained`: saat itu
+memang tidak ada kandidat stale. Ini membuktikan pemicu, token, pembacaan gitlink,
+dan pencarian PR berjalan di provider, tetapi aksi penutupan terhadap PR stale
+nyata belum mendapat stimulus. Perilaku positif dan fail-closed untuk kandidat
+telah dicakup oleh kontrak lokal/CI; PR stale berikutnya akan memberi bukti
+provider atas penutupan aktual.

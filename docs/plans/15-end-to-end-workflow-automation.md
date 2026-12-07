@@ -2205,3 +2205,38 @@ Ketiganya ditutup sebagai superseded. Ini pembersihan manual: workflow saat ini
 hanya menutup sync PR lama ketika ada kandidat baru yang berubah untuk child
 yang sama. Ia belum menyapu PR lama setelah gitlink child diterima lewat jalur
 lain.
+
+### Perbaikan point sizing Playground dan refresh Pages otomatis (2026-12-07)
+
+Playground publik semula memilih authored point berdasarkan
+`data-role="point"`. Atribut tersebut adalah semantic role (`final`, `guide`,
+dan seterusnya), bukan geometry type; akibatnya authored point dengan role
+lain tidak menerima kompensasi ukuran layar dan ukurannya berubah saat zoom.
+Playground memperbaiki seleksi dengan mencocokkan ID SVG dengan object bertipe
+`point` pada resolved scene/view, serta menambah regresi E2E untuk point
+ber-role `final`. PR [#8](https://github.com/relgeo/playground/pull/8) merge
+pada `625463993d8f6f3daf8a92e57e7b741031eb6f86`; child CI
+[#47822484548](https://github.com/relgeo/playground/actions/runs/47822484548)
+dan CI main [#47822864336](https://github.com/relgeo/playground/actions/runs/47822864336)
+lulus.
+
+Notifier Playground mengirim event alami ke workspace. Workflow
+`Sync validated submodule baseline` memverifikasi run child, membuat root sync
+PR [#542](https://github.com/relgeo/workspace/pull/542), dan mengaktifkan
+auto-merge setelah required checks. PR itu merge sebagai root
+`0db0bde45395686f044dba605d790b15a837f2a3`. Root Integration pascamerge
+[#47823604644](https://github.com/relgeo/workspace/actions/runs/47823604644)
+lulus, termasuk build Playground kandidat, browser checks, build doc-site,
+provenance, dan artifact Pages. Tahap `Refresh Pages from accepted baseline`
+mendispatch deployment otomatis; Pages run
+[#47824006114](https://github.com/relgeo/relgeo.github.io/actions/runs/47824006114)
+lulus build, deploy, dan canonical smoke test. Browser publik kemudian berhasil
+dimuat dengan status `READY`.
+
+Rantai perubahan Playground main → child CI/notifier → gitlink root baru →
+root integration → build/deploy doc-site kini terbukti lagi dengan stimulus
+perilaku nyata dan tanpa mengedit pin SHA di `.mjs` atau workflow. E2E regresi
+menetapkan point dengan semantic role berbeda tetap mengikuti konfigurasi dan
+zoom. E2E lokal tidak dapat dijalankan pada mesin ini karena binding native
+Rolldown gagal dimuat akibat ketidakcocokan Team ID macOS; validasi regresi
+berjalan di CI Playground dan browser checks kandidat Pages di GitHub Actions.

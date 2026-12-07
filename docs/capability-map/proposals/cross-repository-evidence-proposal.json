@@ -19,26 +19,26 @@
       "proposedAction": "attach-evidence-reference-for-maintainer-review",
       "currentStatusChange": "none",
       "evidence": {
-        "ledgerPath": "docs/evidence/ledger/pages-deployment-47497181600.json",
-        "proofId": "sha256:127b341578e8d92430580b6e22d8b67bbee0e01b3a4974c988446ea42105c5e2",
-        "recordedAt": "2026-12-05T08:05:05.000Z",
-        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/47497181600",
-        "sourceRevision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
-        "acceptedRootRevision": "9a0b391f7570029c6e4756332a5452af81388b87",
+        "ledgerPath": "docs/evidence/ledger/pages-deployment-47776824015.json",
+        "proofId": "sha256:b62c5b429cdcc018705e3415e04c818c4e3fb701d6345fdbdc0b6860270a85c9",
+        "recordedAt": "2026-12-07T08:03:58.000Z",
+        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/47776824015",
+        "sourceRevision": "939585650f88c8074207a46e5dff838f9088626a",
+        "acceptedRootRevision": "52e0c07c21e24e25512d11aad718a90d1433ee4d",
         "relatedRevisions": [
           {
             "repository": "relgeo/playground",
-            "revision": "a3c0aa33015645df8e048bd2c263bbfb4aa64900",
+            "revision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
             "role": "embedded-playground"
           },
           {
             "repository": "relgeo/spec",
-            "revision": "ff14e939c3a88eca779d20084b7698eb127ab4b0",
+            "revision": "85e0b0390686d50b311f23d1db3727a43b3da952",
             "role": "language-specification"
           },
           {
             "repository": "relgeo/relgeo.github.io",
-            "revision": "f5c6535292597045cde43eea872c3fc45b5e1ef0",
+            "revision": "939585650f88c8074207a46e5dff838f9088626a",
             "role": "website-source"
           }
         ],
@@ -47,30 +47,26 @@
         "artifacts": [
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "47497181600",
-            "artifactId": "15923235968",
-            "name": "github-pages",
-            "digest": "sha256:15c48ee0e12caca91a50374d62391ba119f9a147dd8e2e44e2fc57e3507cdf70",
-            "expiresAt": "2027-03-05T08:04:07.000Z"
+            "runId": "47776824015",
+            "artifactId": "16040337104",
+            "name": "pages-deployment-evidence-47776824015-1",
+            "digest": "sha256:3079183aede99ee7b82133bece7e987720de61e9b203e748da8c1a4a25e7d2c1",
+            "expiresAt": "2027-03-07T08:02:53.000Z"
           },
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "47497181600",
-            "artifactId": "15923260942",
-            "name": "pages-deployment-evidence-47497181600-1",
-            "digest": "sha256:47311e8fa154434310ddf49adac8fa22ec8fd46b10a284ff240bbae1ffc1dc98",
-            "expiresAt": "2027-03-05T08:04:07.000Z"
+            "runId": "47776824015",
+            "artifactId": "16040797955",
+            "name": "github-pages",
+            "digest": "sha256:4b6729df14f11b9ebaa66673cd53f779f5f004edff92d82c5cf2229ed741e09d",
+            "expiresAt": "2027-03-07T08:02:53.000Z"
           }
         ],
         "claimLimit": "Proves this Pages workflow attempt completed deployment and its public smoke test for the recorded baseline. It does not prove every public route, browser, or consumer integration, and the raw provider artifacts expire."
       },
       "freshness": {
-        "status": "historical",
-        "staleRoles": [
-          "website-source",
-          "embedded-playground",
-          "language-specification"
-        ],
+        "status": "current",
+        "staleRoles": [],
         "unavailableRoles": []
       },
       "reviewBoundary": "Evidence candidate only. Freshness compares accepted-root ancestry and required source revisions with current root gitlinks. A maintainer still reviews status, scope, and remaining acceptance criteria; this proposal does not change the capability matrix."

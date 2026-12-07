@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "The owner merged Renderer PR #3 and published only @relgeo/renderer-svg@0.5.3 with npm 2FA on 2026-12-07 after preflight. Publication is verified by registry gitHead and the post-publish public integration gate; downstream consumer refresh and Pages deployment remain open."
+    "notes": "The owner merged Renderer PR #3 and published only @relgeo/renderer-svg@0.5.3 with npm 2FA on 2026-12-07 after preflight. Registry gitHead and the post-publish public integration gate passed. Consumer lockfile PRs #9 and #11 merged with CI passing; Pages deployment and owner smoke remain open."
   },
   "releaseOrder": [
     "spec",
@@ -124,13 +124,13 @@
       "path": "playground",
       "name": "relgeo-playground",
       "version": "0.4.0",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "path": "relgeo.github.io",
       "name": "relgeo-docs-site",
       "version": "0.5.0",
-      "status": "pending"
+      "status": "verified"
     }
   ],
   "sourceChanges": [
@@ -218,11 +218,33 @@
       "checks": []
     },
     "downstreamRefresh": {
-      "status": "pending",
+      "status": "verified",
+      "previewStatus": "ready",
+      "coordinatorRun": 47773073376,
       "targets": [
         "relgeo/playground",
         "relgeo/relgeo.github.io"
-      ]
+      ],
+      "packages": [
+        "@relgeo/renderer-svg@0.5.3"
+      ],
+      "pullRequests": [
+        {
+          "repository": "relgeo/playground",
+          "number": 9,
+          "revision": "be8ff989b82bc8d229e1e925da6afa54b19fc7eb",
+          "status": "merged",
+          "ci": "passed"
+        },
+        {
+          "repository": "relgeo/relgeo.github.io",
+          "number": 11,
+          "revision": "939585650f88c8074207a46e5dff838f9088626a",
+          "status": "merged",
+          "ci": "passed"
+        }
+      ],
+      "note": "The coordinator refreshed both published-package consumer lockfiles. Playground PR #9 and website PR #11 were merged after consumer CI passed. The accepted workspace baseline includes website revision 939585650f88c8074207a46e5dff838f9088626a. Pages deployment has not yet run for this refresh; it is dispatched after this verified record reaches main. Public Playground smoke remains a separate owner check."
     }
   },
   "followUp": {
@@ -230,8 +252,6 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "consumer lockfile refresh and CI",
-      "owner review and merge of root PR #447",
       "Pages deployment and owner smoke"
     ]
   }

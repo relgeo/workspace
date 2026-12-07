@@ -3,7 +3,7 @@
   "releaseVersion": "0.5.4",
   "baseReleaseVersion": "0.5.0",
   "compatibilityLine": "0.5",
-  "status": "planned",
+  "status": "completed",
   "recordedAt": "2026-12-06",
   "publicationMode": "manual-2fa",
   "decision": {
@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "The owner merged Renderer PR #3 and published only @relgeo/renderer-svg@0.5.3 with npm 2FA on 2026-12-07 after preflight. Registry gitHead and the post-publish public integration gate passed. Consumer lockfile PRs #9 and #11 merged with CI passing; Pages deployment and owner smoke remain open."
+    "notes": "The owner merged Renderer PR #3 and published only @relgeo/renderer-svg@0.5.3 with npm 2FA on 2026-12-07 after preflight. Registry gitHead and the post-publish public integration gate passed. Consumer lockfile PRs #9 and #11 merged with CI passing; root Integration refreshed Pages, deployment and its canonical public smoke passed, and a direct browser smoke observed the Playground READY."
   },
   "releaseOrder": [
     "spec",
@@ -213,9 +213,26 @@
     },
     "publicPlaygroundSmoke": {
       "automated": false,
-      "status": "pending",
+      "status": "passed",
       "url": "https://relgeo.github.io/playground/",
-      "checks": []
+      "checks": [
+        "Pages workflow run 47776824015 deployed the accepted root baseline and its canonical public smoke passed; evidence was recorded in ledger PR #480.",
+        "Opened the deployed public Playground in Chrome; the page resolved to READY and loaded the current example.",
+        "The Playground showed scene.scale: 1:4 and RenderedView controls on the deployed page. Physical printing at actual size was not part of this smoke."
+      ],
+      "evidence": "Pages deployment ledger record docs/evidence/ledger/pages-deployment-47776824015.json; direct browser observation on 2026-12-07."
+    },
+    "pagesDeployment": {
+      "status": "passed",
+      "run": 47776824015,
+      "url": "https://relgeo.github.io/",
+      "acceptedRootRevision": "52e0c07c21e24e25512d11aad718a90d1433ee4d",
+      "websiteRevision": "939585650f88c8074207a46e5dff838f9088626a",
+      "playgroundRevision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
+      "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
+      "evidencePullRequest": 480,
+      "ledgerRecord": "docs/evidence/ledger/pages-deployment-47776824015.json",
+      "publicSmoke": "passed"
     },
     "downstreamRefresh": {
       "status": "verified",
@@ -244,15 +261,46 @@
           "ci": "passed"
         }
       ],
-      "note": "The coordinator refreshed both published-package consumer lockfiles. Playground PR #9 and website PR #11 were merged after consumer CI passed. The accepted workspace baseline includes website revision 939585650f88c8074207a46e5dff838f9088626a. Pages deployment has not yet run for this refresh; it is dispatched after this verified record reaches main. Public Playground smoke remains a separate owner check."
+      "rootSyncPullRequests": [
+        {
+          "number": 473,
+          "revision": "939585650f88c8074207a46e5dff838f9088626a",
+          "status": "merged"
+        }
+      ],
+      "note": "The coordinator refreshed both published-package consumer lockfiles. Playground PR #9 and website PR #11 were merged after consumer CI passed. Root PR #478 recorded their verified status and enabled the Pages gate. Root Integration on accepted revision 52e0c07c21e24e25512d11aad718a90d1433ee4d passed and dispatched Pages run 47776824015; deployment and canonical public smoke passed and were ingested by auto-merged evidence PR #480."
     }
   },
   "followUp": {
     "automatedPublishing": "not-enabled",
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "openGates": [
-      "Pages deployment and owner smoke"
+    "openGates": []
+  },
+  "matrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
+    "packages": [
+      { "path": "geometry", "name": "@relgeo/geometry", "version": "0.5.2" },
+      { "path": "core", "name": "@relgeo/core", "version": "0.5.4" },
+      { "path": "renderer-svg", "name": "@relgeo/renderer-svg", "version": "0.5.3" },
+      { "path": "language-service", "name": "@relgeo/language-service", "version": "0.5.2" },
+      { "path": "remark-relgeo-hl", "name": "@relgeo/remark-relgeo-hl", "version": "0.5.1" },
+      { "path": "remark-relgeo", "name": "@relgeo/remark-relgeo", "version": "0.5.1" },
+      { "path": "cli", "name": "@relgeo/cli", "version": "0.5.2" }
+    ],
+    "consumers": [
+      { "path": "playground", "name": "relgeo-playground", "version": "0.4.0" },
+      { "path": "relgeo.github.io", "name": "relgeo-docs-site", "version": "0.5.0" }
     ]
-  }
+  },
+  "packages": [
+    { "path": "geometry", "name": "@relgeo/geometry", "version": "0.5.2", "status": "published" },
+    { "path": "core", "name": "@relgeo/core", "version": "0.5.4", "status": "published" },
+    { "path": "renderer-svg", "name": "@relgeo/renderer-svg", "version": "0.5.3", "status": "published" },
+    { "path": "language-service", "name": "@relgeo/language-service", "version": "0.5.2", "status": "published" },
+    { "path": "remark-relgeo-hl", "name": "@relgeo/remark-relgeo-hl", "version": "0.5.1", "status": "published" },
+    { "path": "remark-relgeo", "name": "@relgeo/remark-relgeo", "version": "0.5.1", "status": "published" },
+    { "path": "cli", "name": "@relgeo/cli", "version": "0.5.2", "status": "published" }
+  ]
 }

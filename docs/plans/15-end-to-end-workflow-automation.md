@@ -2084,10 +2084,12 @@ deployment. Coordinator run `47773073376` membuat consumer PR Playground
 merge, dan website revision `939585650f88c8074207a46e5dff838f9088626a`
 diterima sebagai gitlink root.
 
-Masih ada langkah manual yang mengungkap gap otomasi release: maintainer harus
-mengubah consumer dan `downstreamRefresh` pada release record lewat root PR
+Pada siklus 0.5.4, maintainer masih harus mengubah consumer dan
+`downstreamRefresh` pada release record lewat root PR
 [#478](https://github.com/relgeo/workspace/pull/478) agar gate Pages terbuka.
-Sesudah PR itu masuk, Root Integration
+Langkah manual historis itu menjadi gap yang mendorong intake otomatis pada PR
+[#489](https://github.com/relgeo/workspace/pull/489). Sesudah PR #478 masuk,
+Root Integration
 [#47776238225](https://github.com/relgeo/workspace/actions/runs/47776238225)
 lulus pada root `52e0c07c21e24e25512d11aad718a90d1433ee4d` dan memicu Pages.
 Deployment [#47776824015](https://github.com/relgeo/relgeo.github.io/actions/runs/47776824015)
@@ -2099,14 +2101,15 @@ setelah 8/8 checks. Browser smoke langsung juga mengamati Playground publik
 mencapai `READY` dan memuat contoh `scene.scale: 1:4`.
 
 Rantai source/package → consumer lockfile dan CI → root gate → Pages deployment
-dan smoke kini punya bukti provider untuk stimulus rilis 0.5.4. Ini belum
-menghapus pekerjaan manual pada awal fan-out: saat ini tidak ada intake yang
-secara otomatis mengubah status consumer dan `downstreamRefresh` pada release
-record dari hasil coordinator/consumer PR. PR #478 adalah pembaruan manual yang
-membuka gate; pengotomatisasian status terverifikasi tersebut menjadi gap
-lanjutan Plan 15. Manual npm publication dengan 2FA juga tetap kebijakan yang
-disengaja. Uji cetak fisik actual-size tidak dilakukan dan bukan klaim workflow
-ini.
+dan smoke memiliki bukti provider untuk stimulus rilis 0.5.4, dengan pembaruan
+release record secara manual melalui PR #478. Pengotomatisasian perubahan status
+consumer dan `downstreamRefresh` dari hasil coordinator/consumer PR kini sudah
+diimplementasikan pada PR #489, lalu evidence implementasinya dicatat lewat PR
+#490. Yang masih menunggu adalah bukti provider dari intake otomatis itu pada
+release berstatus `planned` berikutnya; siklus 0.5.4 tidak dapat menjadi bukti
+runtime karena record-nya sudah ditutup secara manual sebelum workflow baru
+tersedia. Manual npm publication dengan 2FA tetap kebijakan yang disengaja. Uji
+cetak fisik actual-size tidak dilakukan dan bukan klaim workflow ini.
 
 ### Otomatisasi intake release-consumer evidence (2026-12-07)
 

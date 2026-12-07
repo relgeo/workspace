@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { isRepositoryDependencyGraphProjectionCurrent } from "./lib/repository-dependency-graph-mermaid.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const graph = JSON.parse(fs.readFileSync(path.join(root, "docs", "repository-dependency-graph.json"), "utf8"));
@@ -37,6 +38,8 @@ check("node IDs unique", nodesById.size === nodes.length, nodesById.size + "/" +
 const registeredPaths = readGitmodules().sort();
 const graphChildPaths = nodes.filter((node) => node.id !== "workspace").map((node) => node.path).sort();
 check("nodes match .gitmodules", JSON.stringify(registeredPaths) === JSON.stringify(graphChildPaths), "registered=" + registeredPaths.length + ", graph=" + graphChildPaths.length);
+const graphMarkdown = fs.readFileSync(path.join(root, "docs", "REPOSITORY-DEPENDENCY-GRAPH.md"), "utf8");
+check("generated Mermaid projection synchronized", isRepositoryDependencyGraphProjectionCurrent(graphMarkdown, graph), "run pnpm run dependency:graph:render to refresh it");
 for (const node of nodes) {
   check(node.id + ": repository path exists", Boolean(node.path) && fs.existsSync(repositoryRoot(node.id)), node.path || "missing path");
   if (!node.repository || !node.kind) check(node.id + ": metadata complete", false, "repository and kind are required");

@@ -1349,6 +1349,24 @@ terbarunya masih menunggu. Gate publik tetap menunggu owner menerbitkan
 `@relgeo/renderer-svg@0.5.3` secara manual karena registry belum menyediakan
 versi tersebut.
 
+### 12.9 Hasil validasi terpadu terbaru (2026-12-07)
+
+Assertion export Playground kini menerima stroke fisik bersatuan `mm` dari
+Renderer 0.5.3 tanpa membuat CI child yang masih memakai 0.5.2 rapuh. Child CI
+Playground commit `45e3a7576880b54382a8daedd9288bb002cf6db2` lulus pada
+[#47757231876](https://github.com/relgeo/playground/actions/runs/47757231876).
+Root workspace local Integration gate lulus `38/38`, fixture lintas-surface
+`677/677`, strict baseline `87/87`, compatibility `301/301`, release audit
+`106/106`, dan release record `0.5.4` `20/20`. Flutter platform jobs lulus pada
+root candidate [#47755074582](https://github.com/relgeo/workspace/actions/runs/47755074582),
+tetapi candidate tersebut memakai gitlink Playground sebelumnya dan gagal
+sebelum koreksi fixture/E2E terbaru.
+
+Registry masih belum menyajikan `@relgeo/renderer-svg@0.5.3`; pemilik perlu
+menjalankan preflight lalu npm publish dengan 2FA setelah source diterima.
+Preview dan ekspor Playground sudah ditinjau manual oleh pemilik, tetapi belum
+ada uji cetak fisik actual size/100% maupun inspeksi visual Flutter.
+
 ## 13. Referensi
 
 Semua referensi berikut adalah dokumentasi resmi vendor, diperiksa pada

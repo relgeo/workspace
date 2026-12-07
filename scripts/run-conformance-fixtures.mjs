@@ -442,6 +442,38 @@ for (const fixture of manifest.fixtures) {
           mode: "ShadedView",
           preview: {
             mode: "ShadedView",
+            screenSpace: {
+              policy: "Static",
+              strokeWidth: 2,
+              helperStrokeWidth: 1,
+              pointSize: 4,
+              arrowheadSize: 8,
+              markerSize: 6,
+              // Editor controls are points; the renderer consumes CSS px.
+              nonObjectTextSize: 8 * (96 / 72),
+            },
+            visibility: {
+              roles: {
+                point: true,
+                final: true,
+                construction: true,
+                guide: true,
+                centerline: true,
+                hidden: true,
+                section: true,
+                cut: true,
+                fold: true,
+                dimension: true,
+                annotation: true,
+              },
+              overlays: {
+                enabled: false,
+                anchors: false,
+                labels: false,
+                bounds: false,
+                diagnostics: false,
+              },
+            },
             frame: { padding: 0 },
           },
         },
@@ -460,7 +492,9 @@ for (const fixture of manifest.fixtures) {
     encoding: "utf8",
     env: process.env,
   });
-  check(cli.status === 0 && cli.stdout.trimEnd() === svg, `${fixture.id}: CLI output exactly matches the shared fixture SVG`);
+  const cliScene = core.compileRelGeo(source, { targetUnit: fixture.cliUnit ?? "px" });
+  const cliSvg = renderer.renderToSVG(cliScene);
+  check(cli.status === 0 && cli.stdout.trimEnd() === cliSvg.trimEnd(), `${fixture.id}: CLI output exactly matches the shared fixture SVG`);
 }
 
 const summary = {

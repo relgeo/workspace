@@ -2003,3 +2003,32 @@ owner menerbitkan `@relgeo/renderer-svg@0.5.3` secara manual; registry masih
 menyediakan `0.5.2`. Source PR renderer, Playground, dan Flutter belum digabung
 ke `main`, sehingga relay alami `main` → root/Pages untuk stimulus ini belum
 terbukti. Uji cetak fisik pada actual size/100% juga belum dilakukan.
+
+### Validasi ulang setelah koreksi renderer dan fixture (2026-12-07)
+
+Root Integration candidate [run #47755074582](https://github.com/relgeo/workspace/actions/runs/47755074582)
+masih mereferensikan gitlink Playground `900bcbdb`; run itu gagal pada verify
+karena E2E belum menerima suffix fisik `mm` dan pembanding Markdown belum
+memakai seluruh konfigurasi preview plugin. Perbaikannya sekarang ada pada
+branch: assertion ekspor menerima bentuk lama unitless dan bentuk baru `mm`,
+serta fixture runner menyamakan target unit CLI dan konfigurasi `screenSpace`/
+visibility Markdown. Snapshot SVG baseline kini mencatat stroke fisik eksplisit.
+
+Bukti setelah koreksi: Playground commit
+`45e3a7576880b54382a8daedd9288bb002cf6db2` lulus child CI
+[#47757231876](https://github.com/relgeo/playground/actions/runs/47757231876)
+(lint, build, dan 33 E2E). Root workspace local Integration gate lulus `38/38`
+setelah dependencies pulih, shared fixtures lulus `677/677`, strict baseline
+lulus `87/87`, release audit `106/106`, compatibility check `301/301`, dan
+release record `0.5.4` `20/20`. Flutter Linux/macOS/Windows lulus di root run
+#47755074582; perubahan Flutter child CI juga lulus pada #47753193299.
+
+Root PR [#447](https://github.com/relgeo/workspace/pull/447) belum diuji ulang
+oleh provider setelah pointer/test/fixture koreksi terbaru dipush. Root run
+#47755074582 juga gagal di `public`, karena registry belum memiliki
+`@relgeo/renderer-svg@0.5.3`; Pages sengaja dilewati setelah verify gagal. Ini
+merupakan langkah manual yang tersisa untuk menutup rantai package→consumer:
+owner menggabungkan source PR setelah checks diterima, menjalankan preflight,
+lalu mempublish package tersebut dengan npm 2FA. Setelah registry
+memverifikasinya, coordinator dapat melanjutkan refresh consumer, public gate,
+dan Pages. Uji cetak aktual 100% masih belum dilakukan.

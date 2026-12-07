@@ -143,7 +143,7 @@
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Latest Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554 after its first CI run exposed stale unitless-width assertions; those tests now assert the explicit physical mm contract. Root integration intake and npm publication remain pending.",
+      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876 after its export E2E accepted physical mm suffixes as well as registry 0.5.2 output. Root local Integration passes 38/38; root provider verification of the latest pointer remains pending.",
       "ciRuns": [
         {
           "repository": "relgeo/renderer-svg",
@@ -161,7 +161,16 @@
     },
     "localIntegration": {
       "command": "pnpm run integration:gate -- --local",
-      "status": "pending"
+      "status": "passed",
+      "passed": 38,
+      "failed": 0,
+      "note": "Completed on the current workspace after a clean dependency restore; strict baseline, package and consumer builds/tests, 33 Playground E2E, Pages artifact provenance, and shared fixtures all passed. Root provider CI for the latest commit is still pending."
+    },
+    "conformanceFixtures": {
+      "command": "pnpm run conformance:fixtures",
+      "status": "passed",
+      "passed": 677,
+      "failed": 0
     },
     "publicIntegration": {
       "command": "pnpm run integration:public",
@@ -169,7 +178,9 @@
     },
     "releaseAudit": {
       "command": "pnpm run release:audit",
-      "status": "pending"
+      "status": "passed",
+      "passed": 106,
+      "failed": 0
     },
     "registryVerification": {
       "command": "npm view @relgeo/renderer-svg@0.5.3 version --json",

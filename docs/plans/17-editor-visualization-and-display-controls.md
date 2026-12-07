@@ -720,6 +720,27 @@ masih perlu lulus. Public gate menunggu publikasi manual
 manual Flutter; penerimaan visual/export Playground tidak menggantikannya.
 Uji cetak fisik 100% belum dilakukan.
 
+### 12.9 Validasi ulang lintas-surface (2026-12-07)
+
+Playground memperbarui assertion E2E agar menerima serialisasi ekspor stroke
+fisik `mm` dari Renderer 0.5.3 sekaligus tetap menerima output registry 0.5.2
+yang masih unitless. Commit Playground
+`45e3a7576880b54382a8daedd9288bb002cf6db2` lulus child CI
+[#47757231876](https://github.com/relgeo/playground/actions/runs/47757231876),
+termasuk suite 33 E2E. Root workspace local Integration gate kemudian lulus
+`38/38`; di dalamnya build provenance dan Pages artifact menggunakan revision
+Playground yang sama, dan shared fixture suite lulus `677/677`. Strict baseline
+`87/87`, release audit `106/106`, compatibility `301/301`, dan release record
+`0.5.4` `20/20` juga lulus. Ini menggantikan catatan di atas bahwa E2E terbaru
+belum tersedia karena binding Rolldown.
+
+Root provider run #47755074582 mendahului koreksi tersebut dan memakai pointer
+Playground lama; jangan gunakan kegagalannya sebagai hasil source terbaru.
+Re-run provider pada root candidate baru masih diperlukan. Preview dan ekspor
+Playground telah diterima pemilik secara visual; Flutter lint/test/analisis
+CI-nya lulus, tetapi pemilik belum melakukan inspeksi visual Flutter. Tidak ada
+bukti cetak kertas actual size/100%.
+
 ## 10. Hubungan dengan Rencana 15
 
 Rencana 17 menghasilkan perubahan kapabilitas nyata yang dapat memberi bukti

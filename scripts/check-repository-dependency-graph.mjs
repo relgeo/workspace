@@ -33,6 +33,49 @@ function readGitmodules() {
   }
   return paths;
 }
+function listWorkflowFiles(node) {
+  const directory = path.join(repositoryRoot(node.id) || root, ".github", "workflows");
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.ya?ml$/i.test(entry.name))
+    .map((entry) => path.join(directory, entry.name));
+}
+function externalWorkflowRepositoryReferences(source) {
+  const lines = source.split(/\r?\n/);
+  const references = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const directStep = line.match(/^(\s*)-\s+uses:\s*actions\/(checkout|download-artifact)@/);
+    const usesStep = line.match(/^(\s*)uses:\s*actions\/(checkout|download-artifact)@/);
+    const action = directStep?.[2] || usesStep?.[2];
+    if (!action) continue;
+
+    let stepIndent;
+    if (directStep) stepIndent = directStep[1].length;
+    else {
+      const usesIndent = usesStep[1].length;
+      for (let prior = index - 1; prior >= 0; prior -= 1) {
+        const item = lines[prior].match(/^(\s*)-\s+/);
+        if (item && item[1].length < usesIndent) {
+          stepIndent = item[1].length;
+          break;
+        }
+      }
+    }
+    if (stepIndent === undefined) continue;
+
+    let end = index + 1;
+    for (; end < lines.length; end += 1) {
+      const nextStep = lines[end].match(/^(\s*)-\s+/);
+      if (nextStep && nextStep[1].length === stepIndent) break;
+    }
+    for (let property = index + 1; property < end; property += 1) {
+      const repository = lines[property].match(/^\s*repository:\s*["']?relgeo\/([^"'\s#]+)["']?\s*(?:#.*)?$/);
+      if (repository) references.push({ action, repository: "relgeo/" + repository[1] });
+    }
+  }
+  return references;
+}
 check("schema", graph.schemaVersion === 1 && graph.contract === "relgeo-repository-dependency-graph-v1", String(graph.contract || "missing") + "/v" + String(graph.schemaVersion || "?"));
 check("node IDs unique", nodesById.size === nodes.length, nodesById.size + "/" + nodes.length);
 const registeredPaths = readGitmodules().sort();
@@ -45,6 +88,26 @@ for (const node of nodes) {
   if (!node.repository || !node.kind) check(node.id + ": metadata complete", false, "repository and kind are required");
   const packagePath = path.join(repositoryRoot(node.id) || root, "package.json");
   if (fs.existsSync(packagePath)) nodePackageNames.set(JSON.parse(fs.readFileSync(packagePath, "utf8")).name, node.id);
+}
+const repositoryIds = new Map(nodes.map((node) => [node.repository, node.id]));
+for (const node of nodes) {
+  for (const workflowFile of listWorkflowFiles(node)) {
+    const workflowPath = path.relative(repositoryRoot(node.id), workflowFile).split(path.sep).join("/");
+    const source = fs.readFileSync(workflowFile, "utf8");
+    for (const reference of externalWorkflowRepositoryReferences(source)) {
+      const targetId = repositoryIds.get(reference.repository);
+      const label = node.id + ": workflow repository reference " + reference.repository;
+      check(label + " is registered", Boolean(targetId), reference.repository + " in " + workflowPath);
+      if (!targetId || targetId === node.id) continue;
+      const expectedDirection = reference.action === "download-artifact"
+        ? (edge) => edge.from === targetId && edge.to === node.id
+        : (edge) => (edge.from === targetId && edge.to === node.id) || (edge.from === node.id && edge.to === targetId);
+      const matchingEdges = edges.filter(expectedDirection);
+      check(label + " has a graph edge", matchingEdges.length > 0, workflowPath);
+      check(label + " cites its workflow evidence", matchingEdges.some((edge) =>
+        (edge.evidence || []).some((item) => item.repository === node.id && item.path === workflowPath)), workflowPath);
+    }
+  }
 }
 const edgeKeys = new Set();
 const declaredNpmEdges = new Set();

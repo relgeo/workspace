@@ -11,11 +11,15 @@ into one view. Arrows are typed: a contract or build-input edge does not imply a
 runtime import. The machine-readable registry is
 [`docs/repository-dependency-graph.json`](./repository-dependency-graph.json);
 it supplies typed edges and impact actions. `pnpm run dependency:graph:check`
-validates repository registration, package declarations, evidence paths, and
-the generated complete Mermaid projection below. Run
+validates repository registration, package declarations, evidence paths,
+explicit cross-repository `actions/checkout` and `actions/download-artifact`
+references in registered workflows, and the generated complete Mermaid
+projection below. Run
 `pnpm run dependency:graph:render` after changing the registry. The later
 section-specific diagrams are curated explanatory views; CI does not yet verify
-that each one includes every applicable registry edge.
+that each one includes every applicable registry edge. Repository references
+assembled dynamically or expressed outside those workflow actions still need
+explicit source audits.
 
 ## Complete typed graph (generated from registry)
 
@@ -55,6 +59,7 @@ flowchart LR
   repo_playground -->|pages-artifact| repo_relgeo_github_io
   repo_spec -->|documentation-input| repo_relgeo_github_io
   repo_spec -->|offline-snapshot| repo_flutter
+  repo_workspace -->|workflow-tooling| repo_spec
   repo_mcp -->|dart-path| repo_flutter
   repo_workspace -->|shared-fixtures| repo_flutter
   repo_workspace -->|shared-fixtures| repo_core
@@ -63,6 +68,7 @@ flowchart LR
   repo_workspace -->|shared-fixtures| repo_remark_relgeo
   repo_workspace -->|shared-fixtures| repo_remark_relgeo_hl
   repo_workspace -->|shared-fixtures| repo_cli
+  repo_workspace -->|shared-fixtures| repo_mcp
   repo_spec -->|normative-contract| repo_core
   repo_spec -->|normative-contract| repo_geometry
   repo_spec -->|normative-contract| repo_language_service
@@ -77,6 +83,7 @@ flowchart LR
   repo_workspace -->|pnpm-workspace-member| repo_renderer_svg
   repo_workspace -->|accepted-baseline-selector| repo_playground
   repo_workspace -->|accepted-baseline-selector| repo_relgeo_github_io
+  repo_relgeo_github_io -->|pages-evidence-artifact| repo_workspace
   repo_workspace -->|accepted-baseline-selector| repo_flutter
 ```
 <!-- END GENERATED REPOSITORY DEPENDENCY GRAPH -->

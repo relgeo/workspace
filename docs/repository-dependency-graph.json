@@ -134,31 +134,49 @@
       "from": "spec", "to": "flutter", "type": "offline-snapshot",
       "evidence": [
         { "repository": "workspace", "path": "scripts/sync-flutter-spec-snapshot.mjs" },
-        { "repository": "flutter", "path": "pubspec.yaml" }
+        { "repository": "flutter", "path": "pubspec.yaml" },
+        { "repository": "spec", "path": ".github/workflows/notify-workspace.yml" }
       ],
       "onChange": ["snapshot-sync", "flutter-conformance", "flutter-platform-gates"]
     },
     {
+      "from": "workspace", "to": "spec", "type": "workflow-tooling",
+      "evidence": [{ "repository": "spec", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["spec-notification", "flutter-snapshot-sync"]
+    },
+    {
       "from": "mcp", "to": "flutter", "type": "dart-path",
-      "evidence": [{ "repository": "flutter", "path": "pubspec.yaml" }],
+      "evidence": [
+        { "repository": "flutter", "path": "pubspec.yaml" },
+        { "repository": "flutter", "path": ".github/workflows/flutter-ci.yml" },
+        { "repository": "flutter", "path": ".github/workflows/desktop-release.yml" }
+      ],
       "onChange": ["flutter-host-bridge", "flutter-conformance", "flutter-platform-gates"]
     },
     {
       "from": "workspace", "to": "flutter", "type": "shared-fixtures",
       "evidence": [
         { "repository": "workspace", "path": "scripts/run-flutter-conformance.mjs" },
-        { "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }
+        { "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" },
+        { "repository": "flutter", "path": ".github/workflows/flutter-ci.yml" },
+        { "repository": "flutter", "path": ".github/workflows/desktop-release.yml" }
       ],
       "onChange": ["flutter-conformance", "typescript-conformance"]
     },
     {
       "from": "workspace", "to": "core", "type": "shared-fixtures",
-      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "evidence": [
+        { "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" },
+        { "repository": "core", "path": ".github/workflows/child-ci.yml" }
+      ],
       "onChange": ["typescript-conformance"]
     },
     {
       "from": "workspace", "to": "renderer-svg", "type": "shared-fixtures",
-      "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
+      "evidence": [
+        { "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" },
+        { "repository": "renderer-svg", "path": ".github/workflows/child-ci.yml" }
+      ],
       "onChange": ["typescript-conformance"]
     },
     {
@@ -180,6 +198,14 @@
       "from": "workspace", "to": "cli", "type": "shared-fixtures",
       "evidence": [{ "repository": "workspace", "path": "scripts/run-conformance-fixtures.mjs" }],
       "onChange": ["typescript-conformance"]
+    },
+    {
+      "from": "workspace", "to": "mcp", "type": "shared-fixtures",
+      "evidence": [
+        { "repository": "workspace", "path": "fixtures" },
+        { "repository": "mcp", "path": ".github/workflows/mcp-ci.yml" }
+      ],
+      "onChange": ["mcp-protocol-conformance"]
     },
     {
       "from": "spec", "to": "core", "type": "normative-contract",
@@ -250,6 +276,11 @@
       "from": "workspace", "to": "relgeo.github.io", "type": "accepted-baseline-selector",
       "evidence": [{ "repository": "relgeo.github.io", "path": ".github/workflows/pages.yml" }],
       "onChange": ["resolve-playground-and-spec", "pages-deployment", "public-smoke"]
+    },
+    {
+      "from": "relgeo.github.io", "to": "workspace", "type": "pages-evidence-artifact",
+      "evidence": [{ "repository": "workspace", "path": ".github/workflows/ingest-pages-deployment-evidence.yml" }],
+      "onChange": ["pages-evidence-ingestion"]
     },
     {
       "from": "workspace", "to": "flutter", "type": "accepted-baseline-selector",

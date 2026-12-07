@@ -736,7 +736,7 @@ sync `101/101`, dependency graph `286/286`, dan evidence ledger memiliki 246
 record valid. Ini menggantikan catatan di atas bahwa E2E terbaru belum tersedia
 karena binding Rolldown.
 
-Root provider candidate terbaru [#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+Root provider candidate terbaru [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
 menggunakan pointer dan fixture terbaru: `verify` serta Flutter Linux/macOS/Windows
 lulus. `public` masih gagal karena npm belum menyajikan
 `@relgeo/renderer-svg@0.5.3`; Pages belum dijalankan. Source PR Renderer #3,

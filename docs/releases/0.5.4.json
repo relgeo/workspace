@@ -143,7 +143,7 @@
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876 after its export E2E accepted physical mm suffixes as well as registry 0.5.2 output. Flutter source PR #4 passed child CI run 47753193299. Root local Integration passed 38/38; latest root provider run 47759480840 passed verify and all Flutter platform jobs. Its public gate is blocked only because npm does not yet contain Renderer 0.5.3.",
+      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876 after its export E2E accepted physical mm suffixes as well as registry 0.5.2 output. Flutter source PR #4 passed child CI run 47753193299. Root local Integration passed 38/38; root provider run 47760675287 passed verify and all Flutter platform jobs. Its public gate is blocked only because npm does not yet contain Renderer 0.5.3.",
       "ciRuns": [
         {
           "repository": "relgeo/renderer-svg",
@@ -164,7 +164,7 @@
       "status": "passed",
       "passed": 38,
       "failed": 0,
-      "note": "Completed on the current workspace after a clean dependency restore; strict baseline, package and consumer builds/tests, 33 Playground E2E, Pages artifact provenance, and shared fixtures all passed. Latest root provider run 47759480840 passed verify and Flutter Linux/macOS/Windows. Public integration cannot pass until @relgeo/renderer-svg@0.5.3 is published."
+      "note": "Completed on the current workspace after a clean dependency restore; strict baseline, package and consumer builds/tests, 33 Playground E2E, Pages artifact provenance, and shared fixtures all passed. Root provider run 47760675287 passed verify and Flutter Linux/macOS/Windows. Public integration cannot pass until @relgeo/renderer-svg@0.5.3 is published."
     },
     "conformanceFixtures": {
       "command": "pnpm run conformance:fixtures",
@@ -189,7 +189,7 @@
       "status": "failed",
       "passed": 25,
       "failed": 5,
-      "note": "Root provider run 47759480840: five public consumer installs failed because @relgeo/renderer-svg@0.5.3 is not yet available from npm (registry has 0.5.2). Pages was skipped after the public gate failed."
+      "note": "Root provider run 47760675287: five public consumer installs failed because @relgeo/renderer-svg@0.5.3 is not yet available from npm (registry has 0.5.2). Pages was skipped after the public gate failed."
     },
     "releaseAudit": {
       "command": "pnpm run release:audit",

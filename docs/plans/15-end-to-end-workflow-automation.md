@@ -2026,7 +2026,7 @@ baseline sync `101/101`, dependency graph `286/286`, dan evidence ledger memuat
 #47755074582; perubahan Flutter child CI juga lulus pada #47753193299.
 
 Root PR [#447](https://github.com/relgeo/workspace/pull/447) telah menjalankan
-provider candidate terbaru [#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+provider candidate terbaru [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
 pada pointer dan fixture yang telah dikoreksi. `verify` lulus; Flutter Linux,
 macOS, dan Windows juga lulus. `public` gagal dengan 25/30 stage lulus karena
 kelima instalasi consumer tidak menemukan `@relgeo/renderer-svg@0.5.3`; npm

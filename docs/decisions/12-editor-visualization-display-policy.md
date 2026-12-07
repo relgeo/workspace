@@ -1360,7 +1360,7 @@ Root workspace local Integration gate lulus `38/38`, fixture lintas-surface
 `106/106`, dan release record `0.5.4` `20/20`. Cross-surface reconciliation
 lulus `24/24`, baseline sync `101/101`, dependency graph `286/286`, dan evidence
 ledger memiliki 246 record valid. Root provider candidate terbaru
-[#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+[#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
 menggunakan pointer dan fixture terkoreksi: `verify` dan Flutter Linux/macOS/
 Windows lulus. Gate `public` gagal pada 25/30 stage karena lima consumer tidak
 menemukan `@relgeo/renderer-svg@0.5.3` di npm (registry masih menyediakan

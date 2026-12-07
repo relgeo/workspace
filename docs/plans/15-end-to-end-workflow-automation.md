@@ -2194,3 +2194,14 @@ memerlukan satu replay manual setelah perubahan kondisi eksternal; belum ada
 auto-retry/penjadwalan ulang ketika package belum tersedia atau versi belum
 tercermin pada matrix. Siklus 0.5.4 juga tetap bukan bukti provider bagi intake
 release-consumer otomatis, yang menunggu release berstatus `planned` berikutnya.
+
+Audit PR sinkronisasi lama setelah replay menemukan tiga PR yang masih terbuka:
+Flutter [#467](https://github.com/relgeo/workspace/pull/467), Playground
+[#463](https://github.com/relgeo/workspace/pull/463), dan remark-relgeo
+[#442](https://github.com/relgeo/workspace/pull/442). GitHub compare memastikan
+masing-masing SHA yang diajukan merupakan leluhur dari gitlink yang kini
+diterima di `main`; baseline PR tersebut juga sudah digantikan snapshot terbaru.
+Ketiganya ditutup sebagai superseded. Ini pembersihan manual: workflow saat ini
+hanya menutup sync PR lama ketika ada kandidat baru yang berubah untuk child
+yang sama. Ia belum menyapu PR lama setelah gitlink child diterima lewat jalur
+lain.

@@ -697,6 +697,29 @@ ditambahkan; hasil runtime lokal E2E belum diperoleh karena binding Rolldown
 gagal dimuat. Jalur ini perlu masuk CI child Playground setelah perubahan
 dipush.
 
+### 12.8 Audit Flutter dan CI kandidat terbaru (2026-12-07)
+
+Audit ulang menemukan ekspektasi Flutter yang tertinggal dari model lama:
+sejumlah widget test masih mengukur hidden-role global dan sinkronisasi profile,
+meski display preferences kini tersimpan per mode. Tes tersebut kini memeriksa
+`RenderRequest.preview.visibility` per mode. Tujuh golden shell/layout
+diperbarui untuk UI yang sekarang. Full Flutter test suite lulus `387/387` dan
+`flutter analyze` bersih.
+
+Perbaikan tes/golden dipush pada Flutter `5defac8f51bb62d957912baf800090fd58962479`;
+seluruh job PR [Flutter #4](https://github.com/relgeo/flutter/pull/4) dan workflow
+dispatch [run #47753092734](https://github.com/relgeo/flutter/actions/runs/47753092734)
+lulus di Linux, Windows, dan macOS. Playground E2E juga lulus pada CI child
+[run #47754037535](https://github.com/relgeo/playground/actions/runs/47754037535).
+Root candidate sebelumnya [#47750714559](https://github.com/relgeo/workspace/actions/runs/47750714559)
+memakai pointer lama; baseline kemudian digenerasikan ulang dengan script resmi
+dan strict check lokal lulus `89/89`. Fixture conformance lokal lulus `677/677`.
+Root PR #447 kini memakai gitlink terbaru, tetapi CI root untuk kandidat baru
+masih perlu lulus. Public gate menunggu publikasi manual
+`@relgeo/renderer-svg@0.5.3` (npm masih `0.5.2`). Pemilik belum melakukan inspeksi
+manual Flutter; penerimaan visual/export Playground tidak menggantikannya.
+Uji cetak fisik 100% belum dilakukan.
+
 ## 10. Hubungan dengan Rencana 15
 
 Rencana 17 menghasilkan perubahan kapabilitas nyata yang dapat memberi bukti

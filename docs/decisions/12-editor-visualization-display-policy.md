@@ -1331,11 +1331,23 @@ cetak fisik pada actual size/100% belum dilakukan.
 Audit juga menemukan nama unduhan Playground dihitung dari key contoh, sehingga
 rename dokumen lokal tidak mengubah nama ekspor. Implementasi terbaru memakai
 nama dokumen aktif yang sudah di-rename dan menambahkan unit serta E2E regression
-test. Test runtime browser belum diperoleh karena binding native Rolldown gagal
-dimuat pada lingkungan audit. Flutter exporter + render-policy tests tertarget
-terbaru lulus `46/46`, `flutter analyze` bersih, dan renderer lolos
-`tsc --noEmit`; test runtime Renderer/Playground serta CI pascaperubahan masih
-menunggu. Pemeriksaan visual Flutter juga belum dilakukan manual.
+test. CI child Playground [run 47754037535](https://github.com/relgeo/playground/actions/runs/47754037535)
+lulus lint, build, dan 33 E2E.
+
+Audit lanjutan: full Flutter test suite kini lulus `387/387`, analyzer bersih,
+dan tujuh golden shell/layout diperbarui. Tes role visibility yang sebelumnya
+mengamati hidden-role global telah dipindahkan ke assertion atas
+`RenderRequest.preview.visibility`, sesuai kontrak display settings per-mode.
+Perubahannya ada di commit Flutter
+`5defac8f51bb62d957912baf800090fd58962479`; seluruh job PR #4 dan workflow
+dispatch [run 47753092734](https://github.com/relgeo/flutter/actions/runs/47753092734)
+lulus di Linux, Windows, dan macOS. Ini belum menggantikan inspeksi visual
+Flutter oleh pemilik produk. Root candidate lama memakai gitlink sebelum
+koreksi ini; manifest kini diperbarui lewat generator resmi dan strict baseline
+lokal lulus `89/89`. Root PR #447 memakai pointer baru, dengan CI kandidat
+terbarunya masih menunggu. Gate publik tetap menunggu owner menerbitkan
+`@relgeo/renderer-svg@0.5.3` secara manual karena registry belum menyediakan
+versi tersebut.
 
 ## 13. Referensi
 

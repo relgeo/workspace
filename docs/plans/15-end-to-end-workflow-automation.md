@@ -1970,8 +1970,8 @@ menguji alur source → CI child → root integration → release/consumer:
 | Repo | Commit branch | Bukti terbaru | Tahap berikutnya |
 | --- | --- | --- | --- |
 | `renderer-svg` | `7f477dc9fd688b05ae0dbb5f79493d64afb802a9` | Child CI run [47750159554](https://github.com/relgeo/renderer-svg/actions/runs/47750159554) lulus setelah assertion lama yang mengharapkan stroke tanpa unit diperbarui agar menguji `mm`. | Root gitlink/integration, merge ke `main`, dan publish npm manual. |
-| `playground` | `64629d33dd3546d13237f475a294b23d1137cde2` | Child CI run [47749716066](https://github.com/relgeo/playground/actions/runs/47749716066) lulus; regression E2E memakai nama dokumen setelah rename untuk nama unduhan SVG. | Root gitlink/integration dan deployment consumer setelah package tersedia. |
-| `flutter` | `a0cdd2d8c37e40adfda7585a2cb8e6f9e3076c6e` | Suite lokal exporter + render policy `46/46`, `flutter analyze` bersih; workflow dispatch `47750348294` sedang berjalan. | CI branch, root integration, lalu sync/promotion sesuai hasil. |
+| `playground` | `900bcbdb77aafb0dfc8d86256edf638d87ca6a1c` | CI child [run 47754037535](https://github.com/relgeo/playground/actions/runs/47754037535) lulus (lint, build, 33 E2E), termasuk nama ekspor setelah rename dan ukuran font SVG bersatuan. | Root Integration pada pointer terbaru; setelah paket tersedia, refresh consumer/deployment. |
+| `flutter` | `5defac8f51bb62d957912baf800090fd58962479` | Full suite lokal `387/387`, `flutter analyze` bersih; seluruh job PR [#4](https://github.com/relgeo/flutter/pull/4) dan dispatch [run 47753092734](https://github.com/relgeo/flutter/actions/runs/47753092734) lulus di Linux, Windows, dan macOS. | Root Integration pada pointer terbaru; inspeksi visual Flutter masih oleh pemilik. |
 
 Pemilik produk telah menyatakan preview dan ekspor RenderedView di Playground
 benar secara visual di Chrome. Ini bukan uji cetak 100%. Perubahan hanya berada
@@ -1983,3 +1983,23 @@ diterbitkan: `@relgeo/renderer-svg@0.5.3`. Owner melakukan preflight dan publish
 npm dengan 2FA secara manual; setelah publikasi, coordinator dapat menguji
 registry, menyegarkan lockfile consumer, menjalankan public gate, dan memicu
 deployment Pages.
+
+### Audit lanjutan setelah CI kandidat pertama
+
+Root candidate lama [run 47750714559](https://github.com/relgeo/workspace/actions/runs/47750714559)
+menguji baseline dan gitlink lama: verifier gagal pada empat pointer drift dan
+job Flutter memakai commit sebelum koreksi test/golden. Temuan itu sudah
+ditangani dengan generator resmi `node scripts/verify-baseline.mjs --write`;
+strict baseline kini lulus `89/89`. Local conformance fixture suite lulus
+`677/677` pada workspace kandidat. Playground commit
+`900bcbdb77aafb0dfc8d86256edf638d87ca6a1c` dan Flutter commit
+`5defac8f51bb62d957912baf800090fd58962479` kini menjadi gitlink root; CI child
+terbaru keduanya lulus.
+
+Root PR [#447](https://github.com/relgeo/workspace/pull/447) telah diperbarui
+dengan baseline dan pointer itu; hasil root CI untuk kandidat baru masih perlu
+ditunggu sebelum dihitung sebagai bukti lintas-repo. `public` tetap menunggu
+owner menerbitkan `@relgeo/renderer-svg@0.5.3` secara manual; registry masih
+menyediakan `0.5.2`. Source PR renderer, Playground, dan Flutter belum digabung
+ke `main`, sehingga relay alami `main` → root/Pages untuk stimulus ini belum
+terbukti. Uji cetak fisik pada actual size/100% juga belum dilakukan.

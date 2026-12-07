@@ -548,6 +548,9 @@ jobs:
       - name: Check partial release recovery failure handling
         run: pnpm run release:record:failure
 
+      - name: Check automatic consumer evidence failure handling
+        run: pnpm run release:consumer-refresh:evidence:test
+
       - name: Create read-only token for GitHub App scope audit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: app-scope-token

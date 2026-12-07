@@ -76,6 +76,14 @@ function externalWorkflowRepositoryReferences(source) {
   }
   return references;
 }
+function workflowDispatchRepositoryReferences(source) {
+  const references = [];
+  const dispatch = /github\.rest\.repos\.createDispatchEvent\(\s*\{\s*owner:\s*["']relgeo["']\s*,\s*repo:\s*["']([^"']+)["']\s*,\s*event_type:\s*["']([^"']+)["']/g;
+  for (const match of source.matchAll(dispatch)) {
+    references.push({ action: "repository-dispatch", repository: "relgeo/" + match[1], event: match[2] });
+  }
+  return references;
+}
 check("schema", graph.schemaVersion === 1 && graph.contract === "relgeo-repository-dependency-graph-v1", String(graph.contract || "missing") + "/v" + String(graph.schemaVersion || "?"));
 check("node IDs unique", nodesById.size === nodes.length, nodesById.size + "/" + nodes.length);
 const registeredPaths = readGitmodules().sort();
@@ -94,18 +102,29 @@ for (const node of nodes) {
   for (const workflowFile of listWorkflowFiles(node)) {
     const workflowPath = path.relative(repositoryRoot(node.id), workflowFile).split(path.sep).join("/");
     const source = fs.readFileSync(workflowFile, "utf8");
-    for (const reference of externalWorkflowRepositoryReferences(source)) {
+    const references = [
+      ...externalWorkflowRepositoryReferences(source),
+      ...workflowDispatchRepositoryReferences(source),
+    ];
+    for (const reference of references) {
       const targetId = repositoryIds.get(reference.repository);
-      const label = node.id + ": workflow repository reference " + reference.repository;
+      const label = node.id + ": workflow repository reference " + reference.repository +
+        (reference.event ? " (" + reference.event + ")" : "");
       check(label + " is registered", Boolean(targetId), reference.repository + " in " + workflowPath);
       if (!targetId || targetId === node.id) continue;
       const expectedDirection = reference.action === "download-artifact"
         ? (edge) => edge.from === targetId && edge.to === node.id
+        : reference.action === "repository-dispatch"
+          ? (edge) => edge.from === node.id && edge.to === targetId
         : (edge) => (edge.from === targetId && edge.to === node.id) || (edge.from === node.id && edge.to === targetId);
       const matchingEdges = edges.filter(expectedDirection);
       check(label + " has a graph edge", matchingEdges.length > 0, workflowPath);
       check(label + " cites its workflow evidence", matchingEdges.some((edge) =>
         (edge.evidence || []).some((item) => item.repository === node.id && item.path === workflowPath)), workflowPath);
+      if (reference.event) {
+        check(label + " records its event type", matchingEdges.some((edge) =>
+          (edge.events || []).includes(reference.event)), reference.event);
+      }
     }
   }
 }

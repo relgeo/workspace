@@ -13,8 +13,10 @@ runtime import. The machine-readable registry is
 it supplies typed edges and impact actions. `pnpm run dependency:graph:check`
 validates repository registration, package declarations, evidence paths,
 explicit cross-repository `actions/checkout` and `actions/download-artifact`
-references in registered workflows, and the generated complete Mermaid
-projection below. Run
+references, plus literal `createDispatchEvent` repository targets and event
+types in registered workflows, and the generated complete Mermaid projection
+below. This keeps child CI/evidence dispatch routes from drifting away from the
+graph. Run
 `pnpm run dependency:graph:render` after changing the registry. The later
 section-specific diagrams are curated explanatory views; CI does not yet verify
 that each one includes every applicable registry edge. Repository references
@@ -84,6 +86,18 @@ flowchart LR
   repo_workspace -->|accepted-baseline-selector| repo_playground
   repo_workspace -->|accepted-baseline-selector| repo_relgeo_github_io
   repo_relgeo_github_io -->|pages-evidence-artifact| repo_workspace
+  repo_spec -->|ci-evidence-dispatch| repo_workspace
+  repo_geometry -->|ci-evidence-dispatch| repo_workspace
+  repo_core -->|ci-evidence-dispatch| repo_workspace
+  repo_renderer_svg -->|ci-evidence-dispatch| repo_workspace
+  repo_language_service -->|ci-evidence-dispatch| repo_workspace
+  repo_remark_relgeo -->|ci-evidence-dispatch| repo_workspace
+  repo_remark_relgeo_hl -->|ci-evidence-dispatch| repo_workspace
+  repo_cli -->|ci-evidence-dispatch| repo_workspace
+  repo_playground -->|ci-evidence-dispatch| repo_workspace
+  repo_relgeo_github_io -->|ci-evidence-dispatch| repo_workspace
+  repo_mcp -->|ci-evidence-dispatch| repo_workspace
+  repo_flutter -->|ci-evidence-dispatch| repo_workspace
   repo_workspace -->|accepted-baseline-selector| repo_flutter
 ```
 <!-- END GENERATED REPOSITORY DEPENDENCY GRAPH -->

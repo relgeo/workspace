@@ -283,6 +283,78 @@
       "onChange": ["pages-evidence-ingestion"]
     },
     {
+      "from": "spec", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "spec", "path": ".github/workflows/notify-root-evidence.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "geometry", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "geometry", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "core", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "core", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "renderer-svg", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "renderer-svg", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "language-service", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "language-service", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "remark-relgeo", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "remark-relgeo", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "remark-relgeo-hl", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "remark-relgeo-hl", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "cli", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "cli", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "playground", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "playground", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "relgeo.github.io", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded", "pages_deployment_succeeded"],
+      "evidence": [{ "repository": "relgeo.github.io", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible", "pages-evidence-ingestion"]
+    },
+    {
+      "from": "mcp", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "mcp", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
+      "from": "flutter", "to": "workspace", "type": "ci-evidence-dispatch",
+      "events": ["submodule_ci_succeeded"],
+      "evidence": [{ "repository": "flutter", "path": ".github/workflows/notify-workspace.yml" }],
+      "onChange": ["root-ci-evidence-intake", "root-sync-if-eligible"]
+    },
+    {
       "from": "workspace", "to": "flutter", "type": "accepted-baseline-selector",
       "evidence": [
         { "repository": "workspace", "path": "docs/integration-baseline.json" },

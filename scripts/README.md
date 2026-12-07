@@ -84,9 +84,10 @@ root/child provenance without shell redirection.
 edge registry. `pnpm run dependency:graph:check` checks its repository nodes
 against `.gitmodules`, verifies declared `@relgeo/*` package edges against
 consumer manifests, and ensures every edge has an existing evidence path and
-impact action. It also checks literal cross-repository checkout and downloaded
-artifact references in registered GitHub workflows against the graph and their
-workflow evidence. Use `node scripts/check-repository-dependency-graph.mjs
+impact action. It also checks literal cross-repository checkout, downloaded
+artifact, and `createDispatchEvent` repository/event references in registered
+GitHub workflows against the graph and their workflow evidence. Use
+`node scripts/check-repository-dependency-graph.mjs
 --changed=<repo-id> --json` to produce the current declared transitive impact
 closure for a repository change; repository IDs match their root submodule
 paths, with `workspace` for root-owned changes.

@@ -38,6 +38,14 @@ function assertRevisionDrivenModules(directory) {
 
 assertRevisionDrivenModules(path.join(root, "scripts"));
 
+const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
+assert.match(integrationWorkflow, /cleanup-accepted-submodule-sync-prs:[\s\S]*?timeout-minutes:\s*10/,
+  "accepted synchronization PR cleanup must be time-bounded");
+assert.match(integrationWorkflow, /cleanup-accepted-submodule-sync-prs:[\s\S]*?repositories: workspace[\s\S]*?permission-pull-requests: write/,
+  "accepted synchronization PR cleanup must scope its write token to workspace PRs");
+assert.match(integrationWorkflow, /isManagedSynchronizationPullRequest[\s\S]*?isAcceptedSynchronizationCandidate/,
+  "accepted synchronization cleanup must verify automation PR identity before ancestry checks");
+
 const baseline = JSON.parse(
   fs.readFileSync(path.join(root, "docs", "integration-baseline.json"), "utf8"),
 );
@@ -89,7 +97,6 @@ for (const workflowFile of activeWorkflowFiles) {
     );
   }
 }
-const integrationWorkflow = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 const capabilityProposalWorkflow = fs.readFileSync(path.join(workflowRoot, "propose-capability-evidence.yml"), "utf8");
 const capabilitySourceScope = fs.readFileSync(path.join(root, "scripts/capability-evidence-source-scope.mjs"), "utf8");
 
@@ -190,7 +197,8 @@ assert.match(integration, /Install Chromium for Pages-surface browser checks\s+i
 assert.match(integration, /Run Playground browser checks for Pages candidate\s+if: needs\.scope\.outputs\.integration_scope == 'pages' \|\| needs\.scope\.outputs\.integration_scope == 'full'/,
   "the current Playground candidate must receive browser verification for every product-graph integration run");
 assert.match(integration, /permissions:\s*\n\s*contents:\s*read/);
-assert.doesNotMatch(integration, /pull-requests:\s*write|contents:\s*write/);
+assert.doesNotMatch(integration, /^ {2,4}(?:pull-requests|contents):\s*write\s*$/m,
+  "Integration must keep the default workflow/job token read-only; write access must come from a scoped App token");
 assert.match(integration, /Skip Pages dispatch when public surfaces are unchanged/);
 assert.match(integration, /docs\/evidence\/ledger\/\[\^\/\]/);
 assert.match(integration, /Defer Pages until release consumers are verified[\s\S]*?consumersVerified[\s\S]*?downstreamRefreshVerified[\s\S]*?record\.status === 'planned'/);

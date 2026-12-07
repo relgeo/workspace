@@ -11,9 +11,75 @@ into one view. Arrows are typed: a contract or build-input edge does not imply a
 runtime import. The machine-readable registry is
 [`docs/repository-dependency-graph.json`](./repository-dependency-graph.json);
 it supplies typed edges and impact actions. `pnpm run dependency:graph:check`
-validates repository registration, package declarations, and evidence paths.
-The diagrams and tables below are the human-readable projection and must stay
-aligned with that registry.
+validates repository registration, package declarations, evidence paths, and
+the generated complete Mermaid projection below. Run
+`pnpm run dependency:graph:render` after changing the registry. The later
+section-specific diagrams are curated explanatory views; CI does not yet verify
+that each one includes every applicable registry edge.
+
+## Complete typed graph (generated from registry)
+
+<!-- BEGIN GENERATED REPOSITORY DEPENDENCY GRAPH -->
+```mermaid
+flowchart LR
+  repo_workspace["workspace<br/>coordinator"]
+  repo_spec["spec<br/>contract"]
+  repo_geometry["geometry<br/>package"]
+  repo_core["core<br/>package"]
+  repo_renderer_svg["renderer-svg<br/>package"]
+  repo_language_service["language-service<br/>package"]
+  repo_remark_relgeo["remark-relgeo<br/>package"]
+  repo_remark_relgeo_hl["remark-relgeo-hl<br/>package"]
+  repo_cli["cli<br/>package"]
+  repo_playground["playground<br/>application"]
+  repo_relgeo_github_io["relgeo.github.io<br/>website"]
+  repo_mcp["mcp<br/>dart-package"]
+  repo_flutter["flutter<br/>application"]
+  repo_geometry -->|npm-runtime| repo_core
+  repo_geometry -->|npm-runtime| repo_renderer_svg
+  repo_core -->|npm-peer| repo_language_service
+  repo_core -->|npm-dev| repo_language_service
+  repo_core -->|npm-dev| repo_renderer_svg
+  repo_renderer_svg -->|npm-dev| repo_core
+  repo_core -->|npm-runtime| repo_cli
+  repo_renderer_svg -->|npm-runtime| repo_cli
+  repo_core -->|npm-runtime| repo_remark_relgeo
+  repo_renderer_svg -->|npm-runtime| repo_remark_relgeo
+  repo_language_service -->|npm-peer| repo_remark_relgeo_hl
+  repo_language_service -->|npm-dev| repo_remark_relgeo_hl
+  repo_core -->|npm-runtime| repo_playground
+  repo_language_service -->|npm-runtime| repo_playground
+  repo_renderer_svg -->|npm-runtime| repo_playground
+  repo_remark_relgeo -->|npm-runtime| repo_relgeo_github_io
+  repo_remark_relgeo_hl -->|npm-runtime| repo_relgeo_github_io
+  repo_playground -->|pages-artifact| repo_relgeo_github_io
+  repo_spec -->|documentation-input| repo_relgeo_github_io
+  repo_spec -->|offline-snapshot| repo_flutter
+  repo_mcp -->|dart-path| repo_flutter
+  repo_workspace -->|shared-fixtures| repo_flutter
+  repo_workspace -->|shared-fixtures| repo_core
+  repo_workspace -->|shared-fixtures| repo_renderer_svg
+  repo_workspace -->|shared-fixtures| repo_language_service
+  repo_workspace -->|shared-fixtures| repo_remark_relgeo
+  repo_workspace -->|shared-fixtures| repo_remark_relgeo_hl
+  repo_workspace -->|shared-fixtures| repo_cli
+  repo_spec -->|normative-contract| repo_core
+  repo_spec -->|normative-contract| repo_geometry
+  repo_spec -->|normative-contract| repo_language_service
+  repo_workspace -->|pnpm-workspace-member| repo_cli
+  repo_workspace -->|pnpm-workspace-member| repo_core
+  repo_workspace -->|pnpm-workspace-member| repo_geometry
+  repo_workspace -->|pnpm-workspace-member| repo_language_service
+  repo_workspace -->|pnpm-workspace-member| repo_playground
+  repo_workspace -->|pnpm-workspace-member| repo_relgeo_github_io
+  repo_workspace -->|pnpm-workspace-member| repo_remark_relgeo
+  repo_workspace -->|pnpm-workspace-member| repo_remark_relgeo_hl
+  repo_workspace -->|pnpm-workspace-member| repo_renderer_svg
+  repo_workspace -->|accepted-baseline-selector| repo_playground
+  repo_workspace -->|accepted-baseline-selector| repo_relgeo_github_io
+  repo_workspace -->|accepted-baseline-selector| repo_flutter
+```
+<!-- END GENERATED REPOSITORY DEPENDENCY GRAPH -->
 
 ## Dependency revision policy
 

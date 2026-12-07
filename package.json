@@ -37,6 +37,7 @@
     "compatibility:package-version:sync": "node scripts/sync-compatibility-package-version.mjs",
     "compatibility:package-version:sync:test": "node scripts/test-compatibility-package-version-sync.mjs",
     "dependency:graph:check": "node scripts/check-repository-dependency-graph.mjs",
+    "dependency:graph:render": "node scripts/render-repository-dependency-graph.mjs",
     "dependency:impact:report": "node scripts/write-repository-impact-report.mjs",
     "compatibility:audit": "node scripts/audit-compatibility-behavior.mjs",
     "language-spec:check": "node scripts/check-language-spec-vocabulary.mjs",

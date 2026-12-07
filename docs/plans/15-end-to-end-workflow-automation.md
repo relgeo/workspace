@@ -1727,7 +1727,7 @@ atau baru dibutuhkan pada fase berikutnya.
    coordinator.
 9. **Guard diterapkan dan jalur accepted-root provider-terbukti.** PR doc-site
    [#8](https://github.com/relgeo/relgeo.github.io/pull/8)/[#9](https://github.com/relgeo/relgeo.github.io/pull/9) mengambil history workspace penuh dan mensyaratkan root checkout menjadi ancestor `origin/main`; workflow tetap memvalidasi gitlink terhadap manifest. Ini menerima revision yang pernah masuk main dan menolak commit yang belum diterima. Regression test terisolasi untuk kedua kasus ditambahkan lewat PR [#10](https://github.com/relgeo/relgeo.github.io/pull/10) dan lulus bersama kandidat build pada [run #47407327534](https://github.com/relgeo/relgeo.github.io/actions/runs/47407327534); child CI [#47407532588](https://github.com/relgeo/relgeo.github.io/actions/runs/47407532588) dan root sync `verify` PR [#47407865347](https://github.com/relgeo/workspace/actions/runs/47407865347) juga lulus. PR #10 sudah masuk root melalui PR [#369](https://github.com/relgeo/workspace/pull/369). Deployment/public smoke sebelumnya lulus pada Pages #47405596073 untuk root exact `c7fca54efcbc28854044a493dff5673ddac099bb`. Root Integration pascamerge #47408367833 lulus dan Pages refresh dilewati karena perubahan ini hanya workflow/test dan tidak mengubah public surface. Uji negatif diuji pada fixture Git terisolasi, bukan dengan memicu deployment produksi memakai revision yang tidak accepted. Jalur pemilihan Flutter dan kombinasi trigger/consumer lain masih perlu dibuktikan.
-10. **Sebagian; registry dan ownership dasarnya sudah jelas, sinkronisasi proyeksi belum digate.**
+10. **Sebagian; registry/ownership jelas dan complete Mermaid projection kini dihasilkan serta digate.**
    [`docs/repository-dependency-graph.json`](../repository-dependency-graph.json)
    adalah registry kanonis: node child harus cocok dengan `.gitmodules`, edge
    package diperiksa terhadap manifest, dan edge non-package mencatat sumber
@@ -1736,10 +1736,13 @@ atau baru dibutuhkan pada fase berikutnya.
    schema, checker, dan proyeksi Mermaid di
    [`docs/REPOSITORY-DEPENDENCY-GRAPH.md`](../REPOSITORY-DEPENDENCY-GRAPH.md);
    pemilik tiap repository bertanggung jawab atas ketepatan fakta di sumber
-   repositorinya. Checker saat ini memastikan path evidence ada, tetapi belum
-   menjamin kelengkapan edge non-package atau bahwa diagram/tabel Mermaid selalu
-   sinkron dengan registry. Otomatisasi sinkronisasi atau pemeriksaan drift
-   proyeksi itu masih terbuka.
+   repositorinya. `pnpm run dependency:graph:render` membangun complete Mermaid
+   projection dari registry dan `dependency:graph:check` kini menggagalkan CI
+   bila proyeksi itu drift. Bukti saat ini lulus 287/287 pemeriksaan lokal.
+   Checker baru memastikan path evidence ada, belum menjamin semua edge
+   non-package yang seharusnya ada telah dicatat atau semua diagram penjelas
+   section-specific memuat setiap edge terkait; validasi semantik/completeness
+   tersebut tetap terbuka.
 11. **Sebagian; setting credential, permission, dan allowlist App terverifikasi.** Organization Actions variable/secret tersedia untuk 13 repo dan token berhasil dipakai provider. Permission App dibaca melalui metadata instalasi; run Integration [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan allowlist App sama dengan 13 repo dependency graph. Rekonsiliasi otomatis scope organization secret versus dispatcher masih perlu; nilai credential tidak boleh masuk dokumen.
 12. **Preferensi solo-owner sudah ditetapkan; rollout parsial.** `workspace`
     mengizinkan push langsung owner, melarang force-push/penghapusan branch,

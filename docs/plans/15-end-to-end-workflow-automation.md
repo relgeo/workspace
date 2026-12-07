@@ -2111,7 +2111,9 @@ ini.
 ### Otomatisasi intake release-consumer evidence (2026-12-07)
 
 Kesenjangan yang terlihat pada PR #478 kini ditangani di source branch
-`codex/auto-release-consumer-evidence`. Workflow
+`codex/auto-release-consumer-evidence`, dan implementasinya telah tergabung
+melalui PR [#489](https://github.com/relgeo/workspace/pull/489) pada merge
+commit `20cb3816c68ed5b86359beb18f79f736cc39c70c`. Workflow
 `.github/workflows/ingest-release-consumer-refresh-evidence.yml` hanya bereaksi
 setelah Root Integration sukses dari push `main` dan job `public` pada run yang
 sama lulus, memilih release berstatus `planned`, lalu meminta consumer planner
@@ -2127,7 +2129,12 @@ Ringkasan downstream kini menerima evidence provider-backed selain format PR
 consumer lama, dan mengikat setiap consumer CI ke root Integration run serta
 accepted revision yang sama. Test lokal menguji idempotensi, penolakan package
 target/path record yang salah, pengikatan run, dan fail-closed bila root run
-tidak cocok. Ini belum menjadi bukti provider atau penghapusan PR manual #478:
-branch belum merge, record 0.5.4 sudah selesai, dan bukti end-to-end baru dapat
-datang dari Integration pada `main` saat ada release `planned` berikutnya.
-npm publication tetap manual dengan 2FA.
+tidak cocok. Integration PR run
+[47784417395](https://github.com/relgeo/workspace/actions/runs/47784417395)
+meluluskan seluruh 7 required checks; job Refresh Pages dilewati karena PR ini
+tidak menghasilkan Pages artifact. CI dan merge membuktikan workflow root,
+namun belum membuktikan intake provider yang mengubah release record: record
+0.5.4 sudah selesai, sehingga stimulus end-to-end berikutnya baru ada pada
+release berstatus `planned` berikutnya. Dengan demikian PR manual #478 adalah
+bukti historis untuk 0.5.4, sedangkan intake otomatis kini menjadi jalur aktif
+untuk release berikutnya. npm publication tetap manual dengan 2FA.

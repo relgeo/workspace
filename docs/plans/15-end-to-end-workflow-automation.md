@@ -2201,10 +2201,10 @@ Flutter [#467](https://github.com/relgeo/workspace/pull/467), Playground
 [#442](https://github.com/relgeo/workspace/pull/442). GitHub compare memastikan
 masing-masing SHA yang diajukan merupakan leluhur dari gitlink yang kini
 diterima di `main`; baseline PR tersebut juga sudah digantikan snapshot terbaru.
-Ketiganya ditutup sebagai superseded. Ini pembersihan manual: workflow saat ini
-hanya menutup sync PR lama ketika ada kandidat baru yang berubah untuk child
-yang sama. Ia belum menyapu PR lama setelah gitlink child diterima lewat jalur
-lain.
+Ketiganya ditutup sebagai superseded. Pada saat audit, workflow hanya menutup
+sync PR lama ketika ada kandidat baru untuk child yang sama; pembersihan setelah
+gitlink diterima lewat jalur lain masih manual. Perbaikan untuk gap ini dicatat
+di bagian “Pembersihan otomatis sync PR yang sudah diterima” di bawah.
 
 ### Perbaikan point sizing Playground dan refresh Pages otomatis (2026-12-07)
 
@@ -2240,3 +2240,20 @@ menetapkan point dengan semantic role berbeda tetap mengikuti konfigurasi dan
 zoom. E2E lokal tidak dapat dijalankan pada mesin ini karena binding native
 Rolldown gagal dimuat akibat ketidakcocokan Team ID macOS; validasi regresi
 berjalan di CI Playground dan browser checks kandidat Pages di GitHub Actions.
+
+### Pembersihan otomatis sync PR yang sudah diterima (2026-12-07)
+
+Root Integration kini menyapu PR sync terbuka setelah setiap push yang diterima
+ke `main`. Penyapu hanya memproses PR bot dengan branch, judul, repo head, dan
+daftar file yang cocok dengan format sync kanonis. Untuk setiap kandidat, ia
+membandingkan SHA child yang diajukan dengan gitlink pada root SHA yang memicu
+workflow. PR hanya ditutup bila API membuktikan kandidat `behind` atau
+`identical` terhadap gitlink accepted dengan SHA respons yang tepat. PR yang
+lebih baru, divergen, tidak cocok formatnya, atau tidak dapat diverifikasi tetap
+terbuka. Write token GitHub App dibatasi pada Pull Requests di repository
+workspace; token default workflow tetap read-only.
+
+Policy branch parsing, identitas PR bot/change set, serta hasil compare
+fail-closed diuji melalui `child-ci:contract:test`; cakupan token dan timeout
+diuji melalui `workflow:security:test`. Validasi CI dan uji pascamerge akan
+ditambahkan setelah PR perubahan ini diproses.

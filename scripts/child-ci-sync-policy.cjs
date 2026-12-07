@@ -124,6 +124,40 @@ function validateProvenance({ sourceSha, baselineChildRevision, gitlinkRevision,
   return failures.length > 0 ? { ok: false, failures } : { ok: true };
 }
 
+function parseSynchronizationPullRequestBranch(branch) {
+  const value = String(branch || '');
+  for (const [submodule, spec] of Object.entries(SPECS)) {
+    const prefix = `automation/submodule-ci-${submodule}-`;
+    if (!value.startsWith(prefix)) continue;
+    const candidateSha = value.slice(prefix.length).toLowerCase();
+    if (!/^[0-9a-f]{40}$/.test(candidateSha)) return null;
+    return { submodule, repository: spec.repository, path: spec.path, candidateSha };
+  }
+  return null;
+}
+
+function isManagedSynchronizationPullRequest({ pullRequest, sync, changedPaths }) {
+  if (!pullRequest || !sync || !Array.isArray(changedPaths)) return false;
+  if (pullRequest.user?.type !== 'Bot') return false;
+  if (pullRequest.base?.ref !== 'main' || pullRequest.head?.repo?.full_name !== 'relgeo/workspace') return false;
+  if (pullRequest.title !== `chore: sync validated ${sync.submodule} ${sync.candidateSha}`) return false;
+
+  const allowedPaths = new Set([
+    sync.path,
+    'docs/compatibility-matrix.json',
+    'docs/integration-baseline.json',
+  ]);
+  if (sync.submodule === 'flutter') allowedPaths.add('spec');
+  return changedPaths.includes(sync.path) && changedPaths.every((file) => allowedPaths.has(file));
+}
+
+function isAcceptedSynchronizationCandidate({ status, aheadBy, baseSha, headSha, acceptedSha, candidateSha }) {
+  return (status === 'behind' || status === 'identical') &&
+    Number(aheadBy) === 0 &&
+    String(baseSha || '').toLowerCase() === String(acceptedSha || '').toLowerCase() &&
+    String(headSha || '').toLowerCase() === String(candidateSha || '').toLowerCase();
+}
+
 module.exports = {
   SPECS,
   retryTransientGitHubRequest,
@@ -131,4 +165,7 @@ module.exports = {
   validateWorkflowRun,
   validateSynchronizationCandidate,
   validateProvenance,
+  parseSynchronizationPullRequestBranch,
+  isManagedSynchronizationPullRequest,
+  isAcceptedSynchronizationCandidate,
 };

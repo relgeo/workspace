@@ -907,3 +907,129 @@ jobs:
               headers: { 'X-GitHub-Api-Version': '2026-03-10' },
             });
             core.info(`Dispatched Pages run ${pagesRun.workflow_run_id} (${pagesRun.html_url}) for accepted root revision ${process.env.ROOT_REVISION}.`);
+
+  cleanup-accepted-submodule-sync-prs:
+    name: Close synchronization PRs already accepted by main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: accepted-submodule-sync-pr-cleanup
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout accepted root revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+
+      - name: Create app token for workspace synchronization PRs
+        id: cleanup-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-pull-requests: write
+
+      - name: Close only sync PRs whose child SHA is already accepted
+        uses: actions/github-script@v8
+        env:
+          ROOT_SHA: ${{ github.sha }}
+        with:
+          github-token: ${{ steps.cleanup-token.outputs.token }}
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const {
+              parseSynchronizationPullRequestBranch,
+              isManagedSynchronizationPullRequest,
+              isAcceptedSynchronizationCandidate,
+            } = require('./scripts/child-ci-sync-policy.cjs');
+            const rootSha = process.env.ROOT_SHA;
+            const openPulls = await github.paginate(github.rest.pulls.list, {
+              owner: 'relgeo',
+              repo: 'workspace',
+              state: 'open',
+              per_page: 100,
+            });
+            const candidates = openPulls
+              .filter(pr => pr.base.ref === 'main' && pr.head.repo?.full_name === 'relgeo/workspace')
+              .map(pr => ({ pr, sync: parseSynchronizationPullRequestBranch(pr.head.ref) }))
+              .filter(item => item.sync);
+            let closed = 0;
+
+            for (const { pr, sync } of candidates) {
+              const changedFiles = await github.paginate(github.rest.pulls.listFiles, {
+                owner: 'relgeo',
+                repo: 'workspace',
+                pull_number: pr.number,
+                per_page: 100,
+              });
+              if (!isManagedSynchronizationPullRequest({
+                pullRequest: pr,
+                sync,
+                changedPaths: changedFiles.map(file => file.filename),
+              })) {
+                core.warning(`Keeping PR #${pr.number} open: it does not match the expected bot-authored submodule-sync change set.`);
+                continue;
+              }
+
+              const entry = execFileSync('git', ['ls-tree', rootSha, sync.path], { encoding: 'utf8' }).trim();
+              const acceptedSha = entry.match(/^160000 commit ([0-9a-f]{40})\s/mi)?.[1];
+              if (!acceptedSha) {
+                core.warning(`Cannot read accepted gitlink for ${sync.submodule}; keeping PR #${pr.number} open.`);
+                continue;
+              }
+
+              const compareUrl = `https://api.github.com/repos/relgeo/${sync.repository}/compare/${acceptedSha}...${sync.candidateSha}`;
+              let comparison;
+              let lastError;
+              for (let attempt = 1; attempt <= 2; attempt += 1) {
+                try {
+                  const response = await fetch(compareUrl, {
+                    headers: {
+                      accept: 'application/vnd.github+json',
+                      'x-github-api-version': '2026-03-10',
+                    },
+                    signal: AbortSignal.timeout(30_000),
+                  });
+                  if (!response.ok) throw new Error(`GitHub compare returned HTTP ${response.status}`);
+                  comparison = await response.json();
+                  break;
+                } catch (error) {
+                  lastError = error;
+                  if (attempt === 1) await new Promise(resolve => setTimeout(resolve, 10_000));
+                }
+              }
+              if (!comparison) {
+                core.warning(`Could not verify ${sync.submodule} PR #${pr.number}; keeping it open (${lastError?.message || 'unknown API error'}).`);
+                continue;
+              }
+
+              const accepted = isAcceptedSynchronizationCandidate({
+                status: comparison.status,
+                aheadBy: comparison.ahead_by,
+                baseSha: comparison.base_commit?.sha,
+                headSha: comparison.head_commit?.sha,
+                acceptedSha,
+                candidateSha: sync.candidateSha,
+              });
+              if (!accepted) {
+                core.info(`Keeping ${sync.submodule} PR #${pr.number}: ${sync.candidateSha} is not proven to be an ancestor of accepted gitlink ${acceptedSha}.`);
+                continue;
+              }
+
+              await github.rest.pulls.update({
+                owner: 'relgeo',
+                repo: 'workspace',
+                pull_number: pr.number,
+                state: 'closed',
+              });
+              closed += 1;
+              core.info(`Closed superseded ${sync.submodule} PR #${pr.number}; its child SHA is already included in accepted gitlink ${acceptedSha}.`);
+            }
+
+            core.notice(`Accepted synchronization PR cleanup complete: ${closed} closed, ${candidates.length - closed} retained or not applicable.`);

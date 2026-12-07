@@ -16,7 +16,72 @@ const syncWorkflow = fs.readFileSync(
   "utf8",
 );
 const policy = fs.readFileSync(path.join(root, "scripts", "child-ci-sync-policy.cjs"), "utf8");
-const { retryTransientGitHubRequest } = require(path.join(root, "scripts", "child-ci-sync-policy.cjs"));
+const {
+  retryTransientGitHubRequest,
+  parseSynchronizationPullRequestBranch,
+  isManagedSynchronizationPullRequest,
+  isAcceptedSynchronizationCandidate,
+} = require(path.join(root, "scripts", "child-ci-sync-policy.cjs"));
+const integrationWorkflow = fs.readFileSync(
+  path.join(root, ".github", "workflows", "integration.yml"),
+  "utf8",
+);
+
+assert.deepEqual(
+  parseSynchronizationPullRequestBranch(`automation/submodule-ci-playground-${"a".repeat(40)}`),
+  { submodule: "playground", repository: "playground", path: "playground", candidateSha: "a".repeat(40) },
+);
+assert.equal(parseSynchronizationPullRequestBranch("automation/submodule-ci-playground-not-a-sha"), null);
+const playgroundSync = parseSynchronizationPullRequestBranch(`automation/submodule-ci-playground-${"a".repeat(40)}`);
+assert.equal(isManagedSynchronizationPullRequest({
+  pullRequest: {
+    user: { type: "Bot" },
+    base: { ref: "main" },
+    head: { repo: { full_name: "relgeo/workspace" } },
+    title: `chore: sync validated playground ${"a".repeat(40)}`,
+  },
+  sync: playgroundSync,
+  changedPaths: ["playground", "docs/integration-baseline.json"],
+}), true);
+assert.equal(isManagedSynchronizationPullRequest({
+  pullRequest: {
+    user: { type: "User" },
+    base: { ref: "main" },
+    head: { repo: { full_name: "relgeo/workspace" } },
+    title: `chore: sync validated playground ${"a".repeat(40)}`,
+  },
+  sync: playgroundSync,
+  changedPaths: ["playground", "README.md"],
+}), false, "cleanup must not close a user PR that imitates a sync branch");
+assert.equal(isAcceptedSynchronizationCandidate({
+  status: "behind",
+  aheadBy: 0,
+  baseSha: "b".repeat(40),
+  headSha: "a".repeat(40),
+  acceptedSha: "b".repeat(40),
+  candidateSha: "a".repeat(40),
+}), true);
+for (const comparison of [
+  { status: "ahead", aheadBy: 1 },
+  { status: "diverged", aheadBy: 1 },
+  { status: "behind", aheadBy: 1 },
+  { status: "behind", aheadBy: 0, baseSha: "c".repeat(40) },
+]) {
+  assert.equal(isAcceptedSynchronizationCandidate({
+    status: "behind",
+    aheadBy: 0,
+    baseSha: "b".repeat(40),
+    headSha: "a".repeat(40),
+    acceptedSha: "b".repeat(40),
+    candidateSha: "a".repeat(40),
+    ...comparison,
+  }), false, "cleanup must fail closed unless the child SHA is proven accepted");
+}
+assert.match(integrationWorkflow, /cleanup-accepted-submodule-sync-prs:[\s\S]*?github\.event_name == 'push'[\s\S]*?github\.ref == 'refs\/heads\/main'/);
+assert.match(integrationWorkflow, /repositories: workspace[\s\S]*?permission-pull-requests: write/);
+assert.match(integrationWorkflow, /listFiles[\s\S]*?isManagedSynchronizationPullRequest/);
+assert.match(integrationWorkflow, /compare\/\$\{acceptedSha\}\.\.\.\$\{sync\.candidateSha\}/);
+assert.match(integrationWorkflow, /if \(!accepted\)[\s\S]*?Keeping \$\{sync\.submodule\} PR #\$\{pr\.number\}/);
 
 assert.match(syncWorkflow, /repository_dispatch:\s*\n\s*types: \[submodule_ci_succeeded, flutter_ci_succeeded\]/);
 assert.match(syncWorkflow, /workflow_dispatch:\s*\n\s*inputs:/);
@@ -187,6 +252,8 @@ assert.match(policy, /validateDispatchMetadata/);
 assert.match(policy, /validateWorkflowRun/);
 assert.match(policy, /validateSynchronizationCandidate/);
 assert.match(policy, /validateProvenance/);
+assert.match(policy, /parseSynchronizationPullRequestBranch/);
+assert.match(policy, /isAcceptedSynchronizationCandidate/);
 assert.match(policy, /run\?\.head_sha !== expectedSha/);
 assert.match(policy, /run\?\.conclusion !== 'success'/);
 assert.match(policy, /run\?\.status !== 'completed'/);

@@ -1,0 +1,292 @@
+name: Ingest accepted consumer refresh evidence
+
+on:
+  workflow_run:
+    workflows: [Integration]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ingest-release-consumer-refresh-evidence-main
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: >-
+      ${{
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main'
+      }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the accepted root and consumer revisions
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+
+      - name: Require the public-registry gate from this exact Integration run
+        id: public
+        uses: actions/github-script@v8
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const runId = Number(context.payload.workflow_run.id);
+            const { data } = await github.rest.actions.listJobsForWorkflowRun({
+              owner: 'relgeo', repo: 'workspace', run_id: runId, per_page: 100,
+            });
+            const gate = data.jobs.find(job => job.name === 'public');
+            if (!gate || gate.status !== 'completed' || gate.conclusion !== 'success') {
+              core.setOutput('passed', 'false');
+              core.info(`Public-registry job did not pass in Integration run ${runId}; no consumer evidence will be written.`);
+              return;
+            }
+            core.setOutput('passed', 'true');
+            core.info(`Public-registry job ${gate.id} passed in Integration run ${runId}.`);
+
+      - name: Resolve the active planned release and affected consumers
+        if: steps.public.outputs.passed == 'true'
+        id: plan
+        run: |
+          set -euo pipefail
+          mkdir -p .local
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const directory = 'docs/releases';
+          const candidates = fs.readdirSync(directory)
+            .filter(file => /^\d+\.\d+\.\d+\.json$/.test(file))
+            .map(file => ({ file, value: JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8')) }))
+            .filter(({ value }) => value.status === 'planned')
+            .sort((a, b) => a.value.recordedAt.localeCompare(b.value.recordedAt) || a.file.localeCompare(b.file));
+          const latest = candidates.at(-1);
+          if (!latest) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'release_record=\nrepositories=\nstate=no_planned_release\n');
+            process.exit(0);
+          }
+          const releaseRecord = `docs/releases/${latest.file}`;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `release_record=${releaseRecord}\nrelease_version=${latest.value.releaseVersion}\n`);
+          NODE
+          if [ -z "$(node -p "require('node:fs').readFileSync(process.env.GITHUB_OUTPUT,'utf8').match(/release_record=(.*)/)?.[1] || ''")" ]; then
+            exit 0
+          fi
+          release_record="$(sed -n 's/^release_record=//p' "$GITHUB_OUTPUT" | tail -n1)"
+          RELEASE_RECORD="$release_record" \
+            node scripts/plan-consumer-lockfile-refresh.mjs --output=.local/consumer-refresh-plan.json
+          RELEASE_RECORD_PATH="$release_record" node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const plan = JSON.parse(fs.readFileSync('.local/consumer-refresh-plan.json', 'utf8'));
+          const graph = JSON.parse(fs.readFileSync('docs/repository-dependency-graph.json', 'utf8'));
+          const repositoryByPath = new Map(graph.nodes.map(node => [node.path, node.repository]));
+          const consumers = JSON.parse(fs.readFileSync(process.env.RELEASE_RECORD_PATH, 'utf8')).consumers;
+          if (!Array.isArray(consumers) || consumers.length === 0) {
+            throw new Error('Planned release record has no declared consumers.');
+          }
+          const targets = new Map(plan.targets.map(target => [target.path, target]));
+          const affected = consumers.filter(consumer => targets.get(consumer.path)?.packages?.length > 0);
+          const repositories = [...new Set(affected.map(consumer => {
+            const repository = repositoryByPath.get(consumer.path);
+            if (!repository || !/^relgeo\/[a-zA-Z0-9_.-]+$/.test(repository)) {
+              throw new Error(`Release consumer ${consumer.path} is missing from the dependency graph.`);
+            }
+            if (targets.get(consumer.path).repository !== repository) {
+              throw new Error(`Refresh plan repository for ${consumer.path} does not match the dependency graph.`);
+            }
+            return repository.split('/').at(-1);
+          }))].sort();
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,
+            `state=${plan.state}\ntarget_count=${affected.length}\nrepositories=${repositories.join(',')}\n`);
+          NODE
+
+      - name: Create read-only token for affected consumer repositories
+        if: steps.plan.outputs.state == 'ready' && steps.plan.outputs.target_count != '0'
+        id: consumer-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: ${{ steps.plan.outputs.repositories }}
+          permission-actions: read
+          permission-pull-requests: read
+
+      - name: Verify exact consumer lockfiles and successful child CI
+        if: steps.plan.outputs.state == 'ready' && steps.plan.outputs.target_count != '0'
+        id: readiness
+        uses: actions/github-script@v8
+        env:
+          PLAN_PATH: .local/consumer-refresh-plan.json
+          RELEASE_RECORD_PATH: ${{ steps.plan.outputs.release_record }}
+          RELEASE_VERSION: ${{ steps.plan.outputs.release_version }}
+          ROOT_REVISION: ${{ github.event.workflow_run.head_sha }}
+          ROOT_RUN_ID: ${{ github.event.workflow_run.id }}
+          ROOT_RUN_URL: ${{ github.event.workflow_run.html_url }}
+        with:
+          github-token: ${{ steps.consumer-token.outputs.token }}
+          script: |
+            const fs = require('node:fs');
+            const { execFileSync } = require('node:child_process');
+            const plan = JSON.parse(fs.readFileSync(process.env.PLAN_PATH, 'utf8'));
+            const record = JSON.parse(fs.readFileSync(process.env.RELEASE_RECORD_PATH, 'utf8'));
+            const rootRevision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+            if (rootRevision !== process.env.ROOT_REVISION || plan.rootRevision !== rootRevision ||
+                record.status !== 'planned' || record.releaseVersion !== process.env.RELEASE_VERSION) {
+              throw new Error('Release plan, record, and successful Root Integration revision do not match.');
+            }
+            const policy = require('./scripts/child-ci-sync-policy.cjs');
+            const graph = JSON.parse(fs.readFileSync('docs/repository-dependency-graph.json', 'utf8'));
+            const repositoryByPath = new Map(graph.nodes.map(node => [node.path, node.repository]));
+            const verifiedConsumers = [];
+            const targets = new Map(plan.targets.map(target => [target.path, target]));
+            const baseline = JSON.parse(fs.readFileSync('docs/integration-baseline.json', 'utf8'));
+            const baselineByPath = new Map(baseline.submodules.map(entry => [entry.path, entry]));
+            for (const consumer of record.consumers) {
+              const target = targets.get(consumer.path);
+              if (!target || target.packages.length === 0) {
+                core.info(`${consumer.path} is not an affected package consumer in this release plan.`);
+                continue;
+              }
+              const repository = target?.repository ?? repositoryByPath.get(consumer.path);
+              if (!repository) throw new Error(`Repository graph has no repository for ${consumer.path}.`);
+              const [owner, repo] = repository.split('/');
+              const rootGitlink = execFileSync('git', ['ls-tree', 'HEAD', consumer.path], { encoding: 'utf8' }).trim().split(/\s+/)[2];
+              const acceptedRevision = target?.acceptedRevision ?? baselineByPath.get(consumer.path)?.revision;
+              if (!acceptedRevision || rootGitlink !== acceptedRevision) {
+                throw new Error(`${consumer.path} accepted gitlink does not match the integration baseline.`);
+              }
+              const lockfile = fs.readFileSync(`${consumer.path}/pnpm-lock.yaml`, 'utf8');
+              const packages = target?.packages ?? [];
+              const missing = packages.filter(pkg => {
+                const escapedName = pkg.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return !new RegExp(`['\"]?${escapedName}@${escapedVersion}(?=['\":])`).test(lockfile);
+              });
+              if (missing.length > 0) {
+                core.info(`${consumer.path} is not ready for ${missing.map(pkg => `${pkg.name}@${pkg.version}`).join(', ')}.`);
+                continue;
+              }
+              const spec = policy.SPECS[consumer.path];
+              if (!spec) throw new Error(`No canonical child CI workflow is registered for ${consumer.path}.`);
+              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+                owner, repo, head_sha: acceptedRevision, event: 'push', per_page: 100,
+              });
+              const run = data.workflow_runs
+                .filter(candidate => candidate.head_sha === acceptedRevision && candidate.event === 'push' &&
+                  candidate.head_branch === 'main' && candidate.status === 'completed' && candidate.conclusion === 'success' &&
+                  candidate.head_repository?.full_name === repository &&
+                  String(candidate.path || '').split('@', 1)[0] === spec.workflow)
+                .sort((a, b) => b.run_number - a.run_number)[0];
+              if (!run) {
+                core.info(`${consumer.path} has no successful canonical child CI run for ${acceptedRevision}.`);
+                continue;
+              }
+              const previous = record.evidence?.downstreamRefresh?.consumerRevisions?.find(entry =>
+                entry.path === consumer.path && entry.revision === acceptedRevision && entry.status === 'verified' &&
+                entry.childCiConclusion === 'success' && entry.rootIntegrationConclusion === 'success' &&
+                JSON.stringify(entry.packages ?? []) === JSON.stringify(packages));
+              if (consumer.status === 'verified' && previous) {
+                core.info(`${consumer.path} release evidence is already current.`);
+                continue;
+              }
+              verifiedConsumers.push({
+                path: consumer.path,
+                repository,
+                name: consumer.name,
+                version: consumer.version,
+                revision: acceptedRevision,
+                packages,
+                childCiRunId: String(run.id),
+                childCiRunUrl: run.html_url,
+                childCiConclusion: run.conclusion,
+                childCiHeadSha: run.head_sha,
+              });
+            }
+            const report = {
+              schemaVersion: 1,
+              state: verifiedConsumers.length > 0 ? 'ready' : 'no_changes',
+              releaseVersion: process.env.RELEASE_VERSION,
+              releaseRecord: process.env.RELEASE_RECORD_PATH,
+              acceptedRootRevision: rootRevision,
+              rootIntegration: {
+                runId: String(process.env.ROOT_RUN_ID),
+                runUrl: process.env.ROOT_RUN_URL,
+                headSha: rootRevision,
+                conclusion: 'success',
+              },
+              verifiedConsumers,
+            };
+            fs.mkdirSync('.local', { recursive: true });
+            fs.writeFileSync('.local/release-consumer-readiness.json', `${JSON.stringify(report, null, 2)}\n`);
+            core.setOutput('ready', String(verifiedConsumers.length > 0));
+            core.setOutput('release_record', process.env.RELEASE_RECORD_PATH);
+            core.info(`Verified ${verifiedConsumers.length} consumer revision(s) against the accepted root and exact child CI.`);
+
+      - name: Update the planned release record from provider evidence
+        if: steps.readiness.outputs.ready == 'true'
+        id: update
+        env:
+          RELEASE_RECORD: ${{ steps.readiness.outputs.release_record }}
+        run: node scripts/update-release-consumer-refresh-evidence.mjs .local/release-consumer-readiness.json "$RELEASE_RECORD"
+
+      - name: Create write token for the release-record PR
+        if: steps.update.outputs.changed == 'true'
+        id: root-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELGeo_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.RELGeo_AUTOMATION_PRIVATE_KEY }}
+          owner: relgeo
+          repositories: workspace
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update the automatic release-record PR
+        if: steps.update.outputs.changed == 'true'
+        id: release-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ steps.root-token.outputs.token }}
+          base: main
+          branch: automation/release-consumer-evidence-${{ steps.plan.outputs.release_version }}
+          delete-branch: true
+          title: "chore: record verified release consumers (${{ steps.plan.outputs.release_version }})"
+          commit-message: "chore: record verified release consumers"
+          body: |
+            Automatically records downstream consumer readiness after a successful Root Integration run.
+
+            - Release record: `${{ steps.plan.outputs.release_record }}`
+            - Accepted root: `${{ github.event.workflow_run.head_sha }}`
+            - Root Integration: [${{ github.event.workflow_run.id }}](${{ github.event.workflow_run.html_url }})
+            - Consumer lockfile versions, exact gitlinks, and canonical child CI runs were verified by the workflow.
+
+            The PR will auto-merge only after the root repository's required checks pass.
+
+      - name: Enable auto-merge after root checks pass
+        if: steps.release-pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.release-pr.outputs.pull-request-number }}
+        with:
+          github-token: ${{ steps.root-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const { data: pr } = await github.rest.pulls.get({ owner: 'relgeo', repo: 'workspace', pull_number: number });
+            if (pr.state !== 'open' || pr.draft) throw new Error(`Release evidence PR #${number} is not open and ready for auto-merge.`);
+            const { node } = await github.graphql(`query($id: ID!) { node(id: $id) { ... on PullRequest { id autoMergeRequest { enabledAt } } } }`, { id: pr.node_id });
+            if (!node.autoMergeRequest) {
+              await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) { pullRequest { number } } }`, { id: node.id });
+            }
+            core.info(`Release consumer evidence PR #${number} will merge after required root checks pass.`);

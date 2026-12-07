@@ -110,6 +110,7 @@ assert.deepEqual(workflowNames, [
   "audit-github-app-installation-scope.yml",
   "ingest-child-ci-evidence.yml",
   "ingest-pages-deployment-evidence.yml",
+  "ingest-release-consumer-refresh-evidence.yml",
   "ingest-release-evidence.yml",
   "ingest-root-integration-evidence.yml",
   "integration.yml",
@@ -126,6 +127,7 @@ for (const name of workflowNames) {
     "refresh-published-consumer-lockfiles.yml",
     "ingest-child-ci-evidence.yml",
     "ingest-release-evidence.yml",
+    "ingest-release-consumer-refresh-evidence.yml",
     "ingest-root-integration-evidence.yml",
     "ingest-pages-deployment-evidence.yml",
     "propose-capability-evidence.yml",
@@ -193,6 +195,38 @@ assert.match(integration, /Skip Pages dispatch when public surfaces are unchange
 assert.match(integration, /docs\/evidence\/ledger\/\[\^\/\]/);
 assert.match(integration, /Defer Pages until release consumers are verified[\s\S]*?consumersVerified[\s\S]*?downstreamRefreshVerified[\s\S]*?record\.status === 'planned'/);
 assert.match(integration, /steps\.pages-change\.outputs\.skip != 'true' && steps\.release-boundary\.outputs\.skip != 'true'[\s\S]*?Dispatch Pages build for the accepted root revision/);
+
+const consumerEvidenceWorkflow = fs.readFileSync(
+  path.join(workflowRoot, "ingest-release-consumer-refresh-evidence.yml"),
+  "utf8",
+);
+assert.match(consumerEvidenceWorkflow, /workflow_run:[\s\S]*?workflows: \[Integration\][\s\S]*?types: \[completed\][\s\S]*?branches: \[main\]/,
+  "release consumer evidence must be ingested only after Root Integration completes on main");
+assert.match(consumerEvidenceWorkflow, /github\.event\.workflow_run\.conclusion == 'success'[\s\S]*?github\.event\.workflow_run\.event == 'push'[\s\S]*?head_branch == 'main'/,
+  "release consumer evidence must require successful accepted-root Integration");
+assert.match(consumerEvidenceWorkflow, /Require the public-registry gate from this exact Integration run[\s\S]*?job\.name === 'public'[\s\S]*?gate\.conclusion !== 'success'/,
+  "consumer evidence must be gated by the public-registry job from the same Integration run");
+assert.match(consumerEvidenceWorkflow, /RELEASE_RECORD="\$release_record"[\s\S]*?plan-consumer-lockfile-refresh\.mjs/,
+  "consumer planning must use the normal release planner, including current matrix and registry checks");
+assert.match(consumerEvidenceWorkflow, /submodules: recursive[\s\S]*?Verify exact consumer lockfiles and successful child CI/,
+  "consumer evidence must inspect the accepted graph and exact consumer lockfiles");
+assert.match(consumerEvidenceWorkflow, /state == 'ready' && steps\.plan\.outputs\.target_count != '0'/,
+  "consumer evidence must proceed only with a registry-verified plan containing package targets");
+assert.match(consumerEvidenceWorkflow, /target_count=\$\{affected\.length\}/,
+  "consumer evidence must expose the number of affected release package-consumer targets");
+assert.match(consumerEvidenceWorkflow, /if \(!target \|\| target\.packages\.length === 0\)[\s\S]*?not an affected package consumer/,
+  "unaffected release consumers must not be marked verified without package-version evidence");
+assert.match(consumerEvidenceWorkflow, /if \(consumer\.status === 'verified' && previous\)[\s\S]*?release evidence is already current/,
+  "already verified consumers with the exact current gitlink/package evidence must not create a repeating evidence-PR loop");
+assert.match(consumerEvidenceWorkflow, /Release consumer \$\{consumer\.path\} is missing from the dependency graph/,
+  "token scope resolution must fail closed when a release consumer is absent from the dependency graph");
+assert.match(consumerEvidenceWorkflow, /update-release-consumer-refresh-evidence\.mjs[\s\S]*?create-pull-request@v7[\s\S]*?Enable auto-merge after root checks pass/,
+  "verified consumer results must update the release record through a checked root PR");
+assert.match(consumerEvidenceWorkflow, /permission-actions: read[\s\S]*?permission-pull-requests: read/,
+  "consumer provider inspection must use read-only App permissions");
+const consumerWorkflowPermissions = consumerEvidenceWorkflow.match(/^permissions:\n((?:[ \t]+[a-z-]+:\s*[a-z]+\s*\n)+)/m)?.[1] ?? "";
+assert.ok(consumerWorkflowPermissions && !/\bwrite\b/.test(consumerWorkflowPermissions),
+  "the workflow GITHUB_TOKEN must remain read-only");
 
 const sync = fs.readFileSync(
   path.join(workflowRoot, "sync-validated-submodule-after-ci.yml"),

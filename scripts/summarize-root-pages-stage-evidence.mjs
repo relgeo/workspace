@@ -154,9 +154,18 @@ const latestRelease = latestReleaseEntry ? (() => {
     : consumers.length === 0 ? "not_applicable" : "not_verified";
   const downstreamPullRequests = Array.isArray(downstream.pullRequests) ? downstream.pullRequests : [];
   const rootSyncPullRequests = Array.isArray(downstream.rootSyncPullRequests) ? downstream.rootSyncPullRequests : [];
-  const downstreamStatus = downstream.status === "verified" && downstreamPullRequests.length > 0 &&
+  const consumerRevisions = Array.isArray(downstream.consumerRevisions) ? downstream.consumerRevisions : [];
+  const acceptedRootIntegrations = Array.isArray(downstream.acceptedRootIntegrations) ? downstream.acceptedRootIntegrations : [];
+  const legacyDownstreamComplete = downstreamPullRequests.length > 0 &&
       downstreamPullRequests.every((pull) => pull.status === "merged") && rootSyncPullRequests.length > 0 &&
-      rootSyncPullRequests.every((pull) => pull.status === "merged")
+      rootSyncPullRequests.every((pull) => pull.status === "merged");
+  const providerDownstreamComplete = consumerRevisions.length > 0 &&
+      consumerRevisions.every((entry) => entry.status === "verified" && entry.childCiConclusion === "success" &&
+        acceptedRootIntegrations.some(integration => integration.status === "passed" &&
+          integration.runId === entry.rootIntegrationRunId && integration.revision === entry.acceptedRootRevision)) &&
+      acceptedRootIntegrations.length > 0 && acceptedRootIntegrations.every((entry) => entry.status === "passed");
+  const downstreamStatus = downstream.status === "verified" &&
+      (legacyDownstreamComplete || providerDownstreamComplete)
     ? "pass"
     : downstream.status === "not_applicable" ? "not_applicable" : "not_verified";
   const pagesStatus = pages.status === "passed" && pages.publicSmoke === "passed"
@@ -207,6 +216,26 @@ const latestRelease = latestReleaseEntry ? (() => {
           revision: pull?.revision ?? null,
           status: pull?.status ?? "not_recorded",
         })),
+      consumerRevisions: consumerRevisions.map(({ path: consumerPath, repository, revision, packages, childCiRunId, childCiRunUrl, childCiConclusion, acceptedRootRevision, rootIntegrationRunId, rootIntegrationRunUrl, rootIntegrationConclusion, status: consumerStatus }) => ({
+        path: consumerPath ?? null,
+        repository: repository ?? null,
+        revision: revision ?? null,
+        packages: packages ?? [],
+        childCiRunId: childCiRunId ?? null,
+        childCiRunUrl: childCiRunUrl ?? null,
+        childCiConclusion: childCiConclusion ?? null,
+        acceptedRootRevision: acceptedRootRevision ?? null,
+        rootIntegrationRunId: rootIntegrationRunId ?? null,
+        rootIntegrationRunUrl: rootIntegrationRunUrl ?? null,
+        rootIntegrationConclusion: rootIntegrationConclusion ?? null,
+        status: consumerStatus ?? "not_recorded",
+      })),
+      acceptedRootIntegrations: acceptedRootIntegrations.map(({ runId, runUrl, revision, status: integrationStatus }) => ({
+        runId: runId ?? null,
+        runUrl: runUrl ?? null,
+        revision: revision ?? null,
+        status: integrationStatus ?? "not_recorded",
+      })),
     },
     pages: {
       status: pagesStatus,

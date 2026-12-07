@@ -12,8 +12,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const generator = path.join(root, "scripts", "summarize-root-pages-stage-evidence.mjs");
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "relgeo-root-pages-summary-"));
 const ledger = path.join(tempRoot, "ledger");
+const releases = path.join(tempRoot, "releases");
 const output = path.join(tempRoot, "summary.json");
 fs.mkdirSync(ledger, { recursive: true });
+fs.mkdirSync(releases, { recursive: true });
 
 function writeRecord(filename, record) {
   fs.writeFileSync(path.join(ledger, filename), `${JSON.stringify(record, null, 2)}\n`);
@@ -56,8 +58,8 @@ function pagesRecord({ revision = "a".repeat(40), runId = "201" } = {}) {
     deployment: { url: "https://relgeo.github.io/", publicSmoke: "passed" },
   };
 }
-function run() {
-  const result = spawnSync(process.execPath, [generator, `--ledger=${ledger}`, `--output=${output}`], {
+function run(releaseDirectory = path.join(root, "docs/releases")) {
+  const result = spawnSync(process.execPath, [generator, `--ledger=${ledger}`, `--releases=${releaseDirectory}`, `--output=${output}`], {
     cwd: root,
     env: {
       ...process.env,
@@ -165,5 +167,45 @@ const missingReport = JSON.parse(fs.readFileSync(missingOutput, "utf8"));
 assert.equal(missingReport.status, "not_verified");
 assert.equal(missingReport.stages.rootIntegration.status, "not_verified");
 
+clearLedger();
+for (const file of fs.readdirSync(releases)) fs.rmSync(path.join(releases, file));
+writeRecord("integration-107.json", integrationRecord({ runId: "107" }));
+writeRecord("pages-deployment-207.json", pagesRecord({ runId: "207" }));
+fs.writeFileSync(path.join(releases, "0.5.5.json"), `${JSON.stringify({
+  releaseVersion: "0.5.5",
+  recordedAt: "2026-12-02",
+  status: "completed",
+  consumers: [{ path: "playground", name: "relgeo-playground", status: "verified" }],
+  evidence: {
+    registryVerification: { status: "passed", changedPackageGitHeadsMatch: true },
+    downstreamRefresh: {
+      status: "verified",
+      consumerRevisions: [{
+        path: "playground",
+        revision: "a".repeat(40),
+        childCiRunId: "301",
+        childCiConclusion: "success",
+        acceptedRootRevision: "a".repeat(40),
+        rootIntegrationRunId: "107",
+        rootIntegrationConclusion: "success",
+        status: "verified",
+      }],
+      acceptedRootIntegrations: [{ runId: "107", revision: "a".repeat(40), status: "passed" }],
+    },
+    pagesDeployment: { status: "passed", acceptedRootRevision: "a".repeat(40), publicSmoke: "passed", url: "https://relgeo.github.io/" },
+  },
+}, null, 2)}\n`);
+report = run(releases);
+assert.equal(report.stages.latestRelease.status, "pass");
+assert.equal(report.stages.latestRelease.downstreamRefresh.status, "pass");
+assert.equal(report.stages.latestRelease.downstreamRefresh.consumerRevisions[0].status, "verified");
+const providerRecordPath = path.join(releases, "0.5.5.json");
+const providerRecord = JSON.parse(fs.readFileSync(providerRecordPath, "utf8"));
+providerRecord.evidence.downstreamRefresh.acceptedRootIntegrations[0].runId = "108";
+fs.writeFileSync(providerRecordPath, `${JSON.stringify(providerRecord, null, 2)}\n`);
+report = run(releases);
+assert.equal(report.stages.latestRelease.downstreamRefresh.status, "not_verified");
+assert.equal(report.stages.latestRelease.status, "not_verified");
+
 fs.rmSync(tempRoot, { recursive: true, force: true });
-console.log("Root-to-Pages stage summary tests passed: exact alignment, not-applicable scopes, pending deployment evidence, revision mismatch, and missing Integration record.");
+console.log("Root-to-Pages stage summary tests passed: legacy and provider-backed consumer evidence, root-run binding, exact alignment, not-applicable scopes, pending deployment evidence, revision mismatch, and missing Integration record.");

@@ -2020,15 +2020,24 @@ Bukti setelah koreksi: Playground commit
 (lint, build, dan 33 E2E). Root workspace local Integration gate lulus `38/38`
 setelah dependencies pulih, shared fixtures lulus `677/677`, strict baseline
 lulus `87/87`, release audit `106/106`, compatibility check `301/301`, dan
-release record `0.5.4` `20/20`. Flutter Linux/macOS/Windows lulus di root run
+release record `0.5.4` `20/20`. Cross-surface reconciliation lulus `24/24`,
+baseline sync `101/101`, dependency graph `286/286`, dan evidence ledger memuat
+246 record valid. Flutter Linux/macOS/Windows lulus di root run
 #47755074582; perubahan Flutter child CI juga lulus pada #47753193299.
 
-Root PR [#447](https://github.com/relgeo/workspace/pull/447) belum diuji ulang
-oleh provider setelah pointer/test/fixture koreksi terbaru dipush. Root run
-#47755074582 juga gagal di `public`, karena registry belum memiliki
-`@relgeo/renderer-svg@0.5.3`; Pages sengaja dilewati setelah verify gagal. Ini
-merupakan langkah manual yang tersisa untuk menutup rantai package→consumer:
-owner menggabungkan source PR setelah checks diterima, menjalankan preflight,
-lalu mempublish package tersebut dengan npm 2FA. Setelah registry
+Root PR [#447](https://github.com/relgeo/workspace/pull/447) telah menjalankan
+provider candidate terbaru [#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+pada pointer dan fixture yang telah dikoreksi. `verify` lulus; Flutter Linux,
+macOS, dan Windows juga lulus. `public` gagal dengan 25/30 stage lulus karena
+kelima instalasi consumer tidak menemukan `@relgeo/renderer-svg@0.5.3`; npm
+masih menyediakan `0.5.2`. Pages sengaja diskip sampai public dependency ada.
+Source PR Renderer [#3](https://github.com/relgeo/renderer-svg/pull/3), Flutter
+[#4](https://github.com/relgeo/flutter/pull/4), dan Playground
+[#8](https://github.com/relgeo/playground/pull/8) masih terbuka dan CI child
+masing-masing lulus. Langkah manual tersisa untuk menutup rantai:
+maintainer menggabungkan source PR tersebut, menjalankan preflight rilis dari
+workspace bersih, lalu owner mempublish satu package `@relgeo/renderer-svg@0.5.3`
+dengan npm 2FA. Gate `public` memang belum dapat lulus sebelum versi package
+tersedia; ia bukan prasyarat untuk memulai preflight/publish. Setelah registry
 memverifikasinya, coordinator dapat melanjutkan refresh consumer, public gate,
 dan Pages. Uji cetak aktual 100% masih belum dilakukan.

@@ -1357,10 +1357,15 @@ Playground commit `45e3a7576880b54382a8daedd9288bb002cf6db2` lulus pada
 [#47757231876](https://github.com/relgeo/playground/actions/runs/47757231876).
 Root workspace local Integration gate lulus `38/38`, fixture lintas-surface
 `677/677`, strict baseline `87/87`, compatibility `301/301`, release audit
-`106/106`, dan release record `0.5.4` `20/20`. Flutter platform jobs lulus pada
-root candidate [#47755074582](https://github.com/relgeo/workspace/actions/runs/47755074582),
-tetapi candidate tersebut memakai gitlink Playground sebelumnya dan gagal
-sebelum koreksi fixture/E2E terbaru.
+`106/106`, dan release record `0.5.4` `20/20`. Cross-surface reconciliation
+lulus `24/24`, baseline sync `101/101`, dependency graph `286/286`, dan evidence
+ledger memiliki 246 record valid. Root provider candidate terbaru
+[#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+menggunakan pointer dan fixture terkoreksi: `verify` dan Flutter Linux/macOS/
+Windows lulus. Gate `public` gagal pada 25/30 stage karena lima consumer tidak
+menemukan `@relgeo/renderer-svg@0.5.3` di npm (registry masih menyediakan
+`0.5.2`), sehingga Pages dilewati. Ini batas publikasi package, bukan kegagalan
+source atau verifikasi root.
 
 Registry masih belum menyajikan `@relgeo/renderer-svg@0.5.3`; pemilik perlu
 menjalankan preflight lalu npm publish dengan 2FA setelah source diterima.

@@ -1,8 +1,8 @@
 {
   "recordType": "cross-repository-cross-surface-reconciliation",
   "schemaVersion": 1,
-  "capturedAt": "2026-12-05",
-  "testedRootRevision": "786beb21b1510aeb9f373c2cc92d8659a62ed2fc",
+  "capturedAt": "2026-12-07",
+  "testedRootRevision": "f26e57fd0000d17732f73af9bb9f600d8b585ad2",
   "scope": {
     "repositories": [
       "https://github.com/relgeo/relgeo.github.io.git",
@@ -44,11 +44,11 @@
     {
       "path": "playground",
       "repository": "https://github.com/relgeo/playground.git",
-      "gitlinkRevision": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
-      "checkoutRevision": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
-      "baselineRevision": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
+      "gitlinkRevision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
+      "checkoutRevision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
+      "baselineRevision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
       "checkoutClean": true,
-      "branch": null
+      "branch": "codex/plan-17-screen-space-text"
     },
     {
       "path": "spec",
@@ -89,11 +89,11 @@
     {
       "path": "renderer-svg",
       "repository": "https://github.com/relgeo/renderer-svg.git",
-      "gitlinkRevision": "6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15",
-      "checkoutRevision": "6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15",
-      "baselineRevision": "6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15",
+      "gitlinkRevision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "checkoutRevision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "baselineRevision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
       "checkoutClean": true,
-      "branch": "main"
+      "branch": "codex/plan-17-screen-space-text"
     },
     {
       "path": "cli",
@@ -107,11 +107,11 @@
     {
       "path": "remark-relgeo",
       "repository": "https://github.com/relgeo/remark-relgeo.git",
-      "gitlinkRevision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
-      "checkoutRevision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
-      "baselineRevision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
+      "gitlinkRevision": "9e048b178f72aa6f2743efc79fda7a02f16b8c58",
+      "checkoutRevision": "9e048b178f72aa6f2743efc79fda7a02f16b8c58",
+      "baselineRevision": "9e048b178f72aa6f2743efc79fda7a02f16b8c58",
       "checkoutClean": true,
-      "branch": "main"
+      "branch": "codex/plan-17-remark-work-mode-defaults"
     },
     {
       "path": "remark-relgeo-hl",
@@ -125,11 +125,11 @@
     {
       "path": "flutter",
       "repository": "https://github.com/relgeo/flutter.git",
-      "gitlinkRevision": "009bc227de9e2bed3e501822f009db1d93b5656b",
-      "checkoutRevision": "009bc227de9e2bed3e501822f009db1d93b5656b",
-      "baselineRevision": "009bc227de9e2bed3e501822f009db1d93b5656b",
+      "gitlinkRevision": "5defac8f51bb62d957912baf800090fd58962479",
+      "checkoutRevision": "5defac8f51bb62d957912baf800090fd58962479",
+      "baselineRevision": "5defac8f51bb62d957912baf800090fd58962479",
       "checkoutClean": true,
-      "branch": "codex/scene-scale-audit"
+      "branch": "codex/plan-17-flutter-work-mode-defaults"
     },
     {
       "path": "mcp",
@@ -150,8 +150,8 @@
     },
     {
       "path": "playground",
-      "revision": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e",
-      "branch": null,
+      "revision": "45e3a7576880b54382a8daedd9288bb002cf6db2",
+      "branch": "codex/plan-17-screen-space-text",
       "clean": true
     },
     {
@@ -180,8 +180,8 @@
     },
     {
       "path": "renderer-svg",
-      "revision": "6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15",
-      "branch": "main",
+      "revision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "branch": "codex/plan-17-screen-space-text",
       "clean": true
     },
     {
@@ -192,8 +192,8 @@
     },
     {
       "path": "remark-relgeo",
-      "revision": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653",
-      "branch": "main",
+      "revision": "9e048b178f72aa6f2743efc79fda7a02f16b8c58",
+      "branch": "codex/plan-17-remark-work-mode-defaults",
       "clean": true
     },
     {
@@ -204,8 +204,8 @@
     },
     {
       "path": "flutter",
-      "revision": "009bc227de9e2bed3e501822f009db1d93b5656b",
-      "branch": "codex/scene-scale-audit",
+      "revision": "5defac8f51bb62d957912baf800090fd58962479",
+      "branch": "codex/plan-17-flutter-work-mode-defaults",
       "clean": true
     },
     {
@@ -230,7 +230,7 @@
     {
       "id": "root: current revision readable",
       "passed": true,
-      "detail": "786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
+      "detail": "f26e57fd0000d17732f73af9bb9f600d8b585ad2"
     },
     {
       "id": ".gitmodules: registered child count",
@@ -240,7 +240,7 @@
     {
       "id": "baseline: preparation revision is ancestor",
       "passed": true,
-      "detail": "0f6386294b493869840a129dc4607c9be61d8004 is not an ancestor of 786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
+      "detail": "b4434d05b5c1be82d9dd02682fdca257ce2f07d2 is not an ancestor of f26e57fd0000d17732f73af9bb9f600d8b585ad2"
     },
     {
       "id": "relgeo.github.io: child commit, gitlink, and baseline align",
@@ -250,7 +250,7 @@
     {
       "id": "playground: child commit, gitlink, and baseline align",
       "passed": true,
-      "detail": "b41ed44f9d13b46442b46ffbb7c13087c4c1b98e / b41ed44f9d13b46442b46ffbb7c13087c4c1b98e / b41ed44f9d13b46442b46ffbb7c13087c4c1b98e"
+      "detail": "45e3a7576880b54382a8daedd9288bb002cf6db2 / 45e3a7576880b54382a8daedd9288bb002cf6db2 / 45e3a7576880b54382a8daedd9288bb002cf6db2"
     },
     {
       "id": "spec: child commit, gitlink, and baseline align",
@@ -275,7 +275,7 @@
     {
       "id": "renderer-svg: child commit, gitlink, and baseline align",
       "passed": true,
-      "detail": "6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15 / 6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15 / 6f8f3d53d1d549c6cdbff4830f06dc20aefd7e15"
+      "detail": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9 / 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 / 7f477dc9fd688b05ae0dbb5f79493d64afb802a9"
     },
     {
       "id": "cli: child commit, gitlink, and baseline align",
@@ -285,7 +285,7 @@
     {
       "id": "remark-relgeo: child commit, gitlink, and baseline align",
       "passed": true,
-      "detail": "085ab1e2cb162d16705c1cbf28e9b40a4ec64653 / 085ab1e2cb162d16705c1cbf28e9b40a4ec64653 / 085ab1e2cb162d16705c1cbf28e9b40a4ec64653"
+      "detail": "9e048b178f72aa6f2743efc79fda7a02f16b8c58 / 9e048b178f72aa6f2743efc79fda7a02f16b8c58 / 9e048b178f72aa6f2743efc79fda7a02f16b8c58"
     },
     {
       "id": "remark-relgeo-hl: child commit, gitlink, and baseline align",
@@ -295,7 +295,7 @@
     {
       "id": "flutter: child commit, gitlink, and baseline align",
       "passed": true,
-      "detail": "009bc227de9e2bed3e501822f009db1d93b5656b / 009bc227de9e2bed3e501822f009db1d93b5656b / 009bc227de9e2bed3e501822f009db1d93b5656b"
+      "detail": "5defac8f51bb62d957912baf800090fd58962479 / 5defac8f51bb62d957912baf800090fd58962479 / 5defac8f51bb62d957912baf800090fd58962479"
     },
     {
       "id": "mcp: child commit, gitlink, and baseline align",
@@ -315,7 +315,7 @@
     {
       "id": "rebaseline: historical revision is an ancestor",
       "passed": true,
-      "detail": "492c19a875196140fd4a5f86e760153706704e9c is not an ancestor of 786beb21b1510aeb9f373c2cc92d8659a62ed2fc"
+      "detail": "492c19a875196140fd4a5f86e760153706704e9c is not an ancestor of f26e57fd0000d17732f73af9bb9f600d8b585ad2"
     },
     {
       "id": "flutter: successful CI notifier metadata",

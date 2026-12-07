@@ -731,15 +731,19 @@ termasuk suite 33 E2E. Root workspace local Integration gate kemudian lulus
 `38/38`; di dalamnya build provenance dan Pages artifact menggunakan revision
 Playground yang sama, dan shared fixture suite lulus `677/677`. Strict baseline
 `87/87`, release audit `106/106`, compatibility `301/301`, dan release record
-`0.5.4` `20/20` juga lulus. Ini menggantikan catatan di atas bahwa E2E terbaru
-belum tersedia karena binding Rolldown.
+`0.5.4` `20/20` juga lulus. Cross-surface reconciliation lulus `24/24`, baseline
+sync `101/101`, dependency graph `286/286`, dan evidence ledger memiliki 246
+record valid. Ini menggantikan catatan di atas bahwa E2E terbaru belum tersedia
+karena binding Rolldown.
 
-Root provider run #47755074582 mendahului koreksi tersebut dan memakai pointer
-Playground lama; jangan gunakan kegagalannya sebagai hasil source terbaru.
-Re-run provider pada root candidate baru masih diperlukan. Preview dan ekspor
-Playground telah diterima pemilik secara visual; Flutter lint/test/analisis
-CI-nya lulus, tetapi pemilik belum melakukan inspeksi visual Flutter. Tidak ada
-bukti cetak kertas actual size/100%.
+Root provider candidate terbaru [#47759480840](https://github.com/relgeo/workspace/actions/runs/47759480840)
+menggunakan pointer dan fixture terbaru: `verify` serta Flutter Linux/macOS/Windows
+lulus. `public` masih gagal karena npm belum menyajikan
+`@relgeo/renderer-svg@0.5.3`; Pages belum dijalankan. Source PR Renderer #3,
+Flutter #4, dan Playground #8 masih terbuka; child CI masing-masing lulus.
+Preview dan ekspor Playground telah diterima pemilik secara visual, tetapi
+pemilik belum melakukan inspeksi visual Flutter. Tidak ada bukti cetak kertas
+actual size/100%.
 
 ## 10. Hubungan dengan Rencana 15
 

@@ -1284,7 +1284,7 @@ digantikan oleh contract test lokal.
 | --- | --- | --- |
 | Definisi `rootRevision` non-self-referential dan ancestry check | **Selesai** | Writer/checker baseline diperbarui; jalur kandidat dipakai pada sync PR #5 dan Integration #262. |
 | Gitlink dan manifest accepted cocok | **Selesai untuk baseline PR #5** | PR [#5](https://github.com/relgeo/workspace/pull/5) merge; Integration [#262](https://github.com/relgeo/workspace/actions/runs/46273075813) lulus. Jalankan lagi rekonsiliasi clean-checkout untuk baseline terkini saat rollout berikutnya. |
-| Graph machine-readable dan checker | **Sebagian; structural checks lulus** | [Registry](../repository-dependency-graph.json), [Mermaid dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md), dan [checker](../../scripts/check-repository-dependency-graph.mjs) lulus **286/286**; cross-surface graph lulus **24/24** dan baseline sync **101/101** pada graph lokal. Uji provider dan seluruh consumer transitive tetap harus dicatat per event/perubahan yang relevan. |
+| Graph machine-readable dan checker | **Sebagian; workflow literal dan complete Mermaid projection provider-terverifikasi** | [Registry](../repository-dependency-graph.json), [Mermaid dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md), dan [checker](../../scripts/check-repository-dependency-graph.mjs) lulus **360/360** pada Integration PR [#506](https://github.com/relgeo/workspace/actions/runs/47795928333); PR [#506](https://github.com/relgeo/workspace/pull/506) merge otomatis. Run yang sama lulus verify, public, dan Flutter Linux/macOS/Windows. Cross-surface graph sebelumnya lulus 24/24 dan baseline sync 101/101. Kelengkapan relasi yang dirakit dinamis atau berada di luar checkout/artifact actions, seluruh consumer transitive, dan diagram penjelas section-specific tetap perlu audit/provider evidence. |
 | Inventaris 12 repository: CI, artifact, permission, owner, disposition | **Sebagian** | Graph repository tersedia; tabel operasional lengkap per repo belum seluruhnya dibuktikan/dilengkapi. |
 | Historical matrix/closure report dan gate yang belum terbukti | **Validasi historis lulus; boundary tetap dipisahkan** | `cross-repository:docs:check` lulus dengan mempertahankan revision historical rebaseline/closure, memeriksa ancestry dan disposition terhadap matrix aktif. Tidak ada SHA historis yang ditulis ulang. Provider/host/registry/permission yang belum terbukti tetap ditandai sesuai boundary. |
 
@@ -1743,10 +1743,12 @@ atau baru dibutuhkan pada fase berikutnya.
    deployment Pages→workspace evidence intake. Checker kini menuntut setiap
    rujukan repo literal di `actions/checkout`/`actions/download-artifact`
    memiliki edge dan evidence workflow yang sesuai; artifact download juga
-   harus mengarah dari producer ke consumer. CI PR berikutnya akan memberikan
-   validasi provider untuk perubahan ini. Kelengkapan relasi yang dirakit
-   secara dinamis atau berada di luar dua action tersebut, serta diagram
-   penjelas section-specific, masih perlu audit tersendiri.
+   harus mengarah dari producer ke consumer. Pemeriksaan ini lulus **360/360**
+   pada Integration PR [#506](https://github.com/relgeo/workspace/actions/runs/47795928333),
+   lalu perubahan merge otomatis melalui [PR #506](https://github.com/relgeo/workspace/pull/506).
+   Kelengkapan relasi yang dirakit secara dinamis atau berada di luar dua
+   action tersebut, semua consumer transitive, serta diagram penjelas
+   section-specific masih perlu audit tersendiri.
 11. **Sebagian; setting credential, permission, dan allowlist App terverifikasi.** Organization Actions variable/secret tersedia untuk 13 repo dan token berhasil dipakai provider. Permission App dibaca melalui metadata instalasi; run Integration [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan allowlist App sama dengan 13 repo dependency graph. Rekonsiliasi otomatis scope organization secret versus dispatcher masih perlu; nilai credential tidak boleh masuk dokumen.
 12. **Preferensi solo-owner sudah ditetapkan; rollout parsial.** `workspace`
     mengizinkan push langsung owner, melarang force-push/penghapusan branch,

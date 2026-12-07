@@ -2063,10 +2063,13 @@ dikonsumsi oleh full public integration graph dan artifact site dapat dibangun.
 
 Provider candidate [#47760675287](https://github.com/relgeo/workspace/actions/runs/47760675287)
 berjalan sebelum publikasi; kegagalan public di sana adalah hasil historis yang
-benar untuk registry saat itu, bukan hasil gate pascapublikasi. Root provider
-Integration harus dijalankan ulang pada candidate terbaru untuk memperoleh
-bukti GitHub CI pascapublikasi. Sesudah root PR diterima, consumer lockfile
-refresh/CI, Pages deployment, dan smoke publik masih perlu dikonfirmasi.
+benar untuk registry saat itu, bukan hasil gate pascapublikasi. Setelah package
+terbit, root provider Integration [#47770743530](https://github.com/relgeo/workspace/actions/runs/47770743530)
+lulus pada revision `e16b4a2e6aa37615dd15ab3645e498fe4521ef6a`: `verify`,
+`public`, Flutter conformance, serta build Flutter Linux/macOS/Windows. Pages
+refresh dilewati karena run ini berasal dari PR. Sesudah pemilik meninjau dan
+menggabungkan root PR #447, consumer lockfile refresh/CI, Pages deployment, dan
+smoke publik tetap perlu dikonfirmasi.
 Release record `0.5.4` diperbarui dengan bukti publikasi, registry, dan gate;
 status release tetap belum selesai sampai fan-out consumer dan deployment
 terbukti. Pengalaman EOTP juga memperbaiki script release: `npm publish` kini

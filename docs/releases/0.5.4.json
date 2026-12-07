@@ -143,7 +143,7 @@
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554 and was merged via Renderer PR #3. The owner published 0.5.3 with npm 2FA on 2026-12-07. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876; Flutter source PR #4 passed child CI run 47753193299. Root local Integration passed 38/38. Earlier provider run 47760675287 predates publication; the owner subsequently reported public Integration 53/53 passed after the package became available.",
+      "note": "Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554 and was merged via Renderer PR #3. The owner published 0.5.3 with npm 2FA on 2026-12-07. Playground source commit 45e3a7576880b54382a8daedd9288bb002cf6db2 passed child CI run 47757231876; Flutter source PR #4 passed child CI run 47753193299. Root local Integration passed 38/38. The post-publish root provider run 47770743530 passed verify, public, Flutter conformance, and Flutter Linux/macOS/Windows; the PR-only Pages refresh job was skipped as expected.",
       "ciRuns": [
         {
           "repository": "relgeo/renderer-svg",
@@ -190,7 +190,9 @@
       "passed": 53,
       "failed": 0,
       "fixtures": 33,
-      "note": "Owner-reported post-publish public gate on 2026-12-07 passed 53/53. The output included relgeo-docs-site provenance:pages (public registry) and test:pages-artifact; Pages artifact assertions passed for all three Playground assets. This is new post-publish evidence; earlier provider run 47760675287 failed before the package was available."
+      "ciRun": 47770743530,
+      "testedRootRevision": "e16b4a2e6aa37615dd15ab3645e498fe4521ef6a",
+      "note": "Owner-reported post-publish public gate on 2026-12-07 passed 53/53. The output included relgeo-docs-site provenance:pages (public registry) and test:pages-artifact; Pages artifact assertions passed for all three Playground assets. Root provider run 47770743530 also passed its public job against this root revision. Earlier provider run 47760675287 failed before the package was available."
     },
     "releaseAudit": {
       "command": "pnpm run release:audit",
@@ -229,7 +231,7 @@
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
       "consumer lockfile refresh and CI",
-      "root provider Integration rerun after publication and merge when required checks pass",
+      "owner review and merge of root PR #447",
       "Pages deployment and owner smoke"
     ]
   }

@@ -761,7 +761,8 @@ Renderer PR #3 telah digabung dan owner menerbitkan
 dan tarball integrity; detail tercatat di release record
 [`0.5.4.json`](../releases/0.5.4.json). Owner melaporkan public Integration
 pascapublish lulus `53/53`, termasuk pemeriksaan provenance Pages dan tiga
-Playground assets. Root provider candidate yang tercatat pada bagian 12.9
-berjalan sebelum package diterbitkan, sehingga perlu rerun untuk bukti provider
-CI pascapublish. Consumer refresh, Pages deployment, inspeksi visual Flutter,
-dan print aktual 100% masih belum dikonfirmasi.
+Playground assets. Root provider run [#47770743530](https://github.com/relgeo/workspace/actions/runs/47770743530)
+setelah publish juga lulus `verify`, `public`, Flutter conformance, dan build
+Flutter di tiga platform. Pages refresh dilewati pada PR dan masih menunggu
+root PR #447 diterima. Consumer refresh, Pages deployment, inspeksi visual
+Flutter, dan print aktual 100% masih belum dikonfirmasi.

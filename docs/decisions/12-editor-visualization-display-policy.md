@@ -1378,10 +1378,11 @@ Renderer PR #3 telah digabung dan owner menerbitkan
 `@relgeo/renderer-svg@0.5.3` dengan npm 2FA. Registry mengonfirmasi source
 `gitHead` `7f477dc9fd688b05ae0dbb5f79493d64afb802a9` dan integrity tarball.
 Owner melaporkan public Integration pascapublish lulus `53/53`, termasuk
-provenance Pages dan assertion tiga aset Playground. Root provider CI yang
-dirujuk bagian sebelumnya berjalan sebelum publish; rerun dibutuhkan untuk
-membuktikan keadaan registry baru di provider. Consumer refresh dan Pages
-deployment tetap belum dibuktikan. Release record terperinci ada di
+provenance Pages dan assertion tiga aset Playground. Root provider run
+[#47770743530](https://github.com/relgeo/workspace/actions/runs/47770743530)
+setelah publish juga lulus `verify`, `public`, Flutter conformance, dan build
+Flutter di tiga platform. Pages refresh dilewati pada PR; consumer refresh dan
+Pages deployment tetap belum dibuktikan. Release record terperinci ada di
 [`0.5.4.json`](../releases/0.5.4.json).
 
 ## 13. Referensi

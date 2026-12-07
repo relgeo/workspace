@@ -215,7 +215,7 @@ kontrak.
 5. Kontrol visibilitas terutama dibutuhkan untuk elemen yang bukan objek nyata,
    seperti anchor, control point, handle, selection marker, dan overlay
    inspeksi. Objek DSL `point` adalah objek dokumen dan tidak boleh disatukan
-   dengan marker editor hanya karena keduanya tampak seperti titik.
+   dengan simbol marker lain hanya karena keduanya tampak seperti titik.
 6. Pengguna perlu dapat mengatur ukuran atau jenis elemen editor tertentu,
    seperti marker/anchor, ketebalan garis bantu, dan teks overlay. Bila editor
    menyediakan pengaturan tampilan untuk objek `point` authored, kontrol itu
@@ -385,7 +385,7 @@ kategori, misalnya:
 | --- | --- | --- |
 | Objek utama/nyata | garis, kurva, bidang, dan bentuk yang merupakan isi utama gambar | Default terlihat pada hasil; klasifikasi mengikuti semantik DSL/role yang dibakukan. |
 | Objek `point` authored | Titik DSL beserta simbol `pointShape`-nya | Current v0.5: default role `final` membuatnya tampil di hasil. Target revisi: diperlakukan sebagai elemen pendukung dan tersembunyi secara default; konfigurasi global/per kategori dapat mengubahnya bila `visible` tidak ditulis pada objek. Ukuran kerja berasal dari konfigurasi editor. |
-| Marker editor | anchor, control point, vertex marker, handle seleksi | Overlay editor, dapat diatur atau disembunyikan terpisah; tidak otomatis diekspor. |
+| Marker overlay | anchor, control point, vertex marker, handle seleksi | Overlay editor, dapat diatur atau disembunyikan terpisah; tidak otomatis diekspor. |
 | Ukuran/dimensi | nilai panjang, radius, sudut | Pemetaan ke kategori isi utama/pendukung mengikuti maksud DSL dan kontrak tiap objek. |
 | Label/teks | label objek, nama, keterangan | Pemetaan dokumen vs overlay mengikuti apakah teks itu authored sebagai isi gambar atau dibuat editor. |
 | Role `construction` | Geometri konstruksi/constraint yang memakai role tersebut | Tersembunyi pada output default menurut spec 24.4; renderer boleh menyediakan override eksplisit untuk inspection/debug/work mode. |
@@ -393,7 +393,7 @@ kategori, misalnya:
 | Grid dan sumbu | grid kerja, axis indicator | Overlay kerja; default tidak diekspor. |
 | Seleksi/interaksi | highlight, handles, hover state | Overlay editor; tidak termasuk hasil normal. |
 
-Objek `point` authored dan marker editor adalah kategori berbeda. Current v0.5
+Objek `point` authored dan marker non-point adalah kategori berbeda. Current v0.5
 mengikuti default role normatif; target revisi menggolongkan `point` dan
 elemen pendukung sebagai tersembunyi pada output default. Nilai `visible`
 eksplisit di DSL bersifat otoritatif; untuk objek tanpa nilai itu, konfigurasi
@@ -488,9 +488,9 @@ nilai ini. Preferensi pengguna yang sudah tersimpan tetap dipertahankan.
 | Line rendering | Static |
 | Geometry stroke | 2 px |
 | Helper stroke | 1 px |
-| Point diameter | 8 px |
+| Point size | 8 px |
 | Arrowhead size | 8 px |
-| Marker size | 6 px |
+| Marker size (marker non-point, termasuk anchor/control serta titik pangkal leader annotation) | 6 px |
 | Auxiliary text size | 8 pt |
 | Linework fill opacity | 50% (khusus Linework) |
 
@@ -530,7 +530,9 @@ Ia tidak menulis ulang metadata dan tidak memengaruhi hasil ekspor. Ekspor
 mengikuti nilai authored dan ExportConfig yang eksplisit. Pada ShadedView,
 warna DSL eksplisit tetap dipakai; stroke tanpa warna DSL menggunakan
 foreground theme aktif. Perubahan theme tidak mengubah warna authored atau
-keluaran RenderedView.
+keluaran RenderedView. Kertas preview RenderedView selalu putih (`#fff`) dan
+tidak mengikuti dark/light theme; tema tetap mengatur chrome editor dan area
+viewport di luar kertas.
 
 ### 6.5 Batas kontrol editor dan gambar hasil
 
@@ -632,7 +634,7 @@ Interpretasi field:
 | `views.<id>.filter.roles` | Bila view dipilih, hanya role yang dicantumkan yang disertakan; jika tidak ada filter, semua role diikutsertakan. Ini adalah kontrak spec untuk subset view. |
 | `meta.label` | Metadata label/debug yang didukung renderer; bukan pengganti objek `annotation` yang ditujukan menjadi isi gambar. |
 | `meta.layer` | Tidak boleh dianggap setara `role`. Perilaku pengelompokan/filter per layer harus lebih dulu dibakukan di spec; saat ini keberadaan field pada tipe belum cukup menjadi kontrak. |
-| Properti DSL `pointShape` pada objek `point` | Pilihan bentuk tercantum di geometry spec; jika tidak diberikan, tampilannya bergantung pada renderer. Effective role default `final` membuat point terlihat pada output default. Gambar kerja mengatur ukurannya lewat konfigurasi editor. Ini berbeda dari anchor/selection marker editor. |
+| Properti DSL `pointShape` pada objek `point` | Pilihan bentuk tercantum di geometry spec; jika tidak diberikan, tampilannya bergantung pada renderer. Effective role default `final` membuat point terlihat pada output default. Gambar kerja mengatur ukurannya lewat konfigurasi editor. Ini berbeda dari marker overlay anchor/selection. |
 | `dimension`/`annotation` | Default role `dimension` dan `annotation` tampil pada output sesuai spec; keduanya tetap dapat difilter berdasarkan target/view atau override renderer yang eksplisit. Linework dan mode kerja berwarna memakai aturan visibility gambar kerja yang sama. |
 
 ### 9.2 Core dan resolver
@@ -946,8 +948,10 @@ overlay editor tidak masuk ke output. Kelompok opsi yang dapat ditawarkan:
 | Format | Format file yang didukung backend (saat ini SVG pada jalur utama yang diaudit); format lain hanya muncul bila tersedia. |
 | Frame | Width/height, unit, padding, alignment, dan ukuran lain yang ditetapkan eksplisit dalam DSL menang. Jika tidak ditetapkan dalam DSL, ExportConfig berlaku sebelum default spec/renderer. |
 | Skala | Nilai `scene.scale`/`view.scale` yang ditulis eksplisit di DSL menang; jika DSL tidak menuliskannya, ExportConfig berlaku sebelum default skala spec. |
+| Ukuran cetak SVG | Atribut root `width`/`height` mencerminkan ukuran fisik frame final. Auto-size menghitung frame dari geometri sesudah `scene.scale`/`view.scale` dan menambahkan padding di luar skala; dimensi frame eksplisit tetap berukuran sesuai nilainya. `m` diserialisasi sebagai `mm`, `px` dipertahankan sebagai unit absolut CSS/SVG. Cetak pada actual size/100% untuk mempertahankan skala; “fit to page” dapat mengubahnya. |
+| Latar SVG | Transparan jika `ExportConfig.background` tidak diisi. Latar hanya ditambahkan jika diminta eksplisit; tema aplikasi tidak menjadi latar output. Komponen isi sheet seperti title block tetap dapat memiliki fill sendiri. |
 | Visibilitas | Baseline v0.5 mengikuti default role spec 24.4. Target keputusan: `visible` eksplisit pada objek DSL mengalahkan filter role view dan konfigurasi konsumen; bila tidak ada, filter view dan konfigurasi `RenderedView`/ExportConfig global atau per kategori berlaku, lalu default objek utama tampil dan elemen pendukung tersembunyi. Config state memakai `null` (default), `true` (tampil), atau `false` (tersembunyi); reset menghapus override ke `null`. Tidak ada konfigurasi konsumen per objek. Grid/overlay editor tidak termasuk output normal. |
-| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, arrowhead, ukuran point/marker, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, pengaturan style RenderedView yang sama untuk preview dan ekspor berlaku sebelum default spec/renderer; aplikasi meneruskannya melalui ExportConfig. Lebar stroke geometry/helper, diameter point, ukuran arrowhead, dan marker memakai `mm`; font size memakai `pt`. Point diameter berlaku untuk bentuk point bundar/area (`dot`, `circle`, `square`, `diamond`), sedangkan marker size berlaku untuk glyph `plus`/`cross`. Transformasi seperti monochrome memerlukan keputusan terpisah. |
+| Gaya output | Nilai authored seperti stroke, fill, opacity, stroke width, font, arrowhead, ukuran point, dan `pointShape` menang bila didefinisikan. Jika DSL tidak mendefinisikannya, pengaturan style RenderedView yang sama untuk preview dan ekspor berlaku sebelum default spec/renderer; aplikasi meneruskannya melalui ExportConfig. Lebar stroke geometry/helper, Point size, Arrowhead size, dan Marker size memakai `mm`; font size memakai `pt`. Satu Point size berlaku untuk semua bentuk `pointShape`; Marker size mengatur titik pangkal leader annotation, sementara Arrowhead size mengatur kepala berbentuk panah. Pada SVG dengan `vector-effect="non-scaling-stroke"`, serialisasikan lebar dengan satuan fisik eksplisit (misalnya `stroke-width="1mm"` atau nilai ekuivalen `0.1cm`) agar hasil tidak bergantung pada skala scene/view. Ekspor menormalisasi lebar ke `mm`; unit scene tanpa suffix, seperti `0.1` pada scene `cm`, bukan representasi kontrak fisik yang diinginkan. Overlay editor seperti anchor/control handles tidak menjadi bagian dari RenderedView/export normal. Transformasi seperti monochrome memerlukan keputusan terpisah. |
 | Anotasi dan diagnostic | Default visibility dimension/annotation/point mengikuti role spec 24.4 (`dimension` dan `annotation` terlihat; point tanpa role efektif `final`). Grid, anchor/control-point handles, bounding inspector, selection, dan debug labels dikecualikan dari output normal. Override role untuk inspection/debug/work mode harus eksplisit. |
 | Metadata file | Title/description aksesibilitas, nama file, dan format-specific metadata. |
 
@@ -974,6 +978,12 @@ Preferensi viewport tidak menjadi input ekspor. Jika produk kelak menginginkan
 transformasi output seperti monochrome atau override authored, hal itu harus
 dinamai dan disetujui sebagai operasi output tersendiri; bukan precedence
 konfigurasi yang diam-diam mengalahkan DSL.
+
+Preview RenderedView memakai kertas putih untuk membantu pemeriksaan visual,
+tetapi SVG ekspor default berlatar transparan. Warna tema maupun warna kertas
+preview tidak disalin ke output. Ukuran root SVG ekspor harus berupa ukuran
+fisik frame final agar aplikasi cetak dapat menghormati skala gambar; pengguna
+perlu memilih actual size/100% dan bukan fit-to-page bila ukuran harus tepat.
 
 Ekspor adalah jalur hasil yang wajib **lengkap dan benar sebelum fitur dianggap
 selesai**. Setiap opsi ExportConfig yang masuk kontrak harus diterapkan dengan
@@ -1167,7 +1177,7 @@ dengan kebutuhan produk.
    serta nilai default internal untuk elemen bantu dan anotasi, tetapi belum
    ditemukan satu panel bersama untuk mengatur ukuran marker, garis bantu,
    garis geometri layar, dan teks bantu.
-8. **Objek point dan marker editor merupakan hal yang berbeda.** Field
+8. **Objek point dan marker non-point merupakan hal yang berbeda.** Field
    `pointShape` memang didukung oleh spec, tetapi letaknya sebagai properti
    objek `point` pada geometry spec 14, bukan metadata umum pada spec 26.
    Vocabulary-nya mencakup `dot`, `cross`, `plus`, `circle`, `square`, dan
@@ -1224,28 +1234,108 @@ export.
 Implementasi Flutter terbaru mengubah fallback warna sesuai tema, memisahkan
 setting per mode, dan mengisolasi overlay editor dari RenderedView. Pada
 2026-12-06, `flutter analyze` lulus dan dua suite tertarget untuk dialog serta
-render policy lulus (8 test) sebelum default terbaru ditambahkan. Perubahan
-default dan kontrol overlay per-mode terbaru belum diverifikasi ulang. Flutter
-belum diperiksa manual; Playground telah diperiksa manual untuk Linework dan
-ShadedView. Bagian 12.1–12.3 di atas tetap merupakan audit historis per
-2026-12-03, bukan gambaran implementasi terbaru.
+render policy lulus (8 test) sebelum default RenderedView ditambahkan. Pada
+2026-12-07, suite targeted Flutter untuk preferences/dialog lulus (5 test),
+unit policy Playground lulus (12 test), dan E2E display controls lulus (7
+test), termasuk verifikasi nilai RenderedView di preview dan SVG export.
+Flutter belum diperiksa manual; Playground telah diperiksa manual untuk
+Linework dan ShadedView. CI/conformance terbaru serta pemeriksaan manual
+RenderedView masih menunggu. Bagian 12.1–12.3 di atas tetap merupakan audit
+historis per 2026-12-03, bukan gambaran implementasi terbaru.
 
 ### 12.5 Fallback ukuran RenderedView (2026-12-07)
 
 Jika DSL tidak menetapkan nilai style, display settings RenderedView dapat
-memberi fallback geometry stroke, helper stroke, point diameter, arrowhead
-size, marker size, dan font size. Ukuran fisik menggunakan `mm`, sedangkan
+memberi fallback geometry stroke, helper stroke, Point size, Arrowhead size,
+Marker size, dan font size. Ukuran fisik menggunakan `mm`, sedangkan
 font size menggunakan `pt` pada UI dan dikonversi oleh consumer ke unit font
 renderer. Nilai style yang ditulis eksplisit di DSL tetap lebih diutamakan.
 Settings yang sama berlaku pada preview RenderedView dan SVG export; pengaturan
 ini bukan editor preview overlay.
 
-`Point diameter` mengatur bentuk point yang memiliki area (`dot`, `circle`,
-`square`, `diamond`); `Marker size` mengatur glyph `plus` dan `cross`. Jika
-hanya satu dari keduanya yang diisi, nilainya menjadi fallback untuk bentuk
-kelompok lain. Kontrol ini kini tersedia pada Playground dan Flutter, tetapi
-keputusan implementasi ini belum dianggap tervalidasi sampai pemeriksaan
-manual, conformance preview/export, dan CI terbaru dicatat.
+Satu `Point size` mengatur semua bentuk point, termasuk bentuk bulat, `plus`,
+dan `cross`. Nama dan perilaku ini menyamakan RenderedView dengan gambar kerja.
+`Marker size` adalah kontrol terpisah untuk marker non-point. Pada gambar kerja
+ia mengatur marker anchor/control dan titik pangkal leader annotation; pada
+RenderedView ia mengatur titik pangkal leader annotation. Marker size tidak
+mengubah simbol objek `point`, dan tidak mengubah kepala panah. Kepala berbentuk
+panah mengikuti `Arrowhead size`. Kontrol tersedia pada Playground dan Flutter.
+Unit Renderer (16/16), unit policy Playground (12/12), E2E preview Playground
+(1/1), dan tes Flutter policy/preferences/dialog (13/13) lulus; `flutter analyze` juga
+bersih. E2E tersebut memeriksa Point size pada bentuk bulat/glyph dan Marker
+size pada titik pangkal leader annotation. Export sengaja belum diuji karena
+pemeriksaan manual Anda masih berfokus pada penampilan. Conformance lintas
+consumer, pemeriksaan manual Flutter, dan CI terbaru masih diperlukan sebelum
+menyatakan parity penuh. Catatan “Export sengaja belum diuji” di atas berlaku
+pada saat audit penampilan tersebut; status ekspor berikutnya ada di §12.6.
+
+### 12.6 Ukuran fisik ekspor RenderedView (2026-12-07)
+
+Fallback RenderedView memakai ukuran fisik yang sama pada preview dan ekspor, tetapi serializer mengikuti ruang gambar masing-masing. Preview Playground mematikan `non-scaling-stroke`, sehingga lebarnya diserialisasi dalam unit scene dan ikut transformasi zoom. Ekspor memakai `vector-effect="non-scaling-stroke"`, sehingga lebar diserialisasi dengan satuan fisik eksplisit dan dinormalisasi ke `mm`: `2 mm` menjadi `stroke-width="2mm"`, sedangkan `10 mm` menjadi `stroke-width="10mm"`. Nilai tersebut menjaga lebar fisik yang diminta ketika geometri scene/view diskalakan. Serialisasi lama yang mengubah `2 mm` menjadi
+`stroke-width="0.2"` pada scene `cm` terbukti salah untuk jalur ini: angka itu
+ditafsirkan pada ruang viewport stroke dan menghasilkan garis yang jauh lebih
+tipis. Empat ekspor manual pemilik produk menunjukkan bahwa setting `10 mm`
+belum tampil mendekati 1 cm; bukti itu membantah hipotesis lama bahwa
+`non-scaling-stroke` dengan unit scene sudah cukup.
+
+Pemeriksaan fallback lain menemukan bahwa ukuran Point, Arrowhead, dan marker
+non-point dikonversi dari `mm` ke unit scene dan dikompensasi terhadap skala
+presentasi. Preview stroke memakai unit scene; ekspor stroke memakai satuan fisik eksplisit
+(`mm`) dan `non-scaling-stroke`. Font size untuk
+dimension/annotation memakai CSS `px`; fallback Font size untuk objek `text`
+biasa kini juga ditandai sebagai `px` dan dikompensasi terhadap `scene.scale`.
+
+Flutter exporter suite `37/37`, policy conformance `9/9`, dan `flutter analyze`
+lulus setelah pemisahan preview/ekspor dan serialisasi fisik eksplisit; tes
+mencakup stroke `2 mm`/`10 mm` dengan suffix fisik yang sama pada skala scene
+`1:4` dan `1:1`, font fallback teks pada skala `1:4`, meter ke milimeter, inch ke `in`,
+transparansi, dan ukuran panah annotation. TypeScript Renderer lolos
+`tsc --noEmit`; suite runtime saat ini berisi 54 tes, tetapi Vitest gagal mulai
+karena binding native Rolldown tidak dapat dimuat di lingkungan eksekusi ini.
+Tes regresi serialisasi stroke/font sudah ditambahkan dan belum memperoleh
+hasil runtime. Pemeriksaan E2E/CI lintas-consumer serta uji cetak aktual pada
+100% tetap terbuka.
+
+Nilai awal numerik yang ditampilkan dan dikirim sebagai konfigurasi adalah:
+opacity `1`, geometry stroke `0.529 mm`, helper stroke `0.265 mm`, point size
+`2.117 mm`, Arrowhead size `2.117 mm`, Marker size `1.588 mm`, dan font
+`8 pt`. Nilai ukuran fisik adalah
+padanan pembulatan dari default gambar kerja `2 px`, `1 px`, `8 px`, dan `8 px`
+pada 96 CSS px/in. Marker size gambar kerja `6 px` tetap mengatur marker
+non-point yang tampil pada gambar kerja.
+Stroke, fill, dan dash
+tetap mengikuti nilai DSL atau default role/renderer agar warna khusus role
+dan fill objek tidak tertimpa satu nilai global.
+
+Pemeriksaan manual Playground pada 2026-12-07 menemukan fallback `Stroke
+width` tertimpa hairline bawaan pada geometri final tanpa paint. Renderer
+diperbaiki agar hairline hanya berlaku jika tidak ada lebar stroke authored
+maupun configured. E2E preview terarah membuktikan geometri polos ikut berubah.
+Perubahan Point size selanjutnya membuat satu nilai berlaku pada semua bentuk
+point. Marker size tetap terpisah dari point dan arrowhead; ia mengatur marker
+non-point, termasuk titik pangkal leader annotation. Pada snapshot ini E2E export
+belum diulang setelah perubahan tersebut; hasil verifikasi yang lebih baru
+dicatat pada §12.7.
+
+### 12.7 Verifikasi preview dan ekspor serta penamaan unduhan (2026-12-07)
+
+Pemilik produk menguji RenderedView pada Playground di zoom 100% dengan
+`Stroke width: 1 mm`, lalu menyatakan tampilan preview benar. Hasil SVG yang
+diekspor dan dibuka di Chrome juga dinyatakan benar. Untuk menjaga kontrak
+fisiknya, SVG ekspor menulis stroke dengan suffix unit eksplisit—misalnya
+`stroke-width="2mm"` atau `stroke-width="10mm"`—sementara preview memakai nilai
+setara pada unit scene dan tidak menskalakan stroke saat zoom. Latar ekspor
+default transparan. Penerimaan ini adalah pemeriksaan visual di browser; uji
+cetak fisik pada actual size/100% belum dilakukan.
+
+Audit juga menemukan nama unduhan Playground dihitung dari key contoh, sehingga
+rename dokumen lokal tidak mengubah nama ekspor. Implementasi terbaru memakai
+nama dokumen aktif yang sudah di-rename dan menambahkan unit serta E2E regression
+test. Test runtime browser belum diperoleh karena binding native Rolldown gagal
+dimuat pada lingkungan audit. Flutter exporter + render-policy tests tertarget
+terbaru lulus `46/46`, `flutter analyze` bersih, dan renderer lolos
+`tsc --noEmit`; test runtime Renderer/Playground serta CI pascaperubahan masih
+menunggu. Pemeriksaan visual Flutter juga belum dilakukan manual.
 
 ## 13. Referensi
 

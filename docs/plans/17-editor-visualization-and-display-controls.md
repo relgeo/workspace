@@ -1,6 +1,6 @@
 # Rencana 17 — Penataan Mode Tampilan dan Kontrol Hasil
 
-**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Audit RenderedView menemukan style pada tab sebelumnya hanya diteruskan ke ekspor, bukan preview. Kode Playground dan Flutter kini meneruskan style RenderedView yang sama ke preview dan ekspor, dengan fallback geometry/helper stroke, point diameter, arrowhead, marker, dan font; ukuran fisik memakai mm, font memakai pt, dan DSL eksplisit tetap menang. Validasi visual, pemeriksaan manual, conformance lintas-platform, export parity penuh, dan release/deployment tetap terbuka. Riwayat CI, release, dan bukti tahap sebelumnya tetap dicatat pada bagian terkait.
+**Status:** keputusan produk dan amendemen normatif selesai. Pemilik produk menerima pengelolaan Linework/ShadedView pada Flutter sebagai cukup untuk tahap ini karena dialog per-mode dan konfigurasi keduanya sudah tersedia seperti di Playground; Flutter belum diperiksa manual. Playground dan Flutter meneruskan style RenderedView yang sama ke preview dan ekspor: fallback geometry/helper stroke, Point size untuk semua bentuk point, Arrowhead size, Marker size untuk marker non-point, dan font; ukuran fisik memakai mm, font memakai pt, dan DSL eksplisit tetap menang. Pemilik produk memeriksa preview pada zoom 100% dan hasil ekspor di Chrome dan menyatakan keduanya benar. SVG ekspor memakai suffix unit fisik eksplisit untuk stroke (mis. `2mm`, bukan angka scene-unit), latar default transparan, dan ukuran root fisik. Ukuran cetak melalui printer pada actual size/100% belum diverifikasi. Source Renderer dan Playground terbaru sudah dipush dan CI keduanya lulus. CI Flutter branch kandidat sedang berjalan, sedangkan root integration terbaru, conformance lintas-platform penuh, rilis npm, consumer refresh, dan deployment masih terbuka. Riwayat bukti terdahulu tetap dicatat pada bagian terkait.
 
 **Tanggal:** 2026-12-03
 **Diperbarui:** 2026-12-07
@@ -300,7 +300,7 @@ Implementasi runtime tetap mengikuti Tahap 1–5.
 
 ### Tahap 2 — Playground
 
-**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Lima E2E `display-controls` lulus serial pada harness lokal esbuild. Root Integration run 47549751371 kini menjalankan seluruh browser suite pada source dan dependency graph yang diselaraskan; browser checks, build Playground, build doc-site, provenance, dan artifact candidate lulus. Full suite browser sementara lama yang menghasilkan 20 pass/8 timeout tidak dipakai sebagai bukti green; run CI root menjadi bukti full suite terkini. Kegagalan candidate awal terjadi karena hanya gitlink Playground yang diperbarui, sementara Renderer masih lama dan tidak mengeluarkan `data-role="point"`; sinkronisasi dependency tuple memperbaiki kegagalan tersebut. Pada 2026-12-06, default Linework/ShadedView diperbarui sesuai tabel Decision 12 §6.3.1 (semua role tampil; dimensions/annotations/grid aktif; ukuran Static 2/1/8/8/6 px dan teks 8 pt). Default ShadedView `remark-relgeo` memakai konfigurasi SVG statis yang relevan tanpa grid/editor overlays. Perubahan default ini belum memiliki hasil CI baru. Rincian bukti sebelumnya ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
+**Status:** implementasi source selesai; CI resmi Playground membuktikan lint, UX audit, build Vite, dan unit test lulus. Pada 2026-12-07 unit policy `12/12` dan E2E display controls `7/7` lulus; E2E terbaru memverifikasi nilai RenderedView terisi, dipakai preview, serta tercakup dalam SVG hasil ekspor. Root Integration run 47549751371 menjalankan browser suite pada source dan dependency graph yang diselaraskan; browser checks, build Playground, build doc-site, provenance, dan artifact candidate lulus. Full suite browser sementara lama yang menghasilkan 20 pass/8 timeout tidak dipakai sebagai bukti green; run CI root menjadi bukti full suite terkini. Kegagalan candidate awal terjadi karena hanya gitlink Playground yang diperbarui, sementara Renderer masih lama dan tidak mengeluarkan `data-role="point"`; sinkronisasi dependency tuple memperbaiki kegagalan tersebut. Pada 2026-12-06, default Linework/ShadedView diperbarui sesuai tabel Decision 12 §6.3.1 (semua role tampil; dimensions/annotations/grid aktif; ukuran Static 2/1/8/8/6 px dan teks 8 pt). Default ShadedView `remark-relgeo` memakai konfigurasi SVG statis yang relevan tanpa grid/editor overlays. Perubahan default Linework/ShadedView dan wiring RenderedView terbaru masih menunggu CI baru. Rincian bukti sebelumnya ada di [evidence Playground follow-up](../evidence/plan-17-playground-followup-2026-12-05.json).
 
 Overlay **Indices** menampilkan nomor segmen `path`/`polygon`; saat diaktifkan,
 teks dan badge indeks kini dipertahankan di screen-space dan teksnya memakai
@@ -325,7 +325,7 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 ### Tahap 3 — Flutter Workbench
 
-**Status:** sebagian selesai. Flutter kini memiliki dialog display settings tiga-tab per mode, konfigurasi tersendiri untuk tiap mode, warna foreground theme untuk Linework dan fallback stroke ShadedView, tanpa pemilih warna Linework tetap, serta tanpa fill baru jika DSL tidak menentukannya. Default Linework/ShadedView telah diselaraskan dengan Decision 12 §6.3.1, termasuk role visibility, overlay per mode, dan ukuran. Indices belum didukung Flutter dan tetap mati. Tab awal mengikuti mode preview aktif; memilih tab tidak mengganti mode preview dan reset hanya mengatur tab aktif. RenderedView tidak memakai overlay editor; style RenderedView kini diteruskan ke preview dan ekspor. Pemilik produk menerima pengelolaan Linework/ShadedView Flutter sebagai cukup untuk tahap ini, tanpa melakukan pemeriksaan manual Flutter. Perubahan RenderedView terbaru belum diverifikasi. Review visual/runtime, kompensasi screen-space terhadap zoom, `scene.scale`, dan `view.scaleFactor`, modularisasi besar, serta parity export masih terbuka.
+**Status:** sebagian selesai. Flutter kini memiliki dialog display settings tiga-tab per mode, konfigurasi tersendiri untuk tiap mode, warna foreground theme untuk Linework dan fallback stroke ShadedView, tanpa pemilih warna Linework tetap, serta tanpa fill baru jika DSL tidak menentukannya. Default Linework/ShadedView telah diselaraskan dengan Decision 12 §6.3.1, termasuk role visibility, overlay per mode, dan ukuran. Indices belum didukung Flutter dan tetap mati. Tab awal mengikuti mode preview aktif; memilih tab tidak mengganti mode preview dan reset hanya mengatur tab aktif. RenderedView tidak memakai overlay editor; style RenderedView diteruskan ke preview dan ekspor. Pemilik produk menerima pengelolaan Linework/ShadedView Flutter sebagai cukup untuk tahap ini, tanpa pemeriksaan manual Flutter. Suite Flutter policy/preferences/dialog sebelumnya lulus `13/13`; suite exporter + render policy yang lebih baru lulus gabungan `46/46`, dan `flutter analyze` bersih. Pemilik produk sudah memeriksa preview dan ekspor Playground, tetapi Flutter belum diperiksa manual. CI pascaperubahan, fixture-conformance lintas consumer, verifikasi runtime visual Flutter, serta cetak fisik 100% masih terbuka.
 
 - [x] Selaraskan dialog Flutter dengan pola dialog Playground: tiga tab
   per-mode, tab awal mengikuti mode aktif, mengganti tab tidak mengganti mode
@@ -387,7 +387,7 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 ### Tahap 4 — Ekspor terpisah dan eksplisit
 
-**Status:** sebagian selesai. Playground membangun RenderedView `ExportConfig` baru dan memanggil `renderer-svg`; tombol ekspor adalah command eksplisit, bukan serialisasi SVG preview. Style dan visibility RenderedView dari display settings kini juga diteruskan ke preview layar dan ExportConfig. Flutter menerima style RenderedView yang sama di preview dan command ekspor. Precedence frame/scale, metadata, visibility, gaya, mode, dan format memiliki unit/conformance coverage sebelum wiring terbaru. UI ekspor belum menyediakan seluruh field ExportConfig, perubahan wiring terbaru belum diverifikasi, dan fixture-conformance penuh antara Flutter dan SVG Renderer tetap terbuka.
+**Status:** sebagian selesai. Playground membangun RenderedView `ExportConfig` baru dan memanggil `renderer-svg`; tombol ekspor adalah command eksplisit, bukan serialisasi SVG preview. Style dan visibility RenderedView dari display settings diteruskan ke preview dan ekspor. Jalur `ExportConfig` menghasilkan ukuran fisik SVG sesuai frame final; stroke fisik diserialisasi dengan suffix unit eksplisit (`mm`), latar default transparan, dan fill hanya ditambahkan bila diminta eksplisit. Pemilik produk telah memeriksa ekspor di Chrome dan menyatakan hasilnya benar. Suite Flutter exporter + render policy tertarget lulus `46/46`, `flutter analyze` bersih, dan Renderer lolos `tsc --noEmit`. Vitest/Playwright terbaru tidak dapat dimulai karena binding native Rolldown tidak tersedia/tidak dapat dimuat. CI terbaru, fixture-conformance penuh Flutter ↔ Renderer, dan verifikasi cetak fisik actual size/100% masih terbuka. UI ekspor belum menawarkan seluruh field ExportConfig.
 
 - [x] Jadikan ekspor sebagai kontrak hasil yang harus lengkap dan benar sebelum
   fitur dianggap selesai; jangan menerima output best-effort atau opsi yang
@@ -454,11 +454,15 @@ ukuran font yang sama dengan labels. Flutter belum menyediakan overlay ini.
 
 ### Tahap 6 — Release dan penutupan
 
-**Status:** sebagian dimulai. Version bump package `@relgeo/renderer-svg@0.5.3`
-telah digabung ke `main` setelah CI child lulus; ini patch release dalam
-compatibility line 0.5 dan mempertahankan sintaks DSL. Root PR #447 menjalankan
-full Integration pada source terbaru: verify dan build/test Flutter semua lulus,
-sementara public gate gagal hanya karena npm masih menyajikan Renderer 0.5.2.
+**Status:** sebagian dimulai. Package lokal `@relgeo/renderer-svg` sudah bernomor
+`0.5.3`; registry masih menyajikan `0.5.2`. Perubahan tambahan untuk fallback
+fisik dan serialisasi stroke RenderedView berada pada branch sumber renderer
+setelah baseline `main` `2bedb57`; perubahan tersebut belum boleh dianggap
+tergabung atau terbit sampai PR/CI dan registry membuktikannya. Ini patch
+release dalam compatibility line 0.5 dan mempertahankan sintaks DSL. Root PR
+#447 menjalankan full Integration pada graph sebelumnya: verify dan build/test
+Flutter lulus, sementara public gate gagal karena npm masih menyajikan Renderer
+0.5.2. CI itu bukan bukti untuk perubahan source terbaru.
 Kandidat aggregate berikutnya disiapkan sebagai `docs/releases/0.5.4.json` dan
 hanya memuat Renderer 0.5.3; release 0.5.3 yang sudah selesai tetap immutable.
 Publish manual, registry verification, lockfile refresh consumer, public gate,
@@ -543,6 +547,8 @@ Pages deployment, dan owner smoke setelah deploy belum selesai.
 | Garis dengan `meta.strokeWidth` eksplisit | Static memakai config tetap; Relative menghitung dari authored width secara satu arah, stabil terhadap zoom/skala view | Nilai authored menang | Konfigurasi gambar kerja tidak mengubah DSL dan tidak bocor ke ekspor. |
 | Zoom berubah | screen-space line/overlay tetap terbaca | tidak berubah | Zoom viewport tidak masuk ExportConfig. |
 | `scene.scale` berubah | geometri mengikuti scene contract; screen line/helper/point/arrowhead/non-object text tetap sesuai config | geometri/frame mengikuti scene contract; stroke authored `1 mm` tetap `1 mm` | measurement/geometry semantic konsisten dan ukuran screen-space maupun ketebalan output mengikuti ruang masing-masing. |
+| Hasil SVG dicetak pada 100% | bukan ukuran kerja | lebar/tinggi root memakai unit fisik ukuran frame final; skala scene mengubah geometri/frame auto-size, bukan unit cetak | ukuran cetak dapat diverifikasi dari atribut `width`/`height`; opsi printer “fit to page” dapat mengubahnya. |
+| Latar ekspor | kertas preview putih | latar SVG transparan secara default; fill eksplisit hanya dari ExportConfig | latar tidak mengikuti tema dan tidak menambahkan blok warna pada hasil cetak. |
 | `view.scale` berubah | view content mengikuti view contract; ukuran screen-space tetap sesuai config | output view sesuai contract; stroke authored fisik tetap sama dan nilai DSL menang atas ExportConfig bila field sama ditulis eksplisit | Tidak ada double scaling; ukuran kerja stabil dan output mengikuti precedence DSL → ExportConfig → standar terpilih/spec default. |
 | Role/visibility berubah | preview mengikuti visibility kategori yang sama pada Linework dan ShadedView | mengikuti matriks role target Decision 12; `visible` eksplisit mengungguli role filter dan konfigurasi RenderedView/ExportConfig untuk objek dalam target | Overlay editor tetap terpisah; perubahan default berlaku setelah amendemen normatif dirilis. |
 | DSL `point` | bentuk DSL, ukuran screen-space sesuai konfigurasi gambar kerja | tersembunyi secara default; tampil bila diaktifkan melalui konfigurasi output atau visibility DSL eksplisit | `point` adalah elemen dokumen pendukung, bukan anchor/marker overlay. |
@@ -572,27 +578,124 @@ Untuk setiap fase, simpan:
 | Register keputusan produk | Selesai | Keputusan produk dan arah amendemen dicatat di Decision 12; detail teknis yang boleh diputuskan agent dan fitur yang sengaja ditunda dibedakan eksplisit. |
 | Tahap 0: impact map dan amendemen normatif spec | Selesai pada batas normatif; runtime consumer tercatat di Tahap 5 | Bukti di `docs/evidence/plan-17-spec-amendment-2026-12-05.json` dan `docs/evidence/plan-17-cross-surface-2026-12-05.json`; klasifikasi kompatibilitas tetap line `0.5`. |
 | Kebijakan tanggung jawab/precedence | Keputusan produk dan amendemen normatif selesai | Dicatat di Decision 12 dan amendemen spec; implementasi lintas-consumer serta conformance masih perlu dikerjakan. |
-| Kontrak bersama/API renderer | Source selesai; CI Renderer lulus | Renderer menerima request preview/export eksplisit dan capability map; lint, unit tests, dan build package lulus CI. |
-| Playground | Source selesai; CI lint/UX/build/unit dan root browser E2E lulus | Root Integration run 47549751371 memakai graph yang diselaraskan; browser suite, build Playground/doc-site, provenance, dan Pages artifact candidate lulus. Public-registry gate menunggu Renderer release/consumer lockfile refresh. |
-| Flutter Workbench | Sebagian selesai | Mode/settings, persistensi, kontrol point/grid, request wiring, enam point shapes; 378 tes/analyzer lulus pada bukti sebelumnya. Fallback RenderedView untuk geometry/helper stroke, point diameter, arrowhead, marker, dan font kini wired ke preview serta ekspor dengan satuan mm/pt; perubahan terbaru belum diverifikasi. Skala/parity lintas-platform dan modularisasi masih terbuka. |
-| Export separation | API fondasi ada; UI/contract parity belum selesai | Playground membentuk ExportConfig eksplisit dan memanggil renderer; export UI/options parity penuh serta Flutter conformance masih terbuka. |
+| Kontrak bersama/API renderer | Source berubah; CI terbaru menunggu | Renderer menerima request preview/export eksplisit dan capability map. Source terbaru typecheck dengan `tsc --noEmit`; runtime suite belum dapat dimulai karena binding native Rolldown. CI child setelah push diperlukan sebelum menyatakan branch tervalidasi. |
+| Playground | Source berubah; CI terbaru menunggu | Graph terdahulu lulus root browser/build/doc-site/provenance/Pages candidate (run 47549751371). Source terbaru menambah pemakaian nama file lokal yang sudah di-rename sebagai nama unduhan SVG, dengan unit/E2E regression; runtime lokal terhalang binding Rolldown. Public registry dan consumer refresh menunggu release Renderer. |
+| Flutter Workbench | Source berubah; verifikasi lokal sebagian lulus | Dialog per-mode dan default Linework/ShadedView sudah diselaraskan. Suite Flutter exporter + render policy terbaru `46/46` dan `flutter analyze` lulus. Pemeriksaan visual manual Flutter, CI pascaperubahan, fixture-conformance lintas consumer, dan verifikasi cetak 100% masih terbuka. |
+| Export separation | Perilaku preview/ekspor diterima manual; validasi otomatis terbaru sebagian terhalang | Pemilik produk memeriksa preview dan ekspor Playground di Chrome. Flutter tests `46/46`, analyzer bersih, renderer `tsc --noEmit` lulus; Vitest/Playwright runtime belum jalan karena binding native Rolldown. CI terbaru, fixture-conformance penuh, dan uji printer actual size/100% masih terbuka. UI ekspor belum menawarkan seluruh field ExportConfig. |
 | Cross-consumer gates dan evidence | Sebagian selesai | Evidence lintas-surface/consumer, CI child, dan root candidate/browser gates tercatat; Flutter scale conformance, full visual/runtime matrix, public registry, dan deployment masih terbuka. |
 | Release/deployment | Belum dimulai | Hanya jika perubahan package/public surface memerlukannya. |
 
 ### 9.1 Pembaruan kontrol style RenderedView (2026-12-07)
 
 Playground dan Flutter kini menyediakan fallback style RenderedView untuk
-geometry stroke, helper stroke, diameter point, ukuran arrowhead, marker, dan
+geometry stroke, helper stroke, Point size, Arrowhead size, Marker size, dan
 font. Ukuran fisik diterima dalam `mm`; font size ditampilkan dalam `pt` lalu
 diubah ke unit font renderer. Nilai DSL eksplisit tetap menang. Pengaturan yang
-sama diteruskan ke preview RenderedView dan ekspor SVG. Bentuk point `plus`/
-`cross` memakai Marker size; bentuk area (`dot`, `circle`, `square`, `diamond`)
-memakai Point diameter. Jika hanya salah satu nilai ukuran point diatur, nilai
-itu menjadi fallback bagi kedua kelompok bentuk.
+sama diteruskan ke preview RenderedView dan ekspor SVG. Satu Point size berlaku
+untuk semua bentuk point (`dot`, `circle`, `square`, `diamond`, `plus`, dan
+`cross`). Marker size mengatur marker non-point seperti titik pangkal leader
+annotation; Arrowhead size mengatur kepala berbentuk panah. Keduanya tidak
+mengubah ukuran objek point.
 
-Perubahan source dan dokumen sudah disiapkan pada submodule terkait. Pemeriksaan
-visual/manual, conformance, dan CI untuk perubahan ini belum dilakukan; jangan
-anggap bagian RenderedView selesai sebelum bukti tersebut dicatat.
+Nilai awal terisi: opacity `1`, geometry stroke `0.529 mm`, helper stroke
+`0.265 mm`, Point size `2.117 mm`, Arrowhead size `2.117 mm`, Marker size
+`1.588 mm`, dan font `8 pt`. Ukuran fisik dipetakan dari default gambar kerja `2/1/8/8/6 px`
+pada 96 CSS px/in. Stroke, fill, dan dash tidak diberi fallback global sehingga
+nilai authored dan default per-role tetap berlaku.
+
+Verifikasi lokal yang tercatat pada tahap implementasi: unit Renderer `16/16`,
+unit policy Playground `12/12`, E2E preview terarah `1/1`, dan Flutter
+policy/preferences/dialog `13/13` lulus; `flutter analyze` bersih. E2E
+memeriksa Point size pada bentuk bulat serta glyph, dan Marker size pada titik
+pangkal leader annotation. Itu adalah bukti tahap sebelumnya, bukan hasil
+verifikasi perubahan ekspor terbaru. CI terbaru dan conformance lintas consumer
+masih harus dibuktikan.
+
+Tindak lanjut dari laporan pemeriksaan manual: hairline fallback renderer
+sebelumnya menimpa `RenderedView Stroke width` pada geometri final tanpa paint.
+Prioritas tersebut sudah diperbaiki. Uji unit renderer `13/13` dan satu E2E
+preview terisolasi lulus; E2E tersebut memastikan geometri polos berubah dan
+Point size berlaku konsisten pada point bulat serta glyph. Marker size kini
+diuji terpisah pada titik pangkal leader annotation, sedangkan kepala panah
+mengikuti Arrowhead size. Ekspor belum diuji ulang setelah perbaikan ini.
+
+Pada 2026-12-07, latar kertas preview RenderedView ditetapkan putih tetap
+(`#fff`) di Playground dan Flutter, terlepas dari tema sistem. Pemilik produk
+telah memeriksa preview RenderedView dan hasil ekspor di Chrome, dan menyatakan
+keduanya benar. Uji cetak aktual 100% tetap terbuka.
+
+### 9.2 Ukuran cetak dan latar ekspor SVG (2026-12-07)
+
+Pemilik produk menetapkan latar ekspor transparan. `ExportConfig` tanpa
+`background` tidak menambahkan persegi latar; latar eksplisit tetap dapat
+diberikan lewat konfigurasi. Aturan ini berlaku untuk ekspor scene dan sheet;
+komponen title block sheet yang memang digambar sebagai isi tetap dipertahankan.
+
+Ekspor Playground yang memakai `ExportConfig` kini meminta output fisik dari
+`renderer-svg`. Atribut root `width`/`height` berisi ukuran frame final dan unit
+fisik, termasuk `px` sebagai unit absolut SVG/CSS dan konversi scene `m` ke
+`mm`. Flutter menulis unit `m` sebagai `mm`, menggunakan latar transparan
+secara default, dan menerapkan `Arrowhead size` pada leader annotation.
+
+Bukti lokal terbaru sebelum perubahan koreksi suffix fisik: suite Flutter
+exporter `37/37` dan `flutter analyze` lulus; Renderer `51/51`, build Playground,
+dan E2E ekspor RenderedView `1/1` lulus pada revisi sebelumnya. Sesudahnya,
+suite Flutter exporter + render policy tertarget lulus gabungan `46/46` dan
+`flutter analyze` bersih; TypeScript renderer lolos `tsc --noEmit`. Runtime
+Vitest/Playwright renderer dan Playground tidak dapat dimulai karena binding
+native Rolldown tidak tersedia/tidak dapat dimuat pada lingkungan ini. Pemilik
+produk telah memeriksa hasil ekspor di Chrome dan menyatakan benar. Uji printer
+fisik pada skala 100%, CI pascaperubahan, dan fixture-conformance penuh Flutter
+↔ Renderer belum dilakukan. Opsi printer “fit to page” dapat mengubah ukuran;
+gunakan “actual size”/100% untuk mempertahankan ukuran fisik.
+
+Audit ukuran fallback RenderedView menemukan dua detail tambahan. Pertama,
+empat ekspor manual pemilik produk memperlihatkan bahwa setting stroke `10 mm`
+tidak menghasilkan garis mendekati 1 cm pada skala `1:4` maupun `1:1`. Akar
+masalahnya adalah ekspor memakai `non-scaling-stroke`, sedangkan lebar dikirim
+dalam unit scene. Ekspor kini menyatakan satuan fisik secara langsung: `2 mm` menjadi
+`stroke-width="2mm"`, `10 mm` menjadi `stroke-width="10mm"`. Preview Playground memakai unit scene karena preview
+mematikan `non-scaling-stroke`; misalnya `1 mm` menjadi `0.1` pada scene `cm`.
+Tes memeriksa kedua kontrak itu dan kestabilan ekspor pada
+skala `1:4` serta `1:1`.
+
+Fallback Font size untuk objek `text` biasa sebelumnya berpotensi
+diserialisasi sebagai unit koordinat, padahal kontrak `ExportConfig.style.fontSize`
+adalah CSS px. Source kini menandai fallback itu sebagai CSS px dan
+mengompensasi `scene.scale`; tes regresi sudah ditambahkan. Flutter exporter suite `37/37`, policy conformance `9/9`, dan
+`flutter analyze` lulus setelah pemisahan preview/ekspor dan serialisasi satuan
+fisik eksplisit. TypeScript Renderer lolos
+`tsc --noEmit`, tetapi suite runtime 54 tes gagal mulai karena binding native
+Rolldown tidak dapat dimuat di lingkungan eksekusi ini. E2E lintas-consumer,
+CI setelah perubahan, dan uji cetak aktual 100% belum dilakukan.
+
+Verifikasi manual pemilik produk pada 2026-12-07 menyatakan preview RenderedView
+di zoom 100% dengan Stroke width `1 mm` kini tampil benar, dan hasil ekspor juga
+tampak benar di Chrome. Serialisasi ekspor kemudian disederhanakan dari nilai
+CSS px ekuivalen ke suffix fisik `mm`; ukuran fisik yang dihasilkan tetap sama.
+Pemeriksaan visual browser dinyatakan lulus oleh pemilik produk; verifikasi hasil
+cetak fisik pada ukuran actual size/100% tetap terbuka.
+
+### Audit pembaruan lintas-repo (2026-12-07)
+
+Sesudah pemeriksaan manual tersebut, renderer menambahkan serializer unit fisik
+eksplisit (`mm`) untuk stroke ekspor dan mempertahankan unit scene pada preview;
+Flutter menerapkan pembagian preview/export yang sama. Playground kini memakai
+nama dokumen lokal aktif—termasuk nama setelah rename—sebagai stem nama file
+SVG unduhan, bukan hanya slug contoh bawaan. Regression tests unit dan E2E
+ditambahkan. Flutter tests tertarget terbaru lulus `46/46`, analyzer bersih,
+dan renderer lolos typecheck. Tes runtime JS belum dapat berjalan karena native
+Rolldown binding tidak tersedia/tidak dapat dimuat. Source pada branch terkait
+belum memiliki CI terbaru saat audit ini dibuat; public npm masih `0.5.2`, jadi
+`@relgeo/renderer-svg@0.5.3` harus dipublish owner setelah source tergabung dan
+release preflight lulus. Consumer lockfile, public gate, deployment, dan
+verifikasi cetak fisik 100% tetap merupakan tahap berikutnya.
+
+Nama file unduhan SVG Playground kini diturunkan dari nama dokumen lokal aktif
+(setelah rename), bukan hanya dari key contoh bawaan. Regresi unit dan E2E telah
+ditambahkan; hasil runtime lokal E2E belum diperoleh karena binding Rolldown
+gagal dimuat. Jalur ini perlu masuk CI child Playground setelah perubahan
+dipush.
 
 ## 10. Hubungan dengan Rencana 15
 

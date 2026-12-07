@@ -13,7 +13,7 @@
     "approvalStatus": "deferred",
     "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "Source @relgeo/renderer-svg@0.5.3 is merged and child-CI verified. The owner must manually publish with npm 2FA after the release preflight; no package is published by this record."
+    "notes": "Publish only @relgeo/renderer-svg@0.5.3 after its latest source branch changes are merged and release preflight passes. The owner performs npm 2FA publication; no package is published by this record."
   },
   "releaseOrder": [
     "spec",
@@ -136,19 +136,19 @@
   "sourceChanges": [
     {
       "path": "renderer-svg",
-      "revision": "2bedb572d773b40d1f0e3a4f46f892e570c1c5ec",
-      "summary": "Renderer screen-space metadata and display-policy support for stable point sizing in editor preview; compatible patch release."
+      "revision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
+      "summary": "RenderedView physical style fallback and explicit physical SVG stroke units, with scene-unit preview behavior; compatible patch release."
     }
   ],
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Renderer source 2bedb572d773b40d1f0e3a4f46f892e570c1c5ec passed child CI and merged to main; root PR #447 validates the synchronized graph. Browser E2E measures point diameter across scene scale, view scale, and viewport zoom.",
+      "note": "Latest Renderer source commit 7f477dc9fd688b05ae0dbb5f79493d64afb802a9 passed child CI run 47750159554 after its first CI run exposed stale unitless-width assertions; those tests now assert the explicit physical mm contract. Root integration intake and npm publication remain pending.",
       "ciRuns": [
         {
           "repository": "relgeo/renderer-svg",
-          "run": 47550568517,
-          "revision": "2bedb572d773b40d1f0e3a4f46f892e570c1c5ec",
+          "run": 47750159554,
+          "revision": "7f477dc9fd688b05ae0dbb5f79493d64afb802a9",
           "status": "passed"
         }
       ]

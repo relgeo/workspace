@@ -1961,3 +1961,25 @@ yang sama tanpa scale dan dengan `scene.scale: "1:4"`; perbedaannya terlihat.
 Smoke tersebut memverifikasi perubahan nyata pada consumer publik, dan record
 release 0.5.3 kini `completed`. Rincian command package tercatat di
 [Rencana 16](./16-global-scene-scale.md#release-publication-commands).
+
+## Perubahan nyata berikutnya: RenderedView dan ekspor (2026-12-07)
+
+Perubahan RenderedView di Rencana 17 sekarang menjadi stimulus berikutnya untuk
+menguji alur source → CI child → root integration → release/consumer:
+
+| Repo | Commit branch | Bukti terbaru | Tahap berikutnya |
+| --- | --- | --- | --- |
+| `renderer-svg` | `7f477dc9fd688b05ae0dbb5f79493d64afb802a9` | Child CI run [47750159554](https://github.com/relgeo/renderer-svg/actions/runs/47750159554) lulus setelah assertion lama yang mengharapkan stroke tanpa unit diperbarui agar menguji `mm`. | Root gitlink/integration, merge ke `main`, dan publish npm manual. |
+| `playground` | `64629d33dd3546d13237f475a294b23d1137cde2` | Child CI run [47749716066](https://github.com/relgeo/playground/actions/runs/47749716066) lulus; regression E2E memakai nama dokumen setelah rename untuk nama unduhan SVG. | Root gitlink/integration dan deployment consumer setelah package tersedia. |
+| `flutter` | `a0cdd2d8c37e40adfda7585a2cb8e6f9e3076c6e` | Suite lokal exporter + render policy `46/46`, `flutter analyze` bersih; workflow dispatch `47750348294` sedang berjalan. | CI branch, root integration, lalu sync/promotion sesuai hasil. |
+
+Pemilik produk telah menyatakan preview dan ekspor RenderedView di Playground
+benar secara visual di Chrome. Ini bukan uji cetak 100%. Perubahan hanya berada
+pada branch sumber dan belum dipromosikan ke `main`; karena itu jangan klaim
+relay child-CI main → root intake selesai untuk stimulus ini sebelum source
+digabung ke main dan intake root untuk commit yang sama lulus. Release record
+[`0.5.4`](../releases/0.5.4.md) menetapkan satu-satunya package yang perlu
+diterbitkan: `@relgeo/renderer-svg@0.5.3`. Owner melakukan preflight dan publish
+npm dengan 2FA secara manual; setelah publikasi, coordinator dapat menguji
+registry, menyegarkan lockfile consumer, menjalankan public gate, dan memicu
+deployment Pages.

@@ -273,10 +273,12 @@ jobs:
           main_sha="$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)"
           retry_transient_git_fetch "Fetch $SUBMODULE_PATH $SUBMODULE_SHA" git -C "$SUBMODULE_PATH" fetch --no-tags origin "$SUBMODULE_SHA"
           test "$(git -C "$SUBMODULE_PATH" rev-parse FETCH_HEAD)" = "$SUBMODULE_SHA"
-          if ! git -C "$SUBMODULE_PATH" merge-base --is-ancestor "$current_sha" "$SUBMODULE_SHA"; then
-            echo "Rejected stale or divergent $SUBMODULE_PATH revision $SUBMODULE_SHA; accepted revision $current_sha must be its ancestor." >&2
-            exit 1
-          fi
+          # A previously accepted gitlink can point at a squash-merged PR
+          # commit that is no longer in the child repository's main history.
+          # The exact successful CI run and the newer-success check above
+          # establish freshness; require the requested revision to be on
+          # origin/main below, but do not require it to descend from that old
+          # gitlink.
           if ! git -C "$SUBMODULE_PATH" merge-base --is-ancestor "$SUBMODULE_SHA" "$main_sha"; then
             echo "Rejected $SUBMODULE_PATH revision $SUBMODULE_SHA because it is no longer reachable from origin/main ($main_sha)." >&2
             exit 1

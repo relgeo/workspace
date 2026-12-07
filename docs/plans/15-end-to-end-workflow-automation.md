@@ -1284,7 +1284,7 @@ digantikan oleh contract test lokal.
 | --- | --- | --- |
 | Definisi `rootRevision` non-self-referential dan ancestry check | **Selesai** | Writer/checker baseline diperbarui; jalur kandidat dipakai pada sync PR #5 dan Integration #262. |
 | Gitlink dan manifest accepted cocok | **Selesai untuk baseline PR #5** | PR [#5](https://github.com/relgeo/workspace/pull/5) merge; Integration [#262](https://github.com/relgeo/workspace/actions/runs/46273075813) lulus. Jalankan lagi rekonsiliasi clean-checkout untuk baseline terkini saat rollout berikutnya. |
-| Graph machine-readable dan checker | **Sebagian; workflow literal dan complete Mermaid projection provider-terverifikasi** | [Registry](../repository-dependency-graph.json), [Mermaid dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md), dan [checker](../../scripts/check-repository-dependency-graph.mjs) lulus **360/360** pada Integration PR [#506](https://github.com/relgeo/workspace/actions/runs/47795928333); PR [#506](https://github.com/relgeo/workspace/pull/506) merge otomatis. Run yang sama lulus verify, public, dan Flutter Linux/macOS/Windows. Cross-surface graph sebelumnya lulus 24/24 dan baseline sync 101/101. Kelengkapan relasi yang dirakit dinamis atau berada di luar checkout/artifact actions, seluruh consumer transitive, dan diagram penjelas section-specific tetap perlu audit/provider evidence. |
+| Graph machine-readable dan checker | **Sebagian; workflow literal dan complete Mermaid projection provider-terverifikasi** | [Registry](../repository-dependency-graph.json), [Mermaid dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md), dan [checker](../../scripts/check-repository-dependency-graph.mjs) lulus **360/360** pada Integration PR [#506](https://github.com/relgeo/workspace/actions/runs/47795928333); PR [#506](https://github.com/relgeo/workspace/pull/506) merge otomatis. Run yang sama lulus verify, public, dan Flutter Linux/macOS/Windows. Cross-surface graph sebelumnya lulus 24/24 dan baseline sync 101/101. Audit lanjut menemukan 12 notifier CI child→workspace; PR lanjutan ini mendaftarkan target/event literal dan meng-gate source workflow-nya. Relasi yang dirakit dinamis atau di luar tiga pola literal, consumer transitive, dan diagram section-specific masih perlu audit/provider evidence. |
 | Inventaris 12 repository: CI, artifact, permission, owner, disposition | **Sebagian** | Graph repository tersedia; tabel operasional lengkap per repo belum seluruhnya dibuktikan/dilengkapi. |
 | Historical matrix/closure report dan gate yang belum terbukti | **Validasi historis lulus; boundary tetap dipisahkan** | `cross-repository:docs:check` lulus dengan mempertahankan revision historical rebaseline/closure, memeriksa ancestry dan disposition terhadap matrix aktif. Tidak ada SHA historis yang ditulis ulang. Provider/host/registry/permission yang belum terbukti tetap ditandai sesuai boundary. |
 
@@ -1740,15 +1740,17 @@ atau baru dibutuhkan pada fase berikutnya.
    projection dari registry dan `dependency:graph:check` menggagalkan CI bila
    proyeksi drift. Audit workflow kemudian menemukan tiga relasi yang
    terlewat: workspace tooling→spec, workspace fixtures→MCP, dan artefak
-   deployment Pages→workspace evidence intake. Checker kini menuntut setiap
+   deployment Pages→workspace evidence intake. Checker menuntut setiap
    rujukan repo literal di `actions/checkout`/`actions/download-artifact`
    memiliki edge dan evidence workflow yang sesuai; artifact download juga
    harus mengarah dari producer ke consumer. Pemeriksaan ini lulus **360/360**
    pada Integration PR [#506](https://github.com/relgeo/workspace/actions/runs/47795928333),
    lalu perubahan merge otomatis melalui [PR #506](https://github.com/relgeo/workspace/pull/506).
-   Kelengkapan relasi yang dirakit secara dinamis atau berada di luar dua
-   action tersebut, semua consumer transitive, serta diagram penjelas
-   section-specific masih perlu audit tersendiri.
+   Audit lanjutan menemukan 12 notifier CI child→workspace yang mengirim event
+   literal. PR lanjutan ini mendaftarkan seluruh route dan membuat checker
+   memvalidasi target repo, arah, event, serta evidence workflow-nya.
+   Rujukan yang dirakit dinamis atau berada di luar tiga pola literal, semua
+   consumer transitive, serta diagram section-specific tetap perlu audit.
 11. **Sebagian; setting credential, permission, dan allowlist App terverifikasi.** Organization Actions variable/secret tersedia untuk 13 repo dan token berhasil dipakai provider. Permission App dibaca melalui metadata instalasi; run Integration [#46839486573](https://github.com/relgeo/workspace/actions/runs/46839486573) membuktikan allowlist App sama dengan 13 repo dependency graph. Rekonsiliasi otomatis scope organization secret versus dispatcher masih perlu; nilai credential tidak boleh masuk dokumen.
 12. **Preferensi solo-owner sudah ditetapkan; rollout parsial.** `workspace`
     mengizinkan push langsung owner, melarang force-push/penghapusan branch,

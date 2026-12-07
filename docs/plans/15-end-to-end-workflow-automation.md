@@ -2165,3 +2165,32 @@ namun belum membuktikan intake provider yang mengubah release record: record
 release berstatus `planned` berikutnya. Dengan demikian PR manual #478 adalah
 bukti historis untuk 0.5.4, sedangkan intake otomatis kini menjadi jalur aktif
 untuk release berikutnya. npm publication tetap manual dengan 2FA.
+
+### Replay Renderer sync sampai Pages (2026-12-07)
+
+Dispatch Renderer pertama (#47764328516) gagal pada dua assertion yang
+membandingkan versi package source dengan compatibility matrix dan integration
+baseline: source sudah `0.5.3`, sedangkan matrix belum. Setelah package tersedia
+di registry dan `main` menyatakan `0.5.3`, replay manual berhasil memvalidasi
+ulang child CI untuk SHA `5f6b4736561789a6dcaee1cc710d85c5361b631d` dan
+meregenerasi baseline. Replay
+tersebut membuka sync PR [#520](https://github.com/relgeo/workspace/pull/520);
+required checks lulus pada [Integration PR #47802721581](https://github.com/relgeo/workspace/actions/runs/47802721581),
+lalu PR auto-merge. Workflow menutup PR Renderer lama #465 karena SHA-nya sudah
+tersupersesi.
+
+Pascamerge, Root Integration pada `main`
+[#47803824685](https://github.com/relgeo/workspace/actions/runs/47803824685)
+lulus semua job, termasuk public-registry, verify, dan seluruh target Flutter.
+Pages deploy dan canonical public smoke lulus pada
+[#47804469368](https://github.com/relgeo/relgeo.github.io/actions/runs/47804469368)
+untuk accepted root exact `3438d4ad60721a21f01e033188a1a66fa632bccf`;
+evidence intake tercatat otomatis melalui PR [#521](https://github.com/relgeo/workspace/pull/521)
+dan [#522](https://github.com/relgeo/workspace/pull/522), keduanya auto-merge.
+
+Ini membuktikan pemulihan dispatch setelah versi source, registry, dan matrix
+selaras serta jalur child → root → full Integration → Pages. Pemulihan awalnya
+memerlukan satu replay manual setelah perubahan kondisi eksternal; belum ada
+auto-retry/penjadwalan ulang ketika package belum tersedia atau versi belum
+tercermin pada matrix. Siklus 0.5.4 juga tetap bukan bukti provider bagi intake
+release-consumer otomatis, yang menunggu release berstatus `planned` berikutnya.

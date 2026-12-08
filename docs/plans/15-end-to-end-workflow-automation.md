@@ -2290,3 +2290,11 @@ cadence, serialisasi run, dan pemilihan planned record. Provider proof bahwa
 cron menyambung kembali workflow setelah npm publication akan tersedia pada
 siklus release `planned` berikutnya; penerbitan npm dengan 2FA tetap tindakan
 manual maintainer.
+
+Implementasi tergabung melalui PR
+[#558](https://github.com/relgeo/workspace/pull/558), merge commit
+`c7de07c020d1fa73d22d366a1462d3f39ca26662`. Required checks PR lulus untuk
+`verify`, `public`, serta Flutter conformance dan build Linux/macOS/Windows.
+Integration pascamerge pada root tersebut juga lulus di
+[#48011736588](https://github.com/relgeo/workspace/actions/runs/48011736588);
+Pages tidak perlu dibangun ulang karena permukaan publik tidak berubah.

@@ -1285,11 +1285,42 @@ digantikan oleh contract test lokal.
 | Definisi `rootRevision` non-self-referential dan ancestry check | **Selesai** | Writer/checker baseline diperbarui; jalur kandidat dipakai pada sync PR #5 dan Integration #262. |
 | Gitlink dan manifest accepted cocok | **Selesai untuk baseline PR #5** | PR [#5](https://github.com/relgeo/workspace/pull/5) merge; Integration [#262](https://github.com/relgeo/workspace/actions/runs/46273075813) lulus. Jalankan lagi rekonsiliasi clean-checkout untuk baseline terkini saat rollout berikutnya. |
 | Graph machine-readable dan checker | **Sebagian; workflow literal, notifier CI, dan complete Mermaid projection provider-terverifikasi** | [Registry](../repository-dependency-graph.json), [Mermaid dependency graph](../REPOSITORY-DEPENDENCY-GRAPH.md), dan [checker](../../scripts/check-repository-dependency-graph.mjs) lulus **472/472** pada Integration PR [#511](https://github.com/relgeo/workspace/actions/runs/47798780868); [PR #511](https://github.com/relgeo/workspace/pull/511) merge otomatis. Run yang sama lulus verify, public, dan Flutter Linux/macOS/Windows. PR [#506](https://github.com/relgeo/workspace/pull/506) sebelumnya menambahkan tiga relasi workflow dan lulus 360/360. Cross-surface graph sebelumnya lulus 24/24 dan baseline sync 101/101. Semua 12 notifier child→workspace kini tercatat dengan event serta source workflow dan diperiksa CI. Relasi yang dirakit dinamis atau di luar tiga pola literal, consumer transitive, dan diagram section-specific masih perlu audit/provider evidence. |
-| Inventaris 12 repository: CI, artifact, permission, owner, disposition | **Sebagian** | Graph repository tersedia; tabel operasional lengkap per repo belum seluruhnya dibuktikan/dilengkapi. |
+| Inventaris 12 repository: CI, artifact, permission, owner, disposition | **Snapshot operasional selesai (2026-12-08)** | Workflow dan artefak ditinjau dari checkout submodule; GitHub API memastikan Actions aktif dan `agusmade` memiliki role admin pada seluruh 12 repo. Rincian per repo ada pada tabel “Snapshot inventaris operasional”. Ini snapshot konfigurasi saat audit, bukan pemantauan drift berkelanjutan. |
 | Historical matrix/closure report dan gate yang belum terbukti | **Validasi historis lulus; boundary tetap dipisahkan** | `cross-repository:docs:check` lulus dengan mempertahankan revision historical rebaseline/closure, memeriksa ancestry dan disposition terhadap matrix aktif. Tidak ada SHA historis yang ditulis ulang. Provider/host/registry/permission yang belum terbukti tetap ditandai sesuai boundary. |
 
 Baris di bawah adalah checklist hasil akhir Phase 0, bukan klaim status. Tandai
 selesai hanya setelah bukti memenuhi kolom “Bukti / sisa pekerjaan” di atas.
+
+#### Snapshot inventaris operasional (2026-12-08)
+
+Pemeriksaan baca-saja pada 12 checkout child menemukan CI dan notifier pada
+setiap repo. Semua 12 repo mengaktifkan GitHub Actions; endpoint permission
+`/collaborators/agusmade/permission` mengembalikan `admin` untuk semuanya.
+Workflow CI/notifier menggunakan `contents: read`, kecuali job deployment atau
+release yang secara khusus perlu menulis. Penelusuran workflow menemukan upload
+artifact untuk Pages pada `relgeo.github.io` dan desktop release pada `flutter`;
+workflow child lain tidak mengunggah artifact GitHub sendiri. Mereka tetap
+memiliki disposition lewat graph: contract, package, application, website, atau
+dart-package.
+
+| Repo | Jenis / disposition di graph | CI dan relay | Artifact workflow | Akses maintainer dan Actions |
+| --- | --- | --- | --- | --- |
+| `spec` | Contract | `RelGeo Child CI`; notifier root; refresh snapshot Flutter | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `geometry` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `core` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `renderer-svg` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `language-service` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `remark-relgeo` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `remark-relgeo-hl` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `cli` | Package | `RelGeo Child CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `playground` | Application | `Playground CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `relgeo.github.io` | Website | `Deploy RelGeo website`; notifier root | Pages deployment artifact | `agusmade: admin`; Actions aktif |
+| `mcp` | Dart package | `MCP CI`; notifier root | Tidak ada upload artifact | `agusmade: admin`; Actions aktif |
+| `flutter` | Application | `Flutter CI`; notifier root; Desktop Release | Desktop release artifacts | `agusmade: admin`; Actions aktif |
+
+Audit statis workflow dilakukan dari gitlink yang diterima workspace pada saat
+ini. Ini melengkapi inventaris Phase 0, tetapi tidak menggantikan audit berkala
+atas perubahan permission atau workflow di provider.
 
 - verifikasi root HEAD, seluruh gitlink, checkout child, dan manifest secara
   bersamaan pada clean checkout;

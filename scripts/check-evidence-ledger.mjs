@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { findCredentialLikeText } from "./evidence-ledger-redaction.mjs";
 import { findSupersedesCycles } from "./evidence-ledger-supersedes.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,24 +41,6 @@ function onlyKeys(file, value, allowed, label) {
   }
 }
 
-function findSensitiveText(value, path = "record") {
-  if (typeof value === "string" && /(-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bAKIA[0-9A-Z]{16}\b)/.test(value)) {
-    return path;
-  }
-  if (Array.isArray(value)) {
-    for (const [index, item] of value.entries()) {
-      const found = findSensitiveText(item, `${path}[${index}]`);
-      if (found) return found;
-    }
-  } else if (value && typeof value === "object") {
-    for (const [key, item] of Object.entries(value)) {
-      const found = findSensitiveText(item, `${path}.${key}`);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
 try {
   const files = (await readdir(ledgerDir)).filter((file) => file.endsWith(".json") && !/^schema-v\d+\.json$/.test(file)).sort();
   for (const file of files) {
@@ -74,7 +57,7 @@ try {
     const commonRecordKeys = ["schemaVersion", "recordType", "proofId", "proofIdentity", "correlationId", "recordedAt", "source", "acceptedRootRevision", "relatedRevisions", "scope", "evidenceClass", "artifacts", "supersedes", "claimLimit"];
     const v3RecordKeys = [...commonRecordKeys, "gates"];
     onlyKeys(file, record, new Set(recordSchemaVersion === 2 ? [...commonRecordKeys, "deployment"] : recordSchemaVersion === 3 ? v3RecordKeys : commonRecordKeys), "record");
-    const sensitivePath = findSensitiveText(record);
+    const sensitivePath = findCredentialLikeText(record);
     if (sensitivePath) fail(file, `credential-like value is prohibited at ${sensitivePath}`);
     const identity = record.proofIdentity;
     onlyKeys(file, identity, new Set(["repository", "workflowPath", "runId", "headSha", "scope"]), "proofIdentity");

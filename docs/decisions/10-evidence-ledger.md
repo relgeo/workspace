@@ -57,6 +57,13 @@ Records may contain public repository URLs and sanitized verification
 summaries. They must never contain credentials, private keys, tokens, OTPs,
 personal data, or raw environment dumps.
 
+The ledger checker rejects known credential-like text formats, including
+private-key headers, common GitHub/npm/Slack/GitLab tokens, AWS key IDs, Google
+API keys, bearer tokens, credential-bearing URLs, and sensitive query values.
+This is a defense-in-depth pattern scan, not a general secret detector; record
+producers must continue to redact data before writing evidence, and reviewers
+must reject sensitive values even when they do not match a known pattern.
+
 ## Ingestion and review
 
 1. A workflow first verifies exact repository, workflow, branch, SHA, and

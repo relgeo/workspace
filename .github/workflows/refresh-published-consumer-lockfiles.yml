@@ -1,6 +1,8 @@
 name: Refresh published package consumer lockfiles
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"
   push:
     branches: [main]
     paths:
@@ -21,7 +23,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: consumer-lockfile-refresh-${{ github.event.head_commit.id || inputs.release_record || github.run_id }}
+  group: consumer-lockfile-refresh-main
   cancel-in-progress: false
 
 jobs:

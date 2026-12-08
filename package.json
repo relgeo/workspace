@@ -59,6 +59,7 @@
     "release:preflight": "node scripts/run-release-preflight.mjs",
     "release:verify-published": "node scripts/verify-published-packages.mjs",
     "release:consumer-refresh:plan": "node scripts/plan-consumer-lockfile-refresh.mjs",
+    "release:consumer-refresh:record:test": "node scripts/test-consumer-refresh-record-selection.mjs",
     "release:consumer-refresh:evidence:test": "node scripts/test-release-consumer-refresh-evidence.mjs",
     "release:record:check": "node scripts/check-release-record.mjs",
     "evidence:ledger:check": "node scripts/check-evidence-ledger.mjs && node scripts/test-evidence-ledger-supersedes.mjs",

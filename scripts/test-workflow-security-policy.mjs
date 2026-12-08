@@ -255,6 +255,10 @@ const consumerRefresh = fs.readFileSync(
 );
 assert.match(consumerRefresh, /permission-actions:\s*read[\s\S]*?permission-contents:\s*write[\s\S]*?permission-pull-requests:\s*write/);
 assert.match(consumerRefresh, /repositories:\s*\$\{\{ matrix\.target\.repositoryName \}\}/);
+assert.match(consumerRefresh, /schedule:\s*\n\s+- cron: ["']\*\/15 \* \* \* \*["']/,
+  "planned package-consumer refreshes must retry on a bounded recurring schedule");
+assert.match(consumerRefresh, /group: consumer-lockfile-refresh-main[\s\S]*?cancel-in-progress: false/,
+  "scheduled and push-triggered consumer refresh attempts must not overlap or cancel active work");
 assert.match(consumerRefresh, /enablePullRequestAutoMerge/);
 assert.match(consumerRefresh, /Validate release candidate record/);
 assert.doesNotMatch(consumerRefresh, /persist-credentials:\s*true/);
@@ -269,6 +273,8 @@ const consumerPlan = fs.readFileSync(path.join(root, "scripts", "plan-consumer-l
 assert.match(consumerPlan, /record\.status === "partial"/);
 assert.match(consumerPlan, /record\.status === "planned"/);
 assert.match(consumerPlan, /registry verification passes for/);
+assert.match(consumerPlan, /selectConsumerRefreshRecord/,
+  "scheduled retries must select a planned release instead of an older completed record");
 
 const releaseValidation = fs.readFileSync(path.join(workflowRoot, "validate-release-record.yml"), "utf8");
 assert.match(releaseValidation, /status="\$\(node -e/);

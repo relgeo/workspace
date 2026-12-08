@@ -551,6 +551,9 @@ jobs:
       - name: Check automatic consumer evidence failure handling
         run: pnpm run release:consumer-refresh:evidence:test
 
+      - name: Check scheduled consumer refresh record selection
+        run: pnpm run release:consumer-refresh:record:test
+
       - name: Create read-only token for GitHub App scope audit
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: app-scope-token

@@ -1554,7 +1554,7 @@ menjadi single point of failure bagi workflow RelGeo.
 | --- | --- | --- |
 | Release preflight, tarball audit, registry verification, Pages build/smoke | **Sebagian besar sudah ada** | Source dan workflow tersedia; Pages deployment #46286000234 memberi bukti pada baseline empat child. |
 | Root/package/deployment freshness dan provenance bersama | **Sebagian** | Exact root→Pages deployment #46416703071 dan ingestion record untuk root `3e9ed65`, site, Playground, spec, deployment URL, public smoke, serta artifact digest sudah terbukti; deployment lanjutan #46417754616 juga tercatat lewat PR #51. Rekonsiliasi freshness untuk seluruh package/consumer dan lifecycle artifact masih belum ada. |
-| Package impact ke consumer dan lockfile PR | **Coordinator provider aktif; intake perubahan release record sudah merged, provider proof menunggu release planned berikutnya** | `.github/workflows/refresh-published-consumer-lockfiles.yml` menghasilkan plan dari graph saat release record completed, memeriksa registry, lalu membuka PR Playground/doc-site; auto-merge diminta setelah workflow PR target selesai tanpa kegagalan. GitHub tetap menegakkan required checks/review repo itu. Workflow `.github/workflows/ingest-release-consumer-refresh-evidence.yml` kini dapat mengubah status consumer dan `downstreamRefresh` dari bukti root run yang sama; implementasinya merged melalui PR #489 dan menunggu stimulus release `planned` berikutnya untuk bukti provider. Preview provider menetapkan dua target; run fan-out setelah record completed dibuktikan dalam release record 0.5.2. |
+| Package impact ke consumer dan lockfile PR | **Coordinator provider aktif; retry registry terjadwal diimplementasikan; intake perubahan release record menunggu bukti provider berikutnya** | `.github/workflows/refresh-published-consumer-lockfiles.yml` menghasilkan plan dari graph saat release record berubah, memeriksa registry, lalu membuka PR Playground/doc-site; auto-merge diminta setelah workflow PR target selesai tanpa kegagalan. Workflow kini mengulang pemeriksaan release `planned` tiap 15 menit, memilih planned terbaru, dan tetap idempoten; setelah tidak ada planned release, cron menjadi no-op. GitHub tetap menegakkan required checks/review repo itu. Workflow `.github/workflows/ingest-release-consumer-refresh-evidence.yml` dapat mengubah status consumer dan `downstreamRefresh` dari bukti root run yang sama; implementasinya merged melalui PR #489 dan menunggu stimulus release `planned` berikutnya untuk bukti provider. Preview provider menetapkan dua target; run fan-out setelah record completed dibuktikan dalam release record 0.5.2. |
 | Playground/spec/MCP propagation ke seluruh consumer | **Sebagian** | Pages baseline dan Flutter/MCP resolver tersedia di source; seluruh jalur provider belum terbukti. |
 | npm publish/OIDC/protected environment | **Publish manual; OIDC belum** | Sesuai batas keputusan; evaluasi OIDC menunggu prasyarat release yang telah ditetapkan. |
 | Rekonsiliasi deploy consumer setelah merge | **Belum menyeluruh** | Perlu status PR/check/deploy per repo dan bukti public smoke yang terikat ke accepted graph. |
@@ -2189,11 +2189,14 @@ evidence intake tercatat otomatis melalui PR [#521](https://github.com/relgeo/wo
 dan [#522](https://github.com/relgeo/workspace/pull/522), keduanya auto-merge.
 
 Ini membuktikan pemulihan dispatch setelah versi source, registry, dan matrix
-selaras serta jalur child → root → full Integration → Pages. Pemulihan awalnya
-memerlukan satu replay manual setelah perubahan kondisi eksternal; belum ada
-auto-retry/penjadwalan ulang ketika package belum tersedia atau versi belum
-tercermin pada matrix. Siklus 0.5.4 juga tetap bukan bukti provider bagi intake
-release-consumer otomatis, yang menunggu release berstatus `planned` berikutnya.
+selaras serta jalur child → root → full Integration → Pages. Pada saat replay,
+pemulihan kondisi registry belum memiliki retry otomatis. Perbaikan terjadwal
+untuk registry visibility dicatat pada bagian “Retry registry untuk consumer
+release terencana” di bawah. Matrix yang belum diperbarui tetap membutuhkan
+perbaikan source/baseline yang benar; retry tidak mempromosikan versi atau
+melewati compatibility check. Siklus 0.5.4 juga tetap bukan bukti provider bagi
+intake release-consumer otomatis, yang menunggu release berstatus `planned`
+berikutnya.
 
 Audit PR sinkronisasi lama setelah replay menemukan tiga PR yang masih terbuka:
 Flutter [#467](https://github.com/relgeo/workspace/pull/467), Playground
@@ -2270,3 +2273,20 @@ dan pencarian PR berjalan di provider, tetapi aksi penutupan terhadap PR stale
 nyata belum mendapat stimulus. Perilaku positif dan fail-closed untuk kandidat
 telah dicakup oleh kontrak lokal/CI; PR stale berikutnya akan memberi bukti
 provider atas penutupan aktual.
+
+### Retry registry untuk consumer release terencana (2026-12-08)
+
+Workflow `refresh-published-consumer-lockfiles.yml` kini dijadwalkan berjalan
+setiap 15 menit selain trigger perubahan release record. Pada retry terjadwal,
+planner memilih release `planned` terbaru; bila tidak ada, workflow no-op dan
+tidak memilih record `completed` lama. Setelah package target terlihat di npm,
+planner menghitung ulang consumer dari dependency graph dan melanjutkan jalur
+lockfile PR idempoten yang sudah ada. Retry tidak mengubah status release,
+compatibility matrix, atau versi package; semua gate validasi tetap berlaku.
+
+Tes record-selection mencakup planned terbaru, fallback event non-terjadwal,
+dan no-op terjadwal tanpa release planned. `workflow:security:test` memeriksa
+cadence, serialisasi run, dan pemilihan planned record. Provider proof bahwa
+cron menyambung kembali workflow setelah npm publication akan tersedia pada
+siklus release `planned` berikutnya; penerbitan npm dengan 2FA tetap tindakan
+manual maintainer.

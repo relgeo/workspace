@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { selectConsumerRefreshRecord } from "./consumer-refresh-record-selection.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const matrix = readJson("docs/compatibility-matrix.json");
@@ -47,11 +48,10 @@ async function selectReleaseRecord() {
   const records = readdirSync(path.join(root, "docs/releases"))
     .filter((file) => /^\d+\.\d+\.\d+\.json$/.test(file))
     .map((file) => `docs/releases/${file}`);
-  const completed = records
-    .map((file) => ({ file, record: readJson(file) }))
-    .filter(({ record: candidate }) => candidate.status === "completed")
-    .sort((a, b) => a.record.recordedAt.localeCompare(b.record.recordedAt) || a.file.localeCompare(b.file));
-  return completed.at(-1)?.file ?? records.sort().at(-1) ?? null;
+  return selectConsumerRefreshRecord(
+    records.map((file) => ({ file, record: readJson(file) })),
+    { plannedOnly: process.env.GITHUB_EVENT_NAME === "schedule" },
+  )?.file ?? null;
 }
 
 function writeOutput(report) {

@@ -509,6 +509,9 @@ jobs:
       - name: Test Flutter spec snapshot drift detection
         run: pnpm run spec:snapshot:test
 
+      - name: Test Flutter historical and current revision boundaries
+        run: pnpm run flutter:rebaseline:test
+
       - name: Audit compatibility behavior inventory
         run: pnpm run compatibility:audit
 

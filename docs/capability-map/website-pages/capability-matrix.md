@@ -1,5 +1,7 @@
 # Website and Pages capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > **Coverage statement — 2026-11-13.** This matrix covers the Astro website,
 > normative-spec ingestion, Markdown integration, localized presentation,
 > Playground assembly, Pages workflow, and public-smoke boundary using website
@@ -86,3 +88,7 @@ is not translated, the Playground artifact exists only after workflow assembly,
 and the current public probe is
 environment-unavailable because DNS could not resolve the host. Those deployment
 and language boundaries remain explicit in the matrix.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Build dan provenance doc-site diuji secara lokal melalui gate integrasi. Deployment dan smoke publik memerlukan revisi terbit. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

@@ -1,5 +1,7 @@
 # RelGeo core runtime capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > **Coverage statement — 2026-11-05.** This matrix covers the `core/` parse,
 > validation, graph, evaluator, resolver, units, diagnostics, and consumer
 > boundaries using source, unit/integration tests, shared fixtures, package
@@ -52,7 +54,7 @@ qualified separately in the [closure report](./closure-report-2026-11-05.md).
 | Units and target-unit normalization | `✔️` | `core/src/units.ts:1-120`; `units.test.ts`, `unit_system.test.ts`; fixture 16 uses explicit `cliUnit` | Evaluator/unit candidate remains not active across every consumer | core, CLI, renderer, Flutter candidate | conversion constants, scene unit | Keep candidate status until promotion decision |
 | Unified parse → resolve → `ResolvedScene` semantic engine | `✔️` | `core/src/resolver/index.ts:22-46,89-155,174-328`; resolver/reference fixture tests | Broad engine behavior exceeds active fixture coverage | CLI, renderer-svg, Playground, plugins | geometry, graph, evaluator, text metrics | Add capability-to-fixture coverage map |
 | Primitive, group, clone, component, repeat, divide, split, operation resolution | `✔️` | `core/src/resolver/primitives/`; component/repeat/split/operation tests; fixtures 19–27 | Active v0.5 result/error boundaries are covered; future combinations are additive scope | renderer, CLI, Playground, Flutter | geometry algorithms and graph | Maintain supported operation fixtures |
-| Boolean and closed-shape resolution | `✔️` | `resolver/primitives/shapes.ts`; fixtures 15, 19, 20, 24–27; geometry topology tests | Declared v0.5 single/multi/closed-shape boundary is executable; broader topology is future scope | renderer, CLI, Flutter semantic projection | geometry boolean engine, result mode policy | Maintain bounded contract and add only promoted modes |
+| Boolean and closed-shape resolution | `✔️` | `resolver/primitives/shapes.ts`; matriks 600 hasil dan 31 batas diagnostik Rencana 19 | `multi` default, `single.pick`, holes dan empat operasi diuji pada batas lokal | renderer, CLI, Flutter semantic projection | geometry dan result policy | Pertahankan matriks |
 | Constraint validation and post-resolve violations | `✔️` | `resolver/constraints.ts`; `constraints_diagnostics.test.ts`; fixture 14; conformance/Flutter tests retain scene and order | Stable severity/origin/expected/actual schema is closed locally; new relations are additive | renderer overlays, language-service, CLI, Playground | resolved geometry and constraint policy | Maintain relation fixtures; no automatic solver |
 | Views, sheets, role filters, scale, placements, bbox | `✔️` | `resolver/index.ts:174-328`; `sheet_view.test.ts`; legacy fixtures 02–09 | Most shared presentation fixtures are legacy 0.4; current v0.5 active coverage is smaller | renderer-svg, CLI, website, Flutter | bbox, units, renderer | Add active v0.5 view/sheet fixture set |
 | Stable error objects with code/path/object/dependency metadata | `✔️` | `ParseError`, `ValidationError`, `ResolveError`; `core/src/errors.ts`, `diagnostics.ts`; structured fixtures and catalog test | Production raw-throw inventory is clean; source-range depth remains explicitly bounded | language-service, CLI, Playground | error normalization/catalog | Maintain source-range and consumer projection tests |
@@ -86,3 +88,7 @@ Remaining implementation gaps and next actions are canonical in the [status
 matrix](./status-matrix.md), [implementation-gap backlog](./implementation-gap-backlog.md),
 and [coverage handoff](./coverage-validation-handoff.md). No release,
 deployment, or public parity claim is made by this matrix.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Resolver core mendukung empat operasi, closed shape dan mode `multi` default serta `single.pick`. Matriks 600 hasil dan 31 batas diagnostik lulus secara lokal. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

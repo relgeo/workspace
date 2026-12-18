@@ -1,0 +1,63 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Arc and Cubic Paths
+  description: Boolean operations accept closed paths with arc and cubic segments across TypeScript and Flutter.
+
+scene:
+  unit: mm
+
+objects:
+  arcCap:
+    type: path
+    closed: true
+    segments:
+      - arc:
+          from: [-10, 0]
+          through: [0, 10]
+          to: [10, 0]
+      - line:
+          to: [-10, 0]
+
+  cubicLoop:
+    type: path
+    closed: true
+    segments:
+      - cubic:
+          from: [-8, 0]
+          cp1: [-8, -4]
+          cp2: [-4, -8]
+          to: [0, -8]
+      - cubic:
+          cp1: [4, -8]
+          cp2: [8, -4]
+          to: [8, 0]
+      - cubic:
+          cp1: [8, 4]
+          cp2: [4, 8]
+          to: [0, 8]
+      - cubic:
+          cp1: [-4, 8]
+          cp2: [-8, 4]
+          to: [-8, 0]
+
+  unionCurves:
+    type: boolean
+    operation: union
+    shapes: [arcCap, cubicLoop]
+
+  intersectionCurves:
+    type: boolean
+    operation: intersect
+    shapes: [arcCap, cubicLoop]
+
+  subtractCurves:
+    type: boolean
+    operation: subtract
+    base: arcCap
+    tools: [cubicLoop]
+
+  xorCurves:
+    type: boolean
+    operation: xor
+    shapes: [arcCap, cubicLoop]

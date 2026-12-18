@@ -1,0 +1,25 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Hole Boundary Touch
+  description: Runtime-error fixture for a hole that touches the outer boundary exactly.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [20, 20]
+    holes:
+      - type: polygon
+        points: [[0, 5], [5, 5], [5, 10], [0, 10]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: intersect
+    shapes: [panel, clip]

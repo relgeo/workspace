@@ -1,5 +1,9 @@
 # Capability reconciliation register
 
+> Untuk Boolean v0.5, lihat [rekonsiliasi lokal Rencana 19](./geometry/boolean-reconciliation-local-2026-12-18.md).
+> Baris lama di bawah mempertahankan bukti pada tanggal audit. Bukti Boolean lokal
+> telah diselaraskan pada matriks surface; promosi CI/publik dan rilis tetap terpisah.
+
 **Coverage statement — 2026-11-06 reconciliation refresh.** Register ini merekonsiliasi matrix dan
 implementation audit untuk 12 surface dengan `docs/flutter-capability-matrix.json`,
 `fixtures/manifest.json`, dan `docs/integration-baseline.json`. Discovery

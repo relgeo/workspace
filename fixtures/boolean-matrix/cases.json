@@ -1,0 +1,3153 @@
+{
+  "schemaVersion": 1,
+  "unit": "mm",
+  "families": [
+    "rect",
+    "circle",
+    "ellipse",
+    "polygon",
+    "path"
+  ],
+  "operations": [
+    "union",
+    "intersect",
+    "subtract",
+    "xor"
+  ],
+  "internalTangency": [
+    {
+      "centerX": 4.9999998,
+      "holes": 1
+    },
+    {
+      "centerX": 4.99999995,
+      "error": "HOLE_OUTSIDE_BOUNDARY"
+    },
+    {
+      "centerX": 5,
+      "error": "HOLE_OUTSIDE_BOUNDARY"
+    },
+    {
+      "centerX": 5.00000005,
+      "error": "HOLE_OUTSIDE_BOUNDARY"
+    },
+    {
+      "centerX": 5.0000002,
+      "holes": 0
+    }
+  ],
+  "edgeContacts": [
+    {
+      "gap": -2e-7,
+      "counts": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "gap": -1e-7,
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "gap": -5e-8,
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "gap": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "gap": 5e-8,
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "gap": 1e-7,
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "gap": 2e-7,
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "angledContacts": [
+    {
+      "kind": "edge",
+      "gap": -2e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          7.99999984,
+          5.99999988
+        ],
+        [
+          15.999999840000001,
+          11.99999988
+        ],
+        [
+          9.999999840000001,
+          19.99999988
+        ],
+        [
+          1.99999984,
+          13.99999988
+        ]
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": -1e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          7.9999999200000005,
+          5.99999994
+        ],
+        [
+          15.99999992,
+          11.999999939999999
+        ],
+        [
+          9.99999992,
+          19.99999994
+        ],
+        [
+          1.9999999200000005,
+          13.99999994
+        ]
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": -5e-8,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          7.99999996,
+          5.999999969999999
+        ],
+        [
+          15.99999996,
+          11.99999997
+        ],
+        [
+          9.99999996,
+          19.999999969999998
+        ],
+        [
+          1.9999999600000002,
+          13.99999997
+        ]
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": 0,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          8,
+          6
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": 5e-8,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          8.000000040000002,
+          6.00000003
+        ],
+        [
+          16.00000004,
+          12.00000003
+        ],
+        [
+          10.00000004,
+          20.000000030000002
+        ],
+        [
+          2.0000000400000015,
+          14.000000029999999
+        ]
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": 1e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          8.00000008,
+          6.00000006
+        ],
+        [
+          16.000000080000003,
+          12.00000006
+        ],
+        [
+          10.000000080000003,
+          20.000000059999998
+        ],
+        [
+          2.0000000799999995,
+          14.00000006
+        ]
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "edge",
+      "gap": 2e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          8.00000016,
+          6.00000012
+        ],
+        [
+          16.00000016,
+          12.00000012
+        ],
+        [
+          10.000000159999999,
+          20.00000012
+        ],
+        [
+          2.000000160000001,
+          14.00000012
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": -2e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          4.99999984,
+          9.99999988
+        ],
+        [
+          10.799999840000002,
+          10.599999879999999
+        ],
+        [
+          7.199999840000001,
+          15.39999988
+        ]
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": -1e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          4.9999999200000005,
+          9.99999994
+        ],
+        [
+          10.799999920000001,
+          10.59999994
+        ],
+        [
+          7.199999920000001,
+          15.39999994
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": -5e-8,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          4.99999996,
+          9.99999997
+        ],
+        [
+          10.799999960000001,
+          10.599999969999999
+        ],
+        [
+          7.19999996,
+          15.39999997
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": 0,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          5,
+          10
+        ],
+        [
+          10.8,
+          10.6
+        ],
+        [
+          7.2,
+          15.4
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": 5e-8,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          5.0000000400000015,
+          10.000000029999999
+        ],
+        [
+          10.800000040000002,
+          10.60000003
+        ],
+        [
+          7.200000040000002,
+          15.400000030000001
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": 1e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          5.0000000799999995,
+          10.00000006
+        ],
+        [
+          10.80000008,
+          10.60000006
+        ],
+        [
+          7.20000008,
+          15.40000006
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "point",
+      "gap": 2e-7,
+      "base": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          -6,
+          8
+        ]
+      ],
+      "tool": [
+        [
+          5.000000160000001,
+          10.00000012
+        ],
+        [
+          10.800000160000002,
+          10.600000119999999
+        ],
+        [
+          7.200000160000001,
+          15.40000012
+        ]
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "tip": [
+        5.000000160000001,
+        10.00000012
+      ]
+    }
+  ],
+  "naryContacts": {
+    "objects": {
+      "a": {
+        "type": "rect",
+        "size": [
+          10,
+          10
+        ],
+        "place": {
+          "topLeft": [
+            0,
+            0
+          ]
+        }
+      },
+      "b": {
+        "type": "rect",
+        "size": [
+          10,
+          10
+        ],
+        "place": {
+          "topLeft": [
+            10.00000005,
+            0
+          ]
+        }
+      },
+      "c": {
+        "type": "rect",
+        "size": [
+          10,
+          10
+        ],
+        "place": {
+          "topLeft": [
+            20.0000001,
+            0
+          ]
+        }
+      }
+    },
+    "orders": [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "a",
+        "c",
+        "b"
+      ],
+      [
+        "b",
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c",
+        "a"
+      ],
+      [
+        "c",
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "b",
+        "a"
+      ]
+    ],
+    "counts": [
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "holeSeparation": [
+    {
+      "gap": 0,
+      "error": "HOLE_OVERLAP"
+    },
+    {
+      "gap": 5e-8,
+      "error": "HOLE_OVERLAP"
+    },
+    {
+      "gap": 1e-7,
+      "error": "HOLE_OVERLAP"
+    },
+    {
+      "gap": 2e-7
+    }
+  ],
+  "naryParity": {
+    "orders": [
+      [
+        "base",
+        "tool",
+        "tool"
+      ],
+      [
+        "tool",
+        "base",
+        "tool"
+      ],
+      [
+        "tool",
+        "tool",
+        "base"
+      ]
+    ],
+    "area": 400
+  },
+  "touchingFaces": {
+    "objects": {
+      "base": {
+        "type": "rect",
+        "size": [
+          20,
+          20
+        ],
+        "place": {
+          "center": [
+            10,
+            10
+          ]
+        }
+      },
+      "a": {
+        "type": "rect",
+        "size": [
+          10,
+          10
+        ],
+        "place": {
+          "topLeft": [
+            2,
+            2
+          ]
+        }
+      },
+      "b": {
+        "type": "rect",
+        "size": [
+          10,
+          10
+        ],
+        "place": {
+          "topLeft": [
+            8,
+            8
+          ]
+        }
+      }
+    },
+    "orders": [
+      [
+        "base",
+        "a",
+        "b"
+      ],
+      [
+        "base",
+        "b",
+        "a"
+      ],
+      [
+        "a",
+        "b",
+        "base"
+      ],
+      [
+        "a",
+        "base",
+        "b"
+      ],
+      [
+        "b",
+        "base",
+        "a"
+      ],
+      [
+        "b",
+        "a",
+        "base"
+      ]
+    ],
+    "outerAreas": [
+      400,
+      16
+    ],
+    "holeAreas": [
+      [
+        184
+      ],
+      []
+    ]
+  },
+  "composition": {
+    "translation": [
+      3,
+      0
+    ],
+    "base": {
+      "type": "rect",
+      "size": [
+        22,
+        18
+      ],
+      "place": {
+        "center": [
+          0,
+          0
+        ]
+      }
+    },
+    "source": {
+      "rect": {
+        "type": "rect",
+        "size": [
+          20,
+          20
+        ],
+        "place": {
+          "topLeft": [
+            -10,
+            -10
+          ]
+        }
+      },
+      "circle": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 10
+      },
+      "ellipse": {
+        "type": "ellipse",
+        "center": [
+          0,
+          0
+        ],
+        "rx": 10,
+        "ry": 8
+      },
+      "polygon": {
+        "type": "polygon",
+        "points": [
+          [
+            -10,
+            0
+          ],
+          [
+            -6,
+            -8
+          ],
+          [
+            6,
+            -8
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            -6,
+            8
+          ]
+        ]
+      },
+      "path": {
+        "type": "path",
+        "closed": true,
+        "segments": [
+          {
+            "quadratic": {
+              "from": [
+                -10,
+                0
+              ],
+              "cp": [
+                -10,
+                -8
+              ],
+              "to": [
+                0,
+                -8
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                10,
+                -8
+              ],
+              "to": [
+                10,
+                0
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                10,
+                8
+              ],
+              "to": [
+                0,
+                8
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                -10,
+                8
+              ],
+              "to": [
+                -10,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "direct": {
+      "rect": {
+        "type": "rect",
+        "size": [
+          20,
+          20
+        ],
+        "place": {
+          "topLeft": [
+            -7,
+            -10
+          ]
+        }
+      },
+      "circle": {
+        "type": "circle",
+        "center": [
+          3,
+          0
+        ],
+        "radius": 10
+      },
+      "ellipse": {
+        "type": "ellipse",
+        "center": [
+          3,
+          0
+        ],
+        "rx": 10,
+        "ry": 8
+      },
+      "polygon": {
+        "type": "polygon",
+        "points": [
+          [
+            -7,
+            0
+          ],
+          [
+            -3,
+            -8
+          ],
+          [
+            9,
+            -8
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            -3,
+            8
+          ]
+        ]
+      },
+      "path": {
+        "type": "path",
+        "closed": true,
+        "segments": [
+          {
+            "quadratic": {
+              "from": [
+                -7,
+                0
+              ],
+              "cp": [
+                -7,
+                -8
+              ],
+              "to": [
+                3,
+                -8
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                13,
+                -8
+              ],
+              "to": [
+                13,
+                0
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                13,
+                8
+              ],
+              "to": [
+                3,
+                8
+              ]
+            }
+          },
+          {
+            "quadratic": {
+              "cp": [
+                -7,
+                8
+              ],
+              "to": [
+                -7,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "transforms": [
+      {
+        "id": "rotate",
+        "direct": [
+          {
+            "rotate": {
+              "angle": "30deg",
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "scale",
+        "direct": [
+          {
+            "scale": {
+              "factor": [
+                1.5,
+                0.75
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "direct": [
+          {
+            "mirror": {
+              "axis": "x",
+              "origin": [
+                2,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "nested_scale_translate",
+        "direct": [
+          {
+            "scale": {
+              "factor": [
+                1.5,
+                0.75
+              ],
+              "origin": [
+                -6,
+                8
+              ]
+            }
+          }
+        ],
+        "inner": [
+          {
+            "scale": {
+              "factor": [
+                1.5,
+                0.75
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "outer": [
+          {
+            "translate": [
+              3,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "validation": [
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "mode",
+      "result": {
+        "mode": "other"
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.mode",
+      "phase": "validate"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "multi_pick",
+      "result": {
+        "mode": "multi",
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "default_pick",
+      "result": {
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "fraction",
+      "result": {
+        "mode": "single",
+        "pick": 0.5
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "unknown",
+      "result": {
+        "mode": "single",
+        "pick": "missingPick"
+      },
+      "code": "UNKNOWN_IDENTIFIER",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "positive_oob",
+      "result": {
+        "mode": "single",
+        "pick": 99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "union",
+      "relation": "overlap",
+      "id": "negative_oob",
+      "result": {
+        "mode": "single",
+        "pick": -99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "mode",
+      "result": {
+        "mode": "other"
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.mode",
+      "phase": "validate"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "multi_pick",
+      "result": {
+        "mode": "multi",
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "default_pick",
+      "result": {
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "fraction",
+      "result": {
+        "mode": "single",
+        "pick": 0.5
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "unknown",
+      "result": {
+        "mode": "single",
+        "pick": "missingPick"
+      },
+      "code": "UNKNOWN_IDENTIFIER",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "positive_oob",
+      "result": {
+        "mode": "single",
+        "pick": 99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "intersect",
+      "relation": "overlap",
+      "id": "negative_oob",
+      "result": {
+        "mode": "single",
+        "pick": -99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "intersect",
+      "id": "empty",
+      "relation": "disjoint",
+      "result": {
+        "mode": "single"
+      },
+      "code": "BOOLEAN_EMPTY_RESULT",
+      "field": "",
+      "phase": "resolve"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "mode",
+      "result": {
+        "mode": "other"
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.mode",
+      "phase": "validate"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "multi_pick",
+      "result": {
+        "mode": "multi",
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "default_pick",
+      "result": {
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "fraction",
+      "result": {
+        "mode": "single",
+        "pick": 0.5
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "unknown",
+      "result": {
+        "mode": "single",
+        "pick": "missingPick"
+      },
+      "code": "UNKNOWN_IDENTIFIER",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "positive_oob",
+      "result": {
+        "mode": "single",
+        "pick": 99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "subtract",
+      "relation": "overlap",
+      "id": "negative_oob",
+      "result": {
+        "mode": "single",
+        "pick": -99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "subtract",
+      "id": "empty",
+      "relation": "identical",
+      "result": {
+        "mode": "single"
+      },
+      "code": "BOOLEAN_EMPTY_RESULT",
+      "field": "",
+      "phase": "resolve"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "mode",
+      "result": {
+        "mode": "other"
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.mode",
+      "phase": "validate"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "multi_pick",
+      "result": {
+        "mode": "multi",
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "default_pick",
+      "result": {
+        "pick": 0
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "fraction",
+      "result": {
+        "mode": "single",
+        "pick": 0.5
+      },
+      "code": "INVALID_VALUE",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "unknown",
+      "result": {
+        "mode": "single",
+        "pick": "missingPick"
+      },
+      "code": "UNKNOWN_IDENTIFIER",
+      "field": "result.pick",
+      "phase": "validate"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "positive_oob",
+      "result": {
+        "mode": "single",
+        "pick": 99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "xor",
+      "relation": "overlap",
+      "id": "negative_oob",
+      "result": {
+        "mode": "single",
+        "pick": -99
+      },
+      "code": "INVALID_COLLECTION_ACCESS",
+      "field": "result.pick",
+      "phase": "resolve"
+    },
+    {
+      "operation": "xor",
+      "id": "empty",
+      "relation": "identical",
+      "result": {
+        "mode": "single"
+      },
+      "code": "BOOLEAN_EMPTY_RESULT",
+      "field": "",
+      "phase": "resolve"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overlap",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -4,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            6,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            6,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -4,
+              0
+            ],
+            [
+              0,
+              -8
+            ],
+            [
+              12,
+              -8
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -4,
+                  0
+                ],
+                "cp": [
+                  -4,
+                  -8
+                ],
+                "to": [
+                  6,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  16,
+                  -8
+                ],
+                "to": [
+                  16,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  16,
+                  8
+                ],
+                "to": [
+                  6,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -4,
+                  8
+                ],
+                "to": [
+                  -4,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "containment",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            9,
+            9
+          ],
+          "place": {
+            "topLeft": [
+              -4.5,
+              -4.5
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 4.5
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 4.5,
+          "ry": 3.6
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -4.5,
+              0
+            ],
+            [
+              -2.7,
+              -3.6
+            ],
+            [
+              2.7,
+              -3.6
+            ],
+            [
+              4.5,
+              0
+            ],
+            [
+              2.7,
+              3.6
+            ],
+            [
+              -2.7,
+              3.6
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -4.5,
+                  0
+                ],
+                "cp": [
+                  -4.5,
+                  -3.6
+                ],
+                "to": [
+                  0,
+                  -3.6
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  4.5,
+                  -3.6
+                ],
+                "to": [
+                  4.5,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  4.5,
+                  3.6
+                ],
+                "to": [
+                  0,
+                  3.6
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -4.5,
+                  3.6
+                ],
+                "to": [
+                  -4.5,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "disjoint",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              20,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            30,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            30,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              20,
+              0
+            ],
+            [
+              24,
+              -8
+            ],
+            [
+              36,
+              -8
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              24,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  20,
+                  0
+                ],
+                "cp": [
+                  20,
+                  -8
+                ],
+                "to": [
+                  30,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  40,
+                  -8
+                ],
+                "to": [
+                  40,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  40,
+                  8
+                ],
+                "to": [
+                  30,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  20,
+                  8
+                ],
+                "to": [
+                  20,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tangent",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            20,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            20,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              10,
+              0
+            ],
+            [
+              14,
+              -8
+            ],
+            [
+              26,
+              -8
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              14,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  10,
+                  0
+                ],
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  20,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  30,
+                  -8
+                ],
+                "to": [
+                  30,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  30,
+                  8
+                ],
+                "to": [
+                  20,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "coincident",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "base": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            20,
+            20
+          ],
+          "place": {
+            "topLeft": [
+              -10,
+              -10
+            ]
+          },
+          "holes": [
+            {
+              "type": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 2
+            }
+          ]
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 10,
+          "holes": [
+            {
+              "type": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 2
+            }
+          ]
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": 10,
+          "ry": 8,
+          "holes": [
+            {
+              "type": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 2
+            }
+          ]
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -10,
+              0
+            ],
+            [
+              -6,
+              -8
+            ],
+            [
+              6,
+              -8
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              -6,
+              8
+            ]
+          ],
+          "holes": [
+            {
+              "type": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 2
+            }
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -10,
+                  0
+                ],
+                "cp": [
+                  -10,
+                  -8
+                ],
+                "to": [
+                  0,
+                  -8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  -8
+                ],
+                "to": [
+                  10,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  10,
+                  8
+                ],
+                "to": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -10,
+                  8
+                ],
+                "to": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ],
+          "holes": [
+            {
+              "type": "circle",
+              "center": [
+                0,
+                0
+              ],
+              "radius": 2
+            }
+          ]
+        }
+      },
+      "tool": {
+        "rect": {
+          "type": "rect",
+          "size": [
+            13,
+            13
+          ],
+          "place": {
+            "topLeft": [
+              -0.5,
+              -6.5
+            ]
+          }
+        },
+        "circle": {
+          "type": "circle",
+          "center": [
+            6,
+            0
+          ],
+          "radius": 6.5
+        },
+        "ellipse": {
+          "type": "ellipse",
+          "center": [
+            6,
+            0
+          ],
+          "rx": 6.5,
+          "ry": 5.2
+        },
+        "polygon": {
+          "type": "polygon",
+          "points": [
+            [
+              -0.5,
+              0
+            ],
+            [
+              2.0999999999999996,
+              -5.2
+            ],
+            [
+              9.9,
+              -5.2
+            ],
+            [
+              12.5,
+              0
+            ],
+            [
+              9.9,
+              5.2
+            ],
+            [
+              2.0999999999999996,
+              5.2
+            ]
+          ]
+        },
+        "path": {
+          "type": "path",
+          "closed": true,
+          "segments": [
+            {
+              "quadratic": {
+                "from": [
+                  -0.5,
+                  0
+                ],
+                "cp": [
+                  -0.5,
+                  -5.2
+                ],
+                "to": [
+                  6,
+                  -5.2
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  12.5,
+                  -5.2
+                ],
+                "to": [
+                  12.5,
+                  0
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  12.5,
+                  5.2
+                ],
+                "to": [
+                  6,
+                  5.2
+                ]
+              }
+            },
+            {
+              "quadratic": {
+                "cp": [
+                  -0.5,
+                  5.2
+                ],
+                "to": [
+                  -0.5,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

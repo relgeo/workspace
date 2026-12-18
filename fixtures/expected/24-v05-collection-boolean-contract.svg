@@ -7,10 +7,14 @@
       <path d="M 0 0 L 6 3 L 0 6 z" fill="green" />
     </marker>
   </defs>
+
   
     <rect x="0" y="0" width="20" height="20" id="left" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <rect x="10" y="0" width="20" height="20" id="right" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    <path d="M 0 0 L 30 0 L 30 20 L 0 20 L 0 0 Z"  id="merged" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+    <g id="merged" data-role="final"  >
+    <title>merged</title>
+    <path d="M 0 0 L 30 0 L 30 20 L 0 20 L 0 0 Z"  id="merged[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+  </g>
     <g id="symmetricDifference" data-role="final"  >
     <title>symmetricDifference</title>
     <path d="M 0 0 L 10 0 L 10 20 L 0 20 L 0 0 Z"  id="symmetricDifference[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
@@ -30,7 +34,6 @@
     <circle cx="0" cy="15" r="1" id="gridMarks[1,0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <circle cx="10" cy="15" r="1" id="gridMarks[1,1]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
   </g>
-
     <g id="polarMarks" data-role="final"  >
     <title>polarMarks</title>
     <circle cx="5" cy="0" r="1" id="polarMarks[0]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />

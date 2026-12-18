@@ -24,3 +24,5 @@ objects:
     type: boolean
     operation: intersect
     shapes: [left, right]
+    result:
+      mode: single

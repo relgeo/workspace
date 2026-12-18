@@ -1,0 +1,22 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Degenerate Ring
+  description: Runtime-error fixture for a Boolean operand with zero enclosed area.
+
+scene:
+  unit: mm
+
+objects:
+  flat:
+    type: polygon
+    points: [[0, 0], [10, 0], [20, 0]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: union
+    shapes: [flat, clip]

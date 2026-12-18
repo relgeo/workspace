@@ -1,0 +1,22 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Self-Intersecting Closed Shape
+  description: Runtime-error fixture for a self-intersecting polygon Boolean operand.
+
+scene:
+  unit: mm
+
+objects:
+  bowtie:
+    type: polygon
+    points: [[0, 0], [10, 10], [0, 10], [8, 0]]
+
+  valid:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: union
+    shapes: [bowtie, valid]

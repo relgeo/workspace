@@ -1,0 +1,117 @@
+{
+  "unit": "mm",
+  "autoSize": true,
+  "padding": 2,
+  "objects": {
+    "base": {
+      "id": "base",
+      "type": "rect",
+      "x": 0,
+      "y": -1,
+      "width": 2,
+      "height": 2
+    },
+    "forward": {
+      "id": "forward",
+      "type": "clone",
+      "of": "base",
+      "children": [
+        "base"
+      ],
+      "transform": [
+        {
+          "type": "scale",
+          "factor": [
+            2,
+            2
+          ],
+          "origin": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "translate",
+          "x": 3,
+          "y": 0
+        }
+      ]
+    },
+    "reverse": {
+      "id": "reverse",
+      "type": "clone",
+      "of": "base",
+      "children": [
+        "base"
+      ],
+      "transform": [
+        {
+          "type": "translate",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "type": "scale",
+          "factor": [
+            2,
+            2
+          ],
+          "origin": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    },
+    "nested": {
+      "id": "nested",
+      "type": "clone",
+      "of": "forward",
+      "children": [
+        "forward"
+      ],
+      "transform": [
+        {
+          "type": "translate",
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    "baseCenter": {
+      "id": "baseCenter",
+      "type": "point",
+      "x": 1,
+      "y": 0,
+      "meta": {}
+    },
+    "forwardCenter": {
+      "id": "forwardCenter",
+      "type": "point",
+      "x": 8,
+      "y": 0,
+      "meta": {}
+    },
+    "reverseCenter": {
+      "id": "reverseCenter",
+      "type": "point",
+      "x": 5,
+      "y": 0,
+      "meta": {}
+    },
+    "nestedCenter": {
+      "id": "nestedCenter",
+      "type": "point",
+      "x": 8,
+      "y": 4,
+      "meta": {}
+    }
+  },
+  "bbox": {
+    "x": 1,
+    "y": -2,
+    "width": 9,
+    "height": 12
+  },
+  "violations": []
+}

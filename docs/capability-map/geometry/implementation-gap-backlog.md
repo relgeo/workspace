@@ -1,5 +1,10 @@
 # Geometry implementation-gap backlog
 
+> Untuk pekerjaan Boolean v0.5 yang sudah diuji lokal, lihat
+> [rekonsiliasi Rencana 19](./boolean-reconciliation-local-2026-12-18.md).
+> `GEO-BOOLEAN-001/002` ditutup pada boundary lokal Rencana 19. Tabel
+> hold di bawah adalah histori 2026-11-05. CI dan rilis tetap terpisah.
+
 **Tanggal:** 2026-11-05
 **Status:** candidate goal/task register; implemented bounded rows are retained as handoff evidence, not as broader parity claims
 **Source:** [geometry status matrix](./status-matrix.md)

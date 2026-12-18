@@ -1,5 +1,9 @@
 # Renderer-SVG Expected-versus-Observed Reconciliation
 
+> Bukti proyeksi Boolean terbaru tersedia di
+> [rekonsiliasi lokal Rencana 19](../geometry/boolean-reconciliation-local-2026-12-18.md).
+> Baris historis dipertahankan sampai promosi resmi pada Tahap 6.
+
 **Tanggal:** 2026-11-05
 
 **Expected source:** [Renderer-SVG expected capability catalog](./expected-capability-catalog.md)

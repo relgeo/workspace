@@ -31,3 +31,7 @@ permission, and the sync workflow requests no Actions write permission.
 An unsupported host or unavailable registry/browser is recorded as
 `environment-unavailable`/`unverified`; it cannot be promoted to a target
 defect and cannot make historical evidence current.
+
+## Rencana 19 — checkpoint lokal 2026-12-18
+
+[Rekonsiliasi Boolean](../geometry/boolean-reconciliation-local-2026-12-18.md) mencatat bukti lintas consumer pada checkout lokal. Gitlink, baseline, dan versi paket terbit belum dipromosikan. CI pada revisi kandidat dan deployment mengikuti Rencana 15 setelah perubahan masuk ke repositori masing-masing. Rilis npm ditunda untuk pemilik.

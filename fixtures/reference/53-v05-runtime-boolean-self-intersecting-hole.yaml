@@ -1,0 +1,28 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Self-Intersecting Hole
+  description: Runtime-error fixture for a self-intersecting hole on a closed Boolean operand.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [20, 20]
+    holes:
+      - type: polygon
+        points: [[4, 4], [16, 16], [4, 16], [14, 4]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+    place:
+      centerX: 10
+      centerY: 10
+
+  result:
+    type: boolean
+    operation: union
+    shapes: [panel, clip]

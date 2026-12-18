@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/geometry",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "50352648897",
+    "headSha": "4945b9d747d94c74c9cfb91ffb46427cd6999dc2",
+    "scope": "child-ci:geometry:attempt:1"
+  },
+  "proofId": "sha256:7218caeef6bb2d353a832d3ad8af0950ccf93af5395de60248f5a64fb38fb78a",
+  "correlationId": "relgeo-child-ci-geometry-50352648897-1",
+  "recordedAt": "2026-12-18T17:44:41.000Z",
+  "source": {
+    "repository": "relgeo/geometry",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "50352648897",
+    "runUrl": "https://github.com/relgeo/geometry/actions/runs/50352648897",
+    "event": "push",
+    "branch": "main",
+    "headSha": "4945b9d747d94c74c9cfb91ffb46427cd6999dc2",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "0c260cab89756740fa8269070877038d44a1cade",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/geometry",
+      "revision": "4945b9d747d94c74c9cfb91ffb46427cd6999dc2",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. The provider run has no uploaded workflow artifacts.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "Lint, test, and build",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

@@ -22,6 +22,6 @@ Revisi kandidat pada run tersebut:
 | [flutter #5](https://github.com/relgeo/flutter/pull/5) | `e7141a986516548f93325c41eed2aab148539933` |
 | [mcp #3](https://github.com/relgeo/mcp/pull/3) | `a6efb8083d1729b71094f6766a4a7af4d8ede89b` |
 
-PR Core, Renderer, dan Playground kemudian menambah penyesuaian workflow CI. Perubahan itu tidak mengubah implementasi Boolean. Hasil pengujian ulang terhadap head terbaru tersedia di [Checks PR root](https://github.com/relgeo/workspace/pull/574/checks).
+Setelah run ini, Core, Renderer, dan Playground menyesuaikan workflow CI. Geometry juga mempertahankan sampling lama saat toleransi tidak diberikan, dan contoh regresi Core dibuat mandiri selama fixture root bergulir. Simulasi Core lama dengan Geometry baru lulus 592/592; Core baru dengan fixture root lama lulus 602/602. Hasil pengujian head terbaru tersedia di [Checks PR root](https://github.com/relgeo/workspace/pull/574/checks).
 
 [Gate root biasa](https://github.com/relgeo/workspace/actions/runs/50308434519) tetap gagal pada graph gitlink lama. Gate registry publik memerlukan rilis paket yang ditunda pemilik. Hasil kandidat belum membuktikan sinkronisasi `main`, publikasi npm, deployment, atau promosi capability.

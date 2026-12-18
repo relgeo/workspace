@@ -269,7 +269,10 @@
     },
     {
       "from": "workspace", "to": "playground", "type": "accepted-baseline-selector",
-      "evidence": [{ "repository": "workspace", "path": "docs/integration-baseline.json" }],
+      "evidence": [
+        { "repository": "workspace", "path": "docs/integration-baseline.json" },
+        { "repository": "playground", "path": ".github/workflows/playground-ci.yml" }
+      ],
       "onChange": ["playground-validation", "pages-refresh-if-accepted"]
     },
     {

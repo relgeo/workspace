@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-18",
-  "rootRevision": "48ca9fb1501772b19820b55acf8b8c8077601bb6",
+  "rootRevision": "15c20ce891e3b353d78b7d9deffe7acb74a789c5",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -55,7 +55,7 @@
     },
     {
       "path": "geometry",
-      "revision": "09c83cc56d7f99c6525b5b4db521e82f9db2cdcc",
+      "revision": "4945b9d747d94c74c9cfb91ffb46427cd6999dc2",
       "package": {
         "name": "@relgeo/geometry",
         "version": "0.5.2"

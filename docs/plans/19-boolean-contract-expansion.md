@@ -24,6 +24,8 @@ rencana belum selesai dan belum dipromosikan atau dirilis.
 
 ## Catatan progres implementasi
 
+**Pembaruan 2026-12-19.** Delapan PR implementasi telah ter-merge dan CI main masing-masing lulus. Gitlink kandidat workspace kini mengacu pada revisi main tervalidasi. [Bukti CI main](../capability-map/geometry/boolean-main-ci-2026-12-19.md) mencatat revisi dan run. Gate workspace serta registry publik tetap harus lulus sebelum PR workspace digabung. Publikasi npm dan promosi capability masih ditunda.
+
 CI kandidat lintas repo tersedia melalui workflow
 `coordinated-candidate-integration.yml`. Untuk PR same-repository dengan nama
 branch `codex/` yang sama, workflow mengambil head PR terbuka dari repo RelGeo

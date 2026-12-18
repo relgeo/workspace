@@ -1,8 +1,8 @@
 version: 0.5
 
 meta:
-  name: RelGeo v0.5 Multipart Boolean Result
-  description: Runtime-error fixture for a subtract operation that produces multiple islands in single mode.
+  name: RelGeo v0.5 Invalid Boolean Pick
+  description: Runtime-error fixture for a single result whose pick does not name a canonical island.
 
 scene:
   unit: mm
@@ -19,10 +19,11 @@ objects:
       centerX: 50
       centerY: 50
 
-  split:
+  picked:
     type: boolean
     operation: subtract
     base: panel
     tools: [cutter]
     result:
       mode: single
+      pick: 1.5

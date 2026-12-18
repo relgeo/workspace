@@ -1,0 +1,56 @@
+{
+  "unit": "mm",
+  "autoSize": true,
+  "padding": 5.291666666666666,
+  "objects": {
+    "panel": {
+      "id": "panel",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 20,
+      "height": 20,
+      "holes": [
+        {
+          "segments": [
+            {
+              "type": "line",
+              "x1": 2e-7,
+              "y1": 5,
+              "x2": 5,
+              "y2": 5
+            },
+            {
+              "type": "line",
+              "x1": 5,
+              "y1": 5,
+              "x2": 5,
+              "y2": 10
+            },
+            {
+              "type": "line",
+              "x1": 5,
+              "y1": 10,
+              "x2": 2e-7,
+              "y2": 10
+            },
+            {
+              "type": "line",
+              "x1": 2e-7,
+              "y1": 10,
+              "x2": 2e-7,
+              "y2": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 20,
+    "height": 20
+  },
+  "violations": []
+}

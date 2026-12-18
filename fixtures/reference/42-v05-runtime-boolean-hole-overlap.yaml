@@ -1,0 +1,27 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Overlapping Holes
+  description: Runtime-error fixture for a closed shape whose holes overlap.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [100, 100]
+    holes:
+      - type: polygon
+        points: [[10, 10], [50, 10], [50, 50], [10, 50]]
+      - type: polygon
+        points: [[40, 40], [80, 40], [80, 80], [40, 80]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: intersect
+    shapes: [panel, clip]

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -4 13 16" width="100%" style="display: block;" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrow-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 6 3 L 0 6 z" fill="red" />
+    </marker>
+    <marker id="arrow-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 6 3 L 0 6 z" fill="green" />
+    </marker>
+  </defs>
+
+
+    <rect x="0" y="-1" width="2" height="2" id="base" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+    <g id="forward" data-role="final" transform="translate(0, 0) scale(2, 2) translate(0, 0) translate(3, 0)" >
+    <title>forward</title>
+    <rect x="0" y="-1" width="2" height="2" id="forward.base" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+  </g>
+    <g id="reverse" data-role="final" transform="translate(3, 0) translate(0, 0) scale(2, 2) translate(0, 0)" >
+    <title>reverse</title>
+    <rect x="0" y="-1" width="2" height="2" id="reverse.base" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+  </g>
+    <g id="nested" data-role="final" transform="translate(0, 4)" >
+    <title>nested</title>
+    <g id="nested.forward" data-role="final" transform="translate(0, 0) scale(2, 2) translate(0, 0) translate(3, 0)" >
+    <title>nested.forward</title>
+    <rect x="0" y="-1" width="2" height="2" id="nested.forward.base" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
+  </g>
+  </g>
+
+
+
+</svg>

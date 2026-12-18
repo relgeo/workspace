@@ -115,6 +115,7 @@ assert.match(capabilityProposalWorkflow, /currentStatusChange === 'none'/,
 
 assert.deepEqual(workflowNames, [
   "audit-github-app-installation-scope.yml",
+  "coordinated-candidate-integration.yml",
   "ingest-child-ci-evidence.yml",
   "ingest-pages-deployment-evidence.yml",
   "ingest-release-consumer-refresh-evidence.yml",
@@ -176,6 +177,20 @@ for (const name of workflowNames) {
       `${name} must enable auto-merge for the PR created by either attempt`);
   }
 }
+
+const candidateWorkflow = fs.readFileSync(path.join(workflowRoot, "coordinated-candidate-integration.yml"), "utf8");
+assert.match(candidateWorkflow, /on:\s*\n\s*pull_request:/,
+  "coordinated source checks must run on pull requests");
+assert.match(candidateWorkflow, /permissions:\s*\n\s*contents: read\s*\n\s*pull-requests: read/,
+  "coordinated source checks must use a read-only token");
+assert.doesNotMatch(candidateWorkflow, /\bsecrets\.|\b(?:contents|pull-requests|actions): write/,
+  "coordinated source checks must not use secrets or write permissions");
+assert.match(candidateWorkflow, /head\.repo\.full_name == github\.repository[\s\S]*?startsWith\(github\.head_ref, 'codex\/'\)/,
+  "coordinated source checks must be restricted to same-repository Codex branches");
+assert.match(candidateWorkflow, /prepare-coordinated-pr-graph\.mjs --apply-temporary/,
+  "candidate revisions must be applied only to the temporary checkout");
+assert.match(candidateWorkflow, /steps\.graph\.outputs\.count != '0'[\s\S]*?integration:gate/,
+  "candidate integration must require resolved child candidates");
 
 const integration = fs.readFileSync(path.join(workflowRoot, "integration.yml"), "utf8");
 assert.match(integration, /if \[ "\$EVENT_NAME" = "pull_request" \]; then[\s\S]*?git merge-base "\$base" "\$HEAD_SHA"/,

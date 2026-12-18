@@ -36,7 +36,8 @@ paket atau mempromosikan capability.
 Pembaruan terakhir: **2026-12-18**. Status di bawah membedakan bukti lokal dari
 promosi pada revisi terbit. Matriks Boolean telah diselaraskan untuk batas
 lokal. Rilis npm ditunda untuk dilakukan pemilik. CI hosted, gitlink, dan
-deployment masih memerlukan revisi kandidat yang masuk ke repositori.
+deployment masih memerlukan penerimaan revisi kandidat.
+[Bukti CI graph kandidat](../capability-map/geometry/boolean-candidate-ci-2026-12-18.md) mencatat hasil hosted secara terpisah dari baseline main dan rilis publik.
 
 Urutan transformasi Geometry 15.5 kini diterapkan pada resolver Core dan
 Flutter. Anchor sumber clone tetap berada pada objek asal, termasuk saat clone

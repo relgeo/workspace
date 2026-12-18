@@ -19,12 +19,12 @@
       "proposedAction": "attach-evidence-reference-for-maintainer-review",
       "currentStatusChange": "none",
       "evidence": {
-        "ledgerPath": "docs/evidence/ledger/pages-deployment-50356035613.json",
-        "proofId": "sha256:99e0884408d101513d2fc0299274e051d787c561ceb88288e93fe5c82ddf4513",
-        "recordedAt": "2026-12-18T18:03:56.000Z",
-        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50356035613",
+        "ledgerPath": "docs/evidence/ledger/pages-deployment-50357627124.json",
+        "proofId": "sha256:a77fe3307fad598ffdd3550ba0fa1736cef1c9c1e57d1ee7fef8c14d0eed9507",
+        "recordedAt": "2026-12-18T18:12:28.000Z",
+        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50357627124",
         "sourceRevision": "939585650f88c8074207a46e5dff838f9088626a",
-        "acceptedRootRevision": "15c20ce891e3b353d78b7d9deffe7acb74a789c5",
+        "acceptedRootRevision": "417709376b53554fd1def9affc6c1f3bec38b358",
         "relatedRevisions": [
           {
             "repository": "relgeo/playground",
@@ -47,19 +47,19 @@
         "artifacts": [
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "50356035613",
-            "artifactId": "17252497799",
-            "name": "pages-deployment-evidence-50356035613-1",
-            "digest": "sha256:1dbae51e9d0c4675b53d8e9e985c8681bb6c394982ee10c1fe6d2b1ad04a9066",
-            "expiresAt": "2027-03-18T18:02:43.000Z"
+            "runId": "50357627124",
+            "artifactId": "17253827168",
+            "name": "github-pages",
+            "digest": "sha256:63deb37c30d315d525abbbe7648a84df4121304ba95021bf991ff0de14f01236",
+            "expiresAt": "2027-03-18T18:11:27.000Z"
           },
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "50356035613",
-            "artifactId": "17252767925",
-            "name": "github-pages",
-            "digest": "sha256:bf4f5d3dc8321a8ea0bcd0bad569e7f6f39c27329f8f823b9b6c290be4d6004f",
-            "expiresAt": "2027-03-18T18:02:43.000Z"
+            "runId": "50357627124",
+            "artifactId": "17253164989",
+            "name": "pages-deployment-evidence-50357627124-1",
+            "digest": "sha256:b274e9e3a41079bbffc6a417387c0a50728c0217f3e3dc678794799dac6e9d0c",
+            "expiresAt": "2027-03-18T18:11:27.000Z"
           }
         ],
         "claimLimit": "Proves this Pages workflow attempt completed deployment and its public smoke test for the recorded baseline. It does not prove every public route, browser, or consumer integration, and the raw provider artifacts expire."

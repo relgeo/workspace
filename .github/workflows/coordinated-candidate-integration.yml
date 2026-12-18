@@ -1,0 +1,79 @@
+name: Coordinated candidate integration
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: coordinated-candidate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    # Only matching branches in the RelGeo repositories participate. Fork PRs
+    # retain the normal integration checks without cross-repository overlays.
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'codex/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout root PR and accepted submodules
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+      - name: Test candidate selection
+        run: node --test scripts/test-coordinated-pr-graph.mjs
+      - name: Resolve matching open PRs into a temporary source graph
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/prepare-coordinated-pr-graph.mjs --apply-temporary
+      - name: Summarize absence of matching candidates
+        if: steps.graph.outputs.count == '0'
+        run: echo "No matching open child PRs. No coordinated integration gate ran." >> "$GITHUB_STEP_SUMMARY"
+      - name: Set up pnpm
+        if: steps.graph.outputs.count != '0'
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.3
+      - name: Set up Flutter
+        if: steps.graph.outputs.count != '0'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.9
+          cache: true
+          pub-cache: true
+      - name: Install workspace and browser dependencies
+        if: steps.graph.outputs.count != '0'
+        run: |
+          pnpm install --frozen-lockfile
+          (cd playground && pnpm exec playwright install --with-deps chromium)
+          cd flutter && flutter pub get
+      - name: Verify coordinated local source
+        if: steps.graph.outputs.count != '0'
+        env:
+          PLAYWRIGHT_WORKERS: '1'
+        run: |
+          pnpm run integration:gate -- --local --report=.local/coordinated-candidate-integration.json
+          pnpm run flutter:conformance --exclude-tags=golden
+          pnpm run boolean:stress:flutter
+      - name: Upload candidate-only evidence
+        if: always() && steps.graph.outputs.count != '0'
+        uses: actions/upload-artifact@v6
+        with:
+          name: coordinated-candidate-evidence
+          path: |
+            .local/coordinated-pr-graph.json
+            .local/coordinated-candidate-integration.json
+          if-no-files-found: warn
+          retention-days: 14

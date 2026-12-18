@@ -24,6 +24,15 @@ rencana belum selesai dan belum dipromosikan atau dirilis.
 
 ## Catatan progres implementasi
 
+CI kandidat lintas repo tersedia melalui workflow
+`coordinated-candidate-integration.yml`. Untuk PR same-repository dengan nama
+branch `codex/` yang sama, workflow mengambil head PR terbuka dari repo RelGeo
+terdaftar dan membangun graph sementara untuk pengujian. Revisi persis dicatat
+di artifact kandidat. Gitlink dan baseline yang dibuat selama job bersifat
+sementara. Gate normal, sinkronisasi gitlink setelah CI main, dan bukti rilis
+publik tetap berlaku. PR fork memakai gate normal. Workflow tidak menerbitkan
+paket atau mempromosikan capability.
+
 Pembaruan terakhir: **2026-12-18**. Status di bawah membedakan bukti lokal dari
 promosi pada revisi terbit. Matriks Boolean telah diselaraskan untuk batas
 lokal. Rilis npm ditunda untuk dilakukan pemilik. CI hosted, gitlink, dan

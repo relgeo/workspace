@@ -302,7 +302,9 @@ function runWorkspacePackageStage(packageName, scriptName) {
       RELGEO_DOCS_BASE: "/",
       RELGEO_DOCS_REQUIRE_PUBLIC_URL: "1",
     }
-    : process.env;
+    : packageName === "relgeo-playground" && scriptName === "test"
+      ? { ...process.env, RELGEO_WORKSPACE_FIXTURES: "1" }
+      : process.env;
   return runStage(
     packageName + ": " + scriptName,
     "pnpm",

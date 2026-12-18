@@ -226,8 +226,8 @@ merges an expected ID.
 | `GEO-QUERY-005` | `✔️` | `bounded implementation` | `frameAt` and `tAtLength` provide stable read-only frame/traversal values | Frame placement tests and repeat consumer checks; core + geometry |
 | `GEO-CONSTRAINT-001` | `✔️` | `bounded implementation` | Equal/parallel/perpendicular/tangent valid and invalid relations emit stable post-resolve results | Four-relation fixture matrix with degenerate cases; core + spec |
 | `GEO-CONSTRAINT-002` | `✔️` | `bounded implementation` | Structured violation preserves resolved scene, stable path/code, and no-general-solver policy | Fixture 14 and diagnostic snapshots; core + spec |
-| `GEO-BOOLEAN-001` | `⏸️` | `scope-held` | Active boundary remains ClosedShape intersect/subtract on approved fixture 15; union/xor/non-rectangle expansion requires a decision | Fixture 15 plus promotion decision; geometry + core |
-| `GEO-BOOLEAN-002` | `⏸️` | `scope-held` | Active single/multi, empty, and multipart errors remain explicit; broader topology is not silently coerced | Fixtures 15/19/20 plus decision record; core + geometry |
+| `GEO-BOOLEAN-001` | `✔️` | `bounded implementation` | Empat operasi dan lima keluarga closed shape diuji pada matriks Rencana 19 | [Bukti lokal](./boolean-reconciliation-local-2026-12-18.md); geometry + core |
+| `GEO-BOOLEAN-002` | `✔️` | `bounded implementation` | `multi` default, `single.pick`, hole, sentuhan dan diagnostik diuji lokal | [Bukti lokal](./boolean-reconciliation-local-2026-12-18.md); core + geometry |
 | `GEO-NUM-001` | `✔️` | `bounded implementation` | Per-operation tolerance and boundary behavior remain stable without a universal cross-runtime epsilon claim | Tolerance/intersection/split/path tests; geometry + spec |
 | `GEO-NUM-002` | `✔️` | `bounded implementation` | Supported rings canonicalize winding, cleanup, and holes consistently | Normalization/boolean tests and fixture 15; geometry + core |
 | `GEO-NUM-003` | `✔️` | `bounded implementation` | Selected invalid/degenerate inputs expose stable package codes and caller path mapping | Geometry negative tests, fixtures 19/20; geometry + core |
@@ -315,8 +315,8 @@ one-to-one closure route register in §3.4, which records the 2026-11-05
 
 | ID | Capability | User outcome | Dasar requirement | Scope decision | Owner / source of truth | Status verifikasi |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GEO-BOOLEAN-001` | ClosedShape boolean `union`, `subtract`, `intersect`, dan `xor` | Pengguna dapat membuat overlap, cutout, union, dan perubahan topology dari shapes | `R-BOOL`, `R-DRAW` | **IN**; operands harus ClosedShape 2D; output dapat menjadi ClosedShape atau collection | `relgeo/spec`; `spec/id/geometry/16-collection-objects.md` §16.4 | `🌗` |
-| `GEO-BOOLEAN-002` | Boolean result mode `single`/`multi`, holes/topology, and explicit empty/multipart behavior | Pengguna dapat memilih contract output dan menerima error yang dapat ditindaklanjuti saat mode tidak cocok | `R-BOOL`, `R-CONTRACT` | **IN WITH BOUNDARY**; active promotion hanya boundary boolean/intersection fixture 15; evaluator/unit fixture 16 tetap candidate | `relgeo/spec` untuk semantics; `relgeo/workspace` untuk fixtures/provenance; `docs/plans/07-flutter-capability-promotion-and-svg-parity.md` §5; `fixtures/manifest.json` | `🌗` |
+| `GEO-BOOLEAN-001` | ClosedShape boolean `union`, `subtract`, `intersect`, dan `xor` | Pengguna dapat membuat overlap, cutout, union, dan perubahan topology dari shapes | `R-BOOL`, `R-DRAW` | **IN**; operands harus ClosedShape 2D; output dapat menjadi ClosedShape atau collection | `relgeo/spec`; `spec/id/geometry/16-collection-objects.md` §16.4 | `✔️` |
+| `GEO-BOOLEAN-002` | Boolean result mode `single`/`multi`, holes/topology, and explicit empty/multipart behavior | Pengguna dapat memilih contract output dan menerima error yang dapat ditindaklanjuti saat mode tidak cocok | `R-BOOL`, `R-CONTRACT` | **IN WITH BOUNDARY**; batas v0.5 Rencana 19 diuji lokal; CI dan registry terpisah | `relgeo/spec` untuk semantics; `relgeo/workspace` untuk fixtures/provenance; `docs/plans/19-boolean-contract-expansion.md`; `fixtures/manifest.json` | `✔️` |
 
 ### H. Numerical robustness dan deterministic behavior
 

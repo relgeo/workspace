@@ -1,5 +1,7 @@
 # RelGeo Language Specification Capability Matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 **Status:** compatibility entry point; the canonical 53-row reporting view is
 [`status-matrix.md`](./status-matrix.md)
 
@@ -70,3 +72,7 @@ boundary is frozen in [`reconciliation.md#0-contract-and-acceptance-lock`](./rec
   source of truth, acceptance behavior, and next actions.
 - [Coverage validation handoff](./coverage-validation-handoff.md) — current
   commands and explicit local/CI/public/native evidence separation.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Spec aktif v0.5 mendefinisikan empat operasi, result, topology dan diagnostik sesuai keputusan Rencana 19. Bukti implementasi consumer dicatat terpisah. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

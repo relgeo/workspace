@@ -1,0 +1,95 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Path and Clone Operands
+  description: Mixed polygonal, curved closed-path, and transformed clone operands.
+
+scene:
+  unit: mm
+
+objects:
+  plate:
+    type: rect
+    size: [24, 20]
+    place:
+      topLeft: [-12, -10]
+
+  polygon:
+    type: polygon
+    points:
+      - [-7, -7]
+      - [7, -7]
+      - [9, 0]
+      - [7, 7]
+      - [-7, 7]
+      - [-9, 0]
+
+  curvedPath:
+    type: path
+    closed: true
+    meta:
+      visible: false
+    segments:
+      - quadratic:
+          from: [-6, -4]
+          cp: [0, -8]
+          to: [6, -4]
+      - quadratic:
+          cp: [9, 0]
+          to: [6, 4]
+      - quadratic:
+          cp: [0, 8]
+          to: [-6, 4]
+      - quadratic:
+          cp: [-9, 0]
+          to: [-6, -4]
+
+  movedPath:
+    type: clone
+    of: curvedPath
+    meta:
+      visible: false
+    transform:
+      - translate: [30, 0]
+
+  unionMixed:
+    type: boolean
+    operation: union
+    shapes: [plate, polygon, curvedPath]
+
+  intersectionMixed:
+    type: boolean
+    operation: intersect
+    shapes: [plate, polygon, curvedPath]
+
+  intersectionPermuted:
+    type: boolean
+    operation: intersect
+    shapes: [curvedPath, polygon, plate]
+
+  subtractionMixed:
+    type: boolean
+    operation: subtract
+    base: plate
+    tools: [polygon, curvedPath]
+
+  subtractionPermuted:
+    type: boolean
+    operation: subtract
+    base: plate
+    tools: [curvedPath, polygon]
+
+  xorMixed:
+    type: boolean
+    operation: xor
+    shapes: [plate, polygon, curvedPath]
+
+  xorPermuted:
+    type: boolean
+    operation: xor
+    shapes: [curvedPath, plate, polygon]
+
+  cloneIntersection:
+    type: boolean
+    operation: intersect
+    shapes: [movedPath, plate]

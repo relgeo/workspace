@@ -1,5 +1,7 @@
 # RelGeo renderer-svg detailed capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > Compatibility/detail view for the canonical
 > [renderer-svg status matrix](./status-matrix.md). The rows and evidence
 > below remain the detailed capability-first reporting view.
@@ -63,8 +65,8 @@ in the reconciliation register with owners and promotion decisions.
 | `SVG-PRIM-003` | Arc, quadratic, cubic projection preserves curves. | `✔️` | `verified-local`: emitter tests | Cross-consumer curve comparison bounded. | renderer-svg + geometry | Paths; tolerance | P2 parity | Preserve curve snapshots. |
 | `SVG-PRIM-004` | Polygon and text preserve identity and placement. | `✔️` | `verified-local`: tests, fixture 10 | Exact font metrics are surface-specific. | renderer-svg | Text/style policy | P2 parity | Separate placement from font metrics. |
 | `SVG-PATH-001` | Open/closed paths, islands, holes, even-odd fill. | `✔️` | `verified-local`: path tests, fixtures 10/15 | Topology remains core-owned. | renderer-svg + geometry/core | Segments and holes | P1 parity | Add promoted topology fixture. |
-| `SVG-BOOLEAN-001` | Approved line-line and rectangle intersect/subtract projection. | `✔️` | `verified-local`: fixture 15, conformance | Broader booleans out of boundary. | renderer-svg + core/geometry | Decision 08; fixture 15 | P1 scope | Preserve fixture; do not infer broad parity. |
-| `SVG-BOOLEAN-002` | Empty/multipart boolean failure semantics survive boundary. | `✔️` | `verified-local`: fixtures 19/20, CLI | Broader boolean expansion not renderer-owned. | renderer-svg + core | Runtime error contract | P1 errors | Keep upstream codes stable. |
+| `SVG-BOOLEAN-001` | Boolean result projection | `✔️` | `verified-local`; 600 semantic SVG results, Rencana 19 | CI/public unverified; geometry is upstream | renderer-svg + core/geometry | Core resolved scene | Preserve parity | Maintain matrix |
+| `SVG-BOOLEAN-002` | Boolean result/error boundaries | `✔️` | `verified-local`; fixtures 19–20, 40–53, CLI | Renderer receives resolved scenes; diagnostics originate upstream | renderer-svg + core | Runtime error contract | Preserve codes | Maintain tests |
 | `SVG-COMP-001` | Recursive group, clone, component, nested composition. | `✔️` | `verified-local`: composition tests | Active v0.5 fixture depth limited. | renderer-svg + core | Object graph; transforms | P1 coverage | Add active v0.5 fixture. |
 | `SVG-COMP-002` | Collections retain stable order and IDs. | `✔️` | `partial-local`: rendering and ordering | Multi-result semantic promotion inactive. | renderer-svg + core | Collection identity/order | P1 parity | Add promotion-boundary fixture. |
 | `SVG-TRANS-001` | Translate, rotate, scale, mirror, transform chains. | `✔️` | `verified-local`: transform tests | Cross-consumer tolerance bounded. | renderer-svg + core | Resolved transform chain | P2 parity | Preserve order assertions. |
@@ -94,7 +96,7 @@ in the reconciliation register with owners and promotion decisions.
 | `➖` | Parsing, validation, dependency resolution, geometry solving. | Core/spec ownership; not renderer absence. |
 | `➖` | Raw SVG byte parity, universal attribute order, whitespace, font metrics. | Outside semantic parity contract. |
 | `➖` | Website direct package ownership and native file service. | Consumer/platform boundary. |
-| `⏸️` | Broad boolean union/xor, non-rectangle operands, topology expansion. | Held by Decision 08 and promotion fixtures. |
+| `✔️ local` | Broad Boolean union/xor, non-rectangle operands, topology expansion. | Verified through Rencana 19 semantic SVG matrix; CI/public remains unverified. |
 | `?` | Browser E2E, Node >=24, registry/public, CI/canonical, Flutter/native checks. | Verification follow-up, not absence. |
 
 ## Evidence summary
@@ -120,3 +122,7 @@ in the reconciliation register with owners and promotion decisions.
 - [Compatibility matrix](../../compatibility-matrix.json)
 - [Flutter capability promotion and SVG parity](../../plans/07-flutter-capability-promotion-and-svg-parity.md)
 - [Fixture manifest](../../../fixtures/manifest.json)
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Renderer memproyeksikan hasil Core untuk empat operasi dan topology yang diuji. Matriks semantic SVG 600 hasil lulus secara lokal. Renderer tidak menghitung Boolean. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

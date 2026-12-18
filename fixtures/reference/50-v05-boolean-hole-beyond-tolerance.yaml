@@ -1,0 +1,16 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Hole Beyond Topology Tolerance
+  description: Active fixture for a valid hole separated from the outer boundary by more than the topology tolerance.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [20, 20]
+    holes:
+      - type: polygon
+        points: [[0.0000002, 5], [5, 5], [5, 10], [0.0000002, 10]]

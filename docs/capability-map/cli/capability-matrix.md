@@ -1,5 +1,7 @@
 # RelGeo CLI capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > **Coverage statement — 2026-11-04.** This matrix covers `cli/` commands and
 > package boundary using Commander source, binary/package metadata, CLI tests,
 > shared conformance fixtures, docs, and build/release scripts. It inventories
@@ -59,3 +61,7 @@ evidence berasal dari source, package test, conformance, atau hanya dokumentasi.
 2. Re-run package registry and shell smoke under Node >=24 before release claims.
 3. Keep watch/rebuild held as a separate lifecycle decision; it is not a CLI gap
    to close in this one-shot tranche.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+CLI memeriksa code/path/phase dan proyeksi SVG pada matriks Boolean bersama. Batas result `single` dan `multi` mengikuti Core. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

@@ -1,0 +1,25 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Hole Outside Boundary
+  description: Runtime-error fixture for a closed shape whose hole lies outside its outer boundary.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [50, 50]
+    holes:
+      - type: polygon
+        points: [[100, 100], [120, 100], [120, 120], [100, 120]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: intersect
+    shapes: [panel, clip]

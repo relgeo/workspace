@@ -39,7 +39,7 @@
       "parserDiagnosticCode": "UNSUPPORTED_SPEC_VERSION"
     },
     "patch": "A patch release may move independently while the language contract remains compatible.",
-    "breaking": "A breaking language-contract change moves the coordinated package family to the next compatibility line, for example 0.6.x. Before the 0.5 line is declared adopted/mature, presentation-default refinements that preserve syntax, explicit authored values, and geometry/measurement semantics may remain on 0.5.x after cross-consumer conformance.",
+    "breaking": "A breaking language-contract change moves the coordinated package family to the next compatibility line, for example 0.6.x, except the owner-approved one-time Boolean pre-adoption expansion recorded by Plan 19. Before the 0.5 line is declared adopted/mature, presentation-default refinements that preserve syntax, explicit authored values, and geometry/measurement semantics may remain on 0.5.x after cross-consumer conformance.",
     "preAdoptionDefaultRefinement": {
       "appliesWhile": "0.5 is not yet declared mature/adopted by users",
       "scope": [
@@ -50,6 +50,16 @@
       "compatibilityLineChange": false,
       "releaseRequirement": "Update affected shared fixtures and consumers, confirm explicit authored DSL values and geometry/measurement semantics are preserved, and document any changed default output.",
       "reassessWhen": "Users are relying on the prior defaults, or a change affects syntax, explicit authored values, geometry, measurement, or another stable contract."
+    },
+    "preAdoptionContractExpansion": {
+      "appliesOnlyTo": "plan-19-boolean-contract-expansion",
+      "appliesWhile": "0.5 is not yet declared mature/adopted by users",
+      "currentCompatibilityLine": "0.5",
+      "targetCompatibilityLine": "0.5",
+      "compatibilityLineChange": false,
+      "approvalRecord": "docs/plans/19-boolean-contract-expansion.md",
+      "releaseRequirement": "Conform all affected shared fixtures and consumers, coordinate changed package releases on 0.5.x, and complete the existing release record and integration gates before adoption.",
+      "reassessWhen": "Users adopt the prior Boolean behavior or a change expands beyond Plan 19 Boolean scope."
     },
     "bumpPolicy": {
       "none": {
@@ -66,6 +76,14 @@
         "sameCompatibilityLine": true,
         "requiresCrossConsumerConformance": true
       },
+      "pre-adoption-contract-expansion": {
+        "allowedChange": "patch-only",
+        "targetPatchMustIncrease": true,
+        "sameCompatibilityLine": true,
+        "requiresCrossConsumerConformance": true,
+        "ownerApprovalRequired": true,
+        "scope": "plan-19-boolean-contract-expansion only"
+      },
       "breaking": {
         "allowedChange": "next-compatibility-line",
         "requiresDecisionRecord": true,
@@ -77,12 +95,14 @@
       "requiredWhen": [
         "breaking",
         "pre-adoption-default-refinement",
+        "pre-adoption-contract-expansion",
         "partial"
       ],
       "allowedContractChanges": [
         "none",
         "patch-compatible",
         "pre-adoption-default-refinement",
+        "pre-adoption-contract-expansion",
         "breaking"
       ],
       "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
@@ -117,6 +137,40 @@
     "sheetWithoutView": "out-of-scope"
   },
   "pendingContractChanges": [
+    {
+      "id": "plan-19-boolean-contract-expansion",
+      "status": "amendment-pre-release",
+      "classification": "pre-adoption-contract-expansion",
+      "currentCompatibilityLine": "0.5",
+      "targetCompatibilityLine": "0.5",
+      "policyRevision": "plan-19-boolean-contract-expansion-2026-12-14-r1",
+      "sourcePaths": [
+        "docs/plans/02-contract-versioning.md",
+        "docs/plans/19-boolean-contract-expansion.md"
+      ],
+      "rationale": "The product owner explicitly approved the Boolean contract expansion and result.mode default change on the still-pre-adoption 0.5 line to make the capability usable sooner. This is a one-off exception limited to Plan 19, not a general allowance for breaking language changes. All affected consumers and shared fixtures must conform before release.",
+      "preservedContracts": [
+        "DSL compatibility line remains 0.5",
+        "scene.scale and view.scale do not alter Boolean model-space geometry",
+        "Boolean operations remain derived geometry and do not mutate operands"
+      ],
+      "migration": {
+        "required": false,
+        "actions": [
+          "No user bulk migration is planned before adoption.",
+          "Update in-repository source examples and fixtures that require a single shape to set result.mode: single.",
+          "Use result.pick where a specific island is needed; keep multi when all islands are required."
+        ]
+      },
+      "releaseBoundary": {
+        "specAndFixturesMayBePrepared": true,
+        "activeV05ConsumersMayClaimAdoption": false,
+        "coordinatedPackageFamilyRequired": true,
+        "coordinationScope": "Coordinate only changed packages and consumers that adopt this Boolean contract; unchanged packages do not need republication.",
+        "releaseDecisionRequired": true,
+        "noPartialPublish": true
+      }
+    },
     {
       "id": "plan-17-editor-visualization-display-policy",
       "status": "amendment-pre-release",

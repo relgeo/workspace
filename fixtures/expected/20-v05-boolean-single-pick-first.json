@@ -1,0 +1,84 @@
+{
+  "unit": "mm",
+  "autoSize": true,
+  "padding": 5.291666666666666,
+  "objects": {
+    "panel": {
+      "id": "panel",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 100
+    },
+    "cutter": {
+      "id": "cutter",
+      "type": "rect",
+      "x": -10,
+      "y": 40,
+      "width": 120,
+      "height": 20
+    },
+    "split": {
+      "id": "split",
+      "type": "boolean",
+      "operation": "subtract",
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 100,
+          "y": 0
+        },
+        {
+          "x": 100,
+          "y": 40
+        },
+        {
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 100,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 100,
+          "y1": 0,
+          "x2": 100,
+          "y2": 40
+        },
+        {
+          "type": "line",
+          "x1": 100,
+          "y1": 40,
+          "x2": 0,
+          "y2": 40
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 40,
+          "x2": 0,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    }
+  },
+  "bbox": {
+    "x": -10,
+    "y": 0,
+    "width": 120,
+    "height": 100
+  },
+  "violations": []
+}

@@ -1,0 +1,5 @@
+{
+  "unit": "mm",
+  "radii": [10, 1000, 10000],
+  "repetitions": 3
+}

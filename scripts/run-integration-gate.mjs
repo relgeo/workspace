@@ -741,6 +741,12 @@ if (localMode) {
   runStage("workspace: shared conformance fixtures", process.execPath, [
     "scripts/run-conformance-fixtures.mjs",
   ]);
+  runStage("workspace: Boolean operation matrix", process.execPath, [
+    "scripts/run-boolean-matrix.mjs",
+  ]);
+  runStage("workspace: Boolean process determinism", process.execPath, [
+    "scripts/stress-boolean.mjs",
+  ]);
 } else if (runStage(
   "public-registry: reachability preflight",
   process.execPath,

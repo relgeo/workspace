@@ -1,5 +1,10 @@
 # Compatibility behavior audit
 
+> Pembaruan lokal 2026-12-18 — kontrak Boolean v0.5 diperluas sesuai Rencana 19.
+> Bukti dan klaim historis yang masih menunggu promosi tercatat di
+> [rekonsiliasi Boolean](./capability-map/geometry/boolean-reconciliation-local-2026-12-18.md).
+> Status release dan promosi tetap menunggu Tahap 6.
+
 **Status:** inventory dan parser/version policy selesai. Release decision guard tersedia; npm publish tidak diklaim atomik. Promotion `boolean/intersection` diterapkan pada fixture 15 dan capability matrix untuk boundary terbatas; evaluator/unit tetap candidate.
 **Tanggal:** 2026-09-15 (status direkonsiliasi 2026-10-09)
 **Scope:** `spec`, `core`, `renderer-svg`, `language-service`, `cli`, Markdown plugins, Playground, website, Flutter, matrix, fixtures, dan test suite

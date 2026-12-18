@@ -44,8 +44,7 @@ renderer contract.
 
 Remaining `➖` and `⏸️` decisions are explicit non-renderer boundaries: parser,
 resolver, and geometry ownership plus raw-byte/typography equality are `➖`;
-broad boolean union/xor and topology expansion are `⏸️` pending promotion and
-fixtures. Node `>=24`, browser E2E, CI/public, Flutter, and native-host runs
+the earlier broad Boolean hold is superseded at the local boundary by Rencana 19. Node `>=24`, browser E2E, CI/public, Flutter, and native-host runs
 are evidence-only `not-verified` findings, not status gaps.
 
 ## P0/P1 triage handoff
@@ -83,8 +82,8 @@ remains `⏸️` and the Markdown diagnostic transport row is not renderer-owned
 | `SVG-PRIM-003` | Arc/quadratic/cubic projection | `✔️` | `verified-local`; emitter tests | renderer-svg + geometry | P2 parity |
 | `SVG-PRIM-004` | Polygon/text identity and placement | `✔️` | `verified-local`; tests and fixture 10 | renderer-svg | P2 parity |
 | `SVG-PATH-001` | Paths, islands, holes, even-odd fill | `✔️` | `verified-local`; path tests and fixtures 10/15 | renderer-svg + geometry/core | P1 parity; retain bounded topology |
-| `SVG-BOOLEAN-001` | Approved intersection/subtract projection | `✔️` | `verified-local`; fixture 15/conformance | renderer-svg + core/geometry | P1 scope; preserve boundary |
-| `SVG-BOOLEAN-002` | Empty/multipart boolean failures | `✔️` | `verified-local`; fixtures 19/20 and CLI | renderer-svg + core | P1 errors; preserve codes |
+| `SVG-BOOLEAN-001` | Boolean result projection | `✔️` | `verified-local`; 600 semantic SVG results, Rencana 19 | renderer-svg + core/geometry | Preserve supported projection |
+| `SVG-BOOLEAN-002` | Boolean result/error boundaries | `✔️` | `verified-local`; fixtures 19–20, 40–53; CLI and resolver diagnostics | renderer-svg + core | Preserve upstream error codes |
 | `SVG-COMP-001` | Recursive composition | `✔️` | `verified-local`; composition tests | renderer-svg + core | P1 coverage; add active fixture |
 | `SVG-COMP-002` | Stable collection order and IDs | `✔️` | `partial-local`; rendering/order tested | renderer-svg + core | P1 parity; promotion boundary |
 | `SVG-TRANS-001` | Transform chains | `✔️` | `verified-local`; transform tests | renderer-svg + core | P2 parity |
@@ -125,7 +124,7 @@ retained as a related consumer gap and is not renderer-owned.
 | --- | --- | --- |
 | Parsing, validation, dependency resolution, geometry solving | `➖` | core/spec; do not create renderer task |
 | Raw SVG byte equality, whitespace, attribute order, exact font metrics | `➖` | outside semantic parity contract |
-| Broad boolean union/xor, non-rectangle operands, topology expansion | `⏸️` | workspace + core/geometry/Flutter; requires promotion decision |
+| Broad Boolean union/xor, non-rectangle operands, topology expansion | `✔️ local` | Rencana 19; [local evidence](../geometry/boolean-reconciliation-local-2026-12-18.md). CI/public remains unverified. |
 | Browser E2E, Node `>=24`, registry/public, CI/canonical, Flutter/native checks | `? not-verified` | workspace + consumer owners; run on supported host |
 | `MD-DIAG-003` tolerant Markdown diagnostic transport | `❌` at Markdown boundary | remark-relgeo + core; add Markdown AST fixture, not renderer work |
 

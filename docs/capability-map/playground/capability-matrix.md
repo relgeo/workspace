@@ -1,5 +1,7 @@
 # Playground capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 **Status:** actionable expected-versus-observed reporting view<br>
 **Surface:** `playground/` — `relgeo/playground` browser IDE<br>
 **Baseline:** 37 expected capabilities from [`playground/expected-capability-catalog.md`](./expected-capability-catalog.md)<br>
@@ -79,3 +81,7 @@ follow-up evidence; browser, public-host, native AT, and physical-device
 limitations remain separately visible in the Evidence column.
 Downstream backlog work must use these IDs without merging rows or converting
 unavailable evidence into an implementation gap.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Worker memeriksa 31 batas diagnostik Boolean serta fixture runtime. Contoh CSG v0.5 dan pengujian browser lulus secara lokal. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

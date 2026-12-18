@@ -1,5 +1,11 @@
 # Flutter capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
+> Bukti Boolean native terbaru tersedia di
+> [rekonsiliasi lokal Rencana 19](../geometry/boolean-reconciliation-local-2026-12-18.md).
+> Status promosi pada matriks historis dipertahankan sampai Tahap 6.
+
 > **Coverage statement — 2026-10-30.** This historical aggregate matrix covers Flutter document
 > lifecycle, editor/workbench, semantic runtime, geometry/SVG projection,
 > persistence, platform, accessibility, and delivery boundaries using
@@ -124,7 +130,7 @@ host run is not native-runtime proof.
 | Scalar evaluator and units | 🌗 | `evaluator.dart`, `units.dart`, `evaluator_test.dart`; fixture 16 scene/SVG projection | Candidate only; Stage C unit/default/parameter policy remains unchecked; `SimpleEvalContext.callFunction` is intentionally empty outside resolver context | Resolver and fixture 16 candidate | Resolver context; unit policy; TypeScript core | Keep held until Stage C contract and clean-checkout gate are approved |
 | Dependency graph and resolver integration | 🌗 | `graph.dart`, `resolver.dart`, `graph_test.dart`, active fixture 10 | Active fixture proves only its exercised graph; broad operation and cycle/error coverage are not established | Workbench and semantic projection | Geometry types; evaluator; fixture coverage | Add/verify representative dependency and error fixtures before broad claim |
 | Primitive geometry and bounded line intersection | ✔️ | `geometry/types.dart`, `intersection.dart`; `clipper_test.dart`; fixture 15; plan 07 Stage B | Active contract is finite, non-degenerate line intersection; circle/arc and degenerate cases are outside | Resolver, boolean engine, SVG exporter | Geometry contract; tolerance policy | Re-run from current pointer; expand only with explicit contract decision |
-| Boolean rectangle intersection/subtraction | ✔️ | `clipper_boolean.dart`; `clipper_test.dart`; fixture 15 expected scene/SVG; plan 07 Stage B | No active claim for union/xor, non-rectangle, degenerate, self-intersecting, or multipart results | Resolver and SVG exporter | Clipper2; geometry topology/tolerance | Preserve bounded contract; create a new decision/fixtures for expansion |
+| Boolean closed-shape operations | ✔️ | `clipper_boolean.dart`; resolver, matriks bersama, fixture 34–53; tes HTTP MCP | Empat operasi, holes, multi/single dan error topology teruji lokal; CI lintas platform belum diverifikasi | Resolver dan SVG exporter | Clipper2 dan topology | Pertahankan uji batas |
 | Semantic scene projection | 🌗 | `test/support/semantic_projection.dart`; fixtures 10/14/15/16; canonicalization and `1e-6` comparison | Projection has an explicit unsupported-object branch; not all DSL/object kinds are covered; current execution not verified | Cross-consumer conformance | Expected JSON snapshots; TypeScript producer | Maintain projection coverage with each promoted capability |
 | SVG geometry-semantic export | 🌗 | `svg_exporter.dart`; `svg_semantic_projection.dart`; exporter/reference/shared tests | Semantic geometry only; raw bytes, style, viewBox, metadata, text metrics, and diagnostic overlay are separate/non-goal | Workbench export, fixture comparison | Resolved scene; XML parser; renderer policy | Add presentation comparator/fixtures only for a real consumer requirement |
 | Canvas painter and desktop workbench | 🌗 | `canvas_painter.dart`, `cad_workbench.dart`, workbench tests, goldens, local verification note | Flutter-only surface; golden pass is not proof of platform interaction or restore behavior; current host run not verified | Human desktop/web workbench users | Flutter SDK, platform plugins, file service | Re-run analyze/test/build on a permitted Flutter host; keep UI parity separate from semantic parity |
@@ -166,3 +172,7 @@ distribution verified. The bounded active fixture 15 contract remains the
 strongest cross-consumer semantic claim; evaluator/unit promotion, broad
 operation parity, complete diagnostics parity, mobile runtime, and distribution
 remain partial, held, intentionally excluded, or not verified as marked above.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Resolver dan engine native mendukung empat operasi, hole, multi/single dan diagnostik pada matriks bersama. Suite lokal 451/451, termasuk resource diagnostik MCP melalui HTTP loopback, lulus. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

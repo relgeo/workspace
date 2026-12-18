@@ -1,5 +1,8 @@
 # Language Specification Expected-versus-Observed Reconciliation
 
+> Untuk amendemen Boolean v0.5, lihat [rekonsiliasi lokal Rencana 19](../geometry/boolean-reconciliation-local-2026-12-18.md).
+> Baris di bawah merekam bukti pada tanggal audit.
+
 **Tanggal:** 2026-11-07
 **Join source expected:** [`language-specification/expected-capability-catalog.md`](./expected-capability-catalog.md)
 **Join source observed:** [`language-specification/implementation-audit.md`](./implementation-audit.md)

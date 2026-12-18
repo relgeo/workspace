@@ -1,0 +1,36 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Default Multi
+  description: Omitted Boolean result mode returns all canonically ordered islands as a collection.
+
+scene:
+  unit: mm
+
+objects:
+  left:
+    type: rect
+    size: [10, 10]
+    place:
+      topLeft: [0, 0]
+
+  right:
+    type: rect
+    size: [10, 10]
+    place:
+      topLeft: [30, 0]
+
+  islands:
+    type: boolean
+    operation: union
+    shapes: [left, right]
+
+  permuted:
+    type: boolean
+    operation: union
+    shapes: [right, left]
+
+  chained:
+    type: boolean
+    operation: union
+    shapes: ["islands[0]", left]

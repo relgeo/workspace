@@ -1,5 +1,11 @@
 # Geometry implementation audit
 
+> **Pembaruan Rencana 19, 2026-12-18:** `GEO-BOOLEAN-001/002` kini
+> terverifikasi lokal untuk matriks empat operasi, closed shape, holes, dan result
+> mode. [Bukti dan batas](./boolean-reconciliation-local-2026-12-18.md) mencakup
+> 600 hasil dan 31 batas diagnostik. Bagian audit bertanggal di bawah mencatat
+> keadaan sebelum pembaruan ini. CI dan rilis belum terverifikasi.
+
 This is the canonical audit entry point for the Geometry surface.
 
 The dated evidence log retained from the previous flat layout is
@@ -127,8 +133,8 @@ converted into `❌` or hidden by dropping the row.
 | `GEO-QUERY-005` | `✔️` | `frameAt`/`tAtLength` local tests pass | bounded implementation | Reuse frame fixture in repeat-along checks |
 | `GEO-CONSTRAINT-001` | `🌗` | Degenerate relation diagnostics pass locally | implementation-closable | Complete valid/invalid four-relation fixture |
 | `GEO-CONSTRAINT-002` | `✔️` | Fixture 14 structured post-resolve violation passes | bounded implementation | Preserve path/code and no-solver policy |
-| `GEO-BOOLEAN-001` | `🌗` | Low-level engine has four ops; active evidence is fixture 15 intersect/subtract | explicit scope boundary | Promotion decision plus union/xor/non-rectangle fixtures |
-| `GEO-BOOLEAN-002` | `🌗` | Empty/multipart runtime errors pass on fixtures 15/19/20 | explicit scope boundary | Keep result-mode errors; defer broader topology matrix |
+| `GEO-BOOLEAN-001` | `✔️` | Empat operasi pada lima keluarga closed shape diuji pada matriks Rencana 19 | bounded implementation | Pertahankan matriks dan verifikasi CI |
+| `GEO-BOOLEAN-002` | `✔️` | `multi` default, `single.pick`, hole dan error topology diuji pada 31 batas diagnostik | bounded implementation | Pertahankan uji error dan result mode |
 | `GEO-NUM-001` | `✔️` | Low-level tolerance constants and boundary tests pass | bounded implementation | Keep operation-specific numeric contract |
 | `GEO-NUM-002` | `✔️` | Winding/holes normalization and cleanup pass on bounded inputs | bounded implementation | Separate topology promotion from normalization |
 | `GEO-NUM-003` | `✔️` | Stable low-level invalid-input codes and negative tests pass | bounded implementation | Preserve caller path mapping |
@@ -210,8 +216,8 @@ canonical parity evidence.
 | `GEO-QUERY-005` | `core/src/evaluator.ts`; `core/src/resolver/primitives/repeat.ts` | `frameAt` and `tAtLength` provide local frame/traversal values | `core/src/__tests__/frame_placement.test.ts`; repeat tests | bounded implementation | core + geometry | Shared repeat-along consumer reuse is partial |
 | `GEO-CONSTRAINT-001` | `core/src/resolver/constraints.ts` | Equal/parallel/perpendicular/tangent validation has a valid matrix and structured degeneracy violations | `core/src/__tests__/constraints_diagnostics.test.ts`; fixture 14 | implementation gap | core + spec | Consumer and tolerance-boundary evidence remain open |
 | `GEO-CONSTRAINT-002` | `core/src/resolver/constraints.ts`; `core/src/projection.ts` | Post-resolve violations preserve the resolved scene and stable path/code without a solver | fixture 14; conformance runner; structured error tests | bounded implementation | core + spec | Caller severity mapping remains consumer-owned |
-| `GEO-BOOLEAN-001` | `geometry/src/boolean/BooleanEngine.ts`; `core/src/resolver/primitives/shapes.ts` | Engine and core resolver exercise union, subtract, intersect, and xor for rectangle topology | `geometry/src/__tests__/boolean.test.ts`; `core/src/__tests__/boolean.test.ts`; fixture 24 | explicit scope decision | geometry + core | Non-rectangle and cross-consumer promotion requires a separate decision |
-| `GEO-BOOLEAN-002` | `geometry/src/boolean/normalizeClosedShape.ts`; `core/src/__tests__/boolean.test.ts` | Holes, xor multipart, empty, and bounded single/multi result errors are explicit | fixtures 15/19/20/24; `core/src/__tests__/boolean.test.ts` | explicit scope decision | core + geometry | Broader topology/result-mode matrix is deferred, not absent |
+| `GEO-BOOLEAN-001` | `geometry/src/boolean/BooleanEngine.ts`; `core/src/resolver/primitives/shapes.ts` | Empat operasi dan operand closed shape pada batas matriks | [Rencana 19](./boolean-reconciliation-local-2026-12-18.md); matriks bersama dan tes geometry/core | bounded implementation | geometry + core | CI/publik terpisah |
+| `GEO-BOOLEAN-002` | `geometry/src/boolean/normalizeClosedShape.ts`; core boolean resolver | Hole, sentuhan, result mode dan error diuji lokal | [Rencana 19](./boolean-reconciliation-local-2026-12-18.md); fixture 40–53 dan matriks | bounded implementation | core + geometry | CI/publik terpisah |
 | `GEO-NUM-001` | `geometry/src/tolerance.ts`; `geometry/src/intersection.ts`; `geometry/src/path-modifiers.ts` | Operation-specific tolerance constants and boundary checks are active | `geometry/src/__tests__/intersection.test.ts`; `geometry/src/__tests__/split.test.ts`; package suite | bounded implementation | geometry + spec | No universal DSL epsilon or cross-runtime numeric parity claim |
 | `GEO-NUM-002` | `geometry/src/boolean/normalizeClosedShape.ts` | Supported rings canonicalize winding, cleanup, and holes | `geometry/src/__tests__/boolean.test.ts`; fixture 15 | bounded implementation | geometry + core | Broader union/xor/non-rectangle topology remains deferred |
 | `GEO-NUM-003` | `geometry/src/error.ts`; `geometry/src/path-modifiers.ts`; `geometry/src/split.ts` | Selected invalid/degenerate inputs produce stable low-level error codes | `geometry/src/__tests__/intersection.test.ts`; `geometry/src/__tests__/boolean.test.ts`; fixtures 19/20 | bounded implementation | geometry + core | Public document-path mapping is core-owned follow-up |

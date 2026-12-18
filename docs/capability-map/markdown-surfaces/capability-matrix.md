@@ -1,5 +1,7 @@
 # Markdown surfaces capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > **Coverage statement — 2026-11-13.** This matrix covers `remark-relgeo` and
 > `remark-relgeo-hl` source/test/package boundaries plus the official website
 > consumer, using plugin source, tests, manifests, core/language-service/spec
@@ -109,3 +111,7 @@ safe fallback behavior, and stable diagnostic output. Non-fatal runtime warnings
 retain valid preview images in tolerant mode while strict mode remains explicit.
 The local checks therefore verify workspace-linked integration, not a clean
 registry release or complete cross-repository package parity.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Plugin memproyeksikan contoh Boolean lewat Core/renderer. Build dan pemeriksaan provenance doc-site tersedia pada gate lokal; deployment publik memerlukan revisi terbit. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

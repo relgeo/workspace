@@ -1,5 +1,10 @@
 # Geometry Expected-versus-Observed Reconciliation
 
+> **Pembaruan 2026-12-18:** Dua hold Boolean telah ditutup pada boundary lokal Rencana 19. Join terbaru di bagian G mencatat 37 implementasi dan 3 hold evidence lingkungan. Ringkasan audit bertanggal sebelumnya tetap historis.
+
+> [Rekonsiliasi Boolean lokal 2026-12-18](./boolean-reconciliation-local-2026-12-18.md)
+> mencatat bukti baru dan batas promosi untuk baris Boolean di bawah.
+
 **Tanggal:** 2026-11-05
 
 **Expected source:** [Expected Geometry Capability Catalog](./expected-capability-catalog.md)
@@ -50,7 +55,7 @@ menjadi green.
 **Hasil absence check:** 40/40 expected rows memiliki minimal satu observed
 implementation atau consumer boundary pada audit. Jadi jumlah row `❌ absent`
 saat ini adalah **0**. Snapshot sebelum closure adalah 17 `✔️` dan 23 `🌗`;
-setelah source/test/fixture closure menjadi 35 `✔️` dan 5 `⏸️`. Lima hold
+setelah closure historis menjadi 35 `✔️` dan 5 `⏸️`. Rencana 19 menutup dua hold Boolean pada boundary lokal sehingga saat ini 37 `✔️` dan 3 `⏸️`. Lima hold historis
 tersebut adalah dua keputusan scope boolean dan tiga evidence/host gates yang
 tetap `not-verified` pada boundary yang tidak tersedia; bukan implementasi
 yang dipromosikan lewat dokumentasi.
@@ -244,8 +249,8 @@ reuse the same ID and row, never narrow the expected set.
 
 | ID | Reconciliation result | Status implementasi | Status evidence | Scope / owner decision | Audit trace |
 | --- | --- | --- | --- | --- | --- |
-| `GEO-BOOLEAN-001` | `⏸️ held` | `scope-held` | `local-pass` + `fixture-pass` | Approved rectangle/holes union/xor/intersect/subtract boundary is executable; non-rectangle topology promotion requires a decision | Audit §3G; geometry/core boolean tests; fixtures 15/24 |
-| `GEO-BOOLEAN-002` | `⏸️ held` | `scope-held` | `local-pass` + `fixture-pass` | Approved holes, empty, multipart, and single/multi errors are explicit; broader topology/result-mode expansion requires a decision | Audit §3G; boolean tests; fixtures 15/19/20/24 |
+| `GEO-BOOLEAN-001` | `✔️ implemented` | `implemented` | `local-pass` + `fixture-pass` | IN WITH BOUNDARY; Empat operasi dan lima keluarga closed shape diuji pada matriks 600 hasil; batas transformasi dan topology tercatat pada Rencana 19. | [Rencana 19](./boolean-reconciliation-local-2026-12-18.md) |
+| `GEO-BOOLEAN-002` | `✔️ implemented` | `implemented` | `local-pass` + `fixture-pass` | IN WITH BOUNDARY; Mode multi/single.pick, hole, empty, dan 31 batas diagnostik diuji lokal; CI/publik tetap terpisah. | [Rencana 19](./boolean-reconciliation-local-2026-12-18.md) |
 
 ### H. Numerical robustness dan deterministic behavior
 

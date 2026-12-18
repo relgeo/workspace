@@ -23,10 +23,11 @@ Package aplikasi tidak harus memiliki nomor versi yang sama dengan DSL. Playgrou
 - `RelGeo DSL v0.5` adalah kontrak aktif dan sumber normatifnya berada di `spec/id`.
 - Package publik yang mengikuti kontrak tersebut berada pada line `0.5.x`.
 - Patch release dapat bergerak mandiri selama tidak mengubah kontrak bahasa atau compatibility surface secara breaking.
-- Perubahan kontrak bahasa yang breaking memindahkan family package yang terdampak ke line berikutnya, misalnya `0.6.x`.
+- Perubahan kontrak bahasa yang breaking memindahkan family package yang terdampak ke line berikutnya, misalnya `0.6.x`, kecuali pengecualian pra-adopsi khusus Boolean yang secara eksplisit disetujui pemilik dan dicatat pada Rencana 19 serta compatibility matrix.
 - Selama compatibility line `0.5` belum dinyatakan matang/adopted oleh pengguna, penyempurnaan default presentasi yang tidak mengubah sintaks, makna geometri/pengukuran, atau nilai eksplisit author dapat dibundel pada line `0.5.x` sebagai **pre-adoption default refinement**. Perubahan berulang dalam satu siklus pematangan tidak masing-masing memicu kenaikan line.
 - Untuk refinement tersebut, semua consumer dan fixture yang terdampak tetap harus diperbarui dan dikonformansikan sebelum rilis. Catat perubahan output dan cara meminta tampilan lama secara eksplisit bila diperlukan. Jika pengguna sudah mengandalkan default itu, evaluasi dampak aktual sebelum menetapkan klasifikasi kompatibilitas; jangan otomatis menyebut setiap perubahan default breaking.
-- Pengecualian pre-adoption ini tidak berlaku untuk sintaks/field yang dihapus atau diubah maknanya, perubahan geometri/pengukuran, atau perubahan nilai DSL eksplisit. Perubahan tersebut tetap melalui aturan breaking dan decision record.
+- Pengecualian default presentasi tidak berlaku untuk sintaks/field yang dihapus atau diubah maknanya, perubahan geometri/pengukuran, atau perubahan nilai DSL eksplisit.
+- **Pengecualian satu kali Plan 19:** pemilik menyetujui perluasan Boolean dan perubahan default `result` tetap pada DSL/package line `0.5.x` sebelum line tersebut matang/adopted. Persetujuan ini hanya berlaku untuk scope Boolean Plan 19; bukan pengecualian umum untuk breaking change. Audit consumer, fixture lintas-surface, dan release record yang sudah tersedia tetap wajib, tanpa decision record terpisah selain keputusan yang tercatat pada Plan 19 dan matrix.
 - Dependency internal `@relgeo/*` pada line sekarang memakai range `^0.5.0`, sehingga patch release kompatibel tetap dapat diambil tanpa mencampur line `0.6`.
 - Peer dependency dan dev dependency yang menunjuk package internal harus memakai line yang sama.
 - Website dan Playground menyatakan compatibility line secara terpisah dari versi aplikasi mereka.
@@ -149,7 +150,7 @@ Command harus menghasilkan exit code non-zero ketika package mengubah compatibil
 - [x] satu matriks kompatibilitas menjadi referensi;
 - [x] setiap package/application yang relevan menyatakan compatibility line pada README dan matrix;
 - [x] CI mendeteksi mismatch versi atau peer dependency sebelum integration gate;
-- [x] breaking family membutuhkan decision record eksplisit yang divalidasi sebelum release evidence dianggap lengkap; npm publish sendiri tidak bersifat atomik dan recovery mengikuti policy forward-fix.
+- [x] breaking family membutuhkan decision record eksplisit yang divalidasi sebelum release evidence dianggap lengkap; untuk pengecualian pra-adopsi Plan 19, rencana dan compatibility matrix menjadi record persetujuan scope khusus. npm publish sendiri tidak bersifat atomik dan recovery mengikuti policy forward-fix.
 - [x] release checklist lengkap tersedia; pemakaian ulang pada release berikutnya tetap menjadi evidence pemeliharaan Tahap 3.
 
 Tahap 2 selesai untuk compatibility policy dan guard. Release automation dan siklus operasional berikutnya dipantau terpisah pada Tahap 3; keduanya bukan alasan untuk membiarkan status Tahap 2 tetap `Berjalan`.
@@ -165,6 +166,11 @@ Jika spec naik dari `0.5` ke `0.6`:
 5. update `docs/integration-baseline.json` hanya setelah commit submodule dan consumer benar-benar tersedia.
 
 Jika hanya ada patch release, update package entry dan baseline yang relevan tanpa menaikkan compatibility line, lalu ulangi gate yang sama.
+
+Pengecualian Boolean Plan 19 tetap pada line `0.5.x` dan mengikuti fixture,
+consumer conformance, dependency alignment, release record, serta package
+publication workflow yang sama. Ia tidak membuat compatibility line baru dan
+tidak mengubah kontrak v0.5 untuk kapabilitas di luar scope Boolean tersebut.
 
 ## 8. Log perubahan
 
@@ -182,3 +188,4 @@ Jika hanya ada patch release, update package entry dan baseline yang relevan tan
 | 2026-09-16 | Decision record enforcement ditambahkan | matrix dan validator memeriksa klasifikasi contract change, rationale, approval status, serta partial-release policy; publish transaction atomik belum diaktifkan |
 | 2026-12-01 | G8 Plan 16 ditutup untuk compatibility boundary | `g8-scene-scale-2026-12-01-r1`; additive `patch-compatible` pada line `0.5`; spec-only freeze tanpa package release, lockfile refresh, atau production deployment; diagnostic contract test ditambahkan |
 | 2026-12-05 | Pengecualian pematangan default presentasi `0.5.x` ditetapkan | Sebelum ada adopsi pengguna, penyempurnaan default presentasi dapat dibundel pada line yang sama; perubahan sintaks, nilai eksplisit, geometri, dan pengukuran tetap mengikuti aturan breaking. Plan17 ditargetkan ke `0.5`; fixture/consumer conformance tetap wajib. |
+| 2026-12-14 | Pengecualian pra-adopsi Boolean Plan 19 disetujui pemilik | Perluasan empat operasi/closed-shape dan default `result: multi` tetap pada DSL `0.5`; persetujuan ini khusus Boolean dan mensyaratkan conformance seluruh consumer terdampak sebelum release. |

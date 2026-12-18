@@ -1,5 +1,7 @@
 # RelGeo MCP — Actionable Capability Matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 **Baseline:** [expected MCP catalog](./expected-capability-catalog.md)
 **Observed evidence:** [current implementation audit](./implementation-audit.md)
 **Reconciliation:** [expected-versus-observed register](./reconciliation.md)
@@ -177,3 +179,7 @@ This matrix is a reporting and action view. The expected catalog remains the
 source for the declared capability set; the audit remains the source for
 observations; and later backlog work may prioritize rows without rewriting
 their status or evidence state here.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Pipeline dengan resolver Flutter dan resource diagnostik dokumen aktif melalui HTTP loopback diuji. Tool standalone `relgeo_validate_source` belum diekspos oleh host desktop. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

@@ -76,6 +76,10 @@ if (!outputArg) {
       }
     }
 
+    for (const entry of ["boolean-matrix/cases.json", "boolean-matrix/expected.json"]) {
+      copyFixtureFile(entry, outputRoot);
+    }
+
     writeFileSync(
       resolve(outputRoot, "manifest.json"),
       `${JSON.stringify(stagedManifest, null, 2)}\n`,

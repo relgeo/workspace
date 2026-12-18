@@ -1,5 +1,7 @@
 # RelGeo language-service capability matrix
 
+> **Rencana 19:** batas Boolean terbaru dan evidence lokal dijelaskan pada [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Baris audit lama di bawah mempertahankan konteks historisnya.
+
 > **Coverage statement — 2026-11-04.** This matrix covers the language-service
 > API and its core/Playground consumer boundary using source modules, tests,
 > schema/completion/token data, package metadata, shared fixtures, and docs
@@ -67,3 +69,7 @@ berbasis source/test/fixture yang ada dan batas verifikasi ditulis eksplisit.
    add an end-to-end worker stale-result assertion.
 4. Keep official LSP, formatting, refactoring, rename, and incremental parsing
    outside the current contract until a consumer owner/core index contract is assigned.
+
+## Rencana 19 — bukti Boolean lokal (2026-12-18)
+
+Schema dan completion memuat operasi Boolean dan opsi result. Validasi struktural diuji; topology dan hasil geometri tetap diputuskan resolver. Lihat [rekonsiliasi lintas surface](../geometry/boolean-reconciliation-local-2026-12-18.md). Status di atas yang merujuk batas lama tetap merupakan histori audit; CI pada revisi terbit, registry, dan deployment belum dibuktikan oleh pengujian lokal ini.

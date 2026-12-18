@@ -35,11 +35,10 @@ tetap berada pada kolom `Evidence` dan tidak menggantikan salah satu dari enam
 simbol status.
 
 Current reconciliation: **40 expected IDs, 40 matrix rows, 0 missing, 0
-duplicate, 0 extra; 35 `✔️`, 0 `🌗`, 0 `❌`, 5 `⏸️`, 0 `➖/⚠️`.**
-The before snapshot was 17 `✔️` and 23 `🌗`; every changed row maps to
+duplicate, 0 extra; 37 `✔️`, 0 `🌗`, 0 `❌`, 3 `⏸️`, 0 `➖/⚠️`. Dua hold Boolean ditutup pada boundary lokal Rencana 19; tiga hold evidence lingkungan tetap terpisah.**
+The historical closure snapshot was 17 `✔️` and 23 `🌗`; every changed row maps to
 source/test/fixture evidence in the closure handoff. `⏸️` is reserved for the
-three environment-bound parity/determinism rows and the two explicit boolean
-promotion boundaries; it is not a substitute for an implementation gap.
+three environment-bound parity/determinism rows. The two earlier Boolean holds were closed locally by Rencana 19. A hold is not a substitute for an implementation gap.
 
 The historical triage and before-state remain recorded in the [implementation-gap
 backlog](./implementation-gap-backlog.md). The closure pass promotes the
@@ -47,9 +46,9 @@ backlog](./implementation-gap-backlog.md). The closure pass promotes the
 retaining three evidence-bound rows and two explicit scope-bound rows as
 `⏸️`.
 
-The complete closure register is intentionally wider than the historical
-triage subset: it includes `GEO-ANCH-002` and records the final 35 bounded
-implementations plus five explicit holds. No expected ID was removed, merged,
+The historical closure register includes `GEO-ANCH-002` and records 35 bounded
+implementations plus five explicit holds. Rencana 19 closes the two Boolean
+holds locally, giving 37 implementations and three environment evidence holds. No expected ID was removed, merged,
 or downgraded to hide a gap.
 
 Every row's `Gap` and `Next action` cells are the testable closure boundary for
@@ -93,8 +92,8 @@ These links do not change the 40-row matrix or its status snapshot.
 | `GEO-QUERY-005` | `frameAt` and `tAtLength` | `✔️` | Audit §3E; `frame_placement.test.ts`; local-pass | No bounded implementation gap; shared use by repeat remains partial | core + geometry | path traversal, placement | M | Reuse frame fixture in repeat-along tests |
 | `GEO-CONSTRAINT-001` | Equal, parallel, perpendicular, tangent validation | `✔️` | `constraints_diagnostics.test.ts`, evaluator/constraint tests, fixtures 14/24; core 507 tests; conformance 345/345 | Bounded valid/invalid equal, parallel, perpendicular, tangent, and degenerate diagnostics are closed on core/fixture surfaces | core + spec | resolved geometry, tolerance | H | Preserve relation matrix and structured diagnostics |
 | `GEO-CONSTRAINT-002` | Post-resolve structured violations and no-general-solver policy | `✔️` | Audit §3F; fixture 14; fixture-pass | Post-resolve behavior active; no general solver is intentional scope | core + spec | diagnostic policy, caller severity | M | Keep violation path/code snapshots |
-| `GEO-BOOLEAN-001` | ClosedShape union, subtract, intersect, xor | `⏸️` | Union/xor core and geometry tests; fixture 24; conformance 345/345 | Approved rectangle/holes boundary is executable; non-rectangle topology and broader consumer promotion remain explicit scope hold | geometry + core | polygon clipping, result mode | H | Require promotion decision and non-rectangle acceptance matrix |
-| `GEO-BOOLEAN-002` | Single/multi result mode, holes/topology, empty/multipart behavior | `⏸️` | Fixtures 15/19/20/24; core/geometry boolean tests; conformance 345/345 | Approved empty/multipart/single/multi behavior is executable; broader topology/result-mode expansion remains explicit scope hold | core + geometry | normalization, mode policy, diagnostics | H | Require topology acceptance matrix before expansion |
+| `GEO-BOOLEAN-001` | ClosedShape union, subtract, intersect, xor | `✔️` | Rencana 19: matriks 600 hasil, fixture 34–39 dan 50/52; [bukti lokal](./boolean-reconciliation-local-2026-12-18.md) | Lima keluarga closed shape, holes dan transformasi pada batas matriks; CI/publik belum diverifikasi | geometry + core | polygon clipping, result mode | H | Pertahankan matriks dan verifikasi pada revisi terbit |
+| `GEO-BOOLEAN-002` | Single/multi result mode, holes/topology, empty/multipart behavior | `✔️` | Rencana 19: fixture 19–20, 40–53, 31 batas diagnostik dan matriks topology; [bukti lokal](./boolean-reconciliation-local-2026-12-18.md) | `multi` default menerima kosong; `single.pick` dan error topology teruji lokal | core + geometry | normalization, mode policy, diagnostics | H | Verifikasi kembali pada revisi terbit |
 | `GEO-NUM-001` | Consistent epsilon/tolerance policy | `✔️` | `geometry/src/tolerance.ts`; intersection/split/path-modifier tests; geometry 93/93 | Low-level tolerance constants and boundaries are frozen; no universal public DSL epsilon claim | geometry + spec | numeric contract, all geometry operations | H | Keep cross-runtime numeric parity separate |
 | `GEO-NUM-002` | Winding-independent normalization, holes, even-odd semantics | `✔️` | `normalizeClosedShape.ts`; `boolean.test.ts`; fixture 15; geometry 93/93 | Supported rings canonicalize winding/holes and cleanup; broader topology remains incomplete | geometry + core | polygon normalization, boolean engine | H | Add only separately reviewed topology fixtures |
 | `GEO-NUM-003` | Degenerate/invalid input detection and stable error codes | `✔️` | `error.ts`; intersection/boolean/path/split tests; geometry 93/93; core 507/507 | Selected package error codes are stable; cross-consumer diagnostic mapping remains separate | core + geometry | error model, renderer/CLI propagation | H | Preserve selected catalog; expand consumer mapping only when promoted |
@@ -112,7 +111,7 @@ These are not extra expected IDs and therefore do not change the 40-row join.
 | Finding | Status | Evidence | Handling |
 | --- | --- | --- | --- |
 | Stale `v0.3` provenance/error wording | `✔️` resolved locally | Current audit; `geometry/src/intersection.ts`; regression coverage in `geometry/src/__tests__/intersection.test.ts`; package/compatibility line is 0.5 | Keep the regression assertion; consumer-specific wording remains outside the geometry package row join. |
-| Broader boolean union/xor/non-rectangle topology | `⏸️` | Audit §4; decision 08 and fixture boundary | Keep `GEO-BOOLEAN-001/002` as `⏸️`; deferred expansion is not `➖`, `❌`, or an implementation defect. |
+| Boolean union/xor/non-rectangle topology | `✔️ local` | [Rencana 19](./boolean-reconciliation-local-2026-12-18.md) | `GEO-BOOLEAN-001/002` diuji pada matriks lokal; CI dan rilis kandidat tetap terpisah. |
 | Geometry-owned UI routes, shortcuts, platform file service | `➖` | Audit §4; ownership boundary | Track under consumer/platform matrices, not as geometry absence. |
 
 ## Evidence links

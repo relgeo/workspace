@@ -3,8 +3,8 @@
   "contract": "integration-baseline-v1",
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
-  "capturedAt": "2026-12-07",
-  "rootRevision": "73e8073b4974ada6f90bfcaf2eca1c2c3f484d45",
+  "capturedAt": "2026-12-18",
+  "rootRevision": "48ca9fb1501772b19820b55acf8b8c8077601bb6",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -63,7 +63,7 @@
     },
     {
       "path": "language-service",
-      "revision": "43b7b39b6853c5e5b7b2d01939f4ae3f804b677e",
+      "revision": "3fd71db10d2fbd299e21564c67a5a7e9439a5093",
       "package": {
         "name": "@relgeo/language-service",
         "version": "0.5.2"

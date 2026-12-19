@@ -140,7 +140,8 @@ Kurva diaproksimasi berdasarkan batas deviasi maksimum 0,01 mm dalam koordinat m
 - [x] Jalankan suite TypeScript, lint, suite Flutter, pemeriksaan vocabulary, dan snapshot lokal.
 - [x] Jalankan gate integrasi sumber pada kandidat root dengan 40 tahap lulus.
 - [x] Verifikasi CI child untuk revisi yang dipush.
-- [ ] Jalankan CI hosted pada revisi kandidat yang telah dipublikasikan dan selaraskan gitlink serta evidence melalui Rencana 15.
+- [x] Jalankan CI hosted kandidat sumber. Job verify, Flutter, Linux, Windows, dan macOS lulus pada [Integration #50453079370](https://github.com/relgeo/workspace/actions/runs/50453079370).
+- [ ] Terima PR root dan selaraskan evidence serta gitlink melalui Rencana 15.
 - [ ] Promosikan capability atau rilis paket hanya setelah bukti revisi terbit tersedia.
 
 CI child pada `main` lulus untuk [Spec](https://github.com/relgeo/spec/actions/runs/50450816711), [Geometry](https://github.com/relgeo/geometry/actions/runs/50450819907), [Core](https://github.com/relgeo/core/actions/runs/50451528158), [Renderer](https://github.com/relgeo/renderer-svg/actions/runs/50451845292), [language service](https://github.com/relgeo/language-service/actions/runs/50451849102), [CLI](https://github.com/relgeo/cli/actions/runs/50452119209), [Playground](https://github.com/relgeo/playground/actions/runs/50452121989), dan [Flutter](https://github.com/relgeo/flutter/actions/runs/50451723577).
@@ -150,6 +151,38 @@ Gate registry publik pada kandidat lokal gagal karena API Geometry dan Core yang
 Bukti lokal terakhir mencakup suite TypeScript seluruh workspace, suite Flutter, parity 19 kasus, `language-spec:check`, `spec:snapshot:check`, dan pemeriksaan kebijakan workflow. Snapshot memuat 35 dokumen dengan digest `sha256:63a38aae0519b53099469bffc2f238c2697f67877565577494f001554480f202`.
 
 Untuk mengulang parity setelah memasang dependensi, jalankan `pnpm --dir geometry build`, `flutter pub get` dari direktori Flutter, lalu `pnpm run planar:conformance` dari root. Perintah memakai `dart` dari PATH atau lokasi yang diberikan melalui `DART`.
+
+### Simulasi persiapan rilis npm
+
+Gate publik pada CI root melaporkan 47/53 lulus. Paket terbit masih memakai API
+Geometry/Core sebelum perubahan ini. Simulasi di salinan terpisah membangun dan
+menguji lima paket, membuat tarball dengan `npm pack`, lalu memasangnya pada
+proyek npm terisolasi. Smoke berhasil merender sweep berlubang dari paket
+terpasang. Simulasi memakai tarball lokal dan belum membuktikan registry publik.
+
+Usulan versi untuk siklus berikutnya tercantum di bawah. Versi ini belum
+diterapkan pada manifest sumber dan belum diterbitkan.
+
+| Paket | Terbit | Usulan | Alasan |
+| --- | --- | --- | --- |
+| `@relgeo/geometry` | 0.5.2 | 0.5.3 | API offset, sweep, dan topologi Boolean |
+| `@relgeo/core` | 0.5.4 | 0.5.5 | Resolver dan validasi memakai API Geometry baru |
+| `@relgeo/renderer-svg` | 0.5.3 | 0.5.4 | Identitas render untuk clone bertingkat |
+| `@relgeo/language-service` | 0.5.2 | 0.5.3 | Schema, completion, dan diagnostik objek baru |
+| `@relgeo/cli` | 0.5.2 | 0.5.3 | Dependensi minimum Core dan Renderer untuk fitur baru |
+
+Urutan persiapan mengikuti matriks kompatibilitas. Core memerlukan
+`@relgeo/geometry: ^0.5.3`. Renderer memerlukan Geometry yang sama.
+Language Service memerlukan Core `^0.5.5`, dan CLI memerlukan Core
+`^0.5.5` serta Renderer `^0.5.4`. Untuk dependensi pengembangan Core
+terhadap Renderer, pertahankan rentang lama agar instalasi mandiri Core tidak
+menunggu publikasi Renderer. Renderer dapat menggunakan Core baru setelah
+Core terbit. Perbarui matriks, lockfile, dan record release terencana saat
+versi disiapkan di repo terkait.
+
+Setelah publikasi manual, jalankan verifikasi registry dan gate publik, lalu
+ikuti refresh lockfile consumer serta bukti Pages melalui Rencana 15. Status
+release dan capability tetap menunggu bukti tersebut.
 
 ## 5. Batas yang ditunda
 

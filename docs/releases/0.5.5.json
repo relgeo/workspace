@@ -140,22 +140,22 @@
     },
     {
       "path": "core",
-      "revision": "dde418e30e54c59d53128d92d7148c3ada33a880",
+      "revision": "bf41a4cba92752c85effed410e0ed02c7bc1828c",
       "summary": "DSL resolver and validation for planar operations."
     },
     {
       "path": "renderer-svg",
-      "revision": "499c6df2d7ce57095ab8d75c2408dfbebde8f4a0",
+      "revision": "21f307d1a8a5349a60c8bd6fc3e61eacdbfa7b9e",
       "summary": "Nested clone render identity and planar rendering support."
     },
     {
       "path": "language-service",
-      "revision": "c206180373c463a4f029d1cd12c42c8b066f90af",
+      "revision": "1ad1564416916ef87e549c3daf24bdb0e8f8ca23",
       "summary": "Planar object schema, completion and diagnostics."
     },
     {
       "path": "cli",
-      "revision": "797e113bb57cebe34ceb948887dc5f6d75650cae",
+      "revision": "edc08e9da8cf733bc7c7f1364729483e66d0e468",
       "summary": "Minimum Core and Renderer versions for planar operations."
     }
   ],

@@ -135,63 +135,63 @@
   "sourceChanges": [
     {
       "path": "geometry",
-      "revision": "bc8f81beaefa1f8520d181ef4d03f5b1c5988104",
+      "revision": "aa11223a3bb4fa827545e64c7edab92d4ea87449",
       "summary": "Planar offset, sweep and Boolean topology API."
     },
     {
       "path": "core",
-      "revision": "bf41a4cba92752c85effed410e0ed02c7bc1828c",
+      "revision": "1f90b503a1c178484717a780c5332f142cf48c26",
       "summary": "DSL resolver and validation for planar operations."
     },
     {
       "path": "renderer-svg",
-      "revision": "21f307d1a8a5349a60c8bd6fc3e61eacdbfa7b9e",
+      "revision": "908a88034b4309810dd1cd6e71e51b9d38b12705",
       "summary": "Nested clone render identity and planar rendering support."
     },
     {
       "path": "language-service",
-      "revision": "1ad1564416916ef87e549c3daf24bdb0e8f8ca23",
+      "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
       "summary": "Planar object schema, completion and diagnostics."
     },
     {
       "path": "cli",
-      "revision": "edc08e9da8cf733bc7c7f1364729483e66d0e468",
+      "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
       "summary": "Minimum Core and Renderer versions for planar operations."
     }
   ],
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Exact child candidate revisions passed hosted CI. The coordinated pull requests remain open and npm publication is deferred. Workspace run 50459601123 passed verify and Flutter checks; the public gate failed because candidate packages are not published.",
+      "note": "The five child PRs merged and their exact main revisions passed hosted CI. The workspace candidate is being synchronized. Workspace run 50459601123 passed verify and Flutter checks for the earlier candidate; the public gate requires the unpublished packages.",
       "ciRuns": [
         {
           "repository": "relgeo/geometry",
-          "run": 50458313350,
-          "revision": "bc8f81beaefa1f8520d181ef4d03f5b1c5988104",
+          "run": 50472589093,
+          "revision": "aa11223a3bb4fa827545e64c7edab92d4ea87449",
           "status": "passed"
         },
         {
           "repository": "relgeo/core",
-          "run": 50459297770,
-          "revision": "bf41a4cba92752c85effed410e0ed02c7bc1828c",
+          "run": 50472597513,
+          "revision": "1f90b503a1c178484717a780c5332f142cf48c26",
           "status": "passed"
         },
         {
           "repository": "relgeo/renderer-svg",
-          "run": 50459301452,
-          "revision": "21f307d1a8a5349a60c8bd6fc3e61eacdbfa7b9e",
+          "run": 50472606077,
+          "revision": "908a88034b4309810dd1cd6e71e51b9d38b12705",
           "status": "passed"
         },
         {
           "repository": "relgeo/language-service",
-          "run": 50459304436,
-          "revision": "1ad1564416916ef87e549c3daf24bdb0e8f8ca23",
+          "run": 50472617328,
+          "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
           "status": "passed"
         },
         {
           "repository": "relgeo/cli",
-          "run": 50459307918,
-          "revision": "edc08e9da8cf733bc7c7f1364729483e66d0e468",
+          "run": 50472630137,
+          "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
           "status": "passed"
         }
       ],

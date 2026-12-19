@@ -141,6 +141,7 @@ Kurva diaproksimasi berdasarkan batas deviasi maksimum 0,01 mm dalam koordinat m
 - [x] Jalankan gate integrasi sumber pada kandidat root dengan 40 tahap lulus.
 - [x] Verifikasi CI child untuk revisi yang dipush.
 - [x] Jalankan CI hosted kandidat sumber. Job verify, Flutter, Linux, Windows, dan macOS lulus pada [Integration #50453079370](https://github.com/relgeo/workspace/actions/runs/50453079370).
+- [x] Merge lima PR submodule dan verifikasi CI pada revisi main yang dicatat di [record 0.5.5](../releases/0.5.5.json).
 - [ ] Terima PR root dan selaraskan evidence serta gitlink melalui Rencana 15.
 - [ ] Promosikan capability atau rilis paket hanya setelah bukti revisi terbit tersedia.
 

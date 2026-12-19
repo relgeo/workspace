@@ -358,6 +358,17 @@ Setelah publish manual, verifikasi bahwa versi yang diharapkan benar-benar terse
 pnpm run release:verify-published
 ~~~
 
+Untuk memeriksa `gitHead` package yang berubah terhadap revisi dalam record
+rilis, gunakan:
+
+~~~text
+pnpm run release:verify-published -- --wait --record=0.5.5
+~~~
+
+Publikasikan dari checkout revisi kandidat yang tercatat. Package yang tetap
+memakai versi lama diperiksa ketersediaan versinya. Validasi record completed
+juga memeriksa `gitHead` untuk package yang berubah.
+
 `scripts/run-manual-npm-release-cycle.sh --publish ...` menjalankan `npm publish`
 langsung di terminal agar prompt OTP/2FA npm tetap interaktif. Output publish
 ditampilkan langsung dan tidak disalin ke log `tee`; log langkah preflight dan

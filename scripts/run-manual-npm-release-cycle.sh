@@ -64,6 +64,27 @@ if [[ -n "$(git status --short)" ]]; then
   exit 1
 fi
 
+node --input-type=module - "$version" "${package_dirs[@]}" <<'NODE'
+import { readFileSync } from "node:fs";
+const [version, ...requested] = process.argv.slice(2);
+const record = JSON.parse(readFileSync(`docs/releases/${version}.json`, "utf8"));
+if (record.status !== "planned" || !Array.isArray(record.packagePlan)) {
+  throw new Error("Publish requires a planned release with a package plan.");
+}
+const changed = record.packagePlan.filter(entry => entry.targetVersion !== entry.fromVersion);
+const expected = record.releaseOrder.filter(path => changed.some(entry => entry.path === path));
+if (!expected.length || expected.length !== changed.length ||
+    JSON.stringify(requested) !== JSON.stringify(expected)) {
+  throw new Error(`Publish order must match the release plan: ${expected.join(" ")}`);
+}
+for (const entry of changed) {
+  const pkg = JSON.parse(readFileSync(`${entry.path}/package.json`, "utf8"));
+  if (pkg.name !== entry.name || pkg.version !== entry.targetVersion) {
+    throw new Error(`${entry.path}: local package does not match the release target.`);
+  }
+}
+NODE
+
 if ! npm whoami >/dev/null; then
   echo "npm authentication is not active. Run: npm login" >&2
   exit 1
@@ -114,7 +135,7 @@ for package_dir in "${package_dirs[@]}"; do
   )
 done
 
-run_step "registry-verification" pnpm run release:verify-published -- --wait
+run_step "registry-verification" pnpm run release:verify-published -- --wait --record="$version"
 run_step "public-integration" pnpm run integration:public
 
 echo

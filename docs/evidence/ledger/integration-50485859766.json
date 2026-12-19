@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "50485859766",
+    "headSha": "25ff24e80718282326c20de1868ed976195f2959",
+    "scope": "root-integration:25ff24e80718282326c20de1868ed976195f2959"
+  },
+  "proofId": "sha256:1db1f1931c66ecda250c10bd56e8bec490499ec2cc3af03e270d32f819fb39ac",
+  "correlationId": "relgeo-root-integration-50485859766",
+  "recordedAt": "2026-12-19T12:14:32.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "50485859766",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/50485859766",
+    "event": "push",
+    "branch": "main",
+    "headSha": "25ff24e80718282326c20de1868ed976195f2959",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "25ff24e80718282326c20de1868ed976195f2959",
+  "relatedRevisions": [],
+  "scope": "Pages-surface-only Root Integration; Playground/doc-site candidate, browser, provenance, and artifact checks passed; unrelated gates were skipped.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50485859766",
+      "artifactId": "17308567711",
+      "name": "relgeo-root-pages-stage-summary-50485859766-1",
+      "digest": "sha256:dcfa6fdaa98933bf68a9a43352af64ff50a050d8280d7edeb4338a4e562273ca",
+      "expiresAt": "2027-03-19T12:12:28.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50485859766",
+      "artifactId": "17308522905",
+      "name": "relgeo-evidence-artifact-retention-50485859766-1",
+      "digest": "sha256:8ff431b4f9938fa7479ec5da640ffa65fcda277dc516ebf2f3aea66d397a5a6d",
+      "expiresAt": "2027-03-19T12:12:28.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "Close synchronization PRs already accepted by main",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "public",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-19",
-  "rootRevision": "a16773f6c38730a03c236235e3bbf147be7279de",
+  "rootRevision": "d9a169587105708c8a8df3e4de203df554f4755b",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "717b2366be398efbd98ee83ec6bbc0a00b383dc3",
+      "revision": "6e8f0ccc836d4961dc7678903613889cfe4bd4ed",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"

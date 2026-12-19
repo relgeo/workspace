@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/language-service",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "50472617328",
+    "headSha": "563864f7b62edee44722ed40c2e76621f568bb89",
+    "scope": "child-ci:language-service:attempt:1"
+  },
+  "proofId": "sha256:759633ce9cf136ee38c7436caaf4a4586c0731966406801e06834a4a24175284",
+  "correlationId": "relgeo-child-ci-language-service-50472617328-1",
+  "recordedAt": "2026-12-19T09:48:48.000Z",
+  "source": {
+    "repository": "relgeo/language-service",
+    "workflowPath": ".github/workflows/child-ci.yml",
+    "runId": "50472617328",
+    "runUrl": "https://github.com/relgeo/language-service/actions/runs/50472617328",
+    "event": "push",
+    "branch": "main",
+    "headSha": "563864f7b62edee44722ed40c2e76621f568bb89",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "080546c4bd174f905859e693aa6a96a0500fc3c3",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/language-service",
+      "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. The provider run has no uploaded workflow artifacts.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "Lint, test, and build",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

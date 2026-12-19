@@ -83,6 +83,10 @@ flowchart LR
   repo_workspace -->|pnpm-workspace-member| repo_remark_relgeo
   repo_workspace -->|pnpm-workspace-member| repo_remark_relgeo_hl
   repo_workspace -->|pnpm-workspace-member| repo_renderer_svg
+  repo_workspace -->|accepted-baseline-selector| repo_cli
+  repo_geometry -->|ci-source-selector| repo_cli
+  repo_core -->|ci-source-selector| repo_cli
+  repo_renderer_svg -->|ci-source-selector| repo_cli
   repo_workspace -->|accepted-baseline-selector| repo_playground
   repo_workspace -->|accepted-baseline-selector| repo_relgeo_github_io
   repo_relgeo_github_io -->|pages-evidence-artifact| repo_workspace

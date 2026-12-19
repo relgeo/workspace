@@ -9,8 +9,8 @@
   "decision": {
     "kind": "patch-compatible",
     "contractChange": "patch-compatible",
-    "rationale": "Prepare the additive planar offset and sweep implementation on the active 0.5 line. Publishing remains deferred for the owner.",
-    "approvalStatus": "deferred",
+    "rationale": "The owner approved and published the additive planar offset and sweep patch-compatible packages on the active 0.5 line. Consumer and deployment evidence is being collected.",
+    "approvalStatus": "approved",
     "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
   },
@@ -73,28 +73,28 @@
       "name": "@relgeo/geometry",
       "fromVersion": "0.5.2",
       "targetVersion": "0.5.3",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "core",
       "name": "@relgeo/core",
       "fromVersion": "0.5.4",
       "targetVersion": "0.5.5",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
       "fromVersion": "0.5.3",
       "targetVersion": "0.5.4",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "language-service",
       "name": "@relgeo/language-service",
       "fromVersion": "0.5.2",
       "targetVersion": "0.5.3",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "remark-relgeo-hl",
@@ -115,7 +115,7 @@
       "name": "@relgeo/cli",
       "fromVersion": "0.5.2",
       "targetVersion": "0.5.3",
-      "status": "planned"
+      "status": "published"
     }
   ],
   "consumers": [
@@ -285,6 +285,56 @@
           "status": "passed"
         }
       ]
+    },
+    "registryVerification": {
+      "command": "node scripts/verify-published-packages.mjs --record=0.5.5",
+      "status": "passed",
+      "passed": 12,
+      "failed": 0,
+      "gitHeadMatchesSourceChange": true,
+      "verifiedAt": "2026-12-19T12:25:53.056Z",
+      "packages": [
+        {
+          "name": "@relgeo/geometry",
+          "version": "0.5.3",
+          "gitHead": "aa11223a3bb4fa827545e64c7edab92d4ea87449",
+          "distIntegrity": "sha512-nznXRM5aFZviEK2JdmCsO0ZBWNgTxCMdUXHE2LqtvOIyA9CCKcQsA7K3yIUSLbQWa5s9FomNGr0pkDax9rTfew=="
+        },
+        {
+          "name": "@relgeo/core",
+          "version": "0.5.5",
+          "gitHead": "1f90b503a1c178484717a780c5332f142cf48c26",
+          "distIntegrity": "sha512-h6hCW87IPHUbXQkqLEiwz2a6pR0Vy7xGLz3ysURLwYMWPyo2E+oxEI6LxGtOFrE6YzRlqdoTH0aUqPaaYkz8PQ=="
+        },
+        {
+          "name": "@relgeo/renderer-svg",
+          "version": "0.5.4",
+          "gitHead": "908a88034b4309810dd1cd6e71e51b9d38b12705",
+          "distIntegrity": "sha512-Wdj/relBg5vX1tlAcyiq/sXSax1vQ3IUVTLkBgqORNBvgrI87RY2enkYkd+dsXD3mlGUkj7cdtxXSFWopyGy/Q=="
+        },
+        {
+          "name": "@relgeo/language-service",
+          "version": "0.5.3",
+          "gitHead": "563864f7b62edee44722ed40c2e76621f568bb89",
+          "distIntegrity": "sha512-7r5bjNzYFuKjftNJR2S+9G9Qqwi4YLDrPAK2VwsQ+DTraQHHgCETjvauC9rKf7imj/EDm++rFUQLQ09i5PBV6A=="
+        },
+        {
+          "name": "@relgeo/cli",
+          "version": "0.5.3",
+          "gitHead": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
+          "distIntegrity": "sha512-hHI3LgINR3KoCY17jq8bHOhRxSUXPQP1FuJJtl4GHlpmIvjJmmjv9kJJxARfQWqfAKgn5hqvJt63OLs6l9sfsA=="
+        }
+      ]
+    },
+    "publicIntegration": {
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "fixtures": 33,
+      "ciRun": 50485282442,
+      "testedRootRevision": "d9a169587105708c8a8df3e4de203df554f4755b",
+      "note": "The post-publication public job passed on the accepted workspace revision. Consumer lockfile refresh and deployment evidence are tracked separately."
     }
   },
   "followUp": {
@@ -292,12 +342,7 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "candidate merge",
-      "manual npm publication",
-      "registry verification",
-      "public integration",
-      "consumer refresh",
-      "Pages evidence"
+      "Pages deployment evidence"
     ]
   }
 }

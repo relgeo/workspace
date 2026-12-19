@@ -160,8 +160,9 @@ menguji lima paket, membuat tarball dengan `npm pack`, lalu memasangnya pada
 proyek npm terisolasi. Smoke berhasil merender sweep berlubang dari paket
 terpasang. Simulasi memakai tarball lokal dan belum membuktikan registry publik.
 
-Usulan versi untuk siklus berikutnya tercantum di bawah. Versi ini belum
-diterapkan pada manifest sumber dan belum diterbitkan.
+Versi kandidat telah disiapkan pada branch submodule dan dicatat dalam
+[record 0.5.5](../releases/0.5.5.md). Publikasi npm masih menunggu keputusan
+owner. Versi yang tercantum di bawah belum diterbitkan.
 
 | Paket | Terbit | Usulan | Alasan |
 | --- | --- | --- | --- |
@@ -174,11 +175,10 @@ diterapkan pada manifest sumber dan belum diterbitkan.
 Urutan persiapan mengikuti matriks kompatibilitas. Core memerlukan
 `@relgeo/geometry: ^0.5.3`. Renderer memerlukan Geometry yang sama.
 Language Service memerlukan Core `^0.5.5`, dan CLI memerlukan Core
-`^0.5.5` serta Renderer `^0.5.4`. Untuk dependensi pengembangan Core
-terhadap Renderer, pertahankan rentang lama agar instalasi mandiri Core tidak
+`^0.5.5` serta Renderer `^0.5.4`. Dependensi pengembangan Core
+terhadap Renderer tetap memakai rentang lama agar instalasi mandiri Core tidak
 menunggu publikasi Renderer. Renderer dapat menggunakan Core baru setelah
-Core terbit. Perbarui matriks, lockfile, dan record release terencana saat
-versi disiapkan di repo terkait.
+Core terbit. Matriks dan lockfile workspace telah diselaraskan dengan kandidat.
 
 Setelah publikasi manual, jalankan verifikasi registry dan gate publik, lalu
 ikuti refresh lockfile consumer serta bukti Pages melalui Rencana 15. Status

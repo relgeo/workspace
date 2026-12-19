@@ -21,6 +21,7 @@ Record tidak mengaktifkan publish otomatis. Ia menjadi bukti keputusan dan ledge
 - [`0.5.2.json`](./0.5.2.json) dan [`0.5.2.md`](./0.5.2.md) — completed patch release; tujuh versi package tersedia di npm dan `gitHead` cocok dengan source revision yang dicatat. Owner menyetujui release, smoke Playground lulus, kedua consumer lockfile PR tergabung, gitlink root tersinkron, dan Pages deployment/public smoke lulus pada 2026-11-30. Package tidak dipublish ulang.
 - [`0.5.3.json`](./0.5.3.json) dan [`0.5.3.md`](./0.5.3.md) — completed aggregate release untuk Global Scene Scale. Empat package dipublish manual dan diverifikasi; consumer, root baseline, Pages deployment, serta smoke `scene.scale` tercatat.
 - [`0.5.4.json`](./0.5.4.json) dan [`0.5.4.md`](./0.5.4.md) — planned follow-up untuk display-controls. Hanya `@relgeo/renderer-svg@0.5.3` yang berubah; publish manual, consumer refresh, dan deployment masih menunggu.
+- [`0.5.5.json`](./0.5.5.json) dan [`0.5.5.md`](./0.5.5.md) — kandidat Rencana 20; publikasi manual masih ditunda.
 
 Status terkini pada 2026-12-06: release `0.5.3` menuntaskan **2 dari 2** siklus
 manual tambahan yang disyaratkan sebelum evaluasi automated publishing/OIDC.

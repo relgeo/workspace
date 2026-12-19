@@ -489,8 +489,14 @@ jobs:
       - name: Check child CI synchronization contract
         run: pnpm run child-ci:contract:test
 
+      - name: Test coordinated child candidate graph
+        run: pnpm run coordinated:graph:test
+
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
+
+      - name: Test internal dependency minimum policy
+        run: pnpm run compatibility:dependency-policy:test
 
       - name: Check automatic package-version matrix synchronization
         run: pnpm run compatibility:package-version:sync:test
@@ -521,8 +527,8 @@ jobs:
       - name: Audit compatibility behavior inventory
         run: pnpm run compatibility:audit
 
-      - name: Check release decision record
-        run: pnpm run release:record:check
+      - name: Check release decision records
+        run: pnpm run release:records:check
 
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check

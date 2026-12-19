@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.5",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-19",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Prepare the additive planar offset and sweep implementation on the active 0.5 line. Publishing remains deferred for the owner.",
+    "approvalStatus": "deferred",
+    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.2"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.4"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.3"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.2"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.2"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "geometry",
+      "revision": "bc8f81beaefa1f8520d181ef4d03f5b1c5988104",
+      "summary": "Planar offset, sweep and Boolean topology API."
+    },
+    {
+      "path": "core",
+      "revision": "dde418e30e54c59d53128d92d7148c3ada33a880",
+      "summary": "DSL resolver and validation for planar operations."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "499c6df2d7ce57095ab8d75c2408dfbebde8f4a0",
+      "summary": "Nested clone render identity and planar rendering support."
+    },
+    {
+      "path": "language-service",
+      "revision": "c206180373c463a4f029d1cd12c42c8b066f90af",
+      "summary": "Planar object schema, completion and diagnostics."
+    },
+    {
+      "path": "cli",
+      "revision": "797e113bb57cebe34ceb948887dc5f6d75650cae",
+      "summary": "Minimum Core and Renderer versions for planar operations."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "pending",
+      "note": "Source and package preparation are on coordinated candidate branches. Hosted checks and publication remain pending."
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "candidate merge",
+      "manual npm publication",
+      "registry verification",
+      "public integration",
+      "consumer refresh",
+      "Pages evidence"
+    ]
+  }
+}

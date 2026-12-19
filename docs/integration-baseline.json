@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-19",
-  "rootRevision": "c54949a28eef35f817ac0e4e895241cda0862c1b",
+  "rootRevision": "a352238f68535f5136e439930bfb32da0e35b7a9",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -47,42 +47,42 @@
     },
     {
       "path": "core",
-      "revision": "586e6f5d567e2c2789aa4a2f42d1112ca0f7b309",
+      "revision": "dde418e30e54c59d53128d92d7148c3ada33a880",
       "package": {
         "name": "@relgeo/core",
-        "version": "0.5.4"
+        "version": "0.5.5"
       }
     },
     {
       "path": "geometry",
-      "revision": "46fd87695d951ae8829024b7f01ff356553b3268",
+      "revision": "bc8f81beaefa1f8520d181ef4d03f5b1c5988104",
       "package": {
         "name": "@relgeo/geometry",
-        "version": "0.5.2"
-      }
-    },
-    {
-      "path": "language-service",
-      "revision": "40aa577f5e27b801269e08fc1ac4010860a5d8a7",
-      "package": {
-        "name": "@relgeo/language-service",
-        "version": "0.5.2"
-      }
-    },
-    {
-      "path": "renderer-svg",
-      "revision": "d4a30aea4e0ebe165cad64725c2a9c63a9ebde1b",
-      "package": {
-        "name": "@relgeo/renderer-svg",
         "version": "0.5.3"
       }
     },
     {
+      "path": "language-service",
+      "revision": "c206180373c463a4f029d1cd12c42c8b066f90af",
+      "package": {
+        "name": "@relgeo/language-service",
+        "version": "0.5.3"
+      }
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "499c6df2d7ce57095ab8d75c2408dfbebde8f4a0",
+      "package": {
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.4"
+      }
+    },
+    {
       "path": "cli",
-      "revision": "3983e2d4af718b6cfa54255ee96fa3173d55303f",
+      "revision": "797e113bb57cebe34ceb948887dc5f6d75650cae",
       "package": {
         "name": "@relgeo/cli",
-        "version": "0.5.2"
+        "version": "0.5.3"
       }
     },
     {

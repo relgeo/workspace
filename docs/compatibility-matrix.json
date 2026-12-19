@@ -174,7 +174,7 @@
     {
       "path": "geometry",
       "name": "@relgeo/geometry",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

@@ -691,7 +691,11 @@ runStage("baseline: failure injection", process.execPath, [
 ]);
 
 if (localMode) {
-  runStage("workspace: frozen install", "pnpm", ["install", "--frozen-lockfile"]);
+  // The stage captures output and has no interactive terminal for pnpm prompts.
+  runStage("workspace: frozen install", "pnpm", ["install", "--frozen-lockfile"], root, {
+    ...process.env,
+    CI: "true",
+  });
 
   ensurePlaywrightChromium(
     "workspace: Playwright Chromium",

@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "85e0b0390686d50b311f23d1db3727a43b3da952",
+    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -24,6 +24,12 @@
     "policyRevision": "g8-scene-scale-2026-12-01-r1",
     "publicPackageVersion": "0.5.x",
     "internalDependencyRange": "^0.5.0",
+    "internalDependencyMinimums": {
+      "core": { "@relgeo/geometry": "^0.5.3" },
+      "renderer-svg": { "@relgeo/geometry": "^0.5.3", "@relgeo/core": "^0.5.5" },
+      "language-service": { "@relgeo/core": "^0.5.5" },
+      "cli": { "@relgeo/core": "^0.5.5", "@relgeo/renderer-svg": "^0.5.4" }
+    },
     "versionAcceptance": {
       "active": "0.5",
       "supportedLegacy": [
@@ -174,7 +180,7 @@
     {
       "path": "geometry",
       "name": "@relgeo/geometry",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -182,7 +188,7 @@
     {
       "path": "core",
       "name": "@relgeo/core",
-      "version": "0.5.4",
+      "version": "0.5.5",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -190,7 +196,7 @@
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -198,7 +204,7 @@
     {
       "path": "language-service",
       "name": "@relgeo/language-service",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -222,7 +228,7 @@
     {
       "path": "cli",
       "name": "@relgeo/cli",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

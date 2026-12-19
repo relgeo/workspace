@@ -7,7 +7,7 @@
       <path d="M 0 0 L 6 3 L 0 6 z" fill="green" />
     </marker>
   </defs>
-  
+
     <line x1="0" y1="0" x2="20" y2="0" id="edge" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <g id="splitPieces" data-role="final"  >
     <title>splitPieces</title>
@@ -45,7 +45,7 @@
     <line x1="-10" y1="50" x2="10" y2="50" id="tangentLine" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <circle cx="0" cy="40" r="10" id="tangentCircle" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
     <path d="M 8 0 L 20 0"  id="splitHead[1]" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
-    
-    
-  
+
+
+
 </svg>

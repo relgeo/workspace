@@ -42,6 +42,66 @@
       }
     },
     {
+      "id": "runtime-boolean-pick-out-of-range",
+      "fixture": "reference/40-v05-runtime-boolean-pick-out-of-range.yaml",
+      "expected": {
+        "code": "INVALID_COLLECTION_ACCESS",
+        "phase": "runtime",
+        "path": "objects.picked.result.pick",
+        "origin": "activeDocument"
+      }
+    },
+    {
+      "id": "runtime-boolean-hole-outside",
+      "fixture": "reference/41-v05-runtime-boolean-hole-outside.yaml",
+      "expected": {
+        "code": "HOLE_OUTSIDE_BOUNDARY",
+        "phase": "resolve",
+        "path": "objects.panel.holes[0]",
+        "origin": "activeDocument"
+      }
+    },
+    {
+      "id": "runtime-boolean-hole-overlap",
+      "fixture": "reference/42-v05-runtime-boolean-hole-overlap.yaml",
+      "expected": {
+        "code": "HOLE_OVERLAP",
+        "phase": "resolve",
+        "path": "objects.panel.holes[0]",
+        "origin": "activeDocument"
+      }
+    },
+    {
+      "id": "runtime-boolean-degenerate-ring",
+      "fixture": "reference/45-v05-runtime-boolean-degenerate-ring.yaml",
+      "expected": {
+        "code": "INVALID_CLOSED_SHAPE",
+        "phase": "resolve",
+        "path": "objects.flat",
+        "origin": "activeDocument"
+      }
+    },
+    {
+      "id": "runtime-boolean-self-intersecting-closed-shape",
+      "fixture": "reference/46-v05-runtime-boolean-self-intersecting-closed-shape.yaml",
+      "expected": {
+        "code": "SELF_INTERSECTING_PATH",
+        "phase": "resolve",
+        "path": "objects.bowtie",
+        "origin": "activeDocument"
+      }
+    },
+    {
+      "id": "runtime-boolean-self-intersecting-hole",
+      "fixture": "reference/53-v05-runtime-boolean-self-intersecting-hole.yaml",
+      "expected": {
+        "code": "SELF_INTERSECTING_PATH",
+        "phase": "resolve",
+        "path": "objects.panel.holes[0]",
+        "origin": "activeDocument"
+      }
+    },
+    {
       "id": "document-decode",
       "kind": "file",
       "expected": {

@@ -329,6 +329,8 @@
       "status": "runtime-error",
       "surfaces": ["core", "language-service", "cli"],
       "expectedResolutionError": "BOOLEAN_EMPTY_RESULT",
+      "expectedResolutionErrorPath": "objects.empty",
+      "expectedResolutionErrorPhase": "resolve",
       "coreContract": {
         "kind": "empty-result",
         "phase": "runtime",
@@ -336,16 +338,53 @@
       }
     },
     {
-      "id": "v05-runtime-multipart-boolean",
-      "path": "reference/20-v05-runtime-multipart-boolean.yaml",
+      "id": "v05-boolean-single-pick-first",
+      "path": "reference/20-v05-boolean-single-pick-first.yaml",
       "contractVersion": "0.5",
-      "status": "runtime-error",
+      "status": "active",
       "surfaces": ["core", "language-service", "cli"],
-      "expectedResolutionError": "BOOLEAN_MULTIPART_RESULT",
+      "expectedObjectIds": ["panel", "cutter", "split"],
+      "expectedObjectTypes": { "split": "boolean" },
+      "expectedOutputPath": "expected/20-v05-boolean-single-pick-first.svg",
+      "expectedResolvedPath": "expected/20-v05-boolean-single-pick-first.json",
       "coreContract": {
-        "kind": "result-mode",
-        "phase": "runtime",
-        "singleMode": "throws"
+        "kind": "result-pick",
+        "phase": "resolve",
+        "singleMode": "first",
+        "multipartAllowed": true
+      }
+    },
+    {
+      "id": "v05-boolean-pick-matrix",
+      "path": "reference/52-v05-boolean-pick-matrix.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": [
+        "panel",
+        "cutter",
+        "defaultPick",
+        "firstPick",
+        "lastPick",
+        "positiveIndexPick",
+        "negativeIndexPick"
+      ],
+      "expectedObjectTypes": {
+        "defaultPick": "boolean",
+        "firstPick": "boolean",
+        "lastPick": "boolean",
+        "positiveIndexPick": "boolean",
+        "negativeIndexPick": "boolean"
+      },
+      "expectedOutputPath": "expected/52-v05-boolean-pick-matrix.svg",
+      "expectedResolvedPath": "expected/52-v05-boolean-pick-matrix.json",
+      "cliUnit": "mm",
+      "coreContract": {
+        "kind": "boolean-pick-matrix",
+        "phase": "resolve",
+        "canonicalIslandCount": 2,
+        "defaultAndFirstSelectSameIsland": true,
+        "lastPositiveAndNegativeSelectSameIsland": true
       }
     },
     {
@@ -661,6 +700,382 @@
         "safeSemanticSvg": true,
         "hostileInputEscaped": true
       }
-    }
+    },
+    {
+      "id": "v05-boolean-default-multi",
+      "path": "reference/34-v05-boolean-default-multi.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": ["left", "right", "islands", "permuted", "chained"],
+      "expectedObjectTypes": {
+        "islands": "boolean",
+        "permuted": "boolean",
+        "chained": "boolean"
+      },
+      "expectedOutputPath": "expected/34-v05-boolean-default-multi.svg",
+      "expectedResolvedPath": "expected/34-v05-boolean-default-multi.json",
+      "coreContract": {
+        "kind": "boolean-default-result-mode",
+        "defaultMode": "multi",
+        "resultType": "collection<ClosedShape>",
+        "islandCount": 2,
+        "collectionChildCanFeedBoolean": true,
+        "commutativePermutationStable": true
+      }
+    },
+    {
+      "id": "v05-boolean-curved-operands",
+      "path": "reference/35-v05-boolean-curved-operands.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": ["disc", "oval", "overlap", "merged", "cut", "symmetricDifference"],
+      "expectedObjectTypes": {
+        "overlap": "boolean",
+        "merged": "boolean",
+        "cut": "boolean",
+        "symmetricDifference": "boolean"
+      },
+      "expectedOutputPath": "expected/35-v05-boolean-curved-operands.svg",
+      "expectedResolvedPath": "expected/35-v05-boolean-curved-operands.json"
+    },
+    {
+      "id": "v05-boolean-topology-boundaries",
+      "path": "reference/36-v05-boolean-topology-boundaries.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": [
+        "outer",
+        "inner",
+        "annulus",
+        "tangentA",
+        "tangentB",
+        "tangentUnion",
+        "coincidentUnion",
+        "coincidentIntersection",
+        "coincidentXor",
+        "coincidentSubtract"
+      ],
+      "expectedObjectTypes": {
+        "annulus": "boolean",
+        "tangentUnion": "boolean",
+        "coincidentUnion": "boolean",
+        "coincidentIntersection": "boolean",
+        "coincidentXor": "boolean",
+        "coincidentSubtract": "boolean"
+      },
+      "expectedOutputPath": "expected/36-v05-boolean-topology-boundaries.svg",
+      "expectedResolvedPath": "expected/36-v05-boolean-topology-boundaries.json",
+      "cliUnit": "mm",
+      "coreContract": {
+        "kind": "boolean-topology-boundaries",
+        "annulusHoleCount": 1,
+        "tangentUnionIslandCount": 2,
+        "coincidentUnionIslandCount": 1,
+        "coincidentIntersectionIslandCount": 1,
+        "coincidentXorIslandCount": 0,
+        "coincidentSubtractIslandCount": 0
+      }
+    },
+    {
+      "id": "v05-boolean-path-and-clone-operands",
+      "path": "reference/37-v05-boolean-path-and-clone-operands.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": [
+        "plate",
+        "polygon",
+        "curvedPath",
+        "movedPath",
+        "unionMixed",
+        "intersectionMixed",
+        "intersectionPermuted",
+        "subtractionMixed",
+        "subtractionPermuted",
+        "xorMixed",
+        "xorPermuted",
+        "cloneIntersection"
+      ],
+      "expectedObjectTypes": {
+        "curvedPath": "path",
+        "movedPath": "clone",
+        "unionMixed": "boolean",
+        "intersectionMixed": "boolean",
+        "intersectionPermuted": "boolean",
+        "subtractionMixed": "boolean",
+        "subtractionPermuted": "boolean",
+        "xorMixed": "boolean",
+        "xorPermuted": "boolean",
+        "cloneIntersection": "boolean"
+      },
+      "expectedOutputPath": "expected/37-v05-boolean-path-and-clone-operands.svg",
+      "expectedResolvedPath": "expected/37-v05-boolean-path-and-clone-operands.json",
+      "cliUnit": "mm",
+      "coreContract": {
+        "kind": "boolean-path-and-clone-operands",
+        "operations": ["union", "intersect", "subtract", "xor"],
+        "closedCurvePathOperand": true,
+        "transformedCloneOperand": true
+      }
+    },
+    {
+      "id": "v05-boolean-coordinate-scales",
+      "path": "reference/38-v05-boolean-coordinate-scales.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": [
+        "smallOuter",
+        "smallInner",
+        "smallAnnulus",
+        "largePlate",
+        "largeCircle",
+        "largeIntersection"
+      ],
+      "expectedObjectTypes": {
+        "smallAnnulus": "boolean",
+        "largeIntersection": "boolean"
+      },
+      "expectedOutputPath": "expected/38-v05-boolean-coordinate-scales.svg",
+      "expectedResolvedPath": "expected/38-v05-boolean-coordinate-scales.json",
+      "cliUnit": "mm",
+      "coreContract": {
+        "kind": "boolean-coordinate-scales",
+        "smallestFeatureMm": 0.0004,
+        "largestCoordinateMm": 1000000,
+        "semanticTolerance": 0.000001
+      }
+    },
+    {
+      "id": "v05-boolean-arc-and-cubic-paths",
+      "path": "reference/39-v05-boolean-arc-and-cubic-paths.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "language-service", "cli", "flutter"],
+      "expectedObjectIds": [
+        "arcCap",
+        "cubicLoop",
+        "unionCurves",
+        "intersectionCurves",
+        "subtractCurves",
+        "xorCurves"
+      ],
+      "expectedObjectTypes": {
+        "arcCap": "path",
+        "cubicLoop": "path",
+        "unionCurves": "boolean",
+        "intersectionCurves": "boolean",
+        "subtractCurves": "boolean",
+        "xorCurves": "boolean"
+      },
+      "expectedOutputPath": "expected/39-v05-boolean-arc-and-cubic-paths.svg",
+      "expectedResolvedPath": "expected/39-v05-boolean-arc-and-cubic-paths.json",
+      "cliUnit": "mm",
+      "coreContract": {
+        "kind": "boolean-arc-and-cubic-paths",
+        "operations": ["union", "intersect", "subtract", "xor"],
+        "closedPathSegmentKinds": ["arc", "cubic"]
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-pick-out-of-range",
+      "path": "reference/40-v05-runtime-boolean-pick-out-of-range.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "INVALID_COLLECTION_ACCESS",
+      "expectedResolutionErrorPath": "objects.picked.result.pick",
+      "coreContract": {
+        "kind": "boolean-pick-out-of-range",
+        "phase": "resolve",
+        "path": "objects.picked.result.pick"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-outside",
+      "path": "reference/41-v05-runtime-boolean-hole-outside.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OUTSIDE_BOUNDARY",
+      "expectedResolutionErrorPath": "holes[0]",
+      "coreContract": {
+        "kind": "closed-shape-invalid-hole",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-overlap",
+      "path": "reference/42-v05-runtime-boolean-hole-overlap.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OVERLAP",
+      "expectedResolutionErrorPath": "holes[0]",
+      "coreContract": {
+        "kind": "closed-shape-overlapping-holes",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-partial-outside",
+      "path": "reference/43-v05-runtime-boolean-hole-partial-outside.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OUTSIDE_BOUNDARY",
+      "expectedResolutionErrorPath": "holes[0]",
+      "coreContract": {
+        "kind": "closed-shape-partial-hole-outside",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-nested",
+      "path": "reference/44-v05-runtime-boolean-hole-nested.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OVERLAP",
+      "expectedResolutionErrorPath": "holes[0]",
+      "coreContract": {
+        "kind": "closed-shape-nested-holes",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-degenerate-ring",
+      "path": "reference/45-v05-runtime-boolean-degenerate-ring.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "INVALID_CLOSED_SHAPE",
+      "expectedResolutionErrorPath": "objects.flat",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "boolean-degenerate-closed-ring",
+        "phase": "resolve"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-self-intersecting-closed-shape",
+      "path": "reference/46-v05-runtime-boolean-self-intersecting-closed-shape.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "SELF_INTERSECTING_PATH",
+      "expectedResolutionErrorPath": "objects.bowtie",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "boolean-self-intersecting-closed-shape",
+        "phase": "resolve",
+        "path": "objects.bowtie"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-self-intersecting-hole",
+      "path": "reference/53-v05-runtime-boolean-self-intersecting-hole.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "SELF_INTERSECTING_PATH",
+      "expectedResolutionErrorPath": "holes[0]",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "boolean-self-intersecting-hole",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-boundary-touch",
+      "path": "reference/47-v05-runtime-boolean-hole-boundary-touch.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OUTSIDE_BOUNDARY",
+      "expectedResolutionErrorPath": "holes[0]",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "closed-shape-hole-boundary-touch",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-near-tangent",
+      "path": "reference/48-v05-runtime-boolean-hole-near-tangent.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OUTSIDE_BOUNDARY",
+      "expectedResolutionErrorPath": "holes[0]",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "closed-shape-hole-within-topology-tolerance",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-hole-at-tolerance",
+      "path": "reference/49-v05-runtime-boolean-hole-at-tolerance.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "HOLE_OUTSIDE_BOUNDARY",
+      "expectedResolutionErrorPath": "holes[0]",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "closed-shape-hole-at-topology-tolerance",
+        "phase": "resolve",
+        "path": "holes[0]"
+      }
+    },
+    {
+      "id": "v05-boolean-hole-beyond-tolerance",
+      "path": "reference/50-v05-boolean-hole-beyond-tolerance.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "cli", "flutter"],
+      "expectedOutputPath": "expected/50-v05-boolean-hole-beyond-tolerance.svg",
+      "expectedResolvedPath": "expected/50-v05-boolean-hole-beyond-tolerance.json",
+      "coreContract": {
+        "kind": "closed-shape-hole-beyond-topology-tolerance",
+        "phase": "resolve"
+      }
+    },
+    {
+      "id": "v05-runtime-boolean-pick-invalid",
+      "path": "reference/51-v05-runtime-boolean-pick-invalid.yaml",
+      "contractVersion": "0.5",
+      "status": "runtime-error",
+      "surfaces": ["core", "language-service", "cli", "flutter"],
+      "expectedResolutionError": "INVALID_VALUE",
+      "expectedResolutionErrorPath": "objects.picked.result.pick",
+      "expectedResolutionErrorPhase": "resolve",
+      "coreContract": {
+        "kind": "boolean-pick-invalid",
+        "phase": "resolve",
+        "path": "objects.picked.result.pick"
+      }
+    },
+    {
+      "id": "v05-ordered-transforms",
+      "path": "reference/54-v05-ordered-transforms.yaml",
+      "contractVersion": "0.5",
+      "status": "active",
+      "surfaces": ["core", "renderer-svg", "cli", "flutter"],
+      "expectedOutputPath": "expected/54-v05-ordered-transforms.svg",
+      "expectedResolvedPath": "expected/54-v05-ordered-transforms.json",
+      "expectedObjectIds": ["base", "forward", "reverse", "nested", "baseCenter", "forwardCenter", "reverseCenter", "nestedCenter"]
+      }
   ]
 }

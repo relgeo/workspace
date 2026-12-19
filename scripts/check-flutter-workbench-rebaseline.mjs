@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { assessFlutterRebaselineRevisions } from './flutter-rebaseline-revisions.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const registerPath = `${root}docs/evidence/rebaseline-disposition-register-2026-11-27.json`;
@@ -63,22 +64,38 @@ if (!isAncestor(register.revisionTuple.root) || !isAncestor(baseline.rootRevisio
 } else {
   pass(`root revision ancestry: evidence=${register.revisionTuple.root}, baseline=${baseline.rootRevision}, current=${currentRoot}`);
 }
-const baselineFlutter = baseline.submodules.find((entry) => entry.path === 'flutter')?.revision;
-const rootGitlinkFlutter = execFileSync('git', ['ls-tree', 'HEAD', 'flutter'], { cwd: root, encoding: 'utf8' }).trim().split(/\s+/).at(2);
-const recordedRootGitlink = register.revisionTuple.flutterRootGitlink ?? register.revisionTuple.flutter;
-const recordedChildCheckout = register.revisionTuple.flutterChildCheckout ?? register.revisionTuple.flutter;
-if (rootGitlinkFlutter !== baselineFlutter || rootGitlinkFlutter !== recordedRootGitlink) {
-  fail(`Flutter root gitlink drift: current=${rootGitlinkFlutter}, baseline=${baselineFlutter}, evidence=${recordedRootGitlink}`);
-} else if (currentFlutter !== recordedChildCheckout) {
-  fail(`Flutter child checkout drift: current=${currentFlutter}, evidence=${recordedChildCheckout}`);
-} else {
-  pass(`Flutter revisions: root gitlink=${rootGitlinkFlutter}, child checkout=${currentFlutter}`);
-  if (currentFlutter !== rootGitlinkFlutter) pass('Flutter gitlink sync: pending root index update is recorded explicitly');
-}
-
 const specManifest = JSON.parse(text('flutter/assets/relgeo_spec/v0.5/manifest.json'));
-if (specManifest.revision !== register.revisionTuple.spec) fail('spec snapshot revision drift');
-else pass(`spec snapshot: ${specManifest.revision}, ${specManifest.fileCount} files`);
+function gitlink(revision, path) {
+  try {
+    const entry = execFileSync('git', ['ls-tree', revision, '--', path], {
+      cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return entry.match(/^160000 commit ([a-f0-9]{40})\t/)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+const revisionProblems = assessFlutterRebaselineRevisions({
+  recorded: register.revisionTuple,
+  historicalGitlinks: {
+    flutter: gitlink(register.revisionTuple.root, 'flutter'),
+    spec: gitlink(register.revisionTuple.root, 'spec'),
+  },
+  currentGitlinks: { flutter: gitlink('HEAD', 'flutter'), spec: gitlink('HEAD', 'spec') },
+  baselineGitlinks: Object.fromEntries(baseline.submodules
+    .filter((entry) => ['flutter', 'spec'].includes(entry.path))
+    .map((entry) => [entry.path, entry.revision])),
+  flutterCheckout: currentFlutter,
+  specCheckout: execFileSync('git', ['-C', 'spec', 'rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+  specSnapshot: specManifest.revision,
+});
+if (revisionProblems.length) {
+  for (const problem of revisionProblems) fail(problem);
+} else {
+  pass(`historical evidence matches its root gitlinks: ${register.revisionTuple.root}`);
+  pass(`current Flutter checkout matches root and baseline: ${currentFlutter}`);
+  pass(`current spec snapshot: ${specManifest.revision}, ${specManifest.fileCount} files`);
+}
 const contractSource = text('mcp/lib/src/contract/contract_revision.dart');
 const contractRevision = contractSource.match(/'([^']+)'/u)?.[1];
 if (contractRevision !== register.contractSnapshot.mcpContractRevision) fail(`MCP contract revision drift: ${contractRevision}`);

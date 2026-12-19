@@ -28,6 +28,12 @@ Package aplikasi tidak harus memiliki nomor versi yang sama dengan DSL. Playgrou
 - Untuk refinement tersebut, semua consumer dan fixture yang terdampak tetap harus diperbarui dan dikonformansikan sebelum rilis. Catat perubahan output dan cara meminta tampilan lama secara eksplisit bila diperlukan. Jika pengguna sudah mengandalkan default itu, evaluasi dampak aktual sebelum menetapkan klasifikasi kompatibilitas; jangan otomatis menyebut setiap perubahan default breaking.
 - Pengecualian pre-adoption ini tidak berlaku untuk sintaks/field yang dihapus atau diubah maknanya, perubahan geometri/pengukuran, atau perubahan nilai DSL eksplisit. Perubahan tersebut tetap melalui aturan breaking dan decision record.
 - Dependency internal `@relgeo/*` pada line sekarang memakai range `^0.5.0`, sehingga patch release kompatibel tetap dapat diambil tanpa mencampur line `0.6`.
+- Jika sebuah package membutuhkan API patch tertentu, minimum dapat dinyatakan
+  per pasangan consumer/dependency di `policy.internalDependencyMinimums`.
+  Checker memverifikasi range yang tepat, compatibility line, dan batas versi
+  package pada matriks. Dependency tanpa deklarasi tetap memakai range default.
+  Minimum development dapat tetap pada versi lama jika diperlukan untuk
+  menghindari siklus publikasi.
 - Peer dependency dan dev dependency yang menunjuk package internal harus memakai line yang sama.
 - Website dan Playground menyatakan compatibility line secara terpisah dari versi aplikasi mereka.
 

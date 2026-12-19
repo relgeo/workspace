@@ -1,0 +1,71 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Topology Boundaries
+  description: Shared topology cases cover holes, tangent boundaries, and coincident operands.
+
+scene:
+  unit: mm
+
+objects:
+  outer:
+    type: circle
+    center: [0, 0]
+    radius: 10
+
+  inner:
+    type: circle
+    center: [0, 0]
+    radius: 3
+
+  annulus:
+    type: boolean
+    operation: subtract
+    base: outer
+    tools: [inner]
+
+  tangentA:
+    type: circle
+    center: [20, 0]
+    radius: 5
+
+  tangentB:
+    type: circle
+    center: [30, 0]
+    radius: 5
+
+  tangentUnion:
+    type: boolean
+    operation: union
+    shapes: [tangentA, tangentB]
+
+  coincidentA:
+    type: circle
+    center: [50, 0]
+    radius: 4
+
+  coincidentB:
+    type: circle
+    center: [50, 0]
+    radius: 4
+
+  coincidentUnion:
+    type: boolean
+    operation: union
+    shapes: [coincidentA, coincidentB]
+
+  coincidentIntersection:
+    type: boolean
+    operation: intersect
+    shapes: [coincidentA, coincidentB]
+
+  coincidentXor:
+    type: boolean
+    operation: xor
+    shapes: [coincidentA, coincidentB]
+
+  coincidentSubtract:
+    type: boolean
+    operation: subtract
+    base: coincidentA
+    tools: [coincidentB]

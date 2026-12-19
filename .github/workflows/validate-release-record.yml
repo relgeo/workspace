@@ -80,6 +80,12 @@ jobs:
           ALLOW_PREVIEW: "false"
         run: node scripts/plan-consumer-lockfile-refresh.mjs --output=.local/release-validation-plan.json
 
+      - name: Verify published source revisions for completed releases
+        if: steps.release.outputs.status == 'completed'
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: node scripts/verify-published-packages.mjs --record="$RELEASE_VERSION"
+
       - name: Require completed release and successful registry check
         if: steps.release.outputs.status == 'completed'
         env:

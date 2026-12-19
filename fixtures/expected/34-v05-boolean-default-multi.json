@@ -1,0 +1,323 @@
+{
+  "unit": "mm",
+  "autoSize": true,
+  "padding": 5.291666666666666,
+  "objects": {
+    "left": {
+      "id": "left",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 10,
+      "height": 10
+    },
+    "right": {
+      "id": "right",
+      "type": "rect",
+      "x": 30,
+      "y": 0,
+      "width": 10,
+      "height": 10
+    },
+    "islands": {
+      "id": "islands",
+      "type": "collection",
+      "children": [
+        "islands[0]",
+        "islands[1]"
+      ]
+    },
+    "permuted": {
+      "id": "permuted",
+      "type": "collection",
+      "children": [
+        "permuted[0]",
+        "permuted[1]"
+      ]
+    },
+    "chained": {
+      "id": "chained",
+      "type": "collection",
+      "children": [
+        "chained[0]"
+      ]
+    },
+    "islands[0]": {
+      "id": "islands[0]",
+      "type": "boolean",
+      "operation": "union",
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 10
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 10,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 0,
+          "x2": 10,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 10,
+          "x2": 0,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 10,
+          "x2": 0,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    },
+    "islands[1]": {
+      "id": "islands[1]",
+      "type": "boolean",
+      "operation": "union",
+      "points": [
+        {
+          "x": 30,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 10
+        },
+        {
+          "x": 30,
+          "y": 10
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 30,
+          "y1": 0,
+          "x2": 40,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 0,
+          "x2": 40,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 10,
+          "x2": 30,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 30,
+          "y1": 10,
+          "x2": 30,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    },
+    "permuted[0]": {
+      "id": "permuted[0]",
+      "type": "boolean",
+      "operation": "union",
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 10
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 10,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 0,
+          "x2": 10,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 10,
+          "x2": 0,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 10,
+          "x2": 0,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    },
+    "permuted[1]": {
+      "id": "permuted[1]",
+      "type": "boolean",
+      "operation": "union",
+      "points": [
+        {
+          "x": 30,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 10
+        },
+        {
+          "x": 30,
+          "y": 10
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 30,
+          "y1": 0,
+          "x2": 40,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 0,
+          "x2": 40,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 10,
+          "x2": 30,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 30,
+          "y1": 10,
+          "x2": 30,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    },
+    "chained[0]": {
+      "id": "chained[0]",
+      "type": "boolean",
+      "operation": "union",
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 10
+        }
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 10,
+          "y2": 0
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 0,
+          "x2": 10,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 10,
+          "y1": 10,
+          "x2": 0,
+          "y2": 10
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 10,
+          "x2": 0,
+          "y2": 0
+        }
+      ],
+      "holes": []
+    }
+  },
+  "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 40,
+    "height": 10
+  },
+  "violations": []
+}

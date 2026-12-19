@@ -302,7 +302,9 @@ function runWorkspacePackageStage(packageName, scriptName) {
       RELGEO_DOCS_BASE: "/",
       RELGEO_DOCS_REQUIRE_PUBLIC_URL: "1",
     }
-    : process.env;
+    : packageName === "relgeo-playground" && scriptName === "test"
+      ? { ...process.env, RELGEO_WORKSPACE_FIXTURES: "1" }
+      : process.env;
   return runStage(
     packageName + ": " + scriptName,
     "pnpm",
@@ -689,7 +691,11 @@ runStage("baseline: failure injection", process.execPath, [
 ]);
 
 if (localMode) {
-  runStage("workspace: frozen install", "pnpm", ["install", "--frozen-lockfile"]);
+  // The stage captures output and has no interactive terminal for pnpm prompts.
+  runStage("workspace: frozen install", "pnpm", ["install", "--frozen-lockfile"], root, {
+    ...process.env,
+    CI: "true",
+  });
 
   ensurePlaywrightChromium(
     "workspace: Playwright Chromium",
@@ -740,6 +746,12 @@ if (localMode) {
 
   runStage("workspace: shared conformance fixtures", process.execPath, [
     "scripts/run-conformance-fixtures.mjs",
+  ]);
+  runStage("workspace: Boolean operation matrix", process.execPath, [
+    "scripts/run-boolean-matrix.mjs",
+  ]);
+  runStage("workspace: Boolean process determinism", process.execPath, [
+    "scripts/stress-boolean.mjs",
   ]);
 } else if (runStage(
   "public-registry: reachability preflight",

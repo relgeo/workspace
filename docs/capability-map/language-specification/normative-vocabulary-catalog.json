@@ -88,6 +88,8 @@
     "divide",
     "collection",
     "boolean",
+    "offset",
+    "sweep",
     "dimension",
     "annotation"
   ],

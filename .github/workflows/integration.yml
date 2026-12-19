@@ -182,6 +182,12 @@ jobs:
       - name: Run Flutter conformance gate
         run: node scripts/run-flutter-conformance.mjs --exclude-tags=golden
 
+      - name: Verify TypeScript and Flutter planar geometry parity
+        run: |
+          pnpm install --frozen-lockfile --filter @relgeo/geometry...
+          pnpm --dir geometry build
+          pnpm run planar:conformance
+
       - name: Record Flutter summary
         if: always()
         run: |
@@ -483,8 +489,14 @@ jobs:
       - name: Check child CI synchronization contract
         run: pnpm run child-ci:contract:test
 
+      - name: Test coordinated child candidate graph
+        run: pnpm run coordinated:graph:test
+
       - name: Check contract compatibility matrix
         run: pnpm run compatibility:check
+
+      - name: Test internal dependency minimum policy
+        run: pnpm run compatibility:dependency-policy:test
 
       - name: Check automatic package-version matrix synchronization
         run: pnpm run compatibility:package-version:sync:test
@@ -509,11 +521,14 @@ jobs:
       - name: Test Flutter spec snapshot drift detection
         run: pnpm run spec:snapshot:test
 
+      - name: Test Flutter historical and current revision boundaries
+        run: pnpm run flutter:rebaseline:test
+
       - name: Audit compatibility behavior inventory
         run: pnpm run compatibility:audit
 
-      - name: Check release decision record
-        run: pnpm run release:record:check
+      - name: Check release decision records
+        run: pnpm run release:records:check
 
       - name: Check workflow evidence ledger
         run: pnpm run evidence:ledger:check

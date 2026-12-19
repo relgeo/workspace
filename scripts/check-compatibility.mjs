@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isCompatibleInternalMinimum } from "./lib/internal-dependency-policy.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const matrixPath = resolve(root, "docs/compatibility-matrix.json");
@@ -327,13 +328,34 @@ for (const entry of entries) {
       `${entry.path}: ${dependency.section}.${dependency.name} is present in the matrix`,
     );
     if (!dependencyEntry) continue;
+    const declaredMinimum = matrix.policy.internalDependencyMinimums?.[entry.path]?.[dependency.name];
+    const expectedRange = declaredMinimum ?? matrix.policy.internalDependencyRange;
     check(
-      dependency.range === matrix.policy.internalDependencyRange,
-      `${entry.path}: ${dependency.section}.${dependency.name} uses ${matrix.policy.internalDependencyRange}`,
+      dependency.range === expectedRange,
+      `${entry.path}: ${dependency.section}.${dependency.name} uses ${expectedRange}`,
     );
+    if (declaredMinimum) {
+      check(
+        isCompatibleInternalMinimum(declaredMinimum, entry.compatibilityLine, dependencyEntry.version),
+        `${entry.path}: ${dependency.name} minimum is on the active line and available in the matrix`,
+      );
+    }
     check(
       dependencyEntry.compatibilityLine === entry.compatibilityLine,
       `${entry.path}: ${dependency.name} stays on compatibility line ${entry.compatibilityLine}`,
+    );
+  }
+}
+
+for (const [consumerPath, dependencies] of Object.entries(matrix.policy.internalDependencyMinimums ?? {})) {
+  const consumer = matrix.packages.find((entry) => entry.path === consumerPath);
+  check(Boolean(consumer), `declared dependency minimum consumer ${consumerPath} exists`);
+  if (!consumer) continue;
+  const manifest = await readJson(resolve(root, consumerPath, "package.json"));
+  for (const name of Object.keys(dependencies)) {
+    check(
+      allDependencies(manifest).some((dependency) => dependency.name === name),
+      `${consumerPath}: declared minimum for ${name} is used`,
     );
   }
 }

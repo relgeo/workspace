@@ -1,0 +1,16 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Hole At Topology Tolerance
+  description: Runtime-error fixture for a hole exactly one topology tolerance from the outer boundary.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [20, 20]
+    holes:
+      - type: polygon
+        points: [[0.0000001, 5], [5, 5], [5, 10], [0.0000001, 10]]

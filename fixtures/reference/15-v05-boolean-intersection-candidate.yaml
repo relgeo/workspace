@@ -40,9 +40,13 @@ objects:
     type: boolean
     operation: intersect
     shapes: [left, right]
+    result:
+      mode: single
 
   cut:
     type: boolean
     operation: subtract
     base: left
     tools: [right]
+    result:
+      mode: single

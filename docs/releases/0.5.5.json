@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.5",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-19",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Prepare the additive planar offset and sweep implementation on the active 0.5 line. Publishing remains deferred for the owner.",
+    "approvalStatus": "deferred",
+    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.2"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.4"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.3"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.2"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.2"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.2",
+      "targetVersion": "0.5.3",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "geometry",
+      "revision": "aa11223a3bb4fa827545e64c7edab92d4ea87449",
+      "summary": "Planar offset, sweep and Boolean topology API."
+    },
+    {
+      "path": "core",
+      "revision": "1f90b503a1c178484717a780c5332f142cf48c26",
+      "summary": "DSL resolver and validation for planar operations."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "908a88034b4309810dd1cd6e71e51b9d38b12705",
+      "summary": "Nested clone render identity and planar rendering support."
+    },
+    {
+      "path": "language-service",
+      "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
+      "summary": "Planar object schema, completion and diagnostics."
+    },
+    {
+      "path": "cli",
+      "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
+      "summary": "Minimum Core and Renderer versions for planar operations."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "note": "The five child PRs merged and their exact main revisions passed hosted CI. The workspace candidate is being synchronized. Workspace run 50459601123 passed verify and Flutter checks for the earlier candidate; the public gate requires the unpublished packages.",
+      "ciRuns": [
+        {
+          "repository": "relgeo/geometry",
+          "run": 50472589093,
+          "revision": "aa11223a3bb4fa827545e64c7edab92d4ea87449",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/core",
+          "run": 50472597513,
+          "revision": "1f90b503a1c178484717a780c5332f142cf48c26",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 50472606077,
+          "revision": "908a88034b4309810dd1cd6e71e51b9d38b12705",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50472617328,
+          "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50472630137,
+          "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
+          "status": "passed"
+        }
+      ],
+      "workspaceRun": {
+        "run": 50459601123,
+        "revision": "143cf2bbf261628c5458e0a460451e87698fe288",
+        "verify": "passed",
+        "flutter": "passed",
+        "public": "failed-unpublished-packages"
+      }
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "candidate merge",
+      "manual npm publication",
+      "registry verification",
+      "public integration",
+      "consumer refresh",
+      "Pages evidence"
+    ]
+  }
+}

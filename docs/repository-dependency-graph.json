@@ -268,8 +268,61 @@
       "onChange": ["workspace-install-build"]
     },
     {
+      "from": "geometry", "to": "core", "type": "ci-source-selector",
+      "evidence": [{ "repository": "core", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["core-validation"]
+    },
+    {
+      "from": "geometry", "to": "renderer-svg", "type": "ci-source-selector",
+      "evidence": [{ "repository": "renderer-svg", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["renderer-svg-validation"]
+    },
+    {
+      "from": "core", "to": "renderer-svg", "type": "ci-source-selector",
+      "evidence": [{ "repository": "renderer-svg", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["renderer-svg-validation"]
+    },
+    {
+      "from": "geometry", "to": "language-service", "type": "ci-source-selector",
+      "evidence": [{ "repository": "language-service", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["language-service-validation"]
+    },
+    {
+      "from": "core", "to": "language-service", "type": "ci-source-selector",
+      "evidence": [{ "repository": "language-service", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["language-service-validation"]
+    },
+    {
+      "from": "workspace", "to": "language-service", "type": "accepted-baseline-selector",
+      "evidence": [{ "repository": "language-service", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["language-service-validation"]
+    },
+    {
+      "from": "workspace", "to": "cli", "type": "accepted-baseline-selector",
+      "evidence": [{ "repository": "cli", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["cli-validation"]
+    },
+    {
+      "from": "geometry", "to": "cli", "type": "ci-source-selector",
+      "evidence": [{ "repository": "cli", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["cli-validation"]
+    },
+    {
+      "from": "core", "to": "cli", "type": "ci-source-selector",
+      "evidence": [{ "repository": "cli", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["cli-validation"]
+    },
+    {
+      "from": "renderer-svg", "to": "cli", "type": "ci-source-selector",
+      "evidence": [{ "repository": "cli", "path": ".github/workflows/child-ci.yml" }],
+      "onChange": ["cli-validation"]
+    },
+    {
       "from": "workspace", "to": "playground", "type": "accepted-baseline-selector",
-      "evidence": [{ "repository": "workspace", "path": "docs/integration-baseline.json" }],
+      "evidence": [
+        { "repository": "workspace", "path": "docs/integration-baseline.json" },
+        { "repository": "playground", "path": ".github/workflows/playground-ci.yml" }
+      ],
       "onChange": ["playground-validation", "pages-refresh-if-accepted"]
     },
     {

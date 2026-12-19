@@ -127,7 +127,7 @@ check(
   "fixture manifest declares stable SVG semantic error codes",
 );
 check(manifest.svgSemanticSerialization?.presentationBytes === "excluded-from-parity-contract", "fixture manifest excludes presentation bytes from SVG parity");
-check(Array.isArray(manifest.fixtures) && manifest.fixtures.length === 33, "fixture manifest contains the expected 33-entry baseline set");
+check(Array.isArray(manifest.fixtures) && manifest.fixtures.length === 54, "fixture manifest contains the expected 54-entry baseline set");
 
 const fixtureIds = new Set();
 const fixturePaths = new Set();
@@ -178,7 +178,7 @@ check(invalidFixtures.length === 12, "fixture manifest has the twelve invalid di
 const runtimeDiagnosticFixtures = manifest.fixtures.filter((fixture) => fixture.status === "runtime-diagnostic");
 check(runtimeDiagnosticFixtures.length === 1, "fixture manifest has one runtime-diagnostic fixture");
 const runtimeErrorFixtures = manifest.fixtures.filter((fixture) => fixture.status === "runtime-error");
-check(runtimeErrorFixtures.length === 3, "fixture manifest has the three runtime-error fixtures");
+check(runtimeErrorFixtures.length === 14, "fixture manifest has the fourteen active runtime-error fixtures");
 
 for (const fixture of manifest.fixtures) {
   const fixturePath = resolve(root, manifest.fixtureRoot, fixture.path);
@@ -247,12 +247,18 @@ for (const fixture of manifest.fixtures) {
     }
     check(Boolean(resolutionError), `${fixture.id}: resolver rejects the runtime-error fixture`);
     check(resolutionError?.code === fixture.expectedResolutionError, `${fixture.id}: resolver reports ${fixture.expectedResolutionError}`);
+    if (fixture.expectedResolutionErrorPath) {
+      check(resolutionError?.path === fixture.expectedResolutionErrorPath, `${fixture.id}: resolver reports path ${fixture.expectedResolutionErrorPath}`);
+    }
+    if (fixture.expectedResolutionErrorPhase) {
+      check(resolutionError?.phase === fixture.expectedResolutionErrorPhase, `${fixture.id}: resolver reports phase ${fixture.expectedResolutionErrorPhase}`);
+    }
 
     const runtimeErrorService = new languageService.RelGeoLanguageService();
     check(runtimeErrorService.getDiagnostics(source).length === 0, `${fixture.id}: language service accepts the structurally valid runtime-error fixture`);
     check(runtimeErrorService.getSemanticTokens(source).length > 0, `${fixture.id}: language service emits semantic tokens for the runtime-error fixture`);
 
-    const runtimeErrorCli = spawnSync(process.execPath, cliCompileArgs(fixturePath, fixture), {
+    const runtimeErrorCli = spawnSync(process.execPath, [...cliCompileArgs(fixturePath, fixture), "--diagnostics", "json"], {
       cwd: root,
       encoding: "utf8",
       env: process.env,
@@ -260,6 +266,16 @@ for (const fixture of manifest.fixtures) {
     const runtimeErrorCliOutput = `${runtimeErrorCli.stdout}\n${runtimeErrorCli.stderr}`;
     check(runtimeErrorCli.status !== 0, `${fixture.id}: CLI rejects the runtime-error fixture`);
     check(runtimeErrorCliOutput.includes(fixture.expectedResolutionError), `${fixture.id}: CLI exposes ${fixture.expectedResolutionError}`);
+    let cliDiagnostic;
+    try {
+      cliDiagnostic = JSON.parse(runtimeErrorCli.stderr.trim());
+    } catch {
+      // Report a failed structured diagnostic assertion below.
+    }
+    const expectedCliDiagnostic = resolutionError ? core.toDiagnostic(resolutionError) : null;
+    check(cliDiagnostic?.code === expectedCliDiagnostic?.code, `${fixture.id}: CLI preserves resolver code`);
+    check(cliDiagnostic?.phase === expectedCliDiagnostic?.phase, `${fixture.id}: CLI preserves normalized phase`);
+    check(cliDiagnostic?.path === (expectedCliDiagnostic?.path ?? null), `${fixture.id}: CLI preserves resolver path`);
     continue;
   }
 

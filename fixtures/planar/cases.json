@@ -1,0 +1,21 @@
+[
+  {"id":"line-left","operation":"offset","side":"left","distance":2,"contours":[{"closed":false,"points":[[0,0],[10,0]]}]},
+  {"id":"line-right-reversed","operation":"offset","side":"right","distance":2,"contours":[{"closed":false,"points":[[10,0],[0,0]]}]},
+  {"id":"corner-round","operation":"offset","side":"right","distance":2,"join":"round","contours":[{"closed":false,"points":[[0,0],[10,0],[10,10]]}]},
+  {"id":"square-inset","operation":"offset","side":"inside","distance":2,"contours":[{"closed":true,"points":[[0,0],[10,0],[10,10],[0,10]]}]},
+  {"id":"square-outset","operation":"offset","side":"outside","distance":2,"join":"bevel","contours":[{"closed":true,"points":[[0,0],[0,10],[10,10],[10,0]]}]},
+  {"id":"split-inset","operation":"offset","side":"inside","distance":0.75,"contours":[{"closed":true,"points":[[0,0],[4,0],[4,1.5],[8,1.5],[8,0],[12,0],[12,4],[8,4],[8,2.5],[4,2.5],[4,4],[0,4]]}]},
+  {"id":"collapsed-inset","operation":"offset","side":"inside","distance":6,"contours":[{"closed":true,"points":[[0,0],[10,0],[10,10],[0,10]]}]},
+  {"id":"line-square-cap","operation":"sweep","side":"center","width":4,"contours":[{"closed":false,"points":[[0,0],[10,0]]}]},
+  {"id":"line-round-cap","operation":"sweep","side":"left","width":4,"join":"round","contours":[{"closed":false,"points":[[0,0],[10,0]]}]},
+  {"id":"line-bevel-cap","operation":"sweep","side":"center","width":4,"miterLimit":1,"contours":[{"closed":false,"points":[[0,0],[10,0]]}]},
+  {"id":"square-ribbon","operation":"sweep","side":"center","width":2,"contours":[{"closed":true,"points":[[0,0],[10,0],[10,10],[0,10]]}]},
+  {"id":"crossing-ribbon","operation":"sweep","side":"center","width":1,"join":"bevel","contours":[{"closed":false,"points":[[0,0],[10,10],[0,10],[10,0]]}]},
+  {"id":"independent-boundaries","operation":"sweep","side":"center","width":1,"join":"bevel","contours":[{"closed":true,"points":[[0,0],[20,0],[20,20],[0,20]]},{"closed":true,"points":[[5,5],[5,15],[15,15],[15,5]]}]},
+  {"id":"ellipse-inset","operation":"offset","side":"inside","distance":1,"contours":[{"closed":true,"ellipse":[0,0,10,6,96]}]},
+  {"id":"ellipse-sweep","operation":"sweep","side":"center","width":2,"contours":[{"closed":true,"ellipse":[0,0,10,6,96]}]},
+  {"id":"closed-crossing-ribbon","operation":"sweep","side":"center","width":1,"join":"bevel","contours":[{"closed":true,"points":[[0,0],[10,10],[0,10],[10,0]]}]},
+  {"id":"overlapping-ribbons","operation":"sweep","side":"center","width":2,"join":"bevel","contours":[{"closed":false,"points":[[-5,0],[5,0]]},{"closed":false,"points":[[0,-5],[0,5]]}]},
+  {"id":"acute-miter-fallback","operation":"sweep","side":"center","width":2,"join":"miter","miterLimit":2,"contours":[{"closed":false,"points":[[0,0],[10,0],[1,2]]}]},
+  {"id":"canonical-offset-order","operation":"offset","side":"outside","distance":1,"contours":[{"closed":true,"points":[[20,0],[20,10],[30,10],[30,0]]},{"closed":true,"points":[[0,0],[10,0],[10,10],[0,10]]}]}
+]

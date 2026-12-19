@@ -1,0 +1,25 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Hole Crossing Boundary
+  description: Runtime-error fixture for a hole that partially crosses its outer boundary.
+
+scene:
+  unit: mm
+
+objects:
+  panel:
+    type: rect
+    size: [50, 50]
+    holes:
+      - type: polygon
+        points: [[40, 40], [60, 40], [60, 60], [40, 60]]
+
+  clip:
+    type: rect
+    size: [10, 10]
+
+  result:
+    type: boolean
+    operation: intersect
+    shapes: [panel, clip]

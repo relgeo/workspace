@@ -1,6 +1,6 @@
 # Rencana 20 — Offset dan Sweep 2D
 
-**Status** Implementasi kontrak v0.5, Geometry, Core, Flutter, language service, dan pengujian consumer telah tersedia di `main` masing-masing. Snapshot spec diselaraskan ke `2890909db35ba63646260053a03c1e331d95875c`. CI child lulus. Sinkronisasi root dan promosi capability masih menunggu validasi integrasi.
+**Status** Implementasi kontrak v0.5, Geometry, Core, Flutter, language service, dan pengujian consumer telah tersedia di `main` masing-masing. Snapshot spec diselaraskan ke `2890909db35ba63646260053a03c1e331d95875c`. CI child lulus. Sinkronisasi root, publikasi npm 0.5.5, consumer, dan Pages telah diverifikasi. Promosi capability tetap mengikuti bukti Rencana 15.
 
 **Koordinasi** `relgeo/workspace`
 
@@ -142,12 +142,13 @@ Kurva diaproksimasi berdasarkan batas deviasi maksimum 0,01 mm dalam koordinat m
 - [x] Verifikasi CI child untuk revisi yang dipush.
 - [x] Jalankan CI hosted kandidat sumber. Job verify, Flutter, Linux, Windows, dan macOS lulus pada [Integration #50453079370](https://github.com/relgeo/workspace/actions/runs/50453079370).
 - [x] Merge lima PR submodule dan verifikasi CI pada revisi main yang dicatat di [record 0.5.5](../releases/0.5.5.json).
-- [ ] Terima PR root dan selaraskan evidence serta gitlink melalui Rencana 15.
-- [ ] Promosikan capability atau rilis paket hanya setelah bukti revisi terbit tersedia.
+- [x] Terima PR root dan selaraskan evidence serta gitlink melalui Rencana 15. PR [#617](https://github.com/relgeo/workspace/pull/617), [#631](https://github.com/relgeo/workspace/pull/631), dan [#630](https://github.com/relgeo/workspace/pull/630) tergabung.
+- [x] Verifikasi publikasi paket 0.5.5, consumer, dan Pages melalui [record rilis](../releases/0.5.5.md).
+- [ ] Promosikan capability melalui jalur bukti Rencana 15 jika seluruh persyaratannya terpenuhi.
 
 CI child pada `main` lulus untuk [Spec](https://github.com/relgeo/spec/actions/runs/50450816711), [Geometry](https://github.com/relgeo/geometry/actions/runs/50450819907), [Core](https://github.com/relgeo/core/actions/runs/50451528158), [Renderer](https://github.com/relgeo/renderer-svg/actions/runs/50451845292), [language service](https://github.com/relgeo/language-service/actions/runs/50451849102), [CLI](https://github.com/relgeo/cli/actions/runs/50452119209), [Playground](https://github.com/relgeo/playground/actions/runs/50452121989), dan [Flutter](https://github.com/relgeo/flutter/actions/runs/50451723577).
 
-Gate registry publik pada kandidat lokal gagal karena API Geometry dan Core yang baru belum tersedia pada paket npm terbit. Rilis npm tetap mengikuti proses manual. Hasil gate sumber tidak menjadi bukti kelulusan gate registry.
+Gate registry publik pada kandidat lokal saat persiapan gagal karena API Geometry dan Core yang baru belum tersedia pada paket npm terbit. Rilis npm tetap mengikuti proses manual. Hasil gate sumber tidak menjadi bukti kelulusan gate registry.
 
 Bukti lokal terakhir mencakup suite TypeScript seluruh workspace, suite Flutter, parity 19 kasus, `language-spec:check`, `spec:snapshot:check`, dan pemeriksaan kebijakan workflow. Snapshot memuat 35 dokumen dengan digest `sha256:63a38aae0519b53099469bffc2f238c2697f67877565577494f001554480f202`.
 
@@ -161,9 +162,10 @@ menguji lima paket, membuat tarball dengan `npm pack`, lalu memasangnya pada
 proyek npm terisolasi. Smoke berhasil merender sweep berlubang dari paket
 terpasang. Simulasi memakai tarball lokal dan belum membuktikan registry publik.
 
-Versi kandidat telah disiapkan pada branch submodule dan dicatat dalam
-[record 0.5.5](../releases/0.5.5.md). Publikasi npm masih menunggu keputusan
-owner. Versi yang tercantum di bawah belum diterbitkan.
+Pada tahap simulasi, versi kandidat disiapkan pada branch submodule dan dicatat
+dalam [record 0.5.5](../releases/0.5.5.md). Publikasi kemudian diselesaikan owner
+dan diverifikasi bersama consumer serta Pages. Tabel berikut mencatat rencana
+perubahan versi saat persiapan.
 
 | Paket | Terbit | Usulan | Alasan |
 | --- | --- | --- | --- |

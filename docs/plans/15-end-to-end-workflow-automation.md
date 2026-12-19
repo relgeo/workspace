@@ -2334,3 +2334,23 @@ Implementasi tergabung melalui PR
 Integration pascamerge pada root tersebut juga lulus di
 [#48011736588](https://github.com/relgeo/workspace/actions/runs/48011736588);
 Pages tidak perlu dibangun ulang karena permukaan publik tidak berubah.
+
+### Bukti rilis 0.5.5 dan isolasi fixture consumer (2026-12-19)
+
+Rilis Plan 20 memberi stimulus nyata untuk alur lintas repo. Owner menerbitkan
+lima paket dengan npm 2FA. Verifikasi registry lulus 12/12, termasuk kecocokan
+`gitHead`. PR consumer Playground dan website #12 masing-masing tergabung setelah
+CI, lalu gitlink root disinkronkan melalui PR #631 dan #630.
+
+PR #633 mengisolasi tes intake bukti consumer dari lockfile aktif. Kegagalan
+sebelumnya muncul saat tes historis mengharapkan versi renderer lama setelah
+lockfile maju. Tes baru memakai fixture Git sementara dan memeriksa penolakan
+lockfile yang salah. PR #642 mencatat kedua consumer dan bukti registry. Root
+Integration [50489192765](https://github.com/relgeo/workspace/actions/runs/50489192765)
+lulus, lalu Pages [50489605219](https://github.com/relgeo/relgeo.github.io/actions/runs/50489605219)
+lulus beserta smoke publik. Ledger deployment masuk melalui PR #644. Rincian
+rilis tercatat di [0.5.5](../releases/0.5.5.md).
+
+Publikasi npm dengan 2FA tetap dilakukan owner. Metadata publikasi dan penutupan
+record rilis dicatat secara manual pada siklus ini. Intake bukti consumer,
+sinkronisasi gitlink, dan deployment berjalan melalui workflow yang tercatat.

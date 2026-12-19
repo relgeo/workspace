@@ -1,0 +1,41 @@
+version: 0.5
+
+meta:
+  name: RelGeo v0.5 Boolean Coordinate Scales
+  description: Shared precision boundary cases cover sub-millimeter and large model coordinates.
+
+scene:
+  unit: mm
+
+objects:
+  smallOuter:
+    type: circle
+    center: [0, 0]
+    radius: 0.001
+
+  smallInner:
+    type: circle
+    center: [0, 0]
+    radius: 0.0004
+
+  smallAnnulus:
+    type: boolean
+    operation: subtract
+    base: smallOuter
+    tools: [smallInner]
+
+  largePlate:
+    type: rect
+    size: [2000, 2000]
+    place:
+      topLeft: [1000000, 1000000]
+
+  largeCircle:
+    type: circle
+    center: [1000500, 1000500]
+    radius: 500
+
+  largeIntersection:
+    type: boolean
+    operation: intersect
+    shapes: [largePlate, largeCircle]

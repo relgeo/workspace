@@ -85,7 +85,7 @@ check(expectedCatalog.includes(catalog.catalogId), "expected capability catalog 
 check(backlog.includes("pnpm run language-spec:check"), "implementation-gap backlog records the deterministic drift-check command");
 
 const objectTypes = catalog.objectTypes ?? [];
-check(objectTypes.length === 26 && new Set(objectTypes).size === objectTypes.length, "catalog has the complete unique v0.5 object-type vocabulary");
+check(objectTypes.length === 28 && new Set(objectTypes).size === objectTypes.length, "catalog has the complete unique v0.5 object-type vocabulary");
 for (const objectType of objectTypes) {
   check(objectSpec.includes(`type: ${objectType}`) || objectSpec.includes(`\`${objectType}\``), `normative spec names object type ${objectType}`);
   check(parser.includes(`  ${objectType}: new Set(`), `core parser covers object type ${objectType}`);

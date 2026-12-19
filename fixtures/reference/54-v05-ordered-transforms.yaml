@@ -1,0 +1,45 @@
+version: 0.5
+
+scene:
+  unit: mm
+  padding: 2
+
+objects:
+  base:
+    type: rect
+    size: [2, 2]
+    place:
+      center: [1, 0]
+  forward:
+    type: clone
+    of: base
+    transform:
+      - translate: [3, 0]
+      - scale:
+          factor: 2
+          origin: [0, 0]
+  reverse:
+    type: clone
+    of: base
+    transform:
+      - scale:
+          factor: 2
+          origin: [0, 0]
+      - translate: [3, 0]
+  nested:
+    type: clone
+    of: forward
+    transform:
+      - translate: [0, 4]
+  baseCenter:
+    type: point
+    at: base.center
+  forwardCenter:
+    type: point
+    at: forward.center
+  reverseCenter:
+    type: point
+    at: reverse.center
+  nestedCenter:
+    type: point
+    at: nested.center

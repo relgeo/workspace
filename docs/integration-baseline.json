@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-19",
-  "rootRevision": "51010d3b80e135354b9fd4e5c93ff1342a5c374a",
+  "rootRevision": "3c57ccbe20f20c7f0145a7579658e850af259bf3",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "625463993d8f6f3daf8a92e57e7b741031eb6f86",
+      "revision": "717b2366be398efbd98ee83ec6bbc0a00b383dc3",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -43,11 +43,11 @@
     },
     {
       "path": "spec",
-      "revision": "85e0b0390686d50b311f23d1db3727a43b3da952"
+      "revision": "2890909db35ba63646260053a03c1e331d95875c"
     },
     {
       "path": "core",
-      "revision": "f1ca69c7f8616d5057940dc90ae41f57a3291642",
+      "revision": "586e6f5d567e2c2789aa4a2f42d1112ca0f7b309",
       "package": {
         "name": "@relgeo/core",
         "version": "0.5.4"
@@ -63,7 +63,7 @@
     },
     {
       "path": "language-service",
-      "revision": "3fd71db10d2fbd299e21564c67a5a7e9439a5093",
+      "revision": "40aa577f5e27b801269e08fc1ac4010860a5d8a7",
       "package": {
         "name": "@relgeo/language-service",
         "version": "0.5.2"
@@ -71,7 +71,7 @@
     },
     {
       "path": "renderer-svg",
-      "revision": "5f6b4736561789a6dcaee1cc710d85c5361b631d",
+      "revision": "d4a30aea4e0ebe165cad64725c2a9c63a9ebde1b",
       "package": {
         "name": "@relgeo/renderer-svg",
         "version": "0.5.3"
@@ -79,7 +79,7 @@
     },
     {
       "path": "cli",
-      "revision": "27aead6df31c3650ccdd76c6b14e30b69b6a30ce",
+      "revision": "3983e2d4af718b6cfa54255ee96fa3173d55303f",
       "package": {
         "name": "@relgeo/cli",
         "version": "0.5.2"
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "5defac8f51bb62d957912baf800090fd58962479"
+      "revision": "1ac7babc7450219f6889770bec05f778a31f78e0"
     },
     {
       "path": "mcp",

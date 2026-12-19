@@ -64,6 +64,8 @@ objects:
     type: boolean
     operation: union
     shapes: [left, right]
+    result:
+      mode: single
 
   xor:
     type: boolean

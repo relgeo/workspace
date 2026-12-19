@@ -7,7 +7,7 @@
       <path d="M 0 0 L 6 3 L 0 6 z" fill="green" />
     </marker>
   </defs>
-  
+
     <rect x="10" y="10" width="40" height="30" id="panel" class="role-final" data-role="final" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke" />
 
     <line x1="30" y1="10" x2="30" y2="40" id="centerline" class="role-centerline" data-role="centerline" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="red" fill="none" stroke-width="0.5" opacity="1" stroke-dasharray="12, 3, 3, 3" vector-effect="non-scaling-stroke" />
@@ -20,7 +20,7 @@
     <g id="angleDimension" class="role-dimension" data-role="dimension" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke"><path d="M 30 10 A 20 20 0 0 1 10.000000000000002 30" fill="none" vector-effect="non-scaling-stroke" /><text x="25.73312588140068" y="25.73312588140068" text-anchor="middle" dominant-baseline="central" font-size="2px" font-family="sans-serif" fill="#444444" stroke="none">A=90°</text></g>
     <g id="note" class="role-annotation" data-role="annotation" data-label="&lt;svg&gt;alert(4)&lt;/svg&gt;" data-preview-stroke="none" stroke="none" fill="&lt;img src=x&gt;alert(3)" stroke-width="1" opacity="1"  font-size="10" vector-effect="non-scaling-stroke"><text x="43" y="20" dominant-baseline="hanging" font-size="10px" font-family="sans-serif" fill="&lt;img src=x&gt;alert(3)"><tspan x="43" dy="0">&lt;script&gt;alert(2)&lt;/script&gt;</tspan></text></g>
     <g id="leader" class="role-annotation" data-role="annotation" data-preview-stroke="visible" data-preview-stroke-source="default" stroke="black" fill="none" stroke-width="0.5" opacity="1"  vector-effect="non-scaling-stroke"><line x1="30" y1="25" x2="60" y2="55" vector-effect="non-scaling-stroke" /><circle cx="30" cy="25" r="2" fill="black" stroke="none" /><path d="M 30 25 L 31.414213562373096 25.70710678118655 L 30.70710678118655 26.414213562373096 Z" fill="black" stroke="none" /><line x1="60" y1="55" x2="82" y2="55" vector-effect="non-scaling-stroke" /><text x="64" y="55" dominant-baseline="hanging" font-size="2px" font-family="sans-serif" fill="#333333"><tspan x="64" dy="0">Leader &amp; &lt;note&gt;</tspan></text></g>
-    
-    
-  
+
+
+
 </svg>

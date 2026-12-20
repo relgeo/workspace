@@ -84,9 +84,22 @@ for (const entry of record.packagePlan ?? []) {
 
 for (const change of record.sourceChanges ?? []) {
   const actualRevision = gitRevision(resolve(root, change.path));
+  const packagePlan = record.packagePlan?.find((entry) => entry.path === change.path);
+  // A merge commit may advance the checkout after publication. Preserve the
+  // published gitHead and accept only an unchanged tree descended from it.
+  const publishedTreeMatches = actualRevision && packagePlan?.status === "published" && (() => {
+    const cwd = resolve(root, change.path);
+    const ancestor = spawnSync("git", ["merge-base", "--is-ancestor", change.revision, actualRevision], { cwd });
+    const tree = (revision) => {
+      const result = spawnSync("git", ["rev-parse", `${revision}^{tree}`], { cwd, encoding: "utf8" });
+      return result.status === 0 ? result.stdout.trim() : null;
+    };
+    const publishedTree = tree(change.revision);
+    return ancestor.status === 0 && publishedTree !== null && publishedTree === tree(actualRevision);
+  })();
   check(
-    actualRevision !== null && actualRevision.startsWith(change.revision),
-    `${change.path}: source revision matches candidate`,
+    actualRevision !== null && (actualRevision.startsWith(change.revision) || publishedTreeMatches),
+    `${change.path}: source revision matches candidate or unchanged published tree`,
     actualRevision ?? "unavailable",
   );
 }

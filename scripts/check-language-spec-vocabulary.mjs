@@ -145,6 +145,28 @@ check(
   `language-service parameter schema covers the catalog${setDifference(normativeTypes, observedSchemaTypes).length ? `; missing: ${setDifference(normativeTypes, observedSchemaTypes).join(", ")}` : ""}`,
 );
 
+// Canonical type names use lower camelCase. Legacy spellings require an explicit alias.
+check(
+  normativeTypes.every((type) => /^[a-z][A-Za-z0-9]*$/.test(type)),
+  "canonical parameter types use lower camelCase without hyphens",
+);
+const acceptedTypeNames = new Set([...normativeTypes, ...Object.keys(catalog.parameterTypeAliases ?? {}), "enum"]);
+const unexpectedCoreTypes = [...observedCoreTypes].filter((type) => !acceptedTypeNames.has(type));
+check(unexpectedCoreTypes.length === 0, `core has no unregistered parameter type names${unexpectedCoreTypes.length ? `; unexpected: ${unexpectedCoreTypes.join(", ")}` : ""}`);
+const validatorTypeNames = extractSet(validator, "const VALID_TYPES = new Set([");
+check(
+  !setDifference([...acceptedTypeNames], validatorTypeNames).length &&
+    !setDifference([...validatorTypeNames], acceptedTypeNames).length,
+  "validator parameter type names match canonical names and documented aliases",
+);
+const unexpectedSchemaTypes = [...observedSchemaTypes].filter((type) => !acceptedTypeNames.has(type));
+check(unexpectedSchemaTypes.length === 0, `schema has no unregistered parameter type names${unexpectedSchemaTypes.length ? `; unexpected: ${unexpectedSchemaTypes.join(", ")}` : ""}`);
+for (const [alias, canonical] of Object.entries(catalog.parameterTypeAliases ?? {})) {
+  check(!normativeTypes.includes(alias) && normativeTypes.includes(canonical), `parameter type alias ${alias} points to a canonical type`);
+  check(observedSchemaTypes.has(alias) && validator.includes(`case "${alias}"`), `schema and validator preserve legacy alias ${alias}`);
+}
+check(typeSystem.includes("alias kompatibilitas") && typeSystem.includes("`path-ref`"), "legacy path-ref alias is documented");
+
 const structuredContract = catalog.structuredTypeContract ?? {};
 for (const type of catalog.structuredTypes) {
   const contract = structuredContract[type];
@@ -154,12 +176,13 @@ for (const type of catalog.structuredTypes) {
 check(structuredContract.frame2d?.required?.join(",") === "point,angle", "frame2d contract requires point and angle");
 check(structuredContract.bbox2d?.required?.join(",") === "minX,maxX,minY,maxY,width,height", "bbox2d contract requires the six world-space fields");
 check(structuredContract.collection?.typeField === "collection", "collection contract fixes its runtime type tag");
-check(structuredContract["path-ref"]?.shape === "non-empty-reference-string", "path-ref contract fixes a non-empty reference string");
+check(structuredContract.objectRef?.shape === "non-empty-reference-string", "objectRef contract fixes a non-empty reference string");
+check(structuredContract.pathRef?.shape === "non-empty-reference-string", "pathRef contract fixes a non-empty reference string");
 check(typeSystem.includes("length * length` tidak sah"), "normative type spec rejects length multiplied by length");
 check(typeSystem.includes("length / number` sah"), "normative type spec allows length divided by number");
 check(typeSystem.includes("coercion implisit ke `string`"), "normative type spec bounds implicit string coercion");
 check(
-  validator.includes('case "frame2d"') && validator.includes('case "bbox2d"') && validator.includes('case "collection"') && validator.includes('case "path-ref"'),
+  validator.includes('case "frame2d"') && validator.includes('case "bbox2d"') && validator.includes('case "collection"') && validator.includes('case "pathRef"'),
   "core validator checks every structured type boundary",
 );
 check(evaluator.includes('result.type === "length" && factor.type === "length"'), "core evaluator rejects length multiplied by length");

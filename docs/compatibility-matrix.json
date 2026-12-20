@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "specRevision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -26,18 +26,23 @@
     "internalDependencyRange": "^0.5.0",
     "internalDependencyMinimums": {
       "core": {
-        "@relgeo/geometry": "^0.5.3"
+        "@relgeo/geometry": "^0.5.4"
       },
       "renderer-svg": {
-        "@relgeo/geometry": "^0.5.3",
-        "@relgeo/core": "^0.5.5"
+        "@relgeo/geometry": "^0.5.4",
+        "@relgeo/core": "^0.5.6"
       },
       "language-service": {
-        "@relgeo/core": "^0.5.5"
+        "@relgeo/core": "^0.5.6"
       },
       "cli": {
-        "@relgeo/core": "^0.5.5",
-        "@relgeo/renderer-svg": "^0.5.4"
+        "@relgeo/core": "^0.5.6",
+        "@relgeo/renderer-svg": "^0.5.5"
+      },
+      "playground": {
+        "@relgeo/core": "^0.5.6",
+        "@relgeo/language-service": "^0.5.4",
+        "@relgeo/renderer-svg": "^0.5.5"
       }
     },
     "versionAcceptance": {
@@ -198,7 +203,7 @@
     {
       "path": "core",
       "name": "@relgeo/core",
-      "version": "0.5.5",
+      "version": "0.5.6",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -206,7 +211,7 @@
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
-      "version": "0.5.4",
+      "version": "0.5.5",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -214,7 +219,7 @@
     {
       "path": "language-service",
       "name": "@relgeo/language-service",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -238,7 +243,7 @@
     {
       "path": "cli",
       "name": "@relgeo/cli",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

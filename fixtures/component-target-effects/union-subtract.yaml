@@ -1,0 +1,21 @@
+version: 0.5
+scene: { unit: mm }
+components:
+  reinforcement:
+    parameters:
+      hosts: { type: array }
+      diameter: { type: length, default: 8mm }
+    objects:
+      strip: { type: rect, size: [140mm, 20mm], place: { center: [0mm, 0mm] }, meta: { visible: false } }
+      hole: { type: circle, center: strip.center, radius: diameter / 2, meta: { visible: false } }
+    effects:
+      cut: { operation: subtract, target: hosts, tools: [hole] }
+      add: { operation: union, target: hosts, tools: [strip] }
+objects:
+  plate: { type: rect, size: [120mm, 70mm], place: { topLeft: [0mm, 0mm] } }
+  plate2: { type: rect, size: [120mm, 70mm], place: { topLeft: [0mm, 0mm] } }
+  reinforcement1:
+    type: component
+    use: reinforcement
+    params: { hosts: [plate, plate2] }
+    place: { center: plate.center }

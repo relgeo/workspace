@@ -1,0 +1,23 @@
+version: 0.5
+scene: { unit: mm }
+components:
+  cutter:
+    parameters:
+      host: { type: objectRef }
+    objects:
+      hole: { type: circle, center: [0mm, 0mm], radius: 4mm, meta: { visible: false } }
+    effects:
+      cut: { operation: subtract, target: host, tools: [hole] }
+  assembly:
+    objects:
+      plate: { type: rect, size: [50mm, 50mm] }
+      cutter1:
+        type: component
+        use: cutter
+        params: { host: plate }
+        place: { center: [25mm, 25mm] }
+objects:
+  assembly1:
+    type: component
+    use: assembly
+    place: { center: [100mm, 100mm] }

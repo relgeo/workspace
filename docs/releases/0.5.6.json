@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.6",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-20",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Additive v0.5 component target effects and object references. Existing documents remain compatible. The owner published the packages and hosted candidate checks passed.",
+    "approvalStatus": "approved",
+    "specRevision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "The owner published five packages from the recorded source revisions. Their merged source trees are identical to the published revisions. The spec merge has identical content to the original candidate. Consumer refresh and deployment remain pending."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.3"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.5"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.4"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.3"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.3"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "published"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.6",
+      "status": "published"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "published"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "published"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "published"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "geometry",
+      "revision": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
+      "summary": "Bounds and resolved anchor support for component effects."
+    },
+    {
+      "path": "core",
+      "revision": "6ab1b76509294b713013b7b97ede7c9e0fbc641c",
+      "summary": "Component target effect resolution and object references."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4",
+      "summary": "Component effect rendering conformance tests and dependency minimums."
+    },
+    {
+      "path": "language-service",
+      "revision": "78017cbd128db156a9d3c9f2bff749654e24aa71",
+      "summary": "Component effect schema and completion."
+    },
+    {
+      "path": "cli",
+      "revision": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68",
+      "summary": "Updated core and renderer dependency minimums."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "note": "Child PR checks passed at the recorded candidate revisions. Workspace verify, Flutter and public integration passed after publication. PRs remain open.",
+      "ciRuns": [
+        {
+          "repository": "relgeo/spec",
+          "run": 50573518160,
+          "revision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/geometry",
+          "run": 50574529799,
+          "revision": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/core",
+          "run": 50574646084,
+          "revision": "6ab1b76509294b713013b7b97ede7c9e0fbc641c",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 50574537618,
+          "revision": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50574540265,
+          "revision": "78017cbd128db156a9d3c9f2bff749654e24aa71",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50574570229,
+          "revision": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/playground",
+          "run": 50576490805,
+          "revision": "1f998228dc99dac99cb79914963bd86545b76d3a",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/flutter",
+          "run": 50576494687,
+          "revision": "c35422663e785ebb43db7ccf687d17a34f78c785",
+          "status": "passed"
+        }
+      ],
+      "workspaceVerification": {
+        "run": 50577340871,
+        "attempt": 2,
+        "revision": "b1908d003317c38698e16be33da0feacdf8eb611",
+        "localGate": "passed",
+        "flutterAndNative": "passed",
+        "publicGate": "passed"
+      },
+      "originalSpecRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+      "mergedSource": [
+        {
+          "repository": "relgeo/spec",
+          "run": 50582850671,
+          "revision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/geometry",
+          "run": 50582857788,
+          "revision": "ec3872c53f71adb7d998eaf53de2b3b5a7c87789",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/core",
+          "run": 50582864449,
+          "revision": "d150ef28628bf44e2663a968b336d75375df2411",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 50582872703,
+          "revision": "f4239cd880a8bd391141b6498537bcb4d08376f1",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50582879525,
+          "revision": "cbcb70e419dd61d3c6f7517bcd60b2adfd2a28b0",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50582886343,
+          "revision": "c03372646f70f807a48f4204d8c3f4e7bf4f0dcc",
+          "status": "passed"
+        }
+      ]
+    },
+    "registryVerification": {
+      "command": "node scripts/verify-published-packages.mjs --record=0.5.6",
+      "status": "passed",
+      "passed": 12,
+      "failed": 0,
+      "gitHeadMatchesSourceChange": true,
+      "verifiedAt": "2026-12-20T04:33:14.473Z",
+      "packages": [
+        {
+          "name": "@relgeo/geometry",
+          "version": "0.5.4",
+          "gitHead": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
+          "distIntegrity": "sha512-5CNH3sAgj095Vg2NhXiwJe2wTRaGZb6qSEcfHnHZRE1MkkB28rp596tlxX4wv+tA1UoL3VxyYQTYaQZmM94+EA=="
+        },
+        {
+          "name": "@relgeo/core",
+          "version": "0.5.6",
+          "gitHead": "6ab1b76509294b713013b7b97ede7c9e0fbc641c",
+          "distIntegrity": "sha512-aoiuYAnpLS4/nW7acsAk3endLgmZmfeVmMFXuDyfwKYpWiX6sIFP9GxJxtUZkO/RzMS2NNEbDwrJOiVZZYeKoQ=="
+        },
+        {
+          "name": "@relgeo/renderer-svg",
+          "version": "0.5.5",
+          "gitHead": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4",
+          "distIntegrity": "sha512-Mhzqhcerw3c5BtcdVw9Wz7PAl/YwM/uI/p9tMOITc7KCYL3kNJ3tYx5GAsvEFZ2LXHNvqtyXevYK+CJGKqiQQA=="
+        },
+        {
+          "name": "@relgeo/language-service",
+          "version": "0.5.4",
+          "gitHead": "78017cbd128db156a9d3c9f2bff749654e24aa71",
+          "distIntegrity": "sha512-1lOpbKVv9O/uHt0tnAA/LDgLwwNaIn752V/GcuQSCR6jw4jr9KaxUedLRdg6KRe9aR08KiLpgcUSnxRkz49+LA=="
+        },
+        {
+          "name": "@relgeo/cli",
+          "version": "0.5.4",
+          "gitHead": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68",
+          "distIntegrity": "sha512-RY4f8WBJ6uFDjGctg/Jekyf1BnAtCvEzSYR2e5Xe60a2PD7qm3i6ukxPVMH4UBkGV9MNcmKJsZAfsZv//gAWrA=="
+        }
+      ]
+    },
+    "publicIntegration": {
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "testedRootRevision": "b1908d003317c38698e16be33da0feacdf8eb611",
+      "note": "Local public-registry integration passed after manual publication."
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "candidate merge",
+      "consumer refresh",
+      "Pages evidence"
+    ]
+  }
+}

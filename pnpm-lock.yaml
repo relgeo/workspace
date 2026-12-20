@@ -11,10 +11,10 @@ importers:
   cli:
     dependencies:
       '@relgeo/core':
-        specifier: ^0.5.5
+        specifier: ^0.5.6
         version: link:../core
       '@relgeo/renderer-svg':
-        specifier: ^0.5.4
+        specifier: ^0.5.5
         version: link:../renderer-svg
       chalk:
         specifier: ^5.4.1
@@ -45,7 +45,7 @@ importers:
   core:
     dependencies:
       '@relgeo/geometry':
-        specifier: ^0.5.3
+        specifier: ^0.5.4
         version: link:../geometry
       js-yaml:
         specifier: ^4.1.1
@@ -93,7 +93,7 @@ importers:
         version: 3.18.3
     devDependencies:
       '@relgeo/core':
-        specifier: ^0.5.5
+        specifier: ^0.5.6
         version: link:../core
       '@types/js-yaml':
         specifier: ^4.0.9
@@ -126,13 +126,13 @@ importers:
         specifier: ^6.42.1
         version: 6.43.11
       '@relgeo/core':
-        specifier: ^0.5.0
+        specifier: ^0.5.6
         version: link:../core
       '@relgeo/language-service':
-        specifier: ^0.5.0
+        specifier: ^0.5.4
         version: link:../language-service
       '@relgeo/renderer-svg':
-        specifier: ^0.5.0
+        specifier: ^0.5.5
         version: link:../renderer-svg
       '@uiw/react-codemirror':
         specifier: ^4.25.9
@@ -146,6 +146,9 @@ importers:
       react-dom:
         specifier: ^19.2.5
         version: 19.3.0(react@19.3.0)
+      yaml:
+        specifier: ^2.9.0
+        version: 2.9.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -268,11 +271,11 @@ importers:
   renderer-svg:
     dependencies:
       '@relgeo/geometry':
-        specifier: ^0.5.3
+        specifier: ^0.5.4
         version: link:../geometry
     devDependencies:
       '@relgeo/core':
-        specifier: ^0.5.5
+        specifier: ^0.5.6
         version: link:../core
       tsup:
         specifier: ^8.5.1

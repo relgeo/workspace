@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -73,6 +73,15 @@ if (!outputArg) {
     if (existsSync(sceneScaleManifest)) {
       for (const entry of ["scene-scale/manifest.json", ...selectedSceneScaleFiles()]) {
         copyFixtureFile(entry, outputRoot);
+      }
+    }
+
+    // Component effect tests also run in standalone Flutter checkouts, where
+    // the workspace fixtures are only available through this staging directory.
+    const componentEffects = resolve(fixtureRoot, "component-target-effects");
+    for (const entry of readdirSync(componentEffects, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith(".yaml")) {
+        copyFixtureFile(`component-target-effects/${entry.name}`, outputRoot);
       }
     }
 

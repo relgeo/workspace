@@ -1,6 +1,6 @@
 # Rencana 18 — Perilaku Komponen pada Objek Target
 
-**Status:** rencana fitur; kebutuhan umum sudah dikonfirmasi, model DSL, semantics, dan scope implementasi masih perlu dirancang. Belum ada implementasi fitur target-aware yang diaudit.
+**Status:** implementasi lokal tersedia untuk DSL v0.5, resolver TypeScript dan Dart, editor, serta ekspor SVG. Bukti dan pekerjaan yang tersisa tercatat di bagian 13.
 
 **Tanggal:** 2026-12-13
 **Pemilik keputusan produk:** Agus Made
@@ -27,8 +27,8 @@ Target akhirnya adalah model komponen yang memungkinkan suatu instance:
 Contoh pintu harus dapat digambarkan sebagai satu komponen yang punya tampilan
 pintu dan efek bukaan pada dinding yang dipilih. Pengguna tidak seharusnya harus
 menduplikasi geometri bukaan dan merakit Boolean terpisah secara manual hanya
-agar relasi itu bekerja. Bentuk sintaks dan apakah hasil dimodelkan sebagai
-geometri turunan, operasi, atau mekanisme lain belum diputuskan.
+agar relasi itu bekerja. Arah sintaks dicatat pada bagian 4. Bentuk hasil
+geometri dan kontrak referensinya masih perlu dibakukan.
 
 Kasus pembanding non-arsitektur adalah klem yang dipasang pada plat dan
 memerlukan satu atau lebih lubang pemasangan pada plat. Ini membantu memastikan
@@ -66,15 +66,46 @@ menyelesaikan tugas umum.
 - Model fitur harus umum. Ia tidak boleh dinamai atau dirancang sebagai fitur
   pintu saja.
 
-### Yang belum diputuskan
+### Arah desain yang disepakati
 
-- Daftar tipe efek yang menjadi scope awal.
-- Apakah komponen mendeklarasikan efeknya pada definisi, pada instance, atau
-  keduanya.
-- Cara menyatakan target, anchor/kontak, dan ruang koordinat efek.
-- Cara hasil efek bergabung dengan geometry target tanpa menghilangkan identity,
-  metadata, referensi, dan kemampuan mengedit source.
-- Aturan komposisi ketika banyak komponen memengaruhi target yang sama.
+- Efek dideklarasikan dalam definisi komponen melalui `effects`. Setiap efek
+  menyebut `operation`, `target`, dan `tools`. Operasi awal adalah
+  `subtract` dan `union` sesuai batas Boolean 2D.
+- Target diberikan melalui parameter bernama bebas. `host` dalam contoh
+  hanyalah nama parameter biasa, tanpa arti khusus dalam DSL. Instance
+  mengikat referensi objek melalui `params`.
+- Arah tipe referensi objek adalah `objectRef`. Referensi diteruskan sebagai
+  referensi objek RelGeo. Operasi Boolean memeriksa kelayakan geometri
+  operand sesuai kontrak ClosedShape yang sudah berlaku.
+- `place` menentukan posisi komponen. Pengikatan target melalui `params`
+  terpisah dari penempatan. Alat efek adalah geometri komponen yang mengikuti
+transformasi instance.
+- Penamaan tipe parameter kanonis menggunakan lower camelCase. `pathRef`
+  adalah nama kanonis untuk tipe lintasan yang sebelumnya bernama
+  `path-ref`. Ejaan lama tetap diterima sebagai alias kompatibilitas.
+  `objectRef` tersedia sebagai amendemen DSL v0.5.
+- **Sumber dan hasil.** Geometri sumber target tetap utuh untuk anchor
+  placement. Efek menghasilkan geometri turunan. Pengukuran geometri seperti
+  `area(plate)` membaca hasil, dan ekspor menampilkan hasil. Identity target
+  tetap stabil.
+- **Urutan efek.** Untuk target yang sama, gabungkan semua `union` dahulu,
+  lalu terapkan semua `subtract`. Urutan penulisan YAML tidak menentukan hasil.
+- **Banyak target.** Array atau collection referensi diproses per target secara
+  independen. Referensi target duplikat ditolak dengan diagnostic yang jelas.
+  Binding menerima array referensi atau identity collection berisi referensi.
+- Fitur ditambahkan pada DSL v0.5 melalui amendemen kontrak aktif. Dokumen
+  v0.5 yang sudah valid harus tetap kompatibel.
+
+### Batas implementasi dan pengembangan berikutnya
+
+- Parameter target tanpa default wajib diikat. Operasi Boolean memvalidasi
+  kelayakan geometri referensi.
+- Hasil mengikuti kontrak Boolean multi. Metadata dan visibility mengikuti
+  target, sedangkan geometri component mempertahankan pengaturannya sendiri.
+- Transformasi component bertingkat diterapkan sekali. Bounds placement untuk
+  component berefek mencakup geometri internal yang tersembunyi.
+- Pengembangan inspector dan bukti CI lintas-repo dapat dilanjutkan setelah
+  verifikasi lokal. Status aktual dicatat pada bagian 13.
 
 ## 3. Audit kontrak dan implementasi sekarang
 
@@ -182,11 +213,10 @@ umum, atau model inti tersendiri; bagaimana komponen pintu ditempatkan dan
 ditampilkan; serta apakah relasi dapat dinyatakan dari sisi host, instance,
 atau keduanya.
 
-Brainstorming menilai kedua pendekatan berpotensi hidup berdampingan karena
-melayani kebutuhan berbeda. Rencana ini belum mengadopsi kesimpulan tersebut:
-Tahap 0 harus membandingkan apakah keduanya dapat berbagi model normatif,
-apakah salah satunya cukup sebagai demonstrator, dan apakah salah satunya
-sebaiknya tetap sebagai kemungkinan API tingkat tinggi di kemudian hari.
+Brainstorming menilai kedua pendekatan berpotensi hidup berdampingan.
+Arah desain bagian 4 memakai efek dalam komponen dengan parameter referensi.
+API host semantik seperti `wall/openings` dapat dikaji kelak dan tidak menjadi
+bagian wajib implementasi ini.
 
 Audit ini bukan bukti bahwa bentuk komponen tertentu sebagai operand Boolean
 sudah didukung end-to-end. Reference scope, validasi tipe, transform instance,
@@ -204,30 +234,134 @@ Implementasi dan spec harus membedakan hal-hal berikut secara eksplisit:
 | Placement/attachment | Cara menentukan posisi atau orientasi instance terhadap scene/anchor target. Placement sendiri tidak berarti target berubah. |
 | Target | Object yang menerima efek dari instance. Target bukan sekadar geometri yang dipakai untuk menghitung posisi. |
 | Effect | Perilaku deklaratif yang mengubah hasil geometri/presentasi/relasi target sesuai tipe effect yang disetujui. |
-| Source geometry | Geometri asal target dan geometri pembentuk effect; perlu ada aturan jelas apakah disimpan tetap dan hasilnya diturunkan. |
+| Source geometry | Geometri asal target yang tetap menjadi acuan anchor dan placement. |
 | Resolved result | Scene deterministik yang dikonsumsi renderer, editor, measurement, serta exporter. |
 
-Nama seperti `effect`, `host`, `target`, atau bentuk field lain di tabel ini
-hanya istilah pembahasan. Rencana ini belum menetapkan sintaks DSL.
+Nama `host` bebas dipilih oleh pembuat komponen. `target` pada efek
+merujuk nama parameter itu. Sintaks berikut telah dimasukkan ke spec v0.5;
+contoh yang dapat dijalankan tersedia di `fixtures/component-target-effects/`.
 
-### Diagram alur konsep
+### 4.1 Contoh klem pada plat
+
+```yaml
+version: 0.5
+
+scene:
+  unit: mm
+  autoSize: true
+  padding: 5
+
+components:
+  clamp:
+    parameters:
+      holeDiameter:
+        type: length
+        default: 8mm
+      host:
+        type: objectRef
+
+    objects:
+      body:
+        type: rect
+        size: [holeDiameter + 10mm, holeDiameter + 10mm]
+        place: { center: [0mm, 0mm] }
+        meta: { fill: "none", stroke: "#334155" }
+
+      holeObject:
+        type: circle
+        center: body.center
+        radius: holeDiameter / 2
+
+    effects:
+      mountingHoles:
+        operation: subtract
+        target: host
+        tools: [holeObject]
+
+objects:
+  plate:
+    type: rect
+    size: [120mm, 70mm]
+    place: { topLeft: [0mm, 0mm] }
+    meta: { fill: "none", stroke: "#64748b" }
+
+  clamp1:
+    type: component
+    use: clamp
+    params:
+      holeDiameter: 8mm
+      host: plate
+    place: { center: plate.center }
+```
+
+Pada contoh ini `holeObject` menjadi alat pemotong plat. `body` digambar
+sebagai outline. Jika badan klem sendiri harus memiliki lubang geometris,
+definisi badan perlu menyatakannya sesuai kontrak `holes` atau operasi
+geometri yang berlaku. Efek target tidak otomatis melubangi badan komponen.
+
+`host: plate` mengikat target. `place.center` menempatkan komponen pada
+pusat plat. Perubahan diameter atau posisi klem harus menghitung ulang
+geometri alat dan hasil target. Penempatan pada suatu objek tanpa binding
+target tidak menimbulkan efek.
+
+Untuk `union`, bentuk efek mengikuti pola yang sama. Misalnya, di dalam
+definisi komponen yang memiliki objek internal `reinforcementShape`
+
+```yaml
+effects:
+  reinforcement:
+    operation: union
+    target: host
+    tools: [reinforcementShape]
+```
+
+Geometri target dan alat harus memenuhi batas ClosedShape untuk Boolean.
+Nama efek seperti `mountingHoles` dan `reinforcement` dipilih oleh pembuat
+komponen. Satu komponen dapat mendeklarasikan beberapa efek bernama.
+
+### 4.2 Tipe referensi dan validasi
+
+| Kebutuhan | Arah sintaks | Status |
+| --- | --- | --- |
+| Satu referensi objek | `type: objectRef` | Diterapkan. |
+| Array referensi | `type: array`, nilai berupa daftar referensi | Diterapkan; setiap referensi diproses independen. |
+| Collection referensi | `type: collection`, identity collection dengan `children` | Diterapkan; tiap objek anggota menerima efek. |
+
+`object` yang sudah ada tetap bermakna data terstruktur. `objectRef`
+menyatakan referensi objek RelGeo. Tipe referensi tidak otomatis menjamin
+semua objek sah untuk setiap operasi. `subtract` dan `union` memvalidasi
+ClosedShape serta batas Boolean yang berlaku pada target dan alat.
+Untuk target jamak, setiap target menerima efek secara independen.
+Referensi duplikat ditolak. Collection menunjuk object anggota, sedangkan hasil
+multipart mengikuti kontrak Boolean `multi`.
+
+### 4.3 Hasil dan dependensi
+
+Geometri sumber target dipertahankan untuk referensi anchor dan placement.
+Efek menghasilkan geometri turunan dengan identity target yang stabil.
+`plate.center` membaca sumber. `area(plate)` membaca hasil geometri. Diagram
+berikut menggambarkan dependensi yang disepakati dan tidak menentukan
+representasi internal.
 
 ```mermaid
 flowchart LR
-  D[Definisi komponen] --> I[Instance + parameter]
-  I --> P[Placement / hubungan spasial]
-  I --> E[Effect yang dideklarasikan]
-  T[Objek target] --> E
-  E --> R[Hasil target turunan]
-  T --> R
-  I --> V[Geometri dan presentasi komponen]
+  P[Geometri sumber plate] --> I[Placement clamp]
+  I --> H[Geometri holeObject]
+  P --> B[Boolean subtract]
+  H --> B
+  B --> R[Hasil plate berlubang]
+  I --> V[Presentasi komponen]
   R --> S[Resolved scene]
   V --> S
   S --> C[Preview, measurement, export]
 ```
 
-Diagram ini menunjukkan konsep yang harus diselidiki; ia bukan keputusan bahwa
-hasil mesti diimplementasikan dengan bentuk node atau tahapan internal itu.
+Anchor sumber menghindari siklus ketika placement komponen merujuk target
+yang dipengaruhi komponen tersebut. Untuk beberapa efek pada satu target,
+hasil dihitung sebagai `(sumber ∪ semua union) − semua subtract`. Lubang tetap
+terbuka jika bertemu geometri tambahan. Urutan deklarasi komponen tidak
+memengaruhi hasil. Metadata dan referensi bagian hasil multipart masih perlu
+dibakukan.
 
 ## 5. Tujuan
 
@@ -264,7 +398,7 @@ hasil mesti diimplementasikan dengan bentuk node atau tahapan internal itu.
   fixtures, consumer, editor, renderer/export, dokumentasi, versioning, serta
   bukti lintas-platform.
 
-### Batas awal yang disarankan untuk dievaluasi
+### Batas awal dan hal yang perlu diverifikasi
 
 - Mulai dari geometri 2D dan ClosedShape karena Boolean aktif saat ini dibatasi
   pada ClosedShape 2D.
@@ -278,36 +412,37 @@ hasil mesti diimplementasikan dengan bentuk node atau tahapan internal itu.
 - Pastikan komponen tetap menyumbang geometri/presentasinya sendiri di samping
   hasil Boolean target, dengan aturan yang mencegah penggambaran ganda atau
   kehilangan bagian visual yang memang dimaksudkan.
-- Pertahankan source target sebagai data yang dapat ditelusuri; nilai apakah
-  hasil effect merupakan geometri turunan atau bentuk lain pada tahap keputusan.
+- Pertahankan source target untuk anchor dan placement. Hasil efek merupakan
+  geometri turunan dengan identity target yang stabil.
 - Hindari menjadikan contoh denah rumah sebagai satu-satunya vocabulary domain.
 
-Ini batas perencanaan untuk dievaluasi, bukan keputusan scope final. Jangan
-memperluas ke 3D solid modeling, BIM semantics, material/manufacturing behavior,
-atau constraint solver penuh tanpa keputusan scope terpisah.
+Batas Boolean 2D dan operasi `subtract` serta `union` sudah dikonfirmasi.
+Detail representasi dan parity masih perlu diputuskan. Jangan memperluas ke 3D
+solid modeling, BIM semantics, material/manufacturing behavior, atau constraint
+solver penuh tanpa keputusan scope terpisah.
 
 ## 7. Daftar keputusan untuk mematangkan rencana
 
-Implementor harus menemukan jawabannya di rencana/decision record sebelum
-menulis kontrak normatif. Agen dapat membuat rekomendasi berbasis audit, tetapi
-keputusan produk di bawah perlu dibakukan sebagai requirement yang jelas.
+Tabel ini mencatat keputusan desain. Kontrak normatif terdapat pada
+`spec/id/geometry/15-composition-objects.md` dan
+`spec/id/syntax/07-type-system.md`. Status implementasi lokal ada di bagian 13.
 
-| ID | Pertanyaan keputusan | Bahan yang perlu dikaji | Status |
-| --- | --- | --- | --- |
-| D1 | Bagaimana mendefinisikan “behavior” component agar scope awal terbatas pada Boolean `subtract` dan `union`, tetapi tidak mengunci kemungkinan relasi/effect lanjutan? | Use case denah dan mekanis; boundary renderer/core. | Scope awal dikonfirmasi; kontrak umum terbuka |
-| D2 | Bagaimana `subtract` dan `union` dinyatakan dan dikomposisikan untuk satu atau beberapa target serta object operand? Apakah semantics-nya mengikuti operasi Boolean yang ada atau memerlukan batas tambahan? | Boolean operands, ClosedShape, door/wall, clamp/plate, connected pipe outline. | Terbuka |
-| D3 | Target ditentukan pada definisi component, pada setiap instance, atau dapat diwariskan/dioverride? Bagaimana satu component bekerja pada banyak target? | Reuse dan parameter contract. | Terbuka |
-| D4 | Apakah placement dan target attachment satu konsep atau dua relasi terpisah? Apakah peletakan pada anchor memosisikan cutter otomatis? | Placement spec, anchors, coordinate frames. | Terbuka |
-| D5 | Effect memakai object internal komponen, effect geometry khusus, atau keduanya? Bagaimana `exports` membuka shape sebagai operand tanpa mengekspos seluruh internals? | Component scope dan exported APIs. | Terbuka |
-| D6 | Bagaimana target dipertahankan: source geometry relasional dengan render geometry turunan (seperti post-processing cutout), host-owned openings, object dengan geometry hasil, atau model lain? | Brainstorming 2026-05-26; identity, references, editor UX, compatibility. | Terbuka |
-| D7 | Bagaimana transforms component/child diterapkan terhadap target, terutama transform instance yang saat ini berada pada wrapper component? | Resolver output tree dan boolean operand coordinates. | Terbuka |
-| D8 | Bagaimana beberapa effects pada target yang sama diurutkan/digabung? Apakah order tidak bermakna, dependency-driven, atau dinyatakan eksplisit? | Graph semantics, deterministic resolution, failure cases. | Terbuka |
-| D9 | Target apa yang boleh menerima effect dan bagaimana kontur terbuka, tertutup, sudah berlubang, multipart, atau invalid ditangani? | ClosedShape boundary, topology and errors. | Terbuka |
-| D10 | Bagaimana efek gagal dilaporkan dan apakah satu kegagalan membatalkan seluruh dokumen atau hanya hasil target terkait? | Existing resolver error model dan editor diagnostics. | Terbuka |
-| D11 | Style/metadata/role/visibility apa yang diwarisi oleh target hasil dan bagian geometri komponen? | Metadata resolution dan display policy Decision 12. | Terbuka |
-| D12 | Bagaimana update parameter/target/placement menjaga ID, annotation references, dimensions, component exports, dan undo/editability? | Identity dan editor behavior. | Terbuka |
-| D13 | Surface dan parity apa yang required pada rilis pertama: spec/core, TS renderer/CLI, Playground, Flutter, dan exporter? | Dependency graph dan repository owners. | Terbuka |
-| D14 | Kontrak DSL/schema version apa yang diperlukan, dan apakah fitur dapat masuk compatibility line aktif? | Plan 02 dan compatibility matrix. | Terbuka |
+| ID | Keputusan atau pertanyaan | Status |
+| --- | --- | --- |
+| D1 | Efek komponen memakai `effects`; scope awal Boolean `subtract` dan `union`. Bagaimana memperluas jenis efek kelak? | Arah dan scope disepakati. Batas ekstensi perlu dirinci. |
+| D2 | Efek menyebut `operation`, `target`, dan `tools`. Setiap target jamak menerima efek secara independen. | Disepakati. |
+| D3 | Definisi komponen mendeklarasikan parameter referensi dengan nama bebas. Instance mengikatnya melalui `params`. Array dan collection diproses per target, referensi duplikat ditolak. | Target tanpa default wajib diikat. Collection merujuk objek melalui children. |
+| D4 | `place` dan pengikatan target independen. Apakah tersedia kemudahan penempatan pada anchor target? | Independensi diterapkan. Sintaks tambahan dapat dibahas terpisah. |
+| D5 | `tools` dapat merujuk objek internal komponen. Apakah alat perlu diekspor untuk diakses dari luar? | Efek dapat memakai objek internal. Referensi publik tetap mengikuti `exports`. |
+| D6 | Sumber target tetap utuh untuk anchor dan placement. Efek menghasilkan geometri turunan yang dibaca pengukuran dan ekspor. Identity target stabil. | Hasil mengikuti metadata target dan kontrak Boolean multi. |
+| D7 | Alat mengikuti placement dan transform instance. Bagaimana ruang koordinat dan transform child ditetapkan? | Transform tiap instance dan alat diterapkan sekali, termasuk component bertingkat. |
+| D8 | Pada tiap target, gabungkan semua `union` dahulu, lalu semua `subtract`. Urutan YAML tidak memengaruhi hasil. | Disepakati. |
+| D9 | Operasi memvalidasi target dan alat sesuai batas Boolean ClosedShape. Bagaimana hasil kosong, multipart, atau invalid dipropagasikan? | Mengikuti Boolean multi dan diagnostics resolver. |
+| D10 | Bagaimana kegagalan efek dilaporkan dan apa dampaknya pada hasil lain? | Kegagalan dilaporkan oleh validasi atau resolver. |
+| D11 | Style, role, dan visibility apa yang berlaku pada target hasil serta geometri komponen? | Hasil mengikuti target. Visibility alat tidak menonaktifkan efek. |
+| D12 | Identity target stabil. Anchor membaca sumber dan pengukuran geometri membaca hasil. Bagaimana undo dan referensi bagian multipart bekerja? | Identity dan pembacaan diterapkan. UX undo lanjutan dapat dikembangkan terpisah. |
+| D13 | Surface dan parity apa yang wajib dibuktikan pada rilis pertama? | Resolver TS/Dart, SVG, editor, dan diagnostik diuji lokal. Bukti CI dan publikasi npm tersedia, tindak lanjut deployment masih terbuka. |
+| D14 | Fitur masuk DSL v0.5 melalui amendemen kontrak aktif. | Versi disepakati. Uji regresi kompatibilitas dokumen lama tetap wajib. |
 
 ## 8. Urutan kerja setelah keputusan dibakukan
 
@@ -316,103 +451,107 @@ menjadi task kecil dengan artefak serta gate yang jelas.
 
 ### Tahap 0 — Use case dan audit dependency
 
-- [ ] Susun user journeys umum selain contoh pintu, termasuk klem dengan lubang
+- [x] Susun user journeys umum selain contoh pintu, termasuk klem dengan lubang
   pemasangan pada plat, lalu pilih demonstrator minimum yang paling banyak
   menguji semantics dan memastikan model tidak terikat pada `wall/openings`.
-- [ ] Rekonsiliasikan alternatif historis post-processing cutout dan
-  smart-host/openings dengan kebutuhan saat ini; petakan manfaat, batas,
-  dependency/identity implications, serta kemungkinan hubungan keduanya.
-  Tandai apa yang masih relevan, tidak dipilih, atau ditunda sebelum
-  mengusulkan arsitektur baru.
-- [ ] Audit source contracts: component scope, exports, resolved child tree,
+- [x] Rekonsiliasikan alternatif historis post-processing cutout dan
+  smart-host/openings dengan arah desain bagian 4. Catat manfaat yang masih
+  relevan dan konsekuensi identity/dependency; API host semantik ditunda.
+- [x] Audit source contracts: component scope, exports, resolved child tree,
   transforms, dependency sorting, ClosedShape, Boolean, references/anchors,
   measurement, semantic projection, editor inspector, render/export.
-- [ ] Catat batas bukti saat ini dan pemilik source of truth tiap lapisan.
+- [x] Catat batas bukti saat ini dan pemilik source of truth tiap lapisan.
 
 ### Tahap 1 — Keputusan produk dan semantics
 
-- [ ] Tutup D1–D14 atau tandai secara eksplisit mana yang tidak diperlukan pada
-  demonstrator dan ditunda.
-- [ ] Tetapkan invariants: deterministic order, source/result identity,
+- [x] Gunakan keputusan D1–D9 yang sudah dicatat. Tutup detail
+  D1–D14 yang terbuka atau tandai keputusan yang ditunda beserta alasannya.
+- [x] Tetapkan invariants: deterministic order, source/result identity,
   transform spaces, error behavior, visibility/style, and compatibility.
-- [ ] Perbarui rencana ini atau buat Decision record dengan daftar keputusan
+- [x] Perbarui rencana ini atau buat Decision record dengan daftar keputusan
   yang diterima, alasan, alternatives rejected, serta deferred items.
-- [ ] Jangan menganggap contoh pintu menyetujui sintaks atau data model tertentu.
+- [x] Jangan menganggap contoh pintu menyetujui sintaks atau data model tertentu.
 
 ### Tahap 2 — Spec dan compatibility gate
 
-- [ ] Rancang DSL/schema untuk relasi target dan effect setelah semantics
-  dibakukan.
-- [ ] Amend spec geometry/composition dan reference/operation rules; tambahkan
+- [x] Turunkan contoh bagian 4.1 menjadi DSL/schema normatif setelah semantik
+  hasil, referensi, dan error dibakukan. Tambahkan `objectRef` ke katalog tipe,
+  validator, schema editor, dan pengujian.
+- [x] Amend spec geometry/composition dan reference/operation rules; tambahkan
   contoh umum dan contoh pintu/dinding.
-- [ ] Tetapkan kompatibilitas dokumen lama, version gating, validation dan error
+- [x] Tetapkan kompatibilitas dokumen lama, version gating, validation dan error
   codes sebelum implementasi lintas-consumer.
 
 ### Tahap 3 — Resolver dan geometry engine
 
-- [ ] Bangun dependency graph yang mencakup target serta effect tanpa siklus
-  tersembunyi.
-- [ ] Resolve component-local geometry, instance parameters, placement and
-  transforms into the declared effect coordinate space.
-- [ ] Terapkan effect ke derived target/result sesuai semantics yang disetujui.
-- [ ] Tambahkan errors untuk target tidak ditemukan/tidak didukung, shape tidak
-  tertutup, hasil kosong/multipart, topology invalid, dan dependency cycle.
+- [x] Bangun dependency graph yang mencakup binding parameter, sumber target,
+  placement, alat, serta hasil efek tanpa siklus tersembunyi.
+- [x] Proses tiap target secara independen, tolak referensi duplikat, dan
+  pastikan `union` diterapkan sebelum `subtract` tanpa bergantung urutan YAML.
+- [x] Resolve geometri lokal, parameter instance, placement, dan transform
+  alat ke ruang koordinat efek yang disepakati.
+- [x] Terapkan effect ke derived target/result sesuai semantics yang disetujui.
+- [x] Tambahkan diagnostics untuk target tidak ditemukan/tidak didukung, shape
+  tidak tertutup, topology invalid, dan dependency cycle. Tangani hasil kosong
+  atau multipart sesuai kontrak Boolean yang ditetapkan.
 
 ### Tahap 4 — Conformance, consumer, dan editor
 
-- [ ] Tambahkan shared fixtures untuk satu component effect, target unchanged
-  atau derived sesuai keputusan, beberapa component pada target sama, parameter
-  refresh, transform, and invalid cases.
-- [ ] Konformansikan core dan CLI/TypeScript consumer; integrasikan semantic
+- [x] Tambahkan shared fixtures untuk `subtract` dan `union`, binding
+  `objectRef`, anchor sumber dan pengukuran hasil, beberapa komponen pada
+  target sama dengan urutan YAML berbeda, target jamak dan duplikat, perubahan
+  parameter, transform, serta referensi atau tipe yang invalid.
+- [x] Konformansikan core dan CLI/TypeScript consumer; integrasikan semantic
   scene/result ke SVG Renderer dan Exporter.
-- [ ] Integrasikan Playground dan Flutter dengan inspeksi relasi target/effect,
+- [x] Integrasikan Playground dan Flutter dengan inspeksi relasi target/effect,
   pemilihan target, diagnostics, dan cara membedakan source dari result.
-- [ ] Tinjau alur authoring untuk pengguna denah/gambar teknik: contoh,
+- [x] Tinjau alur authoring untuk pengguna denah/gambar teknik: contoh,
   penyelesaian tugas, inspector, visualisasi relasi, dan pesan error harus
   menjelaskan maksud serta status hubungan tanpa mewajibkan pemahaman awal
   tentang Boolean atau dependency graph.
-- [ ] Pertahankan hasil yang setara di semua surface tanpa mensyaratkan raw SVG
+- [x] Pertahankan hasil yang setara di semua surface tanpa mensyaratkan raw SVG
   equality jika kontrak parity hanya semantic.
 
 ### Tahap 5 — Bukti, release, dan dokumentasi
 
 - [ ] Jalankan gate sesuai dependency graph dan catat repo/commit/CI/artifact
   yang benar-benar menjadi bukti.
-- [ ] Verifikasi fixture dan tampilan demonstrator end-to-end pada Playground
-  dan Flutter; verifikasi hasil ekspor secara terpisah.
-- [ ] Update capability catalog, examples, reference docs, README/release notes,
+- [ ] Verifikasi demonstrator terpasang end-to-end pada Playground dan Flutter
+  di revisi hosted. Fixture, tes browser Playground, widget Flutter, dan
+  pemeriksaan ekspor lokal telah lulus.
+- [x] Update capability catalog, examples, reference docs, README/release notes,
   migration, dan compatibility matrix.
 - [ ] Rilis hanya setelah spec, core, renderer/exporter, serta surface yang
   dinyatakan supported lulus gate dan versioning disetujui proses repo.
 
 ## 9. Kriteria penerimaan fitur
 
-- [ ] Ada sintaks/kontrak normatif yang membuat instance component menyatakan
+- [x] Ada sintaks/kontrak normatif yang membuat instance component menyatakan
   target dan effect dengan semantics terdefinisi.
-- [ ] Contoh pintu menunjukkan geometri pintu sekaligus opening pada target
+- [x] Contoh pintu menunjukkan geometri pintu sekaligus opening pada target
   dinding tanpa operasi cutout terpisah yang harus dirakit pengguna.
-- [ ] Contoh mekanis menunjukkan `subtract` untuk lubang klem pada plat serta
+- [x] Contoh mekanis menunjukkan `subtract` untuk lubang klem pada plat serta
   `union` untuk geometri komponen yang perlu menjadi outline area tersambung;
   masing-masing mempertahankan gambar komponen yang memang diperlukan.
-- [ ] Kontrak membatasi effect awal pada `subtract` dan `union` target-aware;
+- [x] Kontrak membatasi effect awal pada `subtract` dan `union` target-aware;
   jenis effect lain tidak tersirat sebagai didukung.
-- [ ] Kontrak mencakup perilaku komponen target-aware non-pintu atau menjelaskan
+- [x] Kontrak mencakup perilaku komponen target-aware non-pintu atau menjelaskan
   extensibility boundary yang sengaja disimpan.
-- [ ] Mengubah parameter, posisi/orientasi, atau target menghasilkan update
+- [x] Mengubah parameter, posisi/orientasi, atau target menghasilkan update
   deterministic dan mempertahankan hubungan serta identity sesuai keputusan.
-- [ ] Dua atau lebih effects pada target yang sama memberi hasil deterministic
+- [x] Dua atau lebih effects pada target yang sama memberi hasil deterministic
   atau diagnostic eksplisit sesuai policy.
-- [ ] Target yang tidak valid, effect yang gagal, dan cycles menghasilkan error
+- [x] Target yang tidak valid, effect yang gagal, dan cycles menghasilkan error
   yang actionable; tidak ada fallback visual diam-diam yang menyembunyikan
   kegagalan geometri.
-- [ ] Source geometry, result geometry, metadata/style/visibility, measurement,
+- [x] Source geometry, result geometry, metadata/style/visibility, measurement,
   dan reference behavior jelas serta tercermin di DSL/spec.
-- [ ] Core/CLI, renderer/export, Playground, dan Flutter memenuhi scope parity
+- [x] Core/CLI, renderer/export, Playground, dan Flutter memenuhi scope parity
   yang ditetapkan; gap tidak disamarkan.
-- [ ] Fixture positif, negatif, perubahan parameter, transform, multi-effect,
+- [x] Fixture positif, negatif, perubahan parameter, transform, multi-effect,
   serta regression dokumen lama lulus pada setiap surface yang dinyatakan
   supported.
-- [ ] Dokumentasi menjelaskan kemampuan ini secara umum; pintu hanya menjadi
+- [x] Dokumentasi menjelaskan kemampuan ini secara umum; pintu hanya menjadi
   salah satu contoh.
 
 ## 10. Batas dan risiko yang harus ditangani
@@ -445,3 +584,64 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 | --- | --- |
 | 2026-12-13 | Rencana awal dibuat setelah audit: Boolean subtract dan component/placement sudah tersedia terpisah; interaksi component-to-target yang deklaratif belum ditemukan dalam spec, contoh, atau rencana fitur. |
 | 2026-12-13 | Scope awal diperjelas menjadi efek Boolean target-aware `subtract` dan `union`, dengan use case denah dan mekanis; semantics serta sintaksnya tetap perlu dirancang. |
+| Pembaruan desain | Mencatat arah `effects`, parameter `objectRef` bernama bebas, binding melalui `params`, pemisahan placement, contoh klem, penamaan tipe, dan keputusan yang masih terbuka. |
+| Keputusan versi | Fitur masuk DSL v0.5. |
+| Keputusan sumber, urutan, dan target jamak | Anchor membaca sumber, pengukuran membaca hasil, `union` mendahului `subtract`, dan setiap target diproses independen dengan penolakan duplikat. |
+
+## 13. Status implementasi
+
+| Bagian | Status | Bukti lokal |
+| --- | --- | --- |
+| Spec v0.5 dan `objectRef` | Selesai lokal | Spec `3f43e18`, pemeriksaan vocabulary dan snapshot Flutter |
+| Resolver TypeScript dan Dart | Selesai lokal | `core/src/__tests__/target-effects.test.ts`, `flutter/test/target_effects_test.dart` |
+| Target jamak, union/subtract, sumber anchor, component bertingkat | Selesai lokal | `fixtures/component-target-effects/` dan tes kedua resolver |
+| SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
+| Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
+| CI hosted dan publikasi npm | Lulus dan terverifikasi | CI workspace dan child lulus; registry 12/12, integrasi publik 53/53 |
+| Merge, refresh consumer, Pages dan promosi capability | Menunggu | PR kandidat dan tindak lanjut deployment perlu disinkronkan |
+
+Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
+bertingkat, penolakan referensi duplikat, dan pemeriksaan lubang pada SVG.
+Suite core lulus 623 tes. Suite Flutter penuh lulus 468 tes sebelum penambahan
+dua tes fixture terarah; seluruh 9 tes efek komponen Flutter kemudian lulus.
+Lint TypeScript, analisis Dart pada file yang diubah, pemeriksaan spec,
+snapshot, dan graph dependensi juga lulus. Gate workspace dijalankan kembali
+dengan Node 24.21.0 sesuai toolchain CI. Staging fixture Flutter mencakup
+fixture efek komponen untuk pengujian pada checkout terpisah.
+
+Inspector menampilkan relasi efek dan menawarkan target tertutup pada objek
+tingkat dokumen. Pemilihan menulis binding parameter ke sumber YAML setelah
+validasi. Placement tetap mengikuti deklarasi semula. Pengujian browser
+memverifikasi perubahan target dan pelestarian komentar. Tes widget Flutter
+memverifikasi alur pemilihan. Kandidat berada pada branch
+`codex/plan-18-target-effects` di setiap repo terkait.
+
+Gate integrasi lokal dengan Node 24.21.0 lulus 40/40 pada workspace
+`235835a78626843778beafdbf3e8988e14e3ab11`. Konformansi Flutter penuh
+lulus 476 tes. Audit release lulus 106/106 dan kelima tarball kandidat
+lulus smoke di consumer terpisah.
+
+Pada revisi workspace tersebut, [CI Integration](https://github.com/relgeo/workspace/actions/runs/50576532307)
+meluluskan verify, konformansi Flutter, serta build dan tes native Linux,
+Windows, dan macOS. [CI Flutter](https://github.com/relgeo/flutter/actions/runs/50576494687)
+juga lulus. Setelah pemilik menerbitkan paket, verifikasi registry lulus
+12/12 dan integrasi publik lokal lulus 53/53. [CI workspace pada percobaan
+kedua](https://github.com/relgeo/workspace/actions/runs/50577340871) lulus
+pada `b1908d003317c38698e16be33da0feacdf8eb611`, termasuk gate publik dan
+build native. Merge kandidat, refresh consumer, serta bukti Pages tetap terbuka.
+
+PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653),
+[spec](https://github.com/relgeo/spec/pull/3),
+[geometry](https://github.com/relgeo/geometry/pull/3),
+[core](https://github.com/relgeo/core/pull/3),
+[renderer](https://github.com/relgeo/renderer-svg/pull/6),
+[language service](https://github.com/relgeo/language-service/pull/3),
+[CLI](https://github.com/relgeo/cli/pull/2),
+[Playground](https://github.com/relgeo/playground/pull/13), dan
+[Flutter](https://github.com/relgeo/flutter/pull/6). CI kandidat child lulus
+pada revisi yang tercatat di baseline.
+
+Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
+Paket telah dipublikasikan dan SHA sumber terverifikasi. Pemilihan target
+langsung tersedia di inspector Playground dan Flutter. Status merge serta
+refresh consumer mengikuti bukti CI dan deployment berikutnya.

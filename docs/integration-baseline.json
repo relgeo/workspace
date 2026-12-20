@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-20",
-  "rootRevision": "0afcec2ea9d8559484406c5d002cb8a4635a1c78",
+  "rootRevision": "aa5fb7170e0466afedc8d5f80ebc6553c0d7d26b",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "6e8f0ccc836d4961dc7678903613889cfe4bd4ed",
+      "revision": "4a117c3440ad711cd46a18a166e0c776153c4a70",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -43,14 +43,14 @@
     },
     {
       "path": "spec",
-      "revision": "2890909db35ba63646260053a03c1e331d95875c"
+      "revision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393"
     },
     {
       "path": "core",
-      "revision": "1f90b503a1c178484717a780c5332f142cf48c26",
+      "revision": "d150ef28628bf44e2663a968b336d75375df2411",
       "package": {
         "name": "@relgeo/core",
-        "version": "0.5.5"
+        "version": "0.5.6"
       }
     },
     {
@@ -63,26 +63,26 @@
     },
     {
       "path": "language-service",
-      "revision": "563864f7b62edee44722ed40c2e76621f568bb89",
+      "revision": "cbcb70e419dd61d3c6f7517bcd60b2adfd2a28b0",
       "package": {
         "name": "@relgeo/language-service",
-        "version": "0.5.3"
-      }
-    },
-    {
-      "path": "renderer-svg",
-      "revision": "908a88034b4309810dd1cd6e71e51b9d38b12705",
-      "package": {
-        "name": "@relgeo/renderer-svg",
         "version": "0.5.4"
       }
     },
     {
+      "path": "renderer-svg",
+      "revision": "f4239cd880a8bd391141b6498537bcb4d08376f1",
+      "package": {
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      }
+    },
+    {
       "path": "cli",
-      "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
+      "revision": "c03372646f70f807a48f4204d8c3f4e7bf4f0dcc",
       "package": {
         "name": "@relgeo/cli",
-        "version": "0.5.3"
+        "version": "0.5.4"
       }
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "1ac7babc7450219f6889770bec05f778a31f78e0"
+      "revision": "6638ab15cfd029d6af1876ca9a74e6df11407c26"
     },
     {
       "path": "mcp",

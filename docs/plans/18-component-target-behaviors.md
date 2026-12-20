@@ -596,17 +596,23 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 | Target jamak, union/subtract, sumber anchor, component bertingkat | Selesai lokal | `fixtures/component-target-effects/` dan tes kedua resolver |
 | SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
 | Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate, ringkasan efek pada inspector Playground dan Flutter |
-| CI hosted, promosi capability, release | Kandidat sudah di-push | Menunggu hasil PR/CI pada revisi yang dipublikasikan; promosi dan release mengikuti evidence |
+| CI hosted, promosi capability, release | Kandidat dan rencana release disiapkan | PR lintas-repo menggunakan graph kandidat; promosi dan release mengikuti evidence CI serta verifikasi registry |
 
 Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
 bertingkat, penolakan referensi duplikat, dan pemeriksaan lubang pada SVG.
 Suite core lulus 623 tes. Suite Flutter penuh lulus 468 tes sebelum penambahan
 dua tes fixture terarah; seluruh 9 tes efek komponen Flutter kemudian lulus.
 Lint TypeScript, analisis Dart pada file yang diubah, pemeriksaan spec,
-snapshot, dan graph dependensi juga lulus. Pengujian Node menggunakan v22,
-sementara workspace mendeklarasikan minimum v24.
+snapshot, dan graph dependensi juga lulus. Gate workspace dijalankan kembali
+dengan Node 24.21.0 sesuai toolchain CI. Staging fixture Flutter mencakup
+fixture efek komponen untuk pengujian pada checkout terpisah.
 
 Inspector menampilkan relasi efek. Pengujian UI interaktif, alur pemilihan
 target di editor, dan bukti lintas-repo pada revisi remote tetap perlu
 dituntaskan sebelum promosi capability atau release. Kandidat diterbitkan pada
 branch `codex/plan-18-target-effects` di setiap repo terkait.
+
+Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
+Paket belum dipublikasikan. Gate registry publik baru dapat lulus setelah
+publikasi manual dan verifikasi paket. Pemilihan target langsung di inspector
+masih terbuka dan perlu diselesaikan sebelum kriteria editor dinyatakan lengkap.

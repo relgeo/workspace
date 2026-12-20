@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-20",
-  "rootRevision": "0afcec2ea9d8559484406c5d002cb8a4635a1c78",
+  "rootRevision": "afc28d78b7953009b44fc9bbd45b95c2d2bfa3b8",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -35,7 +35,7 @@
     },
     {
       "path": "playground",
-      "revision": "8a7fac9c22e096398540bfb2dcfecde8576f369e",
+      "revision": "1d1c081d5937052ac9b595aa345acd58f5257a58",
       "package": {
         "name": "relgeo-playground",
         "version": "0.4.0"
@@ -47,42 +47,42 @@
     },
     {
       "path": "core",
-      "revision": "59a59e88ef2c16a7a889830b76d36defd607a424",
+      "revision": "6ab1b76509294b713013b7b97ede7c9e0fbc641c",
       "package": {
         "name": "@relgeo/core",
-        "version": "0.5.5"
+        "version": "0.5.6"
       }
     },
     {
       "path": "geometry",
-      "revision": "896d43be7c765246bc0420afb20f1bcfb63ce8dc",
+      "revision": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
       "package": {
         "name": "@relgeo/geometry",
-        "version": "0.5.3"
-      }
-    },
-    {
-      "path": "language-service",
-      "revision": "b008b1fd25b13f6decaa5a517b379212d67ff70f",
-      "package": {
-        "name": "@relgeo/language-service",
-        "version": "0.5.3"
-      }
-    },
-    {
-      "path": "renderer-svg",
-      "revision": "b7b29dbcdd6a4d23bddf892b9fbb6af8665b5905",
-      "package": {
-        "name": "@relgeo/renderer-svg",
         "version": "0.5.4"
       }
     },
     {
+      "path": "language-service",
+      "revision": "78017cbd128db156a9d3c9f2bff749654e24aa71",
+      "package": {
+        "name": "@relgeo/language-service",
+        "version": "0.5.4"
+      }
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4",
+      "package": {
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      }
+    },
+    {
       "path": "cli",
-      "revision": "f45d01f295fe87080cd7ed0ac7b68000cb2103fe",
+      "revision": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68",
       "package": {
         "name": "@relgeo/cli",
-        "version": "0.5.3"
+        "version": "0.5.4"
       }
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "4c7f2485757bfabc024ebdeb3367f2065d287b21"
+      "revision": "48480316bd5d8f1fdba251584a16187686ef7e26"
     },
     {
       "path": "mcp",

@@ -348,7 +348,7 @@ for (const entry of entries) {
 }
 
 for (const [consumerPath, dependencies] of Object.entries(matrix.policy.internalDependencyMinimums ?? {})) {
-  const consumer = matrix.packages.find((entry) => entry.path === consumerPath);
+  const consumer = entryByPath.get(consumerPath);
   check(Boolean(consumer), `declared dependency minimum consumer ${consumerPath} exists`);
   if (!consumer) continue;
   const manifest = await readJson(resolve(root, consumerPath, "package.json"));

@@ -15,6 +15,9 @@ Record tidak mengaktifkan publish otomatis. Ia menjadi bukti keputusan dan ledge
 
 ## Baseline yang sudah dicatat
 
+- [`0.5.6.json`](./0.5.6.json) dan [`0.5.6.md`](./0.5.6.md) — kandidat
+  Rencana 18. Publikasi manual dan verifikasi registry masih menunggu.
+
 - [`0.5.0.md`](./0.5.0.md) — baseline publik `0.5.0`, dipublish manual dan diverifikasi setelah publish.
 - [`0.5.0.json`](./0.5.0.json) — snapshot machine-readable yang divalidasi oleh `release:record:check`.
 - [`0.5.1.json`](./0.5.1.json) dan [`0.5.1.md`](./0.5.1.md) — patch release selesai; `core` dan `language-service` tersedia sebagai `0.5.1`, seluruh gate registry/CI dicatat, dan snapshot matrix disimpan untuk audit historis.

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.6",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-20",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Additive v0.5 component target effects and object references. Existing documents remain compatible. Publication is deferred until hosted checks and owner approval.",
+    "approvalStatus": "deferred",
+    "specRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "Candidate only. No packages have been published."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.3"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.5"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.4"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.3"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.3"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.6",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.3",
+      "targetVersion": "0.5.4",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "geometry",
+      "revision": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
+      "summary": "Bounds and resolved anchor support for component effects."
+    },
+    {
+      "path": "core",
+      "revision": "6ab1b76509294b713013b7b97ede7c9e0fbc641c",
+      "summary": "Component target effect resolution and object references."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4",
+      "summary": "Component effect rendering conformance tests and dependency minimums."
+    },
+    {
+      "path": "language-service",
+      "revision": "78017cbd128db156a9d3c9f2bff749654e24aa71",
+      "summary": "Component effect schema and completion."
+    },
+    {
+      "path": "cli",
+      "revision": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68",
+      "summary": "Updated core and renderer dependency minimums."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "pending",
+      "note": "Candidate branches are prepared. Hosted CI, publication and registry verification remain pending."
+    }
+  },
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": true,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": [
+      "candidate merge",
+      "manual npm publication",
+      "registry verification",
+      "public integration",
+      "consumer refresh",
+      "Pages evidence"
+    ]
+  }
+}

@@ -136,13 +136,13 @@
       "path": "playground",
       "name": "relgeo-playground",
       "version": "0.4.0",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "path": "relgeo.github.io",
       "name": "relgeo-docs-site",
       "version": "0.5.0",
-      "status": "pending"
+      "status": "verified"
     }
   ],
   "sourceChanges": [
@@ -241,6 +241,67 @@
           "version": "0.5.5",
           "gitHead": "02ef75608cf3fa21b416c527afc0b93c21192f32",
           "distIntegrity": "sha512-5T3H7F4Vaz92wHE7JYUpk6JVzkuFb9muZdeqbryxRsOhzsLSJ409EZZkV9JUZYmRVziuGCOOdzojeN/pQCSikw=="
+        }
+      ]
+    },
+    "downstreamRefresh": {
+      "pullRequests": [],
+      "rootSyncPullRequests": [],
+      "status": "verified",
+      "consumerRevisions": [
+        {
+          "path": "playground",
+          "repository": "relgeo/playground",
+          "revision": "ae4d93d296e944546249344b9bf0acdedcc49fa4",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.7"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.5"
+            }
+          ],
+          "childCiRunId": "50691352785",
+          "childCiRunUrl": "https://github.com/relgeo/playground/actions/runs/50691352785",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "87f4d3590e0b9f4ec207992d5d3cf9ce2942b3a0",
+          "rootIntegrationRunId": "50692879031",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50692879031",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
+        },
+        {
+          "path": "relgeo.github.io",
+          "repository": "relgeo/relgeo.github.io",
+          "revision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.7"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.5"
+            }
+          ],
+          "childCiRunId": "50691401501",
+          "childCiRunUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50691401501",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "87f4d3590e0b9f4ec207992d5d3cf9ce2942b3a0",
+          "rootIntegrationRunId": "50692879031",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50692879031",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
+        }
+      ],
+      "acceptedRootIntegrations": [
+        {
+          "runId": "50692879031",
+          "runUrl": "https://github.com/relgeo/workspace/actions/runs/50692879031",
+          "revision": "87f4d3590e0b9f4ec207992d5d3cf9ce2942b3a0",
+          "status": "passed"
         }
       ]
     }

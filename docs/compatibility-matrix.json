@@ -7,12 +7,12 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+    "specRevision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
       "compatibilityLine": "0.5",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "errorCodes": [
         "INVALID_SEMANTIC_PROJECTION",
         "INVALID_SEMANTIC_REPLAY"

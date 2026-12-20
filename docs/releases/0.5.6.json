@@ -11,9 +11,9 @@
     "contractChange": "patch-compatible",
     "rationale": "Additive v0.5 component target effects and object references. Existing documents remain compatible. The owner published the packages and hosted candidate checks passed.",
     "approvalStatus": "approved",
-    "specRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+    "specRevision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "The owner completed manual npm publication. All five changed package gitHeads match the recorded source revisions; the two remark packages were retained. Consumer refresh and deployment remain pending."
+    "notes": "The owner published five packages from the recorded source revisions. Their merged source trees are identical to the published revisions. The spec merge has identical content to the original candidate. Consumer refresh and deployment remain pending."
   },
   "releaseOrder": [
     "spec",
@@ -221,7 +221,46 @@
         "localGate": "passed",
         "flutterAndNative": "passed",
         "publicGate": "passed"
-      }
+      },
+      "originalSpecRevision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2",
+      "mergedSource": [
+        {
+          "repository": "relgeo/spec",
+          "run": 50582850671,
+          "revision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/geometry",
+          "run": 50582857788,
+          "revision": "ec3872c53f71adb7d998eaf53de2b3b5a7c87789",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/core",
+          "run": 50582864449,
+          "revision": "d150ef28628bf44e2663a968b336d75375df2411",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/renderer-svg",
+          "run": 50582872703,
+          "revision": "f4239cd880a8bd391141b6498537bcb4d08376f1",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50582879525,
+          "revision": "cbcb70e419dd61d3c6f7517bcd60b2adfd2a28b0",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50582886343,
+          "revision": "c03372646f70f807a48f4204d8c3f4e7bf4f0dcc",
+          "status": "passed"
+        }
+      ]
     },
     "registryVerification": {
       "command": "node scripts/verify-published-packages.mjs --record=0.5.6",

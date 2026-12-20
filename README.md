@@ -15,7 +15,13 @@ Repository ini bukan rumah implementasi utama. Folder pada level root selain `do
 
 ## Status
 
-Workspace ini sudah menjadi baseline publik dan repository anak sudah terhubung sebagai submodule. Paket TypeScript berada pada compatibility line RelGeo DSL `0.5`; baseline package berada pada `0.5.0`, dengan `@relgeo/core` dan `@relgeo/language-service` sudah memiliki patch `0.5.1` di npm.
+Workspace ini mengoordinasikan repository anak sebagai submodule pada compatibility line RelGeo DSL `0.5`. Versi kandidat tercatat di [compatibility matrix](./docs/compatibility-matrix.json). Status publikasi aktual tersedia di [release records](./docs/releases/).
+
+Efek target komponen pada kandidat DSL v0.5 memungkinkan komponen memotong
+atau menambahkan geometri pada objek yang dirujuk melalui parameter
+`objectRef`. Lihat [Rencana 18](./docs/plans/18-component-target-behaviors.md),
+[fixture klem](./fixtures/component-target-effects/clamp.yaml), dan
+[rencana release 0.5.6](./docs/releases/0.5.6.md).
 
 Toolchain Node lokal dipin pada `24.21.0` melalui [.node-version](./.node-version). Gunakan nvm, mise, asdf, atau pengelola versi lain yang membaca file tersebut sebelum menjalankan gate.
 

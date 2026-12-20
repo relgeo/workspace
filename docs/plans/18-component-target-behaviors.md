@@ -519,7 +519,7 @@ menjadi task kecil dengan artefak serta gate yang jelas.
 - [ ] Verifikasi demonstrator terpasang end-to-end pada Playground dan Flutter
   di revisi hosted. Fixture, tes browser Playground, widget Flutter, dan
   pemeriksaan ekspor lokal telah lulus.
-- [ ] Update capability catalog, examples, reference docs, README/release notes,
+- [x] Update capability catalog, examples, reference docs, README/release notes,
   migration, dan compatibility matrix.
 - [ ] Rilis hanya setelah spec, core, renderer/exporter, serta surface yang
   dinyatakan supported lulus gate dan versioning disetujui proses repo.
@@ -615,11 +615,28 @@ memverifikasi perubahan target dan pelestarian komentar. Tes widget Flutter
 memverifikasi alur pemilihan. Kandidat berada pada branch
 `codex/plan-18-target-effects` di setiap repo terkait.
 
-Gate integrasi lokal dengan Node 24.21.0 lulus 40/40 sebelum penambahan
-kontrol inspector. Konformansi Flutter penuh lulus 476 tes dan tarball
-kelima paket kandidat lulus smoke di consumer terpisah. Gate lokal akan
-diulang pada revisi akhir. Bukti CI hosted dan publikasi tetap dicatat
-berdasarkan revisi serta hasil yang benar-benar diterima.
+Gate integrasi lokal dengan Node 24.21.0 lulus 40/40 pada workspace
+`235835a78626843778beafdbf3e8988e14e3ab11`. Konformansi Flutter penuh
+lulus 476 tes. Audit release lulus 106/106 dan kelima tarball kandidat
+lulus smoke di consumer terpisah.
+
+Pada revisi workspace tersebut, [CI Integration](https://github.com/relgeo/workspace/actions/runs/50576532307)
+meluluskan verify, konformansi Flutter, serta build dan tes native Linux,
+Windows, dan macOS. [CI Flutter](https://github.com/relgeo/flutter/actions/runs/50576494687)
+juga lulus. Gate public gagal karena versi kandidat belum tersedia di
+registry npm. Publikasi manual, verifikasi registry, dan bukti deployment
+Pages tetap terbuka.
+
+PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653),
+[spec](https://github.com/relgeo/spec/pull/3),
+[geometry](https://github.com/relgeo/geometry/pull/3),
+[core](https://github.com/relgeo/core/pull/3),
+[renderer](https://github.com/relgeo/renderer-svg/pull/6),
+[language service](https://github.com/relgeo/language-service/pull/3),
+[CLI](https://github.com/relgeo/cli/pull/2),
+[Playground](https://github.com/relgeo/playground/pull/13), dan
+[Flutter](https://github.com/relgeo/flutter/pull/6). CI kandidat child lulus
+pada revisi yang tercatat di baseline.
 
 Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
 Paket belum dipublikasikan. Gate registry publik baru dapat lulus setelah

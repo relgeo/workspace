@@ -503,9 +503,9 @@ menjadi task kecil dengan artefak serta gate yang jelas.
   parameter, transform, serta referensi atau tipe yang invalid.
 - [x] Konformansikan core dan CLI/TypeScript consumer; integrasikan semantic
   scene/result ke SVG Renderer dan Exporter.
-- [ ] Integrasikan Playground dan Flutter dengan inspeksi relasi target/effect,
+- [x] Integrasikan Playground dan Flutter dengan inspeksi relasi target/effect,
   pemilihan target, diagnostics, dan cara membedakan source dari result.
-- [ ] Tinjau alur authoring untuk pengguna denah/gambar teknik: contoh,
+- [x] Tinjau alur authoring untuk pengguna denah/gambar teknik: contoh,
   penyelesaian tugas, inspector, visualisasi relasi, dan pesan error harus
   menjelaskan maksud serta status hubungan tanpa mewajibkan pemahaman awal
   tentang Boolean atau dependency graph.
@@ -516,8 +516,9 @@ menjadi task kecil dengan artefak serta gate yang jelas.
 
 - [ ] Jalankan gate sesuai dependency graph dan catat repo/commit/CI/artifact
   yang benar-benar menjadi bukti.
-- [ ] Verifikasi fixture dan tampilan demonstrator end-to-end pada Playground
-  dan Flutter; verifikasi hasil ekspor secara terpisah.
+- [ ] Verifikasi demonstrator terpasang end-to-end pada Playground dan Flutter
+  di revisi hosted. Fixture, tes browser Playground, widget Flutter, dan
+  pemeriksaan ekspor lokal telah lulus.
 - [ ] Update capability catalog, examples, reference docs, README/release notes,
   migration, dan compatibility matrix.
 - [ ] Rilis hanya setelah spec, core, renderer/exporter, serta surface yang
@@ -525,32 +526,32 @@ menjadi task kecil dengan artefak serta gate yang jelas.
 
 ## 9. Kriteria penerimaan fitur
 
-- [ ] Ada sintaks/kontrak normatif yang membuat instance component menyatakan
+- [x] Ada sintaks/kontrak normatif yang membuat instance component menyatakan
   target dan effect dengan semantics terdefinisi.
-- [ ] Contoh pintu menunjukkan geometri pintu sekaligus opening pada target
+- [x] Contoh pintu menunjukkan geometri pintu sekaligus opening pada target
   dinding tanpa operasi cutout terpisah yang harus dirakit pengguna.
-- [ ] Contoh mekanis menunjukkan `subtract` untuk lubang klem pada plat serta
+- [x] Contoh mekanis menunjukkan `subtract` untuk lubang klem pada plat serta
   `union` untuk geometri komponen yang perlu menjadi outline area tersambung;
   masing-masing mempertahankan gambar komponen yang memang diperlukan.
-- [ ] Kontrak membatasi effect awal pada `subtract` dan `union` target-aware;
+- [x] Kontrak membatasi effect awal pada `subtract` dan `union` target-aware;
   jenis effect lain tidak tersirat sebagai didukung.
-- [ ] Kontrak mencakup perilaku komponen target-aware non-pintu atau menjelaskan
+- [x] Kontrak mencakup perilaku komponen target-aware non-pintu atau menjelaskan
   extensibility boundary yang sengaja disimpan.
-- [ ] Mengubah parameter, posisi/orientasi, atau target menghasilkan update
+- [x] Mengubah parameter, posisi/orientasi, atau target menghasilkan update
   deterministic dan mempertahankan hubungan serta identity sesuai keputusan.
-- [ ] Dua atau lebih effects pada target yang sama memberi hasil deterministic
+- [x] Dua atau lebih effects pada target yang sama memberi hasil deterministic
   atau diagnostic eksplisit sesuai policy.
-- [ ] Target yang tidak valid, effect yang gagal, dan cycles menghasilkan error
+- [x] Target yang tidak valid, effect yang gagal, dan cycles menghasilkan error
   yang actionable; tidak ada fallback visual diam-diam yang menyembunyikan
   kegagalan geometri.
-- [ ] Source geometry, result geometry, metadata/style/visibility, measurement,
+- [x] Source geometry, result geometry, metadata/style/visibility, measurement,
   dan reference behavior jelas serta tercermin di DSL/spec.
-- [ ] Core/CLI, renderer/export, Playground, dan Flutter memenuhi scope parity
+- [x] Core/CLI, renderer/export, Playground, dan Flutter memenuhi scope parity
   yang ditetapkan; gap tidak disamarkan.
-- [ ] Fixture positif, negatif, perubahan parameter, transform, multi-effect,
+- [x] Fixture positif, negatif, perubahan parameter, transform, multi-effect,
   serta regression dokumen lama lulus pada setiap surface yang dinyatakan
   supported.
-- [ ] Dokumentasi menjelaskan kemampuan ini secara umum; pintu hanya menjadi
+- [x] Dokumentasi menjelaskan kemampuan ini secara umum; pintu hanya menjadi
   salah satu contoh.
 
 ## 10. Batas dan risiko yang harus ditangani
@@ -595,7 +596,7 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 | Resolver TypeScript dan Dart | Selesai lokal | `core/src/__tests__/target-effects.test.ts`, `flutter/test/target_effects_test.dart` |
 | Target jamak, union/subtract, sumber anchor, component bertingkat | Selesai lokal | `fixtures/component-target-effects/` dan tes kedua resolver |
 | SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
-| Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate, ringkasan efek pada inspector Playground dan Flutter |
+| Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
 | CI hosted, promosi capability, release | Kandidat dan rencana release disiapkan | PR lintas-repo menggunakan graph kandidat; promosi dan release mengikuti evidence CI serta verifikasi registry |
 
 Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
@@ -607,10 +608,18 @@ snapshot, dan graph dependensi juga lulus. Gate workspace dijalankan kembali
 dengan Node 24.21.0 sesuai toolchain CI. Staging fixture Flutter mencakup
 fixture efek komponen untuk pengujian pada checkout terpisah.
 
-Inspector menampilkan relasi efek. Pengujian UI interaktif, alur pemilihan
-target di editor, dan bukti lintas-repo pada revisi remote tetap perlu
-dituntaskan sebelum promosi capability atau release. Kandidat diterbitkan pada
-branch `codex/plan-18-target-effects` di setiap repo terkait.
+Inspector menampilkan relasi efek dan menawarkan target tertutup pada objek
+tingkat dokumen. Pemilihan menulis binding parameter ke sumber YAML setelah
+validasi. Placement tetap mengikuti deklarasi semula. Pengujian browser
+memverifikasi perubahan target dan pelestarian komentar. Tes widget Flutter
+memverifikasi alur pemilihan. Kandidat berada pada branch
+`codex/plan-18-target-effects` di setiap repo terkait.
+
+Gate integrasi lokal dengan Node 24.21.0 lulus 40/40 sebelum penambahan
+kontrol inspector. Konformansi Flutter penuh lulus 476 tes dan tarball
+kelima paket kandidat lulus smoke di consumer terpisah. Gate lokal akan
+diulang pada revisi akhir. Bukti CI hosted dan publikasi tetap dicatat
+berdasarkan revisi serta hasil yang benar-benar diterima.
 
 Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
 Paket belum dipublikasikan. Gate registry publik baru dapat lulus setelah

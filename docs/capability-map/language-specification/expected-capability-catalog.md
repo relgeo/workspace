@@ -413,3 +413,10 @@ Katalog dan downstream audit tetap konsisten jika:
 - [`docs/decisions/07-cross-repo-open-decisions.md`](../../decisions/07-cross-repo-open-decisions.md)
 - [`spec/`](../../../spec)
 - [`fixtures/manifest.json`](../../../fixtures/manifest.json)
+
+### Perluasan COMP-003 pada DSL v0.5
+
+[Rencana 18](../../plans/18-component-target-behaviors.md) mencatat
+`objectRef` serta efek target `union` dan `subtract` pada komponen.
+Status katalog historis tetap dipertahankan sampai bukti CI lintas-repo dan
+release kandidat ditinjau.

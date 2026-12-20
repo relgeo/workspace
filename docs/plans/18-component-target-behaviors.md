@@ -514,14 +514,14 @@ menjadi task kecil dengan artefak serta gate yang jelas.
 
 ### Tahap 5 — Bukti, release, dan dokumentasi
 
-- [ ] Jalankan gate sesuai dependency graph dan catat repo/commit/CI/artifact
+- [x] Jalankan gate sesuai dependency graph dan catat repo/commit/CI/artifact
   yang benar-benar menjadi bukti.
-- [ ] Verifikasi demonstrator terpasang end-to-end pada Playground dan Flutter
+- [x] Verifikasi demonstrator terpasang end-to-end pada Playground dan Flutter
   di revisi hosted. Fixture, tes browser Playground, widget Flutter, dan
-  pemeriksaan ekspor lokal telah lulus.
+  pemeriksaan ekspor lulus. Contoh klem dan pintu diperiksa di situs publik.
 - [x] Update capability catalog, examples, reference docs, README/release notes,
   migration, dan compatibility matrix.
-- [ ] Rilis hanya setelah spec, core, renderer/exporter, serta surface yang
+- [x] Rilis hanya setelah spec, core, renderer/exporter, serta surface yang
   dinyatakan supported lulus gate dan versioning disetujui proses repo.
 
 ## 9. Kriteria penerimaan fitur
@@ -590,15 +590,15 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 
 ## 13. Status implementasi
 
-| Bagian | Status | Bukti lokal |
+| Bagian | Status | Bukti |
 | --- | --- | --- |
-| Spec v0.5 dan `objectRef` | Selesai lokal | Spec `3f43e18`, pemeriksaan vocabulary dan snapshot Flutter |
-| Resolver TypeScript dan Dart | Selesai lokal | `core/src/__tests__/target-effects.test.ts`, `flutter/test/target_effects_test.dart` |
-| Target jamak, union/subtract, sumber anchor, component bertingkat | Selesai lokal | `fixtures/component-target-effects/` dan tes kedua resolver |
-| SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
-| Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
+| Spec v0.5 dan `objectRef` | Tergabung dan lulus | Spec `18b1615`, pemeriksaan vocabulary dan snapshot Flutter |
+| Resolver TypeScript dan Dart | Tergabung dan lulus | `core/src/__tests__/target-effects.test.ts`, `flutter/test/target_effects_test.dart` |
+| Target jamak, union/subtract, sumber anchor, component bertingkat | Tergabung dan lulus | `fixtures/component-target-effects/` dan tes kedua resolver |
+| SVG dan ekspor Flutter | Tergabung dan lulus | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
+| Schema, completion, inspector, contoh Playground | Tergabung dan lulus | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
 | CI hosted dan publikasi npm | Lulus dan terverifikasi | CI workspace dan child lulus; registry 12/12, integrasi publik 53/53 |
-| Merge, refresh consumer, Pages dan promosi capability | Menunggu | PR kandidat dan tindak lanjut deployment perlu disinkronkan |
+| Merge, refresh consumer dan Pages | Selesai | [Workspace #653](https://github.com/relgeo/workspace/pull/653), [#670](https://github.com/relgeo/workspace/pull/670), [#678](https://github.com/relgeo/workspace/pull/678), [Pages](https://github.com/relgeo/relgeo.github.io/actions/runs/50586886311) dan [ledger](../evidence/ledger/pages-deployment-50586886311.json) |
 
 Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
 bertingkat, penolakan referensi duplikat, dan pemeriksaan lubang pada SVG.
@@ -628,7 +628,9 @@ juga lulus. Setelah pemilik menerbitkan paket, verifikasi registry lulus
 12/12 dan integrasi publik lokal lulus 53/53. [CI workspace pada percobaan
 kedua](https://github.com/relgeo/workspace/actions/runs/50577340871) lulus
 pada `b1908d003317c38698e16be33da0feacdf8eb611`, termasuk gate publik dan
-build native. Merge kandidat, refresh consumer, serta bukti Pages tetap terbuka.
+build native. Setelah merge,
+[Integration main](https://github.com/relgeo/workspace/actions/runs/50586512037)
+lulus pada baseline `7431e21`.
 
 PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653),
 [spec](https://github.com/relgeo/spec/pull/3),
@@ -643,5 +645,6 @@ pada revisi yang tercatat di baseline.
 
 Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
 Paket telah dipublikasikan dan SHA sumber terverifikasi. Pemilihan target
-langsung tersedia di inspector Playground dan Flutter. Status merge serta
-refresh consumer mengikuti bukti CI dan deployment berikutnya.
+tersedia di inspector Playground dan Flutter. [Rilis 0.5.6](../releases/0.5.6.md)
+mencatat CI consumer, deployment Pages, dan pemeriksaan contoh publik. Gate lokal
+lulus 40/40, gate publik 53/53, dan conformance 1250/1250.

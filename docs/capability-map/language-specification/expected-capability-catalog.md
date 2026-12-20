@@ -418,5 +418,8 @@ Katalog dan downstream audit tetap konsisten jika:
 
 [Rencana 18](../../plans/18-component-target-behaviors.md) mencatat
 `objectRef` serta efek target `union` dan `subtract` pada komponen.
-Status katalog historis tetap dipertahankan sampai bukti CI lintas-repo dan
-release kandidat ditinjau.
+Kontrak aktif mencakup parameter `objectRef` dan `effects` dengan `union` serta
+`subtract`. [Bukti Rencana 18](../../plans/18-component-target-behaviors.md) dan
+[rilis 0.5.6](../../releases/0.5.6.md) mencatat CI lintas-repo, registry,
+consumer, dan deployment. Status `COMP-003` tetap mengikuti batas scope
+parameter, derived lokal, dan exports yang tercantum pada katalog.

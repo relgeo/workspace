@@ -162,7 +162,56 @@
       "summary": "Require the corrected Core runtime for CLI users."
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "ciRuns": [
+        {
+          "repository": "relgeo/core",
+          "run": 50685491650,
+          "revision": "45e2e0ba46443bf51129b87de13056cf96894b72",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50685937501,
+          "revision": "8814ca9386dac3e2a1b5dc4675ffe7560ca117d0",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50686051297,
+          "revision": "02ef75608cf3fa21b416c527afc0b93c21192f32",
+          "status": "passed"
+        }
+      ]
+    },
+    "localIntegration": {
+      "command": "pnpm run integration:gate -- --local",
+      "status": "passed",
+      "passed": 41,
+      "failed": 0,
+      "testedRootRevision": "3ef744309f698f45bf857bf0a6084713d0a4f236"
+    },
+    "compatibilityCheck": {
+      "command": "pnpm run compatibility:check",
+      "status": "passed",
+      "passed": 325,
+      "failed": 0,
+      "testedRootRevision": "ab43afddf0fceb6ce503e3396743aa525f083c95"
+    },
+    "releaseAudit": {
+      "command": "pnpm run release:audit",
+      "status": "passed",
+      "passed": 106,
+      "failed": 0,
+      "testedRootRevision": "ab43afddf0fceb6ce503e3396743aa525f083c95"
+    },
+    "publicIntegration": {
+      "status": "pending",
+      "note": "Run after manual publication makes the candidate versions available in the npm registry."
+    }
+  },
   "followUp": {
     "manualPublishRequired": true,
     "openGates": [

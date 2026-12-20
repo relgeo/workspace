@@ -208,7 +208,7 @@ Matriks [audit dua arah](../audits/21-expression-functions.md) memetakan 43 fung
 - Renderer SVG, CLI, geometry, plugin Markdown, Playground, MCP, dan docs-site diperiksa melalui tes atau build lokal yang relevan.
 - `conformance:fixtures` lulus 1.250 pemeriksaan pada 54 fixture. Build serta pemeriksaan integritas docs-site juga lulus.
 
-Baseline audit memakai revisi pada bagian 2. Spec diterima melalui [PR #4](https://github.com/relgeo/spec/pull/4) pada `e1b6484`. Snapshot Flutter sudah disinkronkan ke revisi tersebut. Perubahan Core, Flutter, dan language service dikirim melalui [PR Core #5](https://github.com/relgeo/core/pull/5), [PR Flutter #8](https://github.com/relgeo/flutter/pull/8), dan [PR language service #4](https://github.com/relgeo/language-service/pull/4). Bukti di atas berasal dari pengujian lokal. Hasil CI dan integrasi workspace dicatat setelah tersedia. Promosi capability dan publikasi npm tetap mengikuti Rencana 15.
+Baseline audit memakai revisi pada bagian 2. Spec diterima melalui [PR #4](https://github.com/relgeo/spec/pull/4) pada `e1b6484`. Snapshot Flutter sudah disinkronkan ke revisi tersebut. [PR Core #5](https://github.com/relgeo/core/pull/5), [PR Flutter #8](https://github.com/relgeo/flutter/pull/8), dan [PR language service #4](https://github.com/relgeo/language-service/pull/4) lulus CI dan tergabung. Gitlink serta manifest workspace diselaraskan ke commit hasil merge. Integrasi workspace dilacak melalui [PR #704](https://github.com/relgeo/workspace/pull/704). Promosi capability dan publikasi npm tetap mengikuti Rencana 15.
 
 ### Dampak kompatibilitas
 

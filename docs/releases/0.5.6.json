@@ -163,7 +163,7 @@
   "evidence": {
     "candidateSource": {
       "status": "passed",
-      "note": "Child PR checks passed at the recorded candidate revisions. Workspace verify, Flutter and public integration passed after publication. PRs remain open.",
+      "note": "All source, Playground and Flutter PRs are merged. The published package source trees match their merged revisions. Workspace root accepted the coordinated graph.",
       "ciRuns": [
         {
           "repository": "relgeo/spec",
@@ -259,6 +259,19 @@
           "run": 50582886343,
           "revision": "c03372646f70f807a48f4204d8c3f4e7bf4f0dcc",
           "status": "passed"
+        },
+        {
+          "repository": "relgeo/playground",
+          "run": 50583445855,
+          "attempt": 2,
+          "revision": "4a117c3440ad711cd46a18a166e0c776153c4a70",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/flutter",
+          "run": 50583453221,
+          "revision": "6638ab15cfd029d6af1876ca9a74e6df11407c26",
+          "status": "passed"
         }
       ]
     },
@@ -309,6 +322,15 @@
       "failed": 0,
       "testedRootRevision": "b1908d003317c38698e16be33da0feacdf8eb611",
       "note": "Local public-registry integration passed after manual publication."
+    },
+    "rootAcceptance": {
+      "status": "merged",
+      "workspacePullRequest": 653,
+      "workspaceRevision": "0f2de84f963787204e62ecbdf6a2b9879174f106",
+      "integrationRun": 50584331393,
+      "siteSyncPullRequest": 670,
+      "siteSyncRevision": "3a701db61854b670fc64a558df775714d915ff82",
+      "note": "The site lockfile and Playground changes are merged. The site-only synchronization scope skips the public gate; full integration and consumer evidence remain pending."
     }
   },
   "followUp": {
@@ -316,9 +338,9 @@
     "manualPublishRequired": true,
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
     "openGates": [
-      "candidate merge",
-      "consumer refresh",
-      "Pages evidence"
+      "consumer verification",
+      "Pages evidence",
+      "release completion"
     ]
   }
 }

@@ -598,7 +598,8 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 | SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
 | Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
 | CI hosted dan publikasi npm | Lulus dan terverifikasi | CI workspace dan child lulus; registry 12/12, integrasi publik 53/53 |
-| Merge, refresh consumer, Pages dan promosi capability | Menunggu | PR kandidat dan tindak lanjut deployment perlu disinkronkan |
+| Merge kandidat dan refresh lockfile | Tergabung | PR sumber, workspace #653, dan sinkronisasi situs #670 telah tergabung |
+| Verifikasi consumer, Pages dan promosi capability | Menunggu | Bukti integrasi publik dan deployment akhir masih dikumpulkan |
 
 Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
 bertingkat, penolakan referensi duplikat, dan pemeriksaan lubang pada SVG.
@@ -628,7 +629,8 @@ juga lulus. Setelah pemilik menerbitkan paket, verifikasi registry lulus
 12/12 dan integrasi publik lokal lulus 53/53. [CI workspace pada percobaan
 kedua](https://github.com/relgeo/workspace/actions/runs/50577340871) lulus
 pada `b1908d003317c38698e16be33da0feacdf8eb611`, termasuk gate publik dan
-build native. Merge kandidat, refresh consumer, serta bukti Pages tetap terbuka.
+build native. PR kandidat dan refresh lockfile consumer sudah tergabung. Verifikasi consumer
+dan bukti Pages tetap terbuka.
 
 PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653),
 [spec](https://github.com/relgeo/spec/pull/3),

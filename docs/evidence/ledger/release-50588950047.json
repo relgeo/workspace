@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/validate-release-record.yml",
+    "runId": "50588950047",
+    "headSha": "75ea90497b0eddccdd20bdd8edd869a308286811",
+    "scope": "release-validation:0.5.6:75ea90497b0eddccdd20bdd8edd869a308286811"
+  },
+  "proofId": "sha256:670b9c972654dcf18973be104feceea8d5933f8a0927ca8963dc6480dc5eb0b1",
+  "correlationId": "relgeo-release-0.5.6",
+  "recordedAt": "2026-12-20T06:02:40.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/validate-release-record.yml",
+    "runId": "50588950047",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/50588950047",
+    "event": "push",
+    "branch": "main",
+    "headSha": "75ea90497b0eddccdd20bdd8edd869a308286811",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "75ea90497b0eddccdd20bdd8edd869a308286811",
+  "relatedRevisions": [],
+  "scope": "Completed release 0.5.6; the accepted release record passed its contract checks and every changed package version was confirmed on the npm registry.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50588950047",
+      "artifactId": "17351031582",
+      "name": "relgeo-release-validation-50588950047",
+      "digest": "sha256:c93652434ce1ee6811d23a67a4597c756a078d8aa955f18b8bbb84df65b69124",
+      "expiresAt": "2027-03-20T06:02:20.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "validate",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves that release record docs/releases/0.5.6.json at the accepted root revision passed release-record validation and that each changed package version was available on npm. It does not claim that this workflow published packages, verify npm gitHead/source identity beyond the release record's recorded evidence, or replace consumer CI, deployment, public smoke, or release approval evidence. Publication remains manual with 2FA."
+}

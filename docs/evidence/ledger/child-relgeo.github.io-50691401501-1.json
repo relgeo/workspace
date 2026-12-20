@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "50691401501",
+    "headSha": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+    "scope": "child-ci:relgeo.github.io:attempt:1"
+  },
+  "proofId": "sha256:b600b029b47a8aed5c81ff2119c435c9c393ce1f374f938299bb9bd4590ab92d",
+  "correlationId": "relgeo-child-ci-relgeo.github.io-50691401501-1",
+  "recordedAt": "2026-12-20T22:56:03.000Z",
+  "source": {
+    "repository": "relgeo/relgeo.github.io",
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": "50691401501",
+    "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50691401501",
+    "event": "push",
+    "branch": "main",
+    "headSha": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "8e5f2ba4939d1f2e0a9dd292a682fba147218331",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "revision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. 1 provider artifact(s) are indexed by digest and expiry.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "build",
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "conclusion": "skipped"
+    }
+  ],
+  "artifacts": [
+    {
+      "repository": "relgeo/relgeo.github.io",
+      "runId": "50691401501",
+      "artifactId": "17391733888",
+      "name": "github-pages",
+      "digest": "sha256:b409763bc7137da0a7849314c83b5be10fab96fd0dac2765933760413b3d51d8",
+      "expiresAt": "2027-03-20T22:55:17.000Z"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

@@ -11,7 +11,7 @@ importers:
   cli:
     dependencies:
       '@relgeo/core':
-        specifier: ^0.5.6
+        specifier: ^0.5.7
         version: link:../core
       '@relgeo/renderer-svg':
         specifier: ^0.5.5
@@ -93,7 +93,7 @@ importers:
         version: 3.18.3
     devDependencies:
       '@relgeo/core':
-        specifier: ^0.5.6
+        specifier: ^0.5.7
         version: link:../core
       '@types/js-yaml':
         specifier: ^4.0.9

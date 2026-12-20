@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.7",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-20",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Plan 21 corrects the implementation to the existing v0.5 expression contract. Core and Language Service carry the fixes; CLI requires the corrected Core. The DSL version and syntax remain unchanged.",
+    "approvalStatus": "deferred",
+    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "The owner publishes packages manually after reviewing the candidate and preflight evidence."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.4"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.6"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.4"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.4"
+      }
+    ],
+    "consumers": [
+      {
+        "path": "playground",
+        "name": "relgeo-playground",
+        "version": "0.4.0"
+      },
+      {
+        "path": "relgeo.github.io",
+        "name": "relgeo-docs-site",
+        "version": "0.5.0"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.4",
+      "status": "retained"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.6",
+      "targetVersion": "0.5.7",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.5",
+      "status": "retained"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "core",
+      "revision": "45e2e0ba46443bf51129b87de13056cf96894b72",
+      "summary": "Runtime fixes for the v0.5 expression function contract."
+    },
+    {
+      "path": "language-service",
+      "revision": "8814ca9386dac3e2a1b5dc4675ffe7560ca117d0",
+      "summary": "Language diagnostics and completion aligned with the expression contract."
+    },
+    {
+      "path": "cli",
+      "revision": "02ef75608cf3fa21b416c527afc0b93c21192f32",
+      "summary": "Require the corrected Core runtime for CLI users."
+    }
+  ],
+  "evidence": {
+    "candidateSource": {
+      "status": "passed",
+      "ciRuns": [
+        {
+          "repository": "relgeo/core",
+          "run": 50685491650,
+          "revision": "45e2e0ba46443bf51129b87de13056cf96894b72",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/language-service",
+          "run": 50685937501,
+          "revision": "8814ca9386dac3e2a1b5dc4675ffe7560ca117d0",
+          "status": "passed"
+        },
+        {
+          "repository": "relgeo/cli",
+          "run": 50686051297,
+          "revision": "02ef75608cf3fa21b416c527afc0b93c21192f32",
+          "status": "passed"
+        }
+      ]
+    },
+    "localIntegration": {
+      "command": "pnpm run integration:gate -- --local",
+      "status": "passed",
+      "passed": 41,
+      "failed": 0,
+      "testedRootRevision": "3ef744309f698f45bf857bf0a6084713d0a4f236"
+    },
+    "compatibilityCheck": {
+      "command": "pnpm run compatibility:check",
+      "status": "passed",
+      "passed": 325,
+      "failed": 0,
+      "testedRootRevision": "ab43afddf0fceb6ce503e3396743aa525f083c95"
+    },
+    "releaseAudit": {
+      "command": "pnpm run release:audit",
+      "status": "passed",
+      "passed": 106,
+      "failed": 0,
+      "testedRootRevision": "ab43afddf0fceb6ce503e3396743aa525f083c95"
+    },
+    "publicIntegration": {
+      "status": "pending",
+      "note": "Run after manual publication makes the candidate versions available in the npm registry."
+    }
+  },
+  "followUp": {
+    "manualPublishRequired": true,
+    "openGates": [
+      "manual npm publication",
+      "registry verification",
+      "consumer dependency and lockfile refresh",
+      "public integration and deployment verification"
+    ]
+  }
+}

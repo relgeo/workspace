@@ -153,12 +153,12 @@
     },
     {
       "path": "language-service",
-      "revision": "6297551c2d44f0a2ebe2760e9e0be2863aa45c88",
+      "revision": "8814ca9386dac3e2a1b5dc4675ffe7560ca117d0",
       "summary": "Language diagnostics and completion aligned with the expression contract."
     },
     {
       "path": "cli",
-      "revision": "beef148ffb168e2eefaf2bc7e9ce221bf5ad5be7",
+      "revision": "02ef75608cf3fa21b416c527afc0b93c21192f32",
       "summary": "Require the corrected Core runtime for CLI users."
     }
   ],

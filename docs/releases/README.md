@@ -15,9 +15,8 @@ Record tidak mengaktifkan publish otomatis. Ia menjadi bukti keputusan dan ledge
 
 ## Baseline yang sudah dicatat
 
-- [`0.5.6.json`](./0.5.6.json) dan [`0.5.6.md`](./0.5.6.md) — kandidat
-  Rencana 18. Paket npm sudah terbit dan terverifikasi; merge kandidat, refresh
-  consumer, serta bukti Pages masih menunggu.
+- [`0.5.6.json`](./0.5.6.json) dan [`0.5.6.md`](./0.5.6.md) — Rencana 18 selesai.
+  Publikasi manual, verifikasi registry, consumer, dan deployment Pages tercatat.
 
 - [`0.5.0.md`](./0.5.0.md) — baseline publik `0.5.0`, dipublish manual dan diverifikasi setelah publish.
 - [`0.5.0.json`](./0.5.0.json) — snapshot machine-readable yang divalidasi oleh `release:record:check`.

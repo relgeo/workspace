@@ -76,6 +76,8 @@ if (!outputArg) {
       }
     }
 
+    copyFixtureFile("expression-functions/cases.json", outputRoot);
+
     // Component effect tests also run in standalone Flutter checkouts, where
     // the workspace fixtures are only available through this staging directory.
     const componentEffects = resolve(fixtureRoot, "component-target-effects");

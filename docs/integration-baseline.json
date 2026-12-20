@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-20",
-  "rootRevision": "f7b21a1f2803fc4a929c94bab6ead5f5134c2ecc",
+  "rootRevision": "e75cdc0de90dd585c15bd42a8cd47edb684f3d80",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -47,10 +47,10 @@
     },
     {
       "path": "core",
-      "revision": "636ab066ef296146d64249417a2280e5867e3f36",
+      "revision": "45e2e0ba46443bf51129b87de13056cf96894b72",
       "package": {
         "name": "@relgeo/core",
-        "version": "0.5.6"
+        "version": "0.5.7"
       }
     },
     {
@@ -63,10 +63,10 @@
     },
     {
       "path": "language-service",
-      "revision": "8cfdf35de431267da126686d22e3408647cf282e",
+      "revision": "6297551c2d44f0a2ebe2760e9e0be2863aa45c88",
       "package": {
         "name": "@relgeo/language-service",
-        "version": "0.5.4"
+        "version": "0.5.5"
       }
     },
     {
@@ -79,10 +79,10 @@
     },
     {
       "path": "cli",
-      "revision": "c03372646f70f807a48f4204d8c3f4e7bf4f0dcc",
+      "revision": "beef148ffb168e2eefaf2bc7e9ce221bf5ad5be7",
       "package": {
         "name": "@relgeo/cli",
-        "version": "0.5.4"
+        "version": "0.5.5"
       }
     },
     {

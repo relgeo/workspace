@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.7",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-20",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "patch-compatible",
+    "contractChange": "patch-compatible",
+    "rationale": "Plan 21 corrects the implementation to the existing v0.5 expression contract. Core and Language Service carry the fixes; CLI requires the corrected Core. The DSL version and syntax remain unchanged.",
+    "approvalStatus": "deferred",
+    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "notes": "The owner publishes packages manually after reviewing the candidate and preflight evidence."
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.4"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.6"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.4"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.4"
+      }
+    ],
+    "consumers": [
+      {
+        "path": "playground",
+        "name": "relgeo-playground",
+        "version": "0.4.0"
+      },
+      {
+        "path": "relgeo.github.io",
+        "name": "relgeo-docs-site",
+        "version": "0.5.0"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.4",
+      "status": "retained"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.6",
+      "targetVersion": "0.5.7",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.5",
+      "status": "retained"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.5",
+      "status": "planned"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "core",
+      "revision": "45e2e0ba46443bf51129b87de13056cf96894b72",
+      "summary": "Runtime fixes for the v0.5 expression function contract."
+    },
+    {
+      "path": "language-service",
+      "revision": "6297551c2d44f0a2ebe2760e9e0be2863aa45c88",
+      "summary": "Language diagnostics and completion aligned with the expression contract."
+    },
+    {
+      "path": "cli",
+      "revision": "beef148ffb168e2eefaf2bc7e9ce221bf5ad5be7",
+      "summary": "Require the corrected Core runtime for CLI users."
+    }
+  ],
+  "evidence": {},
+  "followUp": {
+    "manualPublishRequired": true,
+    "openGates": [
+      "manual npm publication",
+      "registry verification",
+      "consumer dependency and lockfile refresh",
+      "public integration and deployment verification"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "releaseVersion": "0.5.7",
   "baseReleaseVersion": "0.5.0",
   "compatibilityLine": "0.5",
-  "status": "planned",
+  "status": "completed",
   "recordedAt": "2026-12-20",
   "publicationMode": "manual-2fa",
   "decision": {
@@ -13,7 +13,7 @@
     "approvalStatus": "approved",
     "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "The owner manually published the three changed packages. Registry versions and source revisions were verified after publication."
+    "notes": "The owner manually published the changed packages. Registry versions and source revisions, consumer integration, and the public Pages deployment were verified."
   },
   "releaseOrder": [
     "spec",
@@ -245,8 +245,34 @@
       ]
     },
     "downstreamRefresh": {
-      "pullRequests": [],
-      "rootSyncPullRequests": [],
+      "pullRequests": [
+        {
+          "repository": "relgeo/playground",
+          "number": 14,
+          "revision": "ae4d93d296e944546249344b9bf0acdedcc49fa4",
+          "status": "merged",
+          "ci": "passed"
+        },
+        {
+          "repository": "relgeo/relgeo.github.io",
+          "number": 14,
+          "revision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+          "status": "merged",
+          "ci": "passed"
+        }
+      ],
+      "rootSyncPullRequests": [
+        {
+          "number": 726,
+          "revision": "ae4d93d296e944546249344b9bf0acdedcc49fa4",
+          "status": "merged"
+        },
+        {
+          "number": 728,
+          "revision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+          "status": "merged"
+        }
+      ],
       "status": "verified",
       "consumerRevisions": [
         {
@@ -304,14 +330,151 @@
           "status": "passed"
         }
       ]
+    },
+    "rootAcceptance": {
+      "status": "merged",
+      "workspacePullRequest": 731,
+      "workspaceRevision": "87f4d3590e0b9f4ec207992d5d3cf9ce2942b3a0",
+      "integrationRun": 50692879031,
+      "siteSyncPullRequest": 728,
+      "siteSyncRevision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+      "consumerEvidencePullRequest": 736,
+      "consumerEvidenceRevision": "f065f1ec5d68316998d4493824447a34059c0faf",
+      "finalIntegrationRun": 50694433925,
+      "note": "Published packages and both consumer lockfiles were verified by the accepted root Integration runs before Pages deployment."
+    },
+    "conformanceFixtures": {
+      "command": "pnpm run conformance:fixtures",
+      "status": "passed",
+      "passed": 1250,
+      "failed": 0,
+      "fixtures": 54
+    },
+    "pagesDeployment": {
+      "status": "passed",
+      "run": 50694974266,
+      "url": "https://relgeo.github.io/",
+      "acceptedRootRevision": "f065f1ec5d68316998d4493824447a34059c0faf",
+      "websiteRevision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+      "playgroundRevision": "ae4d93d296e944546249344b9bf0acdedcc49fa4",
+      "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+      "evidencePullRequest": 738,
+      "ledgerRecord": "docs/evidence/ledger/pages-deployment-50694974266.json",
+      "publicSmoke": "passed"
+    },
+    "publicPlaygroundSmoke": {
+      "automated": false,
+      "status": "passed",
+      "url": "https://relgeo.github.io/playground/",
+      "checks": [
+        "The public Playground loaded and reached READY.",
+        "Clamp on Plate loaded with a rendered SVG preview and the Boolean target in the inspector.",
+        "Door Opening loaded with a rendered SVG preview and the component in the inspector."
+      ],
+      "evidence": "Browser-assisted visual inspection and screenshot review, plus the canonical public smoke in Pages run 50694974266."
     }
   },
   "followUp": {
-    "manualPublishRequired": true,
-    "openGates": [
-      "accepted consumer integration evidence",
-      "Pages deployment and public smoke",
-      "completed release record"
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": false,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": []
+  },
+  "matrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.4"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.7"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.5"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.5"
+      }
+    ],
+    "consumers": [
+      {
+        "path": "playground",
+        "name": "relgeo-playground",
+        "version": "0.4.0"
+      },
+      {
+        "path": "relgeo.github.io",
+        "name": "relgeo-docs-site",
+        "version": "0.5.0"
+      }
     ]
-  }
+  },
+  "packages": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "version": "0.5.4",
+      "status": "published"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "version": "0.5.7",
+      "status": "published"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "version": "0.5.5",
+      "status": "published"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "version": "0.5.5",
+      "status": "published"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "version": "0.5.1",
+      "status": "published"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "version": "0.5.1",
+      "status": "published"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "version": "0.5.5",
+      "status": "published"
+    }
+  ]
 }

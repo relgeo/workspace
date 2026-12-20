@@ -744,6 +744,9 @@ if (localMode) {
     runWorkspacePackageStage(packageName, scriptName);
   }
 
+  runStage("workspace: expression contract", process.execPath, [
+    "scripts/run-expression-conformance.mjs",
+  ]);
   runStage("workspace: shared conformance fixtures", process.execPath, [
     "scripts/run-conformance-fixtures.mjs",
   ]);

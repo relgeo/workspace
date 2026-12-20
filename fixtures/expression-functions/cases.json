@@ -1,0 +1,2265 @@
+{
+  "schemaVersion": 1,
+  "document": {
+    "version": 0.5,
+    "scene": {
+      "unit": "px"
+    },
+    "constants": {
+      "nums": [
+        2,
+        5,
+        9
+      ],
+      "empty": []
+    },
+    "objects": {
+      "dependent": {
+        "type": "point",
+        "at": [
+          "depNested",
+          0
+        ]
+      },
+      "P": {
+        "type": "point",
+        "at": [
+          5,
+          7
+        ]
+      },
+      "Q": {
+        "type": "point",
+        "at": [
+          10,
+          2
+        ]
+      },
+      "L": {
+        "type": "line",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          10,
+          0
+        ]
+      },
+      "C": {
+        "type": "circle",
+        "center": [
+          5,
+          0
+        ],
+        "radius": 5
+      },
+      "R": {
+        "type": "rect",
+        "size": [
+          10,
+          20
+        ]
+      },
+      "E": {
+        "type": "ellipse",
+        "center": [
+          0,
+          0
+        ],
+        "rx": 10,
+        "ry": 2
+      },
+      "moved": {
+        "type": "clone",
+        "of": "R",
+        "transform": [
+          {
+            "translate": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "nested": {
+        "type": "clone",
+        "of": "moved",
+        "transform": [
+          {
+            "translate": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "inner": {
+        "type": "rect",
+        "size": [
+          2,
+          3
+        ]
+      },
+      "group": {
+        "type": "group",
+        "children": [
+          "inner"
+        ],
+        "transform": [
+          {
+            "translate": [
+              10,
+              20
+            ]
+          }
+        ]
+      },
+      "scaledLine": {
+        "type": "clone",
+        "of": "L",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "translate": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "scaledRect": {
+        "type": "clone",
+        "of": "R",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "above": {
+        "type": "point",
+        "at": [
+          0,
+          5
+        ]
+      },
+      "quad": {
+        "type": "quadratic",
+        "from": [
+          0,
+          0
+        ],
+        "cp": [
+          0,
+          10
+        ],
+        "to": [
+          10,
+          10
+        ]
+      },
+      "cubic": {
+        "type": "cubic",
+        "from": [
+          0,
+          0
+        ],
+        "cp1": [
+          0,
+          0
+        ],
+        "cp2": [
+          0,
+          0
+        ],
+        "to": [
+          8,
+          0
+        ]
+      },
+      "mixed": {
+        "type": "path",
+        "segments": [
+          {
+            "line": {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                2,
+                0
+              ]
+            }
+          },
+          {
+            "cubic": {
+              "cp1": [
+                2,
+                0
+              ],
+              "cp2": [
+                2,
+                0
+              ],
+              "to": [
+                10,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "archArea": {
+        "type": "path",
+        "closed": true,
+        "segments": [
+          {
+            "quadratic": {
+              "from": [
+                0,
+                0
+              ],
+              "cp": [
+                5,
+                10
+              ],
+              "to": [
+                10,
+                0
+              ]
+            }
+          },
+          {
+            "line": {
+              "to": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "holed": {
+        "type": "rect",
+        "size": [
+          10,
+          20
+        ],
+        "holes": [
+          {
+            "type": "rect",
+            "size": [
+              2,
+              2
+            ],
+            "place": {
+              "topLeft": [
+                4,
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "rotatedArch": {
+        "type": "clone",
+        "of": "archArea",
+        "transform": [
+          {
+            "rotate": {
+              "angle": "45deg",
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "directL": {
+        "type": "line",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          10,
+          0
+        ],
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "translate": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "directP": {
+        "type": "point",
+        "at": [
+          0,
+          0
+        ]
+      },
+      "directR": {
+        "type": "rect",
+        "size": [
+          10,
+          20
+        ],
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "nestedL": {
+        "type": "line",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          10,
+          0
+        ],
+        "transform": [
+          {
+            "translate": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "innerG": {
+        "type": "group",
+        "children": [
+          "nestedL"
+        ],
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "outerG": {
+        "type": "group",
+        "children": [
+          "innerG"
+        ],
+        "transform": [
+          {
+            "translate": [
+              10,
+              20
+            ]
+          }
+        ]
+      },
+      "pointGroup": {
+        "type": "group",
+        "children": [
+          "directP"
+        ],
+        "transform": [
+          {
+            "translate": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "scaledHoled": {
+        "type": "clone",
+        "of": "holed",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "roundHoled": {
+        "type": "rect",
+        "size": [
+          20,
+          20
+        ],
+        "holes": [
+          {
+            "type": "circle",
+            "center": [
+              10,
+              10
+            ],
+            "radius": 2
+          }
+        ]
+      },
+      "scaledRoundHoled": {
+        "type": "clone",
+        "of": "roundHoled",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "vertical": {
+        "type": "line",
+        "from": [
+          10,
+          0
+        ],
+        "to": [
+          10,
+          10
+        ]
+      },
+      "scaledCircle": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 2,
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                2,
+                3
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "translate": [
+              10,
+              0
+            ]
+          }
+        ]
+      },
+      "horizontal": {
+        "type": "line",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          20,
+          0
+        ]
+      },
+      "rotatedRect": {
+        "type": "rect",
+        "size": [
+          10,
+          20
+        ],
+        "transform": [
+          {
+            "rotate": {
+              "angle": "90deg",
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "crossbar": {
+        "type": "line",
+        "from": [
+          -30,
+          5
+        ],
+        "to": [
+          10,
+          5
+        ]
+      },
+      "zeroScale": {
+        "type": "clone",
+        "of": "R",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                0,
+                1
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicOval": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 1,
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                4,
+                6
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicTallWide": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 1,
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                6,
+                4
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicFive": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 5
+      },
+      "conicFour": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 4
+      },
+      "conicSix": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 6
+      },
+      "conicThree": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 3
+      },
+      "conicExternal": {
+        "type": "circle",
+        "center": [
+          9,
+          0
+        ],
+        "radius": 5
+      },
+      "conicUpper": {
+        "type": "arc",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 5,
+        "startAngle": "0deg",
+        "endAngle": "180deg"
+      },
+      "conicLower": {
+        "type": "arc",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 5,
+        "startAngle": "180deg",
+        "endAngle": "360deg"
+      },
+      "conicPathUpper": {
+        "type": "path",
+        "segments": [
+          {
+            "arc": {
+              "from": [
+                5,
+                0
+              ],
+              "through": [
+                0,
+                5
+              ],
+              "to": [
+                -5,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicPathOval": {
+        "type": "path",
+        "segments": [
+          {
+            "arc": {
+              "from": [
+                1,
+                0
+              ],
+              "through": [
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                0
+              ]
+            }
+          }
+        ],
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                4,
+                6
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicRotated": {
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 1,
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                4,
+                6
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "rotate": {
+              "angle": "90deg",
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicReflected": {
+        "type": "arc",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 5,
+        "startAngle": "0deg",
+        "endAngle": "180deg",
+        "transform": [
+          {
+            "scale": {
+              "factor": [
+                -1,
+                1
+              ],
+              "origin": [
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "conicObliqueTangent": {
+        "type": "circle",
+        "radius": 5,
+        "center": [
+          7.419060469042385,
+          6.313384575477213
+        ]
+      }
+    },
+    "parameters": {
+      "factor": {
+        "type": "number",
+        "default": 2
+      },
+      "span": {
+        "type": "length",
+        "default": "2px"
+      }
+    },
+    "profiles": {
+      "alternate": {
+        "factor": 4,
+        "span": "4px"
+      }
+    },
+    "derived": {
+      "measured": "width(R)",
+      "scaledSpan": "span*2",
+      "depNested": "pointAt(nestedL,0.5).x"
+    }
+  },
+  "cases": [
+    {
+      "expression": "min(1,2)",
+      "function": "min",
+      "expected": 1
+    },
+    {
+      "expression": "max(1,2)",
+      "function": "max",
+      "expected": 2
+    },
+    {
+      "expression": "abs(-3)",
+      "function": "abs",
+      "expected": 3
+    },
+    {
+      "expression": "clamp(10,0,5)",
+      "function": "clamp",
+      "expected": 5
+    },
+    {
+      "expression": "round(1.5)",
+      "function": "round",
+      "expected": 2
+    },
+    {
+      "expression": "floor(1.5)",
+      "function": "floor",
+      "expected": 1
+    },
+    {
+      "expression": "ceil(1.5)",
+      "function": "ceil",
+      "expected": 2
+    },
+    {
+      "expression": "sqrt(4)",
+      "function": "sqrt",
+      "expected": 2
+    },
+    {
+      "expression": "pow(2,3)",
+      "function": "pow",
+      "expected": 8
+    },
+    {
+      "expression": "sin(90deg)",
+      "function": "sin",
+      "expected": 1
+    },
+    {
+      "expression": "cos(0deg)",
+      "function": "cos",
+      "expected": 1
+    },
+    {
+      "expression": "tan(45deg)",
+      "function": "tan",
+      "expected": 1
+    },
+    {
+      "expression": "distance(P,Q)",
+      "function": "distance",
+      "expected": 7.0710678118654755
+    },
+    {
+      "expression": "length(L)",
+      "function": "length",
+      "expected": 10
+    },
+    {
+      "expression": "perimeter(C)",
+      "function": "perimeter",
+      "expected": 31.41592653589793
+    },
+    {
+      "expression": "area(C)",
+      "function": "area",
+      "expected": 78.53981633974483
+    },
+    {
+      "expression": "bbox(R).width",
+      "function": "bbox",
+      "expected": 10
+    },
+    {
+      "expression": "width(R)",
+      "function": "width",
+      "expected": 10
+    },
+    {
+      "expression": "height(R)",
+      "function": "height",
+      "expected": 20
+    },
+    {
+      "expression": "minX(R)",
+      "function": "minX",
+      "expected": 0
+    },
+    {
+      "expression": "maxX(R)",
+      "function": "maxX",
+      "expected": 10
+    },
+    {
+      "expression": "minY(R)",
+      "function": "minY",
+      "expected": 0
+    },
+    {
+      "expression": "maxY(R)",
+      "function": "maxY",
+      "expected": 20
+    },
+    {
+      "expression": "midpoint(P,Q)",
+      "function": "midpoint",
+      "expected": {
+        "x": 7.5,
+        "y": 4.5
+      }
+    },
+    {
+      "expression": "polar(P,2,90deg)",
+      "function": "polar",
+      "expected": {
+        "x": 5,
+        "y": 9
+      }
+    },
+    {
+      "expression": "angleBetween(P,Q)",
+      "function": "angleBetween",
+      "expected": -0.7853981633974483
+    },
+    {
+      "expression": "pointAt(L,0.5)",
+      "function": "pointAt",
+      "expected": {
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "expression": "tangentAt(L,0.5)",
+      "function": "tangentAt",
+      "expected": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "expression": "normalAt(L,0.5)",
+      "function": "normalAt",
+      "expected": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "expression": "frameAt(L,0.5).point",
+      "function": "frameAt",
+      "expected": {
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "expression": "tAtLength(L,5)",
+      "function": "tAtLength",
+      "expected": 0.5
+    },
+    {
+      "expression": "closestPoint(P,L)",
+      "function": "closestPoint",
+      "expected": {
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "expression": "project(P,L)",
+      "function": "project",
+      "expected": {
+        "x": 5,
+        "y": 0
+      }
+    },
+    {
+      "expression": "reflect(P,L)",
+      "function": "reflect",
+      "expected": {
+        "x": 5,
+        "y": -7
+      }
+    },
+    {
+      "expression": "toWorld(P,R)",
+      "function": "toWorld",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "toLocal(P,R)",
+      "function": "toLocal",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "intersection(L,C,first)",
+      "function": "intersection",
+      "expected": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "expression": "concat(\"Part-\",5)",
+      "function": "concat",
+      "expected": "Part-5"
+    },
+    {
+      "expression": "format(\"R={0}\",7)",
+      "function": "format",
+      "expected": "R=7"
+    },
+    {
+      "expression": "charAt(\"abc\",1)",
+      "function": "charAt",
+      "expected": "b"
+    },
+    {
+      "expression": "count(nums)",
+      "function": "count",
+      "expected": 3
+    },
+    {
+      "expression": "first(nums)",
+      "function": "first",
+      "expected": 2
+    },
+    {
+      "expression": "last(nums)",
+      "function": "last",
+      "expected": 9
+    },
+    {
+      "expression": "tAtLength(E,5)",
+      "expected": 0.1574766786419577,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "length(E)",
+      "expected": 42.02008907937803,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "perimeter(E)",
+      "expected": 42.02008907937803,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "E.perimeter",
+      "expected": 42.02008907937803,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "round(-1.5)",
+      "expected": -1
+    },
+    {
+      "expression": "round(-0.5)",
+      "expected": 0
+    },
+    {
+      "expression": "-5 % 3",
+      "expected": -2
+    },
+    {
+      "expression": "format(\"{} × {}\",2,3)",
+      "expected": "2 × 3"
+    },
+    {
+      "expression": "format(\"{0}-{0}\",5)",
+      "expected": "5-5"
+    },
+    {
+      "expression": "format(\"{{{0}}}\",5)",
+      "expected": "{5}"
+    },
+    {
+      "expression": "concat(true,\":\",5.25)",
+      "expected": "true:5.25"
+    },
+    {
+      "expression": "charAt(\"a😀b\",1)",
+      "expected": "😀"
+    },
+    {
+      "expression": "charAt(\"abc\",-1)",
+      "expected": ""
+    },
+    {
+      "expression": "true ? 4 : 1 / 0",
+      "expected": 4
+    },
+    {
+      "expression": "false ? 1 / 0 : 7",
+      "expected": 7
+    },
+    {
+      "expression": "false && (1 / 0 > 0)",
+      "expected": false
+    },
+    {
+      "expression": "true || (1 / 0 > 0)",
+      "expected": true
+    },
+    {
+      "expression": "count(empty)",
+      "expected": 0
+    },
+    {
+      "expression": "intersection(L,C,index(0)).x",
+      "expected": 0
+    },
+    {
+      "expression": "intersection(L,C,{index: 1}).x",
+      "expected": 10
+    },
+    {
+      "expression": "distance(midpoint(P,Q),P)",
+      "expected": 3.5355339059327378
+    },
+    {
+      "expression": "closestPoint(midpoint(P,Q),L).x",
+      "expected": 7.5
+    },
+    {
+      "expression": "min(2mm,3mm)",
+      "expected": 7.559055118110237
+    },
+    {
+      "expression": "abs()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pow(2)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "min()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "sqrt(-1)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pow(-1,0.5)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "clamp(1,5,2)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "1 % 0",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "format(\"{} {0}\",2)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "format(\"{1}\",2)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "distance(L,C)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "closestPoint(L,P)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pointAt(L,-0.1)",
+      "error": "INVALID_VALUE"
+    },
+    {
+      "expression": "tangentAt(L,-0.1)",
+      "error": "INVALID_VALUE"
+    },
+    {
+      "expression": "normalAt(L,1.1)",
+      "error": "INVALID_VALUE"
+    },
+    {
+      "expression": "frameAt(L,1.1)",
+      "error": "FRAME_RESOLUTION_FAILED"
+    },
+    {
+      "expression": "tAtLength(L,11)",
+      "error": "INVALID_T_AT_LENGTH"
+    },
+    {
+      "expression": "first(empty)",
+      "error": "INVALID_COLLECTION_ACCESS"
+    },
+    {
+      "expression": "last(empty)",
+      "error": "INVALID_COLLECTION_ACCESS"
+    },
+    {
+      "expression": "toWorld(P,moved)",
+      "expected": {
+        "x": 8,
+        "y": 11
+      }
+    },
+    {
+      "expression": "toLocal(toWorld(P,moved),moved)",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "toWorld(P,group)",
+      "expected": {
+        "x": 15,
+        "y": 27
+      }
+    },
+    {
+      "expression": "toLocal(toWorld(P,group),group)",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "toWorld(P,inner)",
+      "expected": {
+        "x": 15,
+        "y": 27
+      }
+    },
+    {
+      "expression": "toLocal(toWorld(P,inner),inner)",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "minX(moved)",
+      "expected": 3
+    },
+    {
+      "expression": "minY(moved)",
+      "expected": 4
+    },
+    {
+      "expression": "maxX(nested)",
+      "expected": 14
+    },
+    {
+      "expression": "maxY(nested)",
+      "expected": 26
+    },
+    {
+      "expression": "pointAt(moved,0.5).x",
+      "expected": 13
+    },
+    {
+      "expression": "pointAt(moved,0.5).y",
+      "expected": 24
+    },
+    {
+      "expression": "length(scaledLine)",
+      "expected": 20
+    },
+    {
+      "expression": "pointAt(scaledLine,0.5).x",
+      "expected": 13
+    },
+    {
+      "expression": "tAtLength(scaledLine,10)",
+      "expected": 0.5
+    },
+    {
+      "expression": "area(scaledRect)",
+      "expected": 1200
+    },
+    {
+      "expression": "width(scaledRect)",
+      "expected": 20
+    },
+    {
+      "expression": "height(scaledRect)",
+      "expected": 60
+    },
+    {
+      "expression": "minX(inner)",
+      "expected": 10
+    },
+    {
+      "expression": "minY(inner)",
+      "expected": 20
+    },
+    {
+      "expression": "maxX(inner)",
+      "expected": 12
+    },
+    {
+      "expression": "maxY(inner)",
+      "expected": 23
+    },
+    {
+      "expression": "width(group)",
+      "expected": 2
+    },
+    {
+      "expression": "height(group)",
+      "expected": 3
+    },
+    {
+      "expression": "closestPoint(Q,R).x",
+      "expected": 10,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(Q,R).y",
+      "expected": 2,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(above,E).x",
+      "expected": 0,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(above,E).y",
+      "expected": 2,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(P,moved).x",
+      "expected": 3,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(P,moved).y",
+      "expected": 7,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(C.center,C).x",
+      "expected": 10,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "closestPoint(C.center,C).y",
+      "expected": 0,
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "length(quad)",
+      "expected": 16.232252401402306,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "tAtLength(quad,8.116126200701153)",
+      "expected": 0.5,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "length(cubic)",
+      "expected": 8,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "tAtLength(cubic,1)",
+      "expected": 0.5,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "length(mixed)",
+      "expected": 10,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "tAtLength(mixed,3)",
+      "expected": 0.6,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "pointAt(mixed,0.6).x",
+      "expected": 3,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "max()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "clamp()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "round()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "floor()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "ceil()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "sqrt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pow()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "sin()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "cos()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "tan()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "distance()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "length()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "perimeter()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "area()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "bbox()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "width()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "height()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "minX()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "maxX()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "minY()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "maxY()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "midpoint()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "polar()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "angleBetween()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pointAt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "tangentAt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "normalAt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "frameAt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "tAtLength()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "closestPoint()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "project()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "reflect()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "toWorld()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "toLocal()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "intersection()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "format()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "charAt()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "count()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "first()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "last()",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "concat()",
+      "expected": ""
+    },
+    {
+      "expression": "true ? 1 : noSuchFunction()",
+      "error": "UNKNOWN_FUNCTION"
+    },
+    {
+      "expression": "tan(90deg)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "tan(-90deg)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "angleBetween(P,P)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "min(1,2mm)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "concat(P)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "charAt(\"a\",0.5)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "area(archArea)",
+      "expected": 33.333333333333336,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "area(holed)",
+      "expected": 196,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "perimeter(holed)",
+      "expected": 68,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "concat(\"a\\\"b\",\":\",\"c\\\\d\")",
+      "expected": "a\"b:c\\d"
+    },
+    {
+      "expression": "maxY(archArea)",
+      "expected": 5,
+      "tolerance": 1e-10
+    },
+    {
+      "expression": "minX(rotatedArch)",
+      "expected": -0.8838834764831843,
+      "tolerance": 1e-10
+    },
+    {
+      "expression": "maxY(rotatedArch)",
+      "expected": 7.954951288348659,
+      "tolerance": 1e-10
+    },
+    {
+      "expression": "width(R)",
+      "expected": 10,
+      "type": "length"
+    },
+    {
+      "expression": "distance(P,P)",
+      "expected": 0,
+      "type": "length"
+    },
+    {
+      "expression": "length(L)",
+      "expected": 10,
+      "type": "length"
+    },
+    {
+      "expression": "perimeter(R)",
+      "expected": 60,
+      "type": "length"
+    },
+    {
+      "expression": "min(width(R),2px)",
+      "expected": 2,
+      "type": "length"
+    },
+    {
+      "expression": "tangentAt(L,0)",
+      "expected": {
+        "x": 1,
+        "y": 0
+      },
+      "type": "vector"
+    },
+    {
+      "expression": "normalAt(L,0)",
+      "expected": {
+        "x": 0,
+        "y": 1
+      },
+      "type": "vector"
+    },
+    {
+      "expression": "pointAt(L,0.5)",
+      "expected": {
+        "x": 5,
+        "y": 0
+      },
+      "type": "point"
+    },
+    {
+      "expression": "bbox(R)",
+      "expected": {
+        "minX": 0,
+        "maxX": 10,
+        "minY": 0,
+        "maxY": 20,
+        "width": 10,
+        "height": 20
+      },
+      "type": "bbox2d"
+    },
+    {
+      "expression": "min(1px+1px,3px)",
+      "expected": 2,
+      "type": "length"
+    },
+    {
+      "expression": "abs(-2px)",
+      "expected": 2,
+      "type": "length"
+    },
+    {
+      "expression": "6px/2px",
+      "expected": 3,
+      "type": "number"
+    },
+    {
+      "expression": "6px/2",
+      "expected": 3,
+      "type": "length"
+    },
+    {
+      "expression": "2*3px",
+      "expected": 6,
+      "type": "length"
+    },
+    {
+      "expression": "min(factor,3)",
+      "expected": 2
+    },
+    {
+      "expression": "min(factor,3)",
+      "expected": 3,
+      "options": {
+        "profile": "alternate"
+      }
+    },
+    {
+      "expression": "min(factor,3)",
+      "expected": 1,
+      "options": {
+        "profile": "alternate",
+        "overrides": {
+          "factor": 1
+        }
+      }
+    },
+    {
+      "expression": "min(span,3px)",
+      "expected": 2
+    },
+    {
+      "expression": "min(span,3px)",
+      "expected": 3,
+      "options": {
+        "profile": "alternate"
+      }
+    },
+    {
+      "expression": "min(width(R),span)",
+      "expected": 2
+    },
+    {
+      "expression": "min(measured,3px)",
+      "expected": 3
+    },
+    {
+      "expression": "min(scaledSpan,3px)",
+      "expected": 3
+    },
+    {
+      "expression": "length(directL)",
+      "expected": 20
+    },
+    {
+      "expression": "pointAt(directL,0.5)",
+      "expected": {
+        "x": 13,
+        "y": 4
+      }
+    },
+    {
+      "expression": "tangentAt(directL,0.5)",
+      "expected": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "expression": "normalAt(directL,0.5)",
+      "expected": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "expression": "distance(directP,Q)",
+      "expected": 7.280109889280518
+    },
+    {
+      "expression": "directP.center",
+      "expected": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "expression": "area(directR)",
+      "expected": 1200
+    },
+    {
+      "expression": "perimeter(directR)",
+      "expected": 160
+    },
+    {
+      "expression": "tAtLength(directL,10)",
+      "expected": 0.5
+    },
+    {
+      "expression": "project(P,directL)",
+      "expected": {
+        "x": 5,
+        "y": 4
+      }
+    },
+    {
+      "expression": "reflect(P,directP)",
+      "expected": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "expression": "closestPoint(P,directL)",
+      "expected": {
+        "x": 5,
+        "y": 4
+      }
+    },
+    {
+      "expression": "length(nestedL)",
+      "expected": 20
+    },
+    {
+      "expression": "pointAt(nestedL,0.5)",
+      "expected": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "expression": "nestedL.start",
+      "expected": {
+        "x": 12,
+        "y": 26
+      }
+    },
+    {
+      "expression": "toWorld(P,nestedL)",
+      "expected": {
+        "x": 22,
+        "y": 47
+      }
+    },
+    {
+      "expression": "toLocal(toWorld(P,nestedL),nestedL)",
+      "expected": {
+        "x": 5,
+        "y": 7
+      }
+    },
+    {
+      "expression": "minX(nestedL)",
+      "expected": 12
+    },
+    {
+      "expression": "maxY(nestedL)",
+      "expected": 26
+    },
+    {
+      "expression": "perimeter(scaledHoled)",
+      "expected": 180,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "perimeter(scaledRoundHoled)",
+      "expected": 231.60055211522533,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(directL,vertical,first)",
+      "expected": {
+        "x": 10,
+        "y": 4
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(scaledCircle,horizontal,first)",
+      "expected": {
+        "x": 6,
+        "y": 0
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "dependent.center",
+      "expected": {
+        "x": 22,
+        "y": 0
+      }
+    },
+    {
+      "expression": "intersection(rotatedRect,crossbar,first)",
+      "expected": {
+        "x": -20,
+        "y": 5
+      }
+    },
+    {
+      "expression": "intersection(rotatedRect,crossbar,last)",
+      "expected": {
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "expression": "intersection(scaledCircle,horizontal,last)",
+      "expected": {
+        "x": 14,
+        "y": 0
+      }
+    },
+    {
+      "expression": "intersection(scaledCircle,horizontal,nearest(directP))",
+      "expected": {
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "expression": "tAtLength(L,1px)",
+      "expected": 0.1
+    },
+    {
+      "expression": "polar(P,true,0)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "polar(P,2,true)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "polar(P,2,1px)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pointAt(L,true)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "pointAt(L,0.5px)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "tAtLength(L,true)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "group.center",
+      "expected": {
+        "x": 11,
+        "y": 21.5
+      }
+    },
+    {
+      "expression": "inner.center",
+      "expected": {
+        "x": 11,
+        "y": 21.5
+      }
+    },
+    {
+      "expression": "moved.center",
+      "expected": {
+        "x": 8,
+        "y": 14
+      }
+    },
+    {
+      "expression": "nested.center",
+      "expected": {
+        "x": 9,
+        "y": 16
+      }
+    },
+    {
+      "expression": "outerG.center",
+      "expected": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "expression": "innerG.center",
+      "expected": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "expression": "nestedL.center",
+      "expected": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "expression": "intersection(scaledCircle,C,first)",
+      "expected": {
+        "x": 7.3067197877273955,
+        "y": -4.436106831548005
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "toLocal(P,zeroScale)",
+      "error": "INVALID_EXPRESSION"
+    },
+    {
+      "expression": "intersection(conicOval,conicFive,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": -4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicFive,index(1))",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicFive,index(2))",
+      "function": "intersection",
+      "expected": {
+        "x": 2.9664793948382653,
+        "y": -4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicFive,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicFive,conicOval,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": -4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicFour,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -4,
+        "y": 0
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicFour,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 4,
+        "y": 0
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicSix,first)",
+      "function": "intersection",
+      "expected": {
+        "x": 0,
+        "y": -6
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicSix,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 0,
+        "y": 6
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicThree,first)",
+      "function": "intersection",
+      "error": "NO_INTERSECTION"
+    },
+    {
+      "expression": "intersection(conicOval,conicExternal,first)",
+      "function": "intersection",
+      "expected": {
+        "x": 4,
+        "y": 0
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicUpper,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicLower,conicOval,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 2.9664793948382653,
+        "y": -4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicTallWide,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -3.328201177351375,
+        "y": -3.328201177351375
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicTallWide,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 3.328201177351375,
+        "y": 3.328201177351375
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicOval,first)",
+      "function": "intersection",
+      "error": "NO_INTERSECTION"
+    },
+    {
+      "expression": "intersection(conicOval,conicPathUpper,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicPathUpper,conicOval,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicPathOval,conicPathUpper,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicPathUpper,conicPathOval,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicRotated,conicFive,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -4.024922359499621,
+        "y": -2.9664793948382653
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicRotated,conicFive,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 4.024922359499621,
+        "y": 2.9664793948382653
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicReflected,first)",
+      "function": "intersection",
+      "expected": {
+        "x": -2.9664793948382653,
+        "y": 4.024922359499621
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "intersection(conicOval,conicObliqueTangent,first)",
+      "function": "intersection",
+      "expected": {
+        "x": 3.059368749137954,
+        "y": 3.865306123426146
+      },
+      "tolerance": 1e-07
+    },
+    {
+      "expression": "intersection(conicObliqueTangent,conicOval,last)",
+      "function": "intersection",
+      "expected": {
+        "x": 3.059368749137954,
+        "y": 3.865306123426146
+      },
+      "tolerance": 1e-07
+    }
+  ]
+}

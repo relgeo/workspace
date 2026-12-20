@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "2890909db35ba63646260053a03c1e331d95875c",
+    "specRevision": "18b1615cff0fc5caa1a6d1ea4062cd8c2fcd7393",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,

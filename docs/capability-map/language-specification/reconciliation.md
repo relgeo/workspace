@@ -141,7 +141,7 @@ disamarkan sebagai row capability atau dipakai untuk menghilangkan expected ID.
 | `DECL-003` | `✔️` | `implemented` | `direct-local` | IN: read-only derived/global/local scope | `DECL-003` — evaluator and derived access tests |
 | `DECL-004` | `✔️` | `implemented` | `direct-local` | IN: parameter profiles only | `DECL-004` — profile-only override contract and negative boundaries pass validator, Core, CLI, fixture 28, and active fixture 16 evidence |
 | `TYPE-001` | `✔️` | `implemented` | `direct-local` | IN: scalar typed values | `TYPE-001` — evaluator and validator enforce the checked v0.5 coercion boundary, including contextual length addition and rejected length²/number÷length cases |
-| `TYPE-002` | `✔️` | `implemented` | `direct-local` | IN: structured 2D types | `TYPE-002` — validator shape contract, focused parameter regression, and fixture 29/conformance evidence cover frame2d, bbox2d, collection, and path-ref |
+| `TYPE-002` | `✔️` | `implemented` | `direct-local` | IN: structured 2D types | `TYPE-002` — validator shape contract, focused parameter regression, and fixture 29/conformance evidence cover frame2d, bbox2d, collection, and pathRef |
 | `EXPR-001` | `✔️` | `implemented` | `direct-local` | IN: arithmetic/precedence subset | `EXPR-001` — evaluator and tests |
 | `EXPR-002` | `✔️` | `implemented` | `direct-local` | IN: comparison/logical/ternary; statements OUT | `EXPR-002` — evaluator/parser validation |
 | `EXPR-003` | `✔️` | `implemented` | `direct-local` | IN: symbol/property/index/anchor refs | `EXPR-003` — graph/eval context/reference tests |

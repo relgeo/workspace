@@ -61,7 +61,8 @@
     "frame2d",
     "bbox2d",
     "collection",
-    "path-ref"
+    "pathRef",
+    "objectRef"
   ],
   "objectTypes": [
     "point",
@@ -101,6 +102,7 @@
     "reverse": ["target"],
     "split": ["target", "at", "pick"]
   },
+  "parameterTypeAliases": { "path-ref": "pathRef" },
   "structuredTypeContract": {
     "point": { "shape": "array-2-length", "required": [] },
     "vector": { "shape": "array-2-length", "required": [] },
@@ -109,7 +111,8 @@
     "frame2d": { "shape": "record", "required": ["point", "angle"], "optional": ["tangent", "normal"] },
     "bbox2d": { "shape": "record", "required": ["minX", "maxX", "minY", "maxY", "width", "height"] },
     "collection": { "shape": "record", "required": ["type", "children"], "typeField": "collection" },
-    "path-ref": { "shape": "non-empty-reference-string", "required": [] }
+    "pathRef": { "shape": "non-empty-reference-string", "required": [] },
+    "objectRef": { "shape": "non-empty-reference-string", "required": [] }
   },
   "coercionContract": {
     "additive": ["number+number", "length+length", "length+unitless-number"],

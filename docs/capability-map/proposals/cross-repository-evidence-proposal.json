@@ -19,12 +19,12 @@
       "proposedAction": "attach-evidence-reference-for-maintainer-review",
       "currentStatusChange": "none",
       "evidence": {
-        "ledgerPath": "docs/evidence/ledger/pages-deployment-50616607245.json",
-        "proofId": "sha256:0f5bf444d64f66a4c5f8de082429c1b59ed12442b2c4892352ebfdfd83d0d3b3",
-        "recordedAt": "2026-12-20T11:02:34.000Z",
-        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50616607245",
+        "ledgerPath": "docs/evidence/ledger/pages-deployment-50639410107.json",
+        "proofId": "sha256:d0466f90f7e51aaa9a0987bafdbc313b510ee0b29c1a1471587b4cf94a5b4592",
+        "recordedAt": "2026-12-20T14:47:38.000Z",
+        "runUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50639410107",
         "sourceRevision": "2f437a9a96a59df9e093a711a20be6a99dd5ce70",
-        "acceptedRootRevision": "cf2c67a37581ffc7130492526899160b833af27c",
+        "acceptedRootRevision": "574bfafbe71125bea419ed3f506f22f962aafe95",
         "relatedRevisions": [
           {
             "repository": "relgeo/playground",
@@ -47,26 +47,28 @@
         "artifacts": [
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "50616607245",
-            "artifactId": "17361847776",
-            "name": "pages-deployment-evidence-50616607245-1",
-            "digest": "sha256:336a281a72f0164c04af3829778ec1e0afbe61c6e7ed6b7dffd85f884fb1ac61",
-            "expiresAt": "2027-03-20T11:01:34.000Z"
+            "runId": "50639410107",
+            "artifactId": "17371990277",
+            "name": "github-pages",
+            "digest": "sha256:1f85a8db40f1d4c6d2dda33de446f926714c1225474b07edffad6198af89eb52",
+            "expiresAt": "2027-03-20T14:46:25.000Z"
           },
           {
             "repository": "relgeo/relgeo.github.io",
-            "runId": "50616607245",
-            "artifactId": "17361842825",
-            "name": "github-pages",
-            "digest": "sha256:7f0a25a19b1945084ee3645f0de362b6ed96696fd49c6cda26d4509dce2b9629",
-            "expiresAt": "2027-03-20T11:01:34.000Z"
+            "runId": "50639410107",
+            "artifactId": "17371173934",
+            "name": "pages-deployment-evidence-50639410107-1",
+            "digest": "sha256:c9b3e713901fad522760a37fabb936e10d4576245b82e060b49cd3431e0b58cb",
+            "expiresAt": "2027-03-20T14:46:25.000Z"
           }
         ],
         "claimLimit": "Proves this Pages workflow attempt completed deployment and its public smoke test for the recorded baseline. It does not prove every public route, browser, or consumer integration, and the raw provider artifacts expire."
       },
       "freshness": {
-        "status": "current",
-        "staleRoles": [],
+        "status": "historical",
+        "staleRoles": [
+          "language-specification"
+        ],
         "unavailableRoles": []
       },
       "reviewBoundary": "Evidence candidate only. Freshness compares accepted-root ancestry and required source revisions with current root gitlinks. A maintainer still reviews status, scope, and remaining acceptance criteria; this proposal does not change the capability matrix."

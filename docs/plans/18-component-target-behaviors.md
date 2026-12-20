@@ -441,7 +441,7 @@ Tabel ini mencatat keputusan desain. Kontrak normatif terdapat pada
 | D10 | Bagaimana kegagalan efek dilaporkan dan apa dampaknya pada hasil lain? | Kegagalan dilaporkan oleh validasi atau resolver. |
 | D11 | Style, role, dan visibility apa yang berlaku pada target hasil serta geometri komponen? | Hasil mengikuti target. Visibility alat tidak menonaktifkan efek. |
 | D12 | Identity target stabil. Anchor membaca sumber dan pengukuran geometri membaca hasil. Bagaimana undo dan referensi bagian multipart bekerja? | Identity dan pembacaan diterapkan. UX undo lanjutan dapat dikembangkan terpisah. |
-| D13 | Surface dan parity apa yang wajib dibuktikan pada rilis pertama? | Resolver TS/Dart, SVG, editor, dan diagnostik diuji lokal. Bukti CI dan release masih menunggu. |
+| D13 | Surface dan parity apa yang wajib dibuktikan pada rilis pertama? | Resolver TS/Dart, SVG, editor, dan diagnostik diuji lokal. Bukti CI dan publikasi npm tersedia, tindak lanjut deployment masih terbuka. |
 | D14 | Fitur masuk DSL v0.5 melalui amendemen kontrak aktif. | Versi disepakati. Uji regresi kompatibilitas dokumen lama tetap wajib. |
 
 ## 8. Urutan kerja setelah keputusan dibakukan
@@ -597,7 +597,8 @@ bukan prasyarat untuk menyusun atau mengimplementasikan keputusan produk ini.
 | Target jamak, union/subtract, sumber anchor, component bertingkat | Selesai lokal | `fixtures/component-target-effects/` dan tes kedua resolver |
 | SVG dan ekspor Flutter | Selesai lokal | `renderer-svg/src/__tests__/component-target-effects.test.ts`, tes ekspor Flutter |
 | Schema, completion, inspector, contoh Playground | Selesai lokal | Tes language-service, build Playground, contoh Clamp on Plate dan Door Opening, pemilihan target serta perbedaan source/resolved di inspector Playground dan Flutter |
-| CI hosted, promosi capability, release | Kandidat dan rencana release disiapkan | PR lintas-repo menggunakan graph kandidat; promosi dan release mengikuti evidence CI serta verifikasi registry |
+| CI hosted dan publikasi npm | Lulus dan terverifikasi | CI workspace dan child lulus; registry 12/12, integrasi publik 53/53 |
+| Merge, refresh consumer, Pages dan promosi capability | Menunggu | PR kandidat dan tindak lanjut deployment perlu disinkronkan |
 
 Pengujian lokal mencakup perubahan parameter, penempatan, efek pada target
 bertingkat, penolakan referensi duplikat, dan pemeriksaan lubang pada SVG.
@@ -623,9 +624,11 @@ lulus smoke di consumer terpisah.
 Pada revisi workspace tersebut, [CI Integration](https://github.com/relgeo/workspace/actions/runs/50576532307)
 meluluskan verify, konformansi Flutter, serta build dan tes native Linux,
 Windows, dan macOS. [CI Flutter](https://github.com/relgeo/flutter/actions/runs/50576494687)
-juga lulus. Gate public gagal karena versi kandidat belum tersedia di
-registry npm. Publikasi manual, verifikasi registry, dan bukti deployment
-Pages tetap terbuka.
+juga lulus. Setelah pemilik menerbitkan paket, verifikasi registry lulus
+12/12 dan integrasi publik lokal lulus 53/53. [CI workspace pada percobaan
+kedua](https://github.com/relgeo/workspace/actions/runs/50577340871) lulus
+pada `b1908d003317c38698e16be33da0feacdf8eb611`, termasuk gate publik dan
+build native. Merge kandidat, refresh consumer, serta bukti Pages tetap terbuka.
 
 PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653),
 [spec](https://github.com/relgeo/spec/pull/3),
@@ -639,6 +642,6 @@ PR kandidat tercatat di [workspace](https://github.com/relgeo/workspace/pull/653
 pada revisi yang tercatat di baseline.
 
 Versi paket kandidat dicatat di [rencana release 0.5.6](../releases/0.5.6.md).
-Paket belum dipublikasikan. Gate registry publik baru dapat lulus setelah
-publikasi manual dan verifikasi paket. Pemilihan target langsung di inspector
-masih terbuka dan perlu diselesaikan sebelum kriteria editor dinyatakan lengkap.
+Paket telah dipublikasikan dan SHA sumber terverifikasi. Pemilihan target
+langsung tersedia di inspector Playground dan Flutter. Status merge serta
+refresh consumer mengikuti bukti CI dan deployment berikutnya.

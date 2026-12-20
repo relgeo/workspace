@@ -162,8 +162,25 @@
   ],
   "evidence": {
     "candidateSource": {
-      "status": "pending",
-      "note": "Candidate branches are prepared. Hosted CI, publication and registry verification remain pending."
+      "status": "passed",
+      "note": "Child PR checks passed at the recorded candidate revisions. Workspace verify and Flutter jobs passed; public integration is blocked until npm publication. PRs remain open.",
+      "ciRuns": [
+        { "repository": "relgeo/spec", "run": 50573518160, "revision": "3f43e18794b3133f8c6d62d0bdf588217f94ddd2", "status": "passed" },
+        { "repository": "relgeo/geometry", "run": 50574529799, "revision": "067d2ace8aabe8ac401527bfa1d46254326c7f32", "status": "passed" },
+        { "repository": "relgeo/core", "run": 50574646084, "revision": "6ab1b76509294b713013b7b97ede7c9e0fbc641c", "status": "passed" },
+        { "repository": "relgeo/renderer-svg", "run": 50574537618, "revision": "279a64eec3f6eb8984876b5dd7e9702b7bf691a4", "status": "passed" },
+        { "repository": "relgeo/language-service", "run": 50574540265, "revision": "78017cbd128db156a9d3c9f2bff749654e24aa71", "status": "passed" },
+        { "repository": "relgeo/cli", "run": 50574570229, "revision": "0c4bbec3bb6aa01fe47f5d220c56f5e4536bba68", "status": "passed" },
+        { "repository": "relgeo/playground", "run": 50576490805, "revision": "1f998228dc99dac99cb79914963bd86545b76d3a", "status": "passed" },
+        { "repository": "relgeo/flutter", "run": 50576494687, "revision": "c35422663e785ebb43db7ccf687d17a34f78c785", "status": "passed" }
+      ],
+      "workspaceVerification": {
+        "run": 50576532307,
+        "revision": "235835a78626843778beafdbf3e8988e14e3ab11",
+        "localGate": "passed",
+        "flutterAndNative": "passed",
+        "publicGate": "blocked-unpublished"
+      }
     }
   },
   "followUp": {

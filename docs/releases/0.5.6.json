@@ -124,7 +124,7 @@
       "path": "playground",
       "name": "relgeo-playground",
       "version": "0.4.0",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "path": "relgeo.github.io",
@@ -309,6 +309,52 @@
       "failed": 0,
       "testedRootRevision": "b1908d003317c38698e16be33da0feacdf8eb611",
       "note": "Local public-registry integration passed after manual publication."
+    },
+    "downstreamRefresh": {
+      "pullRequests": [],
+      "rootSyncPullRequests": [],
+      "status": "pending",
+      "consumerRevisions": [
+        {
+          "path": "playground",
+          "repository": "relgeo/playground",
+          "revision": "4a117c3440ad711cd46a18a166e0c776153c4a70",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.6"
+            },
+            {
+              "name": "@relgeo/geometry",
+              "version": "0.5.4"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.4"
+            },
+            {
+              "name": "@relgeo/renderer-svg",
+              "version": "0.5.5"
+            }
+          ],
+          "childCiRunId": "50583445855",
+          "childCiRunUrl": "https://github.com/relgeo/playground/actions/runs/50583445855",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "0f2de84f963787204e62ecbdf6a2b9879174f106",
+          "rootIntegrationRunId": "50584331393",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50584331393",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
+        }
+      ],
+      "acceptedRootIntegrations": [
+        {
+          "runId": "50584331393",
+          "runUrl": "https://github.com/relgeo/workspace/actions/runs/50584331393",
+          "revision": "0f2de84f963787204e62ecbdf6a2b9879174f106",
+          "status": "passed"
+        }
+      ]
     }
   },
   "followUp": {

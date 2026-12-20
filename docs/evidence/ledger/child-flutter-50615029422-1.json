@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/flutter",
+    "workflowPath": ".github/workflows/flutter-ci.yml",
+    "runId": "50615029422",
+    "headSha": "142943b2c78c1a8bff3efe6b898d8b002e21fa00",
+    "scope": "child-ci:flutter:attempt:1"
+  },
+  "proofId": "sha256:db9c04bb13a751eee0e7eca27cbdb164c5f5ab87350784dedf775a7a0fdea0ce",
+  "correlationId": "relgeo-child-ci-flutter-50615029422-1",
+  "recordedAt": "2026-12-20T10:49:54.000Z",
+  "source": {
+    "repository": "relgeo/flutter",
+    "workflowPath": ".github/workflows/flutter-ci.yml",
+    "runId": "50615029422",
+    "runUrl": "https://github.com/relgeo/flutter/actions/runs/50615029422",
+    "event": "push",
+    "branch": "main",
+    "headSha": "142943b2c78c1a8bff3efe6b898d8b002e21fa00",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "25abdae2afb828199db58ff13bae12b5f6a36456",
+  "relatedRevisions": [
+    {
+      "repository": "relgeo/flutter",
+      "revision": "142943b2c78c1a8bff3efe6b898d8b002e21fa00",
+      "role": "child-ci-source"
+    }
+  ],
+  "scope": "Successful child CI attempt; see gates[] for exact completed jobs. The provider run has no uploaded workflow artifacts.",
+  "evidenceClass": "canonical-ci",
+  "gates": [
+    {
+      "name": "Format, analyze, and test",
+      "conclusion": "success"
+    },
+    {
+      "name": "Test and build Linux",
+      "conclusion": "success"
+    },
+    {
+      "name": "Test and build macOS",
+      "conclusion": "success"
+    },
+    {
+      "name": "Test and build Windows",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [],
+  "supersedes": null,
+  "claimLimit": "Proves only the listed successful child CI run attempt and its provider-reported job outcomes. acceptedRootRevision is the workspace main revision observed during ingestion; this record does not assert that the child revision has been synchronized into that root revision or that downstream consumers/deployments passed. Toolchain detail is not yet standardized across child workflows."
+}

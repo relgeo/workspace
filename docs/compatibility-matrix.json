@@ -25,10 +25,20 @@
     "publicPackageVersion": "0.5.x",
     "internalDependencyRange": "^0.5.0",
     "internalDependencyMinimums": {
-      "core": { "@relgeo/geometry": "^0.5.3" },
-      "renderer-svg": { "@relgeo/geometry": "^0.5.3", "@relgeo/core": "^0.5.5" },
-      "language-service": { "@relgeo/core": "^0.5.5" },
-      "cli": { "@relgeo/core": "^0.5.5", "@relgeo/renderer-svg": "^0.5.4" }
+      "core": {
+        "@relgeo/geometry": "^0.5.3"
+      },
+      "renderer-svg": {
+        "@relgeo/geometry": "^0.5.3",
+        "@relgeo/core": "^0.5.5"
+      },
+      "language-service": {
+        "@relgeo/core": "^0.5.5"
+      },
+      "cli": {
+        "@relgeo/core": "^0.5.5",
+        "@relgeo/renderer-svg": "^0.5.4"
+      }
     },
     "versionAcceptance": {
       "active": "0.5",
@@ -180,7 +190,7 @@
     {
       "path": "geometry",
       "name": "@relgeo/geometry",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

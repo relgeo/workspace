@@ -10,10 +10,10 @@
     "kind": "patch-compatible",
     "contractChange": "patch-compatible",
     "rationale": "Plan 21 corrects the implementation to the existing v0.5 expression contract. Core and Language Service carry the fixes; CLI requires the corrected Core. The DSL version and syntax remain unchanged.",
-    "approvalStatus": "deferred",
+    "approvalStatus": "approved",
     "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
     "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
-    "notes": "The owner publishes packages manually after reviewing the candidate and preflight evidence."
+    "notes": "The owner manually published the three changed packages. Registry versions and source revisions were verified after publication."
   },
   "releaseOrder": [
     "spec",
@@ -93,7 +93,7 @@
       "name": "@relgeo/core",
       "fromVersion": "0.5.6",
       "targetVersion": "0.5.7",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "renderer-svg",
@@ -107,7 +107,7 @@
       "name": "@relgeo/language-service",
       "fromVersion": "0.5.4",
       "targetVersion": "0.5.5",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "remark-relgeo-hl",
@@ -128,7 +128,7 @@
       "name": "@relgeo/cli",
       "fromVersion": "0.5.4",
       "targetVersion": "0.5.5",
-      "status": "planned"
+      "status": "published"
     }
   ],
   "consumers": [
@@ -208,17 +208,49 @@
       "testedRootRevision": "ab43afddf0fceb6ce503e3396743aa525f083c95"
     },
     "publicIntegration": {
-      "status": "pending",
-      "note": "Run after manual publication makes the candidate versions available in the npm registry."
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "testedRootRevision": "05c17e21415023ae3d50264ee8e097f3d451cb20",
+      "ciRun": 50686843223,
+      "note": "The public-registry gate passed locally and on the candidate pull request after publication."
+    },
+    "registryVerification": {
+      "command": "node scripts/verify-published-packages.mjs --record=0.5.7",
+      "status": "passed",
+      "passed": 10,
+      "failed": 0,
+      "gitHeadMatchesSourceChange": true,
+      "verifiedAt": "2026-12-20T23:01:44.787384+00:00",
+      "packages": [
+        {
+          "name": "@relgeo/core",
+          "version": "0.5.7",
+          "gitHead": "45e2e0ba46443bf51129b87de13056cf96894b72",
+          "distIntegrity": "sha512-Q9PqqmXUB25AeWPZuGDhLqT7KkQ1OEim07bNywVIlMczzgNa1xgdRs4vnVAkDCOPL0rumNMHTawMGn4m4cUbQQ=="
+        },
+        {
+          "name": "@relgeo/language-service",
+          "version": "0.5.5",
+          "gitHead": "8814ca9386dac3e2a1b5dc4675ffe7560ca117d0",
+          "distIntegrity": "sha512-FKeU0Y6vXpDS2yUDal51zTfr4FUK/fbrdBw80iMV+oMxUuui1o6f1FPHTmQMGYr2aEEee1wEjeKsL5omlXT9pw=="
+        },
+        {
+          "name": "@relgeo/cli",
+          "version": "0.5.5",
+          "gitHead": "02ef75608cf3fa21b416c527afc0b93c21192f32",
+          "distIntegrity": "sha512-5T3H7F4Vaz92wHE7JYUpk6JVzkuFb9muZdeqbryxRsOhzsLSJ409EZZkV9JUZYmRVziuGCOOdzojeN/pQCSikw=="
+        }
+      ]
     }
   },
   "followUp": {
     "manualPublishRequired": true,
     "openGates": [
-      "manual npm publication",
-      "registry verification",
-      "consumer dependency and lockfile refresh",
-      "public integration and deployment verification"
+      "accepted consumer integration evidence",
+      "Pages deployment and public smoke",
+      "completed release record"
     ]
   }
 }

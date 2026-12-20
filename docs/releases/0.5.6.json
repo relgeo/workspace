@@ -130,7 +130,7 @@
       "path": "relgeo.github.io",
       "name": "relgeo-docs-site",
       "version": "0.5.0",
-      "status": "pending"
+      "status": "verified"
     }
   ],
   "sourceChanges": [
@@ -313,7 +313,7 @@
     "downstreamRefresh": {
       "pullRequests": [],
       "rootSyncPullRequests": [],
-      "status": "pending",
+      "status": "verified",
       "consumerRevisions": [
         {
           "path": "playground",
@@ -345,6 +345,37 @@
           "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50584331393",
           "rootIntegrationConclusion": "success",
           "status": "verified"
+        },
+        {
+          "path": "relgeo.github.io",
+          "repository": "relgeo/relgeo.github.io",
+          "revision": "2f437a9a96a59df9e093a711a20be6a99dd5ce70",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.6"
+            },
+            {
+              "name": "@relgeo/geometry",
+              "version": "0.5.4"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.4"
+            },
+            {
+              "name": "@relgeo/renderer-svg",
+              "version": "0.5.5"
+            }
+          ],
+          "childCiRunId": "50584473998",
+          "childCiRunUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50584473998",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "4601fd2a07e6058f856656bbd9c8f6210d84eb8c",
+          "rootIntegrationRunId": "50585422449",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50585422449",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
         }
       ],
       "acceptedRootIntegrations": [
@@ -352,6 +383,12 @@
           "runId": "50584331393",
           "runUrl": "https://github.com/relgeo/workspace/actions/runs/50584331393",
           "revision": "0f2de84f963787204e62ecbdf6a2b9879174f106",
+          "status": "passed"
+        },
+        {
+          "runId": "50585422449",
+          "runUrl": "https://github.com/relgeo/workspace/actions/runs/50585422449",
+          "revision": "4601fd2a07e6058f856656bbd9c8f6210d84eb8c",
           "status": "passed"
         }
       ]

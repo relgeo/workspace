@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "50616127582",
+    "headSha": "cf2c67a37581ffc7130492526899160b833af27c",
+    "scope": "root-integration:cf2c67a37581ffc7130492526899160b833af27c"
+  },
+  "proofId": "sha256:7eef60e7f14943aa79e9030eda0546e469ddcea027f17b6b7c739537a28b8c3e",
+  "correlationId": "relgeo-root-integration-50616127582",
+  "recordedAt": "2026-12-20T11:02:39.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "50616127582",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/50616127582",
+    "event": "push",
+    "branch": "main",
+    "headSha": "cf2c67a37581ffc7130492526899160b833af27c",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "cf2c67a37581ffc7130492526899160b833af27c",
+  "relatedRevisions": [],
+  "scope": "Full Root Integration; all required gates passed, with intentionally skipped jobs listed in gates.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17362451212",
+      "name": "relgeo-evidence-artifact-retention-50616127582-1",
+      "digest": "sha256:e5b35d0d30c6af2d67499af106dc173b8a5555c8aadd731267a2d5ec9b6840a6",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17362302335",
+      "name": "relgeo-flutter-windows-x64-cf2c67a37581ffc7130492526899160b833af27c",
+      "digest": "sha256:0f1f38c3aebdc9fc19c1badcb18232a62bdfb6efa011dc0a7c03804b2155eb63",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17362182732",
+      "name": "relgeo-root-pages-stage-summary-50616127582-1",
+      "digest": "sha256:69b3aa2b69dd6e786d531d495be7f9bcef736813de72bb53d6b383d1abf3104b",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17362157935",
+      "name": "relgeo-flutter-macos-ARM64-cf2c67a37581ffc7130492526899160b833af27c",
+      "digest": "sha256:d21e3781999e0d9320e93332b5c7e09d5e24a77e66f995d51872e8ee5160d81d",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17361982947",
+      "name": "relgeo-public-integration-report",
+      "digest": "sha256:896e5c46c47f1329d90c9d7707daacd767318b4303fc44f348e6b7dd28feb66e",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17361833718",
+      "name": "relgeo-integration-gate-report",
+      "digest": "sha256:bd65da1ab056f431f580981a0793d05bf88a862817c69dd3415fe5051c1470a8",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "50616127582",
+      "artifactId": "17361609279",
+      "name": "relgeo-flutter-linux-x64-cf2c67a37581ffc7130492526899160b833af27c",
+      "digest": "sha256:65b7fed659fca47f5f0a07a75a50fdd2081721db13d7c1a9b0499bdec4f3eb71",
+      "expiresAt": "2027-03-20T10:56:37.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "Close synchronization PRs already accepted by main",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "success"
+    },
+    {
+      "name": "public",
+      "conclusion": "success"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}

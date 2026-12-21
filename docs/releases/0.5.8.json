@@ -3,7 +3,7 @@
   "releaseVersion": "0.5.8",
   "baseReleaseVersion": "0.5.0",
   "compatibilityLine": "0.5",
-  "status": "planned",
+  "status": "completed",
   "recordedAt": "2026-12-21",
   "publicationMode": "manual-2fa",
   "decision": {
@@ -485,6 +485,91 @@
       "passed": 1250,
       "failed": 0,
       "fixtures": 54
+    },
+    "rootAcceptance": {
+      "status": "merged",
+      "workspacePullRequest": 748,
+      "workspaceRevision": "22c13147b89842f1fa26e31365ecbd317c0ce6d5",
+      "integrationRun": 50911882784,
+      "siteSyncPullRequest": 757,
+      "siteSyncRevision": "938cb8278d617ba823294667d5ca571f84334da5",
+      "consumerEvidencePullRequest": 766,
+      "consumerEvidenceRevision": "b0c274c7f3948cc377cd07cb8e1983cc34c8d050",
+      "finalIntegrationRun": 50916724555,
+      "note": "The accepted root integration and Pages deployment succeeded with both consumer revisions."
+    },
+    "pagesDeployment": {
+      "status": "passed",
+      "run": 50917657149,
+      "url": "https://relgeo.github.io/",
+      "acceptedRootRevision": "b0c274c7f3948cc377cd07cb8e1983cc34c8d050",
+      "websiteRevision": "938cb8278d617ba823294667d5ca571f84334da5",
+      "playgroundRevision": "44e5cc9c685eb73a0813caa7d785f1d69cb78c44",
+      "specRevision": "221ec704b93008239b4258ab649172a4aa7b5274",
+      "evidencePullRequest": 767,
+      "ledgerRecord": "docs/evidence/ledger/pages-deployment-50917657149.json",
+      "publicSmoke": "passed"
+    },
+    "publicPlaygroundSmoke": {
+      "automated": false,
+      "status": "passed",
+      "url": "https://relgeo.github.io/playground/",
+      "checks": [
+        "The public Playground loaded its editor and preview controls.",
+        "Clamp on Plate rendered the plate and hole in RenderedView with no diagnostics.",
+        "Door Opening rendered two wall contours in SVG with no diagnostics."
+      ],
+      "evidence": "Browser-assisted visual and SVG inspection after Pages deployment 50917657149, plus the canonical public smoke in that run."
     }
+  },
+  "packages": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "version": "0.5.4",
+      "status": "published"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "version": "0.5.8",
+      "status": "published"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "version": "0.5.6",
+      "status": "published"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "version": "0.5.6",
+      "status": "published"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "version": "0.5.1",
+      "status": "published"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "version": "0.5.2",
+      "status": "published"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "version": "0.5.6",
+      "status": "published"
+    }
+  ],
+  "followUp": {
+    "automatedPublishing": "not-enabled",
+    "manualPublishRequired": false,
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch",
+    "openGates": []
   }
 }

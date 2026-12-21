@@ -217,13 +217,13 @@
       "path": "playground",
       "name": "relgeo-playground",
       "version": "0.4.0",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "path": "relgeo.github.io",
       "name": "relgeo-docs-site",
       "version": "0.5.0",
-      "status": "pending"
+      "status": "verified"
     }
   ],
   "evidence": {
@@ -290,10 +290,9 @@
         }
       ],
       "workspacePublic": {
-        "revision": "123fac0926d6f44138ee9e5b3476fee600a76a2f",
-        "run": 50837101632,
-        "status": "retrying",
-        "attempt": 2
+        "revision": "06b3c1d34ae38af4fa9c881ad04db8c0228ca230",
+        "run": 50909737038,
+        "status": "passed"
       }
     },
     "packDryRun": {
@@ -371,6 +370,121 @@
           "distIntegrity": "sha512-vULwmFuVJRxwFuA5E0TsSnp4Q72GTJ+K7aRzmrx4d+yoDJUnE9JbS1ECUXZ41NREOzpfpqF70m9yiieDZsEcDA=="
         }
       ]
+    },
+    "downstreamRefresh": {
+      "pullRequests": [
+        {
+          "repository": "relgeo/playground",
+          "number": 16,
+          "revision": "44e5cc9c685eb73a0813caa7d785f1d69cb78c44",
+          "status": "merged",
+          "ci": "passed"
+        },
+        {
+          "repository": "relgeo/relgeo.github.io",
+          "number": 15,
+          "revision": "938cb8278d617ba823294667d5ca571f84334da5",
+          "status": "merged",
+          "ci": "passed"
+        }
+      ],
+      "rootSyncPullRequests": [
+        {
+          "number": 759,
+          "revision": "44e5cc9c685eb73a0813caa7d785f1d69cb78c44",
+          "status": "merged"
+        },
+        {
+          "number": 757,
+          "revision": "938cb8278d617ba823294667d5ca571f84334da5",
+          "status": "merged"
+        }
+      ],
+      "status": "verified",
+      "consumerRevisions": [
+        {
+          "path": "playground",
+          "repository": "relgeo/playground",
+          "revision": "44e5cc9c685eb73a0813caa7d785f1d69cb78c44",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.8"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.6"
+            },
+            {
+              "name": "@relgeo/renderer-svg",
+              "version": "0.5.6"
+            }
+          ],
+          "childCiRunId": "50912257580",
+          "childCiRunUrl": "https://github.com/relgeo/playground/actions/runs/50912257580",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "8bcf7d75ddfde428f58d8f3ee9764213646fa45a",
+          "rootIntegrationRunId": "50913182915",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50913182915",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
+        },
+        {
+          "path": "relgeo.github.io",
+          "repository": "relgeo/relgeo.github.io",
+          "revision": "938cb8278d617ba823294667d5ca571f84334da5",
+          "packages": [
+            {
+              "name": "@relgeo/core",
+              "version": "0.5.8"
+            },
+            {
+              "name": "@relgeo/language-service",
+              "version": "0.5.6"
+            },
+            {
+              "name": "@relgeo/remark-relgeo",
+              "version": "0.5.2"
+            },
+            {
+              "name": "@relgeo/renderer-svg",
+              "version": "0.5.6"
+            }
+          ],
+          "childCiRunId": "50912266838",
+          "childCiRunUrl": "https://github.com/relgeo/relgeo.github.io/actions/runs/50912266838",
+          "childCiConclusion": "success",
+          "acceptedRootRevision": "8bcf7d75ddfde428f58d8f3ee9764213646fa45a",
+          "rootIntegrationRunId": "50913182915",
+          "rootIntegrationRunUrl": "https://github.com/relgeo/workspace/actions/runs/50913182915",
+          "rootIntegrationConclusion": "success",
+          "status": "verified"
+        }
+      ],
+      "acceptedRootIntegrations": [
+        {
+          "runId": "50913182915",
+          "runUrl": "https://github.com/relgeo/workspace/actions/runs/50913182915",
+          "revision": "8bcf7d75ddfde428f58d8f3ee9764213646fa45a",
+          "status": "passed"
+        }
+      ]
+    },
+    "publicIntegration": {
+      "command": "pnpm run integration:public",
+      "status": "passed",
+      "passed": 53,
+      "failed": 0,
+      "testedRootRevision": "8bcf7d75ddfde428f58d8f3ee9764213646fa45a",
+      "ciRun": 50913182915,
+      "note": "Full Integration dispatch on accepted main verified the synchronized consumer baseline."
+    },
+    "conformanceFixtures": {
+      "command": "pnpm run conformance:fixtures",
+      "status": "passed",
+      "passed": 1250,
+      "failed": 0,
+      "fixtures": 54
     }
   }
 }

@@ -94,6 +94,133 @@
       "types": ["line", "line"], "start": [10, 0], "end": [20, 0]
     },
     {
+      "name": "mirror both preserves arc orientation",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["reflected"]},
+          "reflected": {"type": "mirror", "target": "curve", "axis": "both", "origin": [0, 0]},
+          "curve": {"type": "arc", "from": [5, 0], "through": [0, 5], "to": [-4, 3]}
+        }
+      },
+      "types": ["arc"], "start": [-5, 0], "end": [4, -3],
+      "arc": {"sweep": 1, "largeArc": 0}
+    },
+    {
+      "name": "mirror x reverses arc orientation",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["reflected"]},
+          "reflected": {"type": "mirror", "target": "curve", "axis": "x", "origin": [0, 0]},
+          "curve": {"type": "arc", "from": [5, 0], "through": [0, 5], "to": [-4, 3]}
+        }
+      },
+      "types": ["arc"], "start": [-5, 0], "end": [4, 3],
+      "arc": {"sweep": 0, "largeArc": 0}
+    },
+    {
+      "name": "mirror y reverses arc orientation",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["reflected"]},
+          "reflected": {"type": "mirror", "target": "curve", "axis": "y", "origin": [0, 0]},
+          "curve": {"type": "arc", "from": [5, 0], "through": [0, 5], "to": [-4, 3]}
+        }
+      },
+      "types": ["arc"], "start": [5, 0], "end": [-4, -3],
+      "arc": {"sweep": 0, "largeArc": 0}
+    },
+    {
+      "name": "negative x scale reverses arc orientation",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["curve"]},
+          "curve": {"type": "path", "segments": [{"arc": {"from": [5, 0], "through": [0, 5], "to": [-4, 3]}}], "transform": [{"scale": {"factor": [-1, 1], "origin": [0, 0]}}]}
+        }
+      },
+      "types": ["arc"], "start": [-5, 0], "end": [4, 3],
+      "arc": {"sweep": 0, "largeArc": 0}
+    },
+    {
+      "name": "negative xy scale preserves arc orientation",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["curve"]},
+          "curve": {"type": "path", "segments": [{"arc": {"from": [5, 0], "through": [0, 5], "to": [-4, 3]}}], "transform": [{"scale": {"factor": [-1, -1], "origin": [0, 0]}}]}
+        }
+      },
+      "types": ["arc"], "start": [-5, 0], "end": [4, -3],
+      "arc": {"sweep": 1, "largeArc": 0}
+    },
+    {
+      "name": "reverse rejects clone",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "candidate"},
+          "candidate": {"type": "clone", "of": "base"},
+          "base": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "error": "INVALID_REVERSE_TARGET"
+    },
+    {
+      "name": "reverse rejects mirror",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "candidate"},
+          "candidate": {"type": "mirror", "target": "base", "axis": "both"},
+          "base": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "error": "INVALID_REVERSE_TARGET"
+    },
+    {
+      "name": "reverse rejects translation",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "candidate"},
+          "candidate": {"type": "translate", "target": "base", "by": [1, 2]},
+          "base": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "error": "INVALID_REVERSE_TARGET"
+    },
+    {
+      "name": "reverse rejects reverse",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "candidate"},
+          "candidate": {"type": "reverse", "target": "base"},
+          "base": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "error": "INVALID_REVERSE_TARGET"
+    },
+    {
+      "name": "reverse rejects point",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "candidate"},
+          "candidate": {"type": "point", "at": [0, 0]}
+        }
+      },
+      "error": "INVALID_REVERSE_TARGET"
+    },
+    {
       "name": "clone traversal includes source and clone transforms",
       "document": {
         "version": "0.5", "scene": {"unit": "mm"},

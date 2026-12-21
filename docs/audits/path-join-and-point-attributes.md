@@ -17,6 +17,18 @@ empat atau delapan digit. `meta.stroke` atau `meta.fill` eksplisit tetap
 diprioritaskan. Hasil CI hosted dan publikasi paket perlu dicatat setelah
 revisi ini diterima oleh pipeline terkait.
 
+## Audit lanjutan
+
+Core mempertahankan arah arc untuk `mirror` dengan `axis: both` dan membalik
+arah untuk `x` atau `y`. Arah arc juga mengikuti determinan transformasi scale.
+Flutter menolak target `reverse` di luar tipe traversal yang ditetapkan spec,
+termasuk `clone`, operasi transformasi, dan hasil `reverse` lain. Hasil
+`offset` atau `sweep` tunggal tetap dapat dipakai jika berupa path.
+
+Fixture bersama mencakup ketiga sumbu mirror dan target reverse yang ditolak.
+Timeout browser dari audit sebelumnya belum dapat direproduksi dalam tiga
+pengulangan seluruh suite Playwright lokal. Penyebab timeout belum diketahui.
+
 ## Temuan awal — Flutter mengabaikan path.join
 
 Reproduksi pada Flutter membentuk dua `line` dari `[0, 0]` ke `[5, 0]` dan

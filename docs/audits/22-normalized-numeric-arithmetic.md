@@ -181,3 +181,13 @@ Pemindaian parameter component membedakan referensi parameter lokal dari
 nama global dan mempertahankan teks di nilai object atau array sebagai literal.
 Fixture mencakup default serta override dengan nama yang sama dengan objek
 global untuk mencegah siklus palsu.
+
+### Verifikasi cakupan component
+
+- Core lulus 630/630 tes. Resolver bersama lulus 118/118 pada Core dan Flutter.
+- Gate lokal lulus 43/43, termasuk 35 tes browser dan 1.250 pemeriksaan
+  konformansi.
+- [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50785357652/attempts/2)
+  lulus pada `bb3f89b` setelah job macOS yang semula dibatalkan sebelum mulai
+  dijalankan ulang. CI [Core](https://github.com/relgeo/core/actions/runs/50785280242)
+  dan [Flutter](https://github.com/relgeo/flutter/actions/runs/50785286676) lulus.

@@ -1,7 +1,7 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi dan perbaikan audit integrasi lulus CI hosted pada
-revisi `d64f866`. Publikasi dan promosi capability
+**Status** Implementasi dan perbaikan audit cakupan lulus CI hosted pada
+revisi `bb3f89b`. Publikasi dan promosi capability
 masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
@@ -413,7 +413,12 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
 - [x] Sertakan `point.move.x` dan `point.move.y` dalam graf serta perbaiki
   inferensi shorthand string Core.
 - [x] Tambahkan regresi bersama dan catat [dua gap terpisah](../audits/path-join-and-point-attributes.md).
-- [ ] Catat hasil gate dan CI untuk revisi perbaikan ini.
+- [x] Catat hasil gate dan CI untuk revisi perbaikan ini. Gate lokal lulus
+  43/43 dan resolver bersama 118/118 pada kedua runtime.
+  [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50785357652/attempts/2)
+  lulus setelah job macOS yang dibatalkan sebelum mulai dijalankan ulang.
+  [Core](https://github.com/relgeo/core/actions/runs/50785280242) dan
+  [Flutter](https://github.com/relgeo/flutter/actions/runs/50785286676) lulus CI.
 
 ## 7. Kriteria selesai
 

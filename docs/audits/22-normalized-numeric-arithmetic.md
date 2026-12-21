@@ -72,6 +72,21 @@ dan [Flutter](https://github.com/relgeo/flutter/actions/runs/50751547884) lulus
 masing-masing pada `3b61e07` dan `d861561`. Bukti ini mencakup revisi kode
 tersebut. Publikasi npm dan promosi capability belum dilakukan untuk perbaikan.
 
+### Audit lanjutan kedua
+
+- Konstanta dengan beberapa field mempertahankan `value`, `type`, dan field
+  lainnya. Pembungkus lama yang hanya memiliki `value` tetap didukung.
+  [Spec constants](../../spec/id/syntax/09-constants.md) menjelaskan cara
+  menulis object yang hanya memiliki field `value`.
+- Dependensi parameter component kini membaca token ekspresi. Suffix unit,
+  eksponen, nama member, dan string tidak dianggap referensi parameter.
+  Siklus yang sesungguhnya tetap ditolak.
+- Fixture resolver kini lulus 54/54 pada Core dan Flutter. Core lulus 630 tes
+  dan Flutter lulus 880 tes. Snapshot spec dan analisis Flutter lulus.
+- Kebijakan toleransi perbandingan belum diubah. Misalnya, kesetaraan
+  `1.001m == 1001mm` dapat berbeda antar satuan scene akibat pembulatan
+  floating-point. Kebijakan toleransi memerlukan keputusan tersendiri.
+
 ## Bukti lokal
 
 - [Kasus bersama](../../fixtures/normalized-arithmetic/cases.json) memuat 76

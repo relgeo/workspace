@@ -34,6 +34,21 @@ for (const test of fixture.components) {
     else assert.throws(() => resolveGeometry(document), (error) => error.code === "TYPE_MISMATCH");
   });
 }
+for (const test of fixture.componentDependencies) {
+  check(`component dependencies: ${test.name}`, () => {
+    const document = {
+      version: "0.5", scene: { unit: "mm" }, constants: test.constants ?? {},
+      components: { c: { parameters: test.parameters, objects: { panel: { type: "rect", size: test.size } } } },
+      objects: { instance: { type: "component", use: "c", params: test.params ?? {} } },
+    };
+    if (test.error) {
+      assert.throws(() => resolveGeometry(document), (error) => error.code === test.error);
+    } else {
+      const panel = resolveGeometry(document).objects["instance.panel"];
+      assert.deepEqual([panel.width, panel.height], test.expected);
+    }
+  });
+}
 for (const targetUnit of fixture.units) for (const test of fixture.comparisons) {
   check(`${targetUnit}: ${test.expression}`, () => {
     const result = evaluateExpressionTyped(test.expression, { scalars: {}, targetUnit });

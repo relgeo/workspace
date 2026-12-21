@@ -6,19 +6,52 @@
       "constants": {
         "dims": { "w": "1m", "h": "2m", "enabled": true },
         "pts": [["20mm", 30], ["4cm", "5mm"]],
-        "wrapped": { "value": { "length": "3cm" } }
+        "wrapped": { "value": { "length": "3cm" } },
+        "cfg": { "type": "component", "value": 1, "width": "2cm" },
+        "onlyValue": { "value": { "value": 7 } }
       },
       "derived": {
         "area": "dims.w * dims.h",
         "x": "pts[0][0]",
         "y": "pts[1][0]",
         "flag": "dims.enabled",
-        "wrappedLength": "wrapped.length"
+        "wrappedLength": "wrapped.length",
+        "cfgType": "cfg.type",
+        "cfgValue": "cfg.value",
+        "cfgWidth": "cfg.width",
+        "onlyValueField": "onlyValue.value",
+        "combinedWidth": "cfg.width + panel.width"
       },
-      "objects": {}
+      "objects": { "panel": { "type": "rect", "size": ["cfg.width", 5] } }
     },
-    "expected": { "area": 2000000, "x": 20, "y": 40, "flag": true, "wrappedLength": 30 }
+    "expected": { "area": 2000000, "x": 20, "y": 40, "flag": true, "wrappedLength": 30, "cfgType": "component", "cfgValue": 1, "cfgWidth": 20, "onlyValueField": 7, "combinedWidth": 40 }
   },
+  "componentDependencies": [
+    {
+      "name": "unit suffix and real dependency",
+      "parameters": { "m": { "type": "length", "default": "1m" }, "half": { "type": "length", "default": "0mm" } },
+      "params": { "half": "m / 2" },
+      "size": ["m", "half"], "expected": [1000, 500]
+    },
+    {
+      "name": "unit suffixes and scientific notation",
+      "parameters": { "mm": { "type": "length", "default": "2mm" }, "e": { "type": "number", "default": "1e3" } },
+      "size": ["mm", "e"], "expected": [2, 1000]
+    },
+    {
+      "name": "member names and literal strings",
+      "constants": { "cfg": { "m": "3mm", "value": 4 } },
+      "parameters": { "m": { "type": "length", "default": "0mm" }, "label": { "type": "string", "default": "label" } },
+      "params": { "m": "cfg.m" },
+      "size": ["m", 5], "expected": [3, 5]
+    },
+    {
+      "name": "real circular dependency",
+      "parameters": { "m": { "type": "length", "default": "0mm" } },
+      "params": { "m": "m + 1mm" },
+      "size": ["m", 5], "error": "CIRCULAR_DEPENDENCY"
+    }
+  ],
   "components": [
     { "type": "number", "input": 2, "valid": true },
     { "type": "number", "input": "2.5", "valid": true },

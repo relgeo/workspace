@@ -147,21 +147,21 @@
       "name": "@relgeo/core",
       "fromVersion": "0.5.7",
       "targetVersion": "0.5.8",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
       "fromVersion": "0.5.5",
       "targetVersion": "0.5.6",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "language-service",
       "name": "@relgeo/language-service",
       "fromVersion": "0.5.5",
       "targetVersion": "0.5.6",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "remark-relgeo-hl",
@@ -175,14 +175,14 @@
       "name": "@relgeo/remark-relgeo",
       "fromVersion": "0.5.1",
       "targetVersion": "0.5.2",
-      "status": "planned"
+      "status": "published"
     },
     {
       "path": "cli",
       "name": "@relgeo/cli",
       "fromVersion": "0.5.5",
       "targetVersion": "0.5.6",
-      "status": "planned"
+      "status": "published"
     }
   ],
   "sourceChanges": [
@@ -257,28 +257,119 @@
     },
     "hostedCandidate": {
       "checks": [
-        { "path": "core", "revision": "75274fa425799b56e2b33abe81964c30b264585b", "run": 50837115146, "status": "passed" },
-        { "path": "renderer-svg", "revision": "7a32315f4e117537207dc143c918cd74fe59901d", "run": 50837128529, "status": "passed" },
-        { "path": "language-service", "revision": "1b9c2bd11d30ececa1fd8213751c96b4e1379b82", "run": 50837143779, "status": "passed" },
-        { "path": "remark-relgeo", "revision": "73c8e4b64bfc09a673e366b37e70f0365c1c10c0", "run": 50837154405, "status": "blocked", "reason": "Core 0.5.8 is not yet available in the registry. Retry after publication." },
-        { "path": "cli", "revision": "480d8ebf6dca8678a3e592d3945faecfc9777cd1", "run": 50837172191, "status": "passed" }
+        {
+          "path": "core",
+          "revision": "75274fa425799b56e2b33abe81964c30b264585b",
+          "run": 50837115146,
+          "status": "passed"
+        },
+        {
+          "path": "renderer-svg",
+          "revision": "7a32315f4e117537207dc143c918cd74fe59901d",
+          "run": 50837128529,
+          "status": "passed"
+        },
+        {
+          "path": "language-service",
+          "revision": "1b9c2bd11d30ececa1fd8213751c96b4e1379b82",
+          "run": 50837143779,
+          "status": "passed"
+        },
+        {
+          "path": "remark-relgeo",
+          "revision": "73c8e4b64bfc09a673e366b37e70f0365c1c10c0",
+          "run": 50837154405,
+          "status": "passed",
+          "attempt": 2
+        },
+        {
+          "path": "cli",
+          "revision": "480d8ebf6dca8678a3e592d3945faecfc9777cd1",
+          "run": 50837172191,
+          "status": "passed"
+        }
       ],
       "workspacePublic": {
         "revision": "123fac0926d6f44138ee9e5b3476fee600a76a2f",
         "run": 50837101632,
-        "status": "blocked",
-        "reason": "Public integration requires the planned package versions in the registry."
+        "status": "retrying",
+        "attempt": 2
       }
     },
     "packDryRun": {
       "status": "passed",
       "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa",
       "packages": [
-        { "name": "@relgeo/core", "version": "0.5.8" },
-        { "name": "@relgeo/renderer-svg", "version": "0.5.6" },
-        { "name": "@relgeo/language-service", "version": "0.5.6" },
-        { "name": "@relgeo/remark-relgeo", "version": "0.5.2" },
-        { "name": "@relgeo/cli", "version": "0.5.6" }
+        {
+          "name": "@relgeo/core",
+          "version": "0.5.8"
+        },
+        {
+          "name": "@relgeo/renderer-svg",
+          "version": "0.5.6"
+        },
+        {
+          "name": "@relgeo/language-service",
+          "version": "0.5.6"
+        },
+        {
+          "name": "@relgeo/remark-relgeo",
+          "version": "0.5.2"
+        },
+        {
+          "name": "@relgeo/cli",
+          "version": "0.5.6"
+        }
+      ]
+    },
+    "registryVerification": {
+      "command": "node scripts/verify-published-packages.mjs --record=0.5.8",
+      "status": "passed",
+      "passed": 12,
+      "failed": 0,
+      "packages": [
+        {
+          "name": "@relgeo/geometry",
+          "version": "0.5.4",
+          "gitHead": "067d2ace8aabe8ac401527bfa1d46254326c7f32",
+          "distIntegrity": "sha512-5CNH3sAgj095Vg2NhXiwJe2wTRaGZb6qSEcfHnHZRE1MkkB28rp596tlxX4wv+tA1UoL3VxyYQTYaQZmM94+EA=="
+        },
+        {
+          "name": "@relgeo/core",
+          "version": "0.5.8",
+          "gitHead": "75274fa425799b56e2b33abe81964c30b264585b",
+          "distIntegrity": "sha512-Csdclxrd7g3mzb0V3EGYB3S4NxQ0VC8ZdcnOaI6JpYF3ZKTfTJLhLmTmD4B9Q3+kKtJjnZFx8OlN8ZLN4EEwUQ=="
+        },
+        {
+          "name": "@relgeo/renderer-svg",
+          "version": "0.5.6",
+          "gitHead": "7a32315f4e117537207dc143c918cd74fe59901d",
+          "distIntegrity": "sha512-KbQ10pih8Al00/opzvDP48Uuf1kN8pK9JtKb3CWIiIQ7HKgqiTa+Le02HFuMXrRA4F6HcpKl9bcg18WlklQ/XA=="
+        },
+        {
+          "name": "@relgeo/language-service",
+          "version": "0.5.6",
+          "gitHead": "1b9c2bd11d30ececa1fd8213751c96b4e1379b82",
+          "distIntegrity": "sha512-zTWmMIqTaCJkcgb3UXgTy8UsuCiHC7REu63vt0uggkpHLa+Uj9xxNuhTnAlbnpOHxdRTiBO/1uWhNF2JE7u1qA=="
+        },
+        {
+          "name": "@relgeo/remark-relgeo-hl",
+          "version": "0.5.1",
+          "gitHead": "4de88408a543a9f39424e4cf9706ee8441c8e3d5",
+          "distIntegrity": "sha512-gF2DuSE1yRuK/PrJHo6adA0gAwTgBPVjYgA9/X3V5JjIIHxrQyuL/NNSyOpKPP4nK77JtK6ExTahDkr/eypyMA=="
+        },
+        {
+          "name": "@relgeo/remark-relgeo",
+          "version": "0.5.2",
+          "gitHead": "73c8e4b64bfc09a673e366b37e70f0365c1c10c0",
+          "distIntegrity": "sha512-4Hmgrxm1QNhL8851OxiOJuCMku5g/ke1XK0O9gJW7r9zgmVb/6pLrw5OK4ejBT48AVd30YX+65QG1/svUcTVeA=="
+        },
+        {
+          "name": "@relgeo/cli",
+          "version": "0.5.6",
+          "gitHead": "480d8ebf6dca8678a3e592d3945faecfc9777cd1",
+          "distIntegrity": "sha512-vULwmFuVJRxwFuA5E0TsSnp4Q72GTJ+K7aRzmrx4d+yoDJUnE9JbS1ECUXZ41NREOzpfpqF70m9yiieDZsEcDA=="
+        }
       ]
     }
   }

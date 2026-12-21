@@ -115,10 +115,10 @@
     "objectRef": { "shape": "non-empty-reference-string", "required": [] }
   },
   "coercionContract": {
-    "additive": ["number+number", "length+length", "length+unitless-number"],
-    "multiplicative": ["number*number", "number*length", "length*number"],
-    "divisive": ["number/number", "length/number"],
-    "rejected": ["length*length", "number/length", "length+string"]
+    "additive": ["number+number", "normalized-length+normalized-length", "normalized-length+number"],
+    "multiplicative": ["number*number", "normalized-length*normalized-length", "number*normalized-length"],
+    "divisive": ["number/number", "normalized-length/number", "number/normalized-length"],
+    "rejected": ["number+string", "boolean*number", "number/zero"]
   },
   "aliases": [
     {

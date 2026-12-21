@@ -1,0 +1,69 @@
+# Audit aritmetika numerik ternormalisasi
+
+## Kontrak dan implementasi
+
+Rujukan normatif ada di [sistem tipe](../../spec/id/syntax/07-type-system.md),
+[parameter](../../spec/id/syntax/08-parameters.md),
+[derived](../../spec/id/syntax/10-derived.md), dan
+[ekspresi](../../spec/id/syntax/12-expressions.md). Satuan resolusi dijelaskan
+dalam [scene](../../spec/id/core/03-scene.md).
+
+Baseline sebelum perubahan memakai workspace `792fbe2`, spec `e1b6484`,
+Core `45e2e0b`, Flutter `5672a9d`, dan Playground `ae4d93d`. Gitlink revisi
+implementasi tercatat di `docs/integration-baseline.json`.
+
+| Jalur | Pemeriksaan dan hasil |
+| --- | --- |
+| [Core evaluator](../../core/src/evaluator.ts) dan [Flutter evaluator](../../flutter/lib/src/core/evaluator.dart) | Operasi numerik, literal, member, index, query, dan tag hasil memakai number. Domain fungsi dan batas query tetap diperiksa. |
+| [Core fungsi](../../core/src/expression-contract.ts) dan [Flutter fungsi](../../flutter/lib/src/core/expression_contract.dart) | `pow` dan `^` setara, fungsi numerik menerima nilai ternormalisasi, hasil finite. |
+| [Core unit](../../core/src/units.ts) dan [Flutter unit](../../flutter/lib/src/core/units.dart) | Panjang mengikuti target efektif, sudut memakai radian, persen memakai proporsi. `in` diterima di kedua runtime. |
+| [Core parameter](../../core/src/resolver/values.ts) dan [Flutter resolver](../../flutter/lib/src/core/resolver.dart) | Default, profile, override, dan parameter lokal diperiksa pada jalur resolusi. Derived global dan lokal mengikuti hasil evaluator. |
+| Language Service dan Playground | Diagnostic dan completion memakai kontrak bahasa, worker memakai Core. Suite consumer dan konformansi dijalankan lewat gate workspace. |
+| CLI dan renderer SVG | [Tes consumer](../../scripts/check-normalized-arithmetic-consumers.mjs) memeriksa geometri derived, SVG, default `px`, dan `--unit mm`. |
+| Flutter Workbench | [Tes ekspor](../../flutter/test/shared_normalized_arithmetic_test.dart) memeriksa ukuran geometri derived pada SVG. Snapshot spec disinkronkan dengan alat workspace. |
+| Markdown dan MCP | Mengonsumsi Core atau corpus spec. Suite konsumen Markdown dan pemeriksaan workspace mencakup jalur integrasi yang tersedia. |
+
+## Perubahan yang dapat diamati
+
+Dengan `W = 10.8m` dan `D = 8.8m`, pada scene mm, `W * D` menghasilkan
+`95040000` dan `W / 2` menghasilkan `5400`. Pada scene m, luas menjadi
+`95.04`. Nilai tanpa unit mengikuti satuan resolusi efektif saat dipakai pada
+field panjang. Untuk nilai luas m² yang stabil, gunakan
+`(W / 1m) * (D / 1m)`. Scale presentasi tidak mengubah nilai model.
+
+Sebelumnya perkalian dua length dan pembagian number dengan length ditolak.
+Hasil yang dahulu bertag length sekarang bertag number. Normalisasi angle dan
+percent sebelumnya dapat dipengaruhi satuan panjang scene. Pengaruh pada
+pemanggil dan kebijakan rilis dicatat di
+[Decision 13](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
+
+Kontrak lama yang masih didukung diperiksa melalui fixture legacy dan suite
+konformansi. API menerima tag `length` dari hook lama sebagai input numerik.
+Pemanggil yang bergantung pada tag keluaran lama perlu menyesuaikan diri.
+
+## Bukti lokal
+
+- [Kasus bersama](../../fixtures/normalized-arithmetic/cases.json) memuat 76
+  kasus nilai, tipe, unit, profile, override, component, dan error. Jalankan
+  `pnpm run arithmetic:conformance` setelah build Core serta
+  `pnpm run flutter:conformance` dengan SDK Flutter tersedia.
+- Core lulus 630 tes. Flutter lulus 826 tes, termasuk fixture bersama dan
+  ekspor. Suite Language Service lulus 108 tes.
+- `pnpm run expression:conformance` lulus 269 pemeriksaan dan
+  `pnpm run conformance:fixtures` lulus 1.250 pemeriksaan pada 54 fixture.
+- `pnpm run spec:snapshot:check`, `pnpm run language-spec:check`, dan
+  `pnpm run baseline:sync:check` memeriksa proyeksi spec dan baseline.
+- `node scripts/check-normalized-arithmetic-consumers.mjs` memeriksa CLI dan
+  SVG dalam dua mode unit setelah build package terkait.
+- Gate integrasi lokal lulus 42/42 dengan Chrome lokal. Setelah itu contoh
+  Playground ditambahkan dan lint, tes, serta build Playground lulus kembali.
+- [Contoh Playground](../../playground/src/assets/examples/basics/06_normalized_arithmetic.yaml)
+  diperiksa melalui CLI dan tes seluruh contoh pada worker.
+- `dart analyze` dan `dart test` pada MCP lulus, termasuk 71 tes. MCP
+  menggunakan kontrak dan adapter eksternal untuk semantik runtime.
+- Flutter `dart format --output=none --set-exit-if-changed lib test` dan
+  `flutter analyze --no-pub` lulus.
+
+Bukti di atas adalah hasil lokal. CI hosted, registry npm, dan deployment
+memerlukan bukti masing-masing. Hasil historis publikasi tetap berlaku untuk
+revisi yang tercatat pada rilis tersebut.

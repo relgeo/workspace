@@ -203,7 +203,7 @@
     {
       "path": "core",
       "name": "@relgeo/core",
-      "version": "0.5.7",
+      "version": "0.5.8",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

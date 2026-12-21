@@ -407,6 +407,14 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
   [spec](https://github.com/relgeo/spec/actions/runs/50773951671) juga lulus CI.
   Publikasi npm dan promosi capability tetap menunggu keputusan rilis.
 
+#### Audit cakupan component
+
+- [x] Perbaiki dependensi global dan prioritas nama lokal di Core dan Flutter.
+- [x] Sertakan `point.move.x` dan `point.move.y` dalam graf serta perbaiki
+  inferensi shorthand string Core.
+- [x] Tambahkan regresi bersama dan catat [dua gap terpisah](../audits/path-join-and-point-attributes.md).
+- [ ] Catat hasil gate dan CI untuk revisi perbaikan ini.
+
 ## 7. Kriteria selesai
 
 1. Pengguna dapat menulis `W * D`, `W * D * H`, dan `n + 1 + 1m` pada DSL

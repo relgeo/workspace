@@ -161,3 +161,18 @@ historis Flutter tetap berada di luar perubahan ini.
   [Flutter](https://github.com/relgeo/flutter/actions/runs/50776135207), dan
   [spec](https://github.com/relgeo/spec/actions/runs/50773951671) lulus.
 - Publikasi npm dan promosi capability untuk perubahan ini belum dilakukan.
+
+### Audit cakupan component dan inferensi shorthand
+
+Audit berikutnya menemukan dependensi global yang dipakai oleh `derived`,
+default parameter, dan `exports` component belum masuk graf instance. Nama
+lokal juga dapat keliru menjadi dependensi global. Graf Core dan Flutter kini
+memisahkan cakupan tersebut, termasuk component bertingkat. Referensi pada
+`point.move.x` dan `point.move.y` ikut dipindai. Core mengenali shorthand
+string sebagai panjang atau sudut hanya jika seluruh nilainya merupakan
+literal numerik bersatuan yang valid.
+
+[Fixture audit bersama](../../fixtures/normalized-arithmetic/resolver-audit-cases.json)
+mencakup urutan deklarasi, shadowing, default yang dioverride, siklus nyata,
+dan shorthand. Dua temuan di luar aritmetika dicatat dalam
+[audit terpisah](./path-join-and-point-attributes.md).

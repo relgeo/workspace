@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/normalized-arithmetic/resolver-cases.json"), "utf8"));
-const { resolveGeometry, evaluateExpressionTyped } = await import(pathToFileURL(resolve(root, "core/dist/index.mjs")).href);
+const { compileRelGeo, resolveGeometry, evaluateExpressionTyped } = await import(pathToFileURL(resolve(root, "core/dist/index.mjs")).href);
 let passed = 0;
 let failed = 0;
 function check(name, fn) {
@@ -69,7 +69,9 @@ for (const test of auditCases) {
       });
       return;
     }
-    const scene = resolveGeometry(test.document, test.options ?? {});
+    const scene = test.parse
+      ? compileRelGeo(JSON.stringify(test.document), test.options ?? {})
+      : resolveGeometry(test.document, test.options ?? {});
     for (const [key, expected] of Object.entries(test.expected ?? {})) {
       const actual = scene.values[key];
       if (typeof expected === "number") assert.ok(Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected)), `${key}: ${actual}`);

@@ -1,7 +1,7 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi sebelumnya dan audit kedua lulus CI hosted pada revisi
-`a65b938`. Publikasi dan promosi capability
+**Status** Implementasi dan perbaikan audit integrasi lulus CI hosted pada
+revisi `d64f866`. Publikasi dan promosi capability
 masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
@@ -399,7 +399,13 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
 - [x] Selaraskan default ekspresi component dan satuan `in` dengan spec.
 - [x] Tambahkan [fixture regresi bersama](../../fixtures/normalized-arithmetic/resolver-audit-cases.json)
   dan catat cakupannya dalam [audit](../audits/22-normalized-numeric-arithmetic.md).
-- [ ] Catat hasil gate integrasi dan CI hosted pada revisi perubahan ini.
+- [x] Catat hasil gate integrasi dan CI hosted pada revisi perubahan ini.
+  Gate lokal lulus 43/43. [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50777651818)
+  lulus pada `d64f866`, termasuk Flutter Linux, macOS, dan Windows.
+  [Core](https://github.com/relgeo/core/actions/runs/50776132954),
+  [Flutter](https://github.com/relgeo/flutter/actions/runs/50776135207), dan
+  [spec](https://github.com/relgeo/spec/actions/runs/50773951671) juga lulus CI.
+  Publikasi npm dan promosi capability tetap menunggu keputusan rilis.
 
 ## 7. Kriteria selesai
 

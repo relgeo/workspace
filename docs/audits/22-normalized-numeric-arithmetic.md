@@ -147,3 +147,17 @@ Reproduksi bersama ada di [fixture audit](../../fixtures/normalized-arithmetic/r
 Jalankan `node scripts/run-normalized-resolver.mjs` dan `pnpm run flutter:conformance`
 untuk memeriksa kedua runtime. Kebijakan toleransi floating-point dan provenance
 historis Flutter tetap berada di luar perubahan ini.
+
+### Verifikasi perbaikan
+
+- Core lulus 630/630 tes dan Flutter 912/912 tes. Resolver bersama lulus
+  86/86 pemeriksaan, termasuk 32 pemeriksaan audit tambahan.
+- Gate integrasi lokal lulus 43/43 dengan 35 tes browser dan 1.250
+  pemeriksaan konformansi. Browser dijalankan dengan satu worker setelah
+  pengujian paralel mengalami timeout.
+- [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50777651818)
+  lulus pada `d64f866`, termasuk pemeriksaan registry dan Flutter Linux,
+  macOS, serta Windows. CI [Core](https://github.com/relgeo/core/actions/runs/50776132954),
+  [Flutter](https://github.com/relgeo/flutter/actions/runs/50776135207), dan
+  [spec](https://github.com/relgeo/spec/actions/runs/50773951671) lulus.
+- Publikasi npm dan promosi capability untuk perubahan ini belum dilakukan.

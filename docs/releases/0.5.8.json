@@ -255,6 +255,21 @@
       "failed": 0,
       "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa"
     },
+    "hostedCandidate": {
+      "checks": [
+        { "path": "core", "revision": "75274fa425799b56e2b33abe81964c30b264585b", "run": 50837115146, "status": "passed" },
+        { "path": "renderer-svg", "revision": "7a32315f4e117537207dc143c918cd74fe59901d", "run": 50837128529, "status": "passed" },
+        { "path": "language-service", "revision": "1b9c2bd11d30ececa1fd8213751c96b4e1379b82", "run": 50837143779, "status": "passed" },
+        { "path": "remark-relgeo", "revision": "73c8e4b64bfc09a673e366b37e70f0365c1c10c0", "run": 50837154405, "status": "blocked", "reason": "Core 0.5.8 is not yet available in the registry. Retry after publication." },
+        { "path": "cli", "revision": "480d8ebf6dca8678a3e592d3945faecfc9777cd1", "run": 50837172191, "status": "passed" }
+      ],
+      "workspacePublic": {
+        "revision": "123fac0926d6f44138ee9e5b3476fee600a76a2f",
+        "run": 50837101632,
+        "status": "blocked",
+        "reason": "Public integration requires the planned package versions in the registry."
+      }
+    },
     "packDryRun": {
       "status": "passed",
       "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa",

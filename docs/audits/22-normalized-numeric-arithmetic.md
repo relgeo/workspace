@@ -86,6 +86,13 @@ tersebut. Publikasi npm dan promosi capability belum dilakukan untuk perbaikan.
 - Kebijakan toleransi perbandingan belum diubah. Misalnya, kesetaraan
   `1.001m == 1001mm` dapat berbeda antar satuan scene akibat pembulatan
   floating-point. Kebijakan toleransi memerlukan keputusan tersendiri.
+- [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50760132101)
+  lulus pada `a65b938`. CI [spec](https://github.com/relgeo/spec/actions/runs/50760114003),
+  [Core](https://github.com/relgeo/core/actions/runs/50760121276), dan
+  [Flutter](https://github.com/relgeo/flutter/actions/runs/50760123388) juga lulus.
+- Pemeriksaan mandiri lama `node scripts/check-flutter-platform-provenance.mjs`
+  masih gagal pada tuple provenance historis. Pemeriksaan ini tidak dipanggil
+  gate integrasi. Record historis tidak diubah dalam audit ini.
 
 ## Bukti lokal
 

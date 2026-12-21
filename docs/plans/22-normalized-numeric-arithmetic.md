@@ -1,7 +1,7 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi dan verifikasi lokal selesai. CI hosted dan publikasi
-menunggu bukti rilis yang sesuai. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
+**Status** Implementasi dan CI hosted lulus pada revisi `b621d8b`. Publikasi
+dan promosi capability masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
 **Target DSL** `0.5`
@@ -351,6 +351,23 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
   menunggu kebijakan rilis dan bukti masing-masing.
 - [~] Setelah seluruh bukti tersedia, tandai tahap yang selesai dan tautkan
   run/PR/record rilis yang relevan. Pisahkan bukti lokal, CI, registry, dan Pages.
+
+#### Bukti verifikasi
+
+- Gate lokal lulus 42/42. Core 630 tes, Flutter 826 tes, dan 76 kasus
+  aritmetika bersama lulus. Detail perintah ada di [audit](../audits/22-normalized-numeric-arithmetic.md).
+- [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50744108918)
+  lulus pada `b621d8b`, termasuk gate lokal, public registry, dan Flutter
+  Linux, macOS, serta Windows. [PR workspace](https://github.com/relgeo/workspace/pull/747)
+  masih draft.
+- CI child lulus pada [spec `fa38cc6`](https://github.com/relgeo/spec/pull/5),
+  [Core `e97aa79`](https://github.com/relgeo/core/pull/7),
+  [Flutter `fc870e9`](https://github.com/relgeo/flutter/pull/9), dan
+  [Playground `eed0895`](https://github.com/relgeo/playground/pull/15).
+- Contoh Playground juga diuji dengan Core `0.5.7` yang sudah terbit.
+  Gate public registry membuktikan kompatibilitas terhadap paket terbit saat
+  pengujian. Perubahan API baru belum dipublikasikan ke npm. Pages tidak
+  dipromosikan dari draft PR ini.
 
 ## 7. Kriteria selesai
 

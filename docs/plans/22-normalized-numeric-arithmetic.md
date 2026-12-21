@@ -1,8 +1,7 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi awal dan CI hosted lulus pada revisi `b621d8b`. Audit
-lanjutan menemukan perbaikan resolver yang kini diuji secara lokal. Bukti CI
-revisi perbaikan dicatat setelah verifikasi. Publikasi dan promosi capability
+**Status** Implementasi dan perbaikan audit lulus CI hosted pada revisi
+`f3b55d5`. Publikasi dan promosi capability
 masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
@@ -363,8 +362,13 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
 - Konversi panjang langsung menghindari pembulatan tambahan melalui piksel.
   Perbandingan tetap numerik, dengan keterbatasan floating-point umum yang
   dijelaskan dalam audit.
+- Gate integrasi lokal lulus 43/43. [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50751552947)
+  lulus pada `f3b55d5`, termasuk public registry dan Flutter Linux, macOS,
+  serta Windows. [Core `3b61e07`](https://github.com/relgeo/core/actions/runs/50751545852)
+  dan [Flutter `d861561`](https://github.com/relgeo/flutter/actions/runs/50751547884)
+  juga lulus CI. Commit berikutnya hanya mencatat bukti ini.
 
-- Gate lokal lulus 42/42. Core 630 tes, Flutter 826 tes, dan 76 kasus
+- Gate awal lulus 42/42. Core 630 tes, Flutter 826 tes, dan 76 kasus
   aritmetika bersama lulus. Detail perintah ada di [audit](../audits/22-normalized-numeric-arithmetic.md).
 - [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50744108918)
   lulus pada `b621d8b`, termasuk gate lokal, public registry, dan Flutter

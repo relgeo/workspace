@@ -65,6 +65,13 @@ oleh [runner Core](../../scripts/run-normalized-resolver.mjs) serta tes Flutter.
 Jalankan `pnpm run flutter:conformance` untuk menyiapkan fixture dan menguji
 Flutter.
 
+Gate integrasi lokal lulus 43/43. [Workspace Integration](https://github.com/relgeo/workspace/actions/runs/50751552947)
+lulus pada `f3b55d5`, termasuk public registry dan Flutter Linux, macOS,
+serta Windows. CI [Core](https://github.com/relgeo/core/actions/runs/50751545852)
+dan [Flutter](https://github.com/relgeo/flutter/actions/runs/50751547884) lulus
+masing-masing pada `3b61e07` dan `d861561`. Bukti ini mencakup revisi kode
+tersebut. Publikasi npm dan promosi capability belum dilakukan untuk perbaikan.
+
 ## Bukti lokal
 
 - [Kasus bersama](../../fixtures/normalized-arithmetic/cases.json) memuat 76

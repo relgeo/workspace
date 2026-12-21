@@ -1,0 +1,179 @@
+{
+  "joins": [
+    {
+      "name": "forward references and length",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "derived": {"n": "length(outline)"},
+        "objects": {
+          "outline": {"type": "path", "join": ["a", "b"]},
+          "b": {"type": "line", "from": [5, 0], "to": [10, 0]},
+          "a": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "types": ["line", "line"], "start": [0, 0], "end": [10, 0], "length": 10
+    },
+    {
+      "name": "closed with line",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "derived": {"n": "area(outline)"},
+        "objects": {
+          "outline": {"type": "path", "join": ["a", "b", "c"], "closed": true, "closeWith": "line"},
+          "a": {"type": "line", "from": [0, 0], "to": [10, 0]},
+          "b": {"type": "line", "from": [10, 0], "to": [10, 10]},
+          "c": {"type": "line", "from": [10, 10], "to": [0, 10]}
+        }
+      },
+      "types": ["line", "line", "line", "line"], "start": [0, 0], "end": [0, 0], "area": 100
+    },
+    {
+      "name": "curves retain their types and reverse explicitly",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["arc", "quad", "cubic", "back"]},
+          "arc": {"type": "arc", "from": [0, 0], "through": [5, 5], "to": [10, 0]},
+          "quad": {"type": "quadratic", "from": [10, 0], "cp": [15, 5], "to": [20, 0]},
+          "cubic": {"type": "cubic", "from": [20, 0], "cp1": [22, 4], "cp2": [28, 4], "to": [30, 0]},
+          "lineBack": {"type": "line", "from": [0, 0], "to": [30, 0]},
+          "back": {"type": "reverse", "target": "lineBack"}
+        }
+      },
+      "types": ["arc", "quadratic", "cubic", "line"], "start": [0, 0], "end": [0, 0]
+    },
+    {
+      "name": "reverse curve preserves control points",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "curve"},
+          "curve": {"type": "cubic", "from": [0, 0], "cp1": [2, 4], "cp2": [8, 4], "to": [10, 0]}
+        }
+      },
+      "types": ["cubic"], "start": [10, 0], "end": [0, 0]
+    },
+    {
+      "name": "reversed major arc retains the long sweep",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["back"]},
+          "back": {"type": "reverse", "target": "curve"},
+          "curve": {"type": "arc", "from": [0, 0], "through": [10, 0], "to": [0, 10]}
+        }
+      },
+      "types": ["arc"], "start": [0, 10], "end": [0, 0],
+      "arc": {"sweep": 0, "largeArc": 1}
+    },
+    {
+      "name": "transformed source",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "derived": {"n": "length(outline)"},
+        "objects": {
+          "outline": {"type": "path", "join": ["moved", "tail"]},
+          "moved": {"type": "translate", "target": "base", "by": [10, 0]},
+          "base": {"type": "line", "from": [0, 0], "to": [5, 0]},
+          "tail": {"type": "line", "from": [15, 0], "to": [20, 0]}
+        }
+      },
+      "types": ["line", "line"], "start": [10, 0], "end": [20, 0], "length": 10
+    },
+    {
+      "name": "authored transform on source",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["a", "b"]},
+          "a": {"type": "path", "points": [[0, 0], [5, 0]], "transform": [{"translate": [10, 0]}]},
+          "b": {"type": "line", "from": [15, 0], "to": [20, 0]}
+        }
+      },
+      "types": ["line", "line"], "start": [10, 0], "end": [20, 0]
+    },
+    {
+      "name": "clone traversal includes source and clone transforms",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "objects": {
+          "outline": {"type": "path", "join": ["copy", "tail"]},
+          "copy": {"type": "clone", "of": "base", "transform": [{"translate": [10, 0]}]},
+          "base": {"type": "path", "points": [[0, 0], [5, 0]], "transform": [{"translate": [2, 0]}]},
+          "tail": {"type": "line", "from": [17, 0], "to": [20, 0]}
+        }
+      },
+      "types": ["line", "line"], "start": [12, 0], "end": [20, 0]
+    },
+    {
+      "name": "nested path",
+      "document": {
+        "version": "0.5", "scene": {"unit": "mm"},
+        "derived": {"n": "length(outline)"},
+        "objects": {
+          "outline": {"type": "path", "join": ["first", "tail"]},
+          "first": {"type": "path", "points": [[0, 0], [3, 0], [6, 0]]},
+          "tail": {"type": "line", "from": [6, 0], "to": [9, 0]}
+        }
+      },
+      "types": ["line", "line", "line"], "start": [0, 0], "end": [9, 0], "length": 9
+    },
+    {
+      "name": "direction mismatch",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["a", "b"]},
+          "a": {"type": "line", "from": [0, 0], "to": [5, 0]},
+          "b": {"type": "line", "from": [10, 0], "to": [5, 0]}
+        }
+      },
+      "error": "PATH_JOIN_DIRECTION_MISMATCH"
+    },
+    {
+      "name": "gap",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["a", "b"]},
+          "a": {"type": "line", "from": [0, 0], "to": [5, 0]},
+          "b": {"type": "line", "from": [6, 0], "to": [10, 0]}
+        }
+      },
+      "error": "PATH_JOIN_GAP"
+    },
+    {
+      "name": "not a traversal",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["p"]},
+          "p": {"type": "point", "at": [0, 0]}
+        }
+      },
+      "error": "INVALID_JOIN_TARGET"
+    },
+    {
+      "name": "unclosed boundary",
+      "document": {
+        "version": "0.5",
+        "objects": {
+          "outline": {"type": "path", "join": ["a"], "closed": true},
+          "a": {"type": "line", "from": [0, 0], "to": [5, 0]}
+        }
+      },
+      "error": "PATH_NOT_CLOSED"
+    }
+  ],
+  "points": [
+    {"shape": "dot", "color": "#123456"},
+    {"shape": "cross", "color": "red"},
+    {"shape": "plus", "color": "#abcdef"},
+    {"shape": "circle", "color": "blue"},
+    {"shape": "square", "color": "#314159"},
+    {"shape": "diamond", "color": "green"},
+    {"shape": "dot", "color": "#12345680"},
+    {"shape": "cross", "color": "rebeccapurple"}
+  ]
+}

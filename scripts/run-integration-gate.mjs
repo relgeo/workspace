@@ -753,6 +753,9 @@ if (localMode) {
   runStage("workspace: normalized resolver", process.execPath, [
     "scripts/run-normalized-resolver.mjs",
   ]);
+  runStage("workspace: path join and point attributes", process.execPath, [
+    "scripts/run-path-join-point.mjs",
+  ]);
   runStage("workspace: normalized arithmetic consumers", process.execPath, [
     "scripts/check-normalized-arithmetic-consumers.mjs",
   ]);

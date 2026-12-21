@@ -1,0 +1,15 @@
+version: 0.5
+scene:
+  unit: mm
+  autoSize: true
+parameters:
+  W: { type: length, default: 10.8m }
+  D: { type: length, default: 8.8m }
+derived:
+  halfWidth: W / 2
+  areaValue: W * D
+objects:
+  panel:
+    type: rect
+    size: [halfWidth, D]
+    place: { topLeft: [0, 0] }

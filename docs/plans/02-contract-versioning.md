@@ -27,6 +27,12 @@ Package aplikasi tidak harus memiliki nomor versi yang sama dengan DSL. Playgrou
 - Selama compatibility line `0.5` belum dinyatakan matang/adopted oleh pengguna, penyempurnaan default presentasi yang tidak mengubah sintaks, makna geometri/pengukuran, atau nilai eksplisit author dapat dibundel pada line `0.5.x` sebagai **pre-adoption default refinement**. Perubahan berulang dalam satu siklus pematangan tidak masing-masing memicu kenaikan line.
 - Untuk refinement tersebut, semua consumer dan fixture yang terdampak tetap harus diperbarui dan dikonformansikan sebelum rilis. Catat perubahan output dan cara meminta tampilan lama secara eksplisit bila diperlukan. Jika pengguna sudah mengandalkan default itu, evaluasi dampak aktual sebelum menetapkan klasifikasi kompatibilitas; jangan otomatis menyebut setiap perubahan default breaking.
 - Pengecualian pre-adoption ini tidak berlaku untuk sintaks/field yang dihapus atau diubah maknanya, perubahan geometri/pengukuran, atau perubahan nilai DSL eksplisit. Perubahan tersebut tetap melalui aturan breaking dan decision record.
+- Untuk Rencana 22, pemilik menyetujui perubahan tag hasil API numerik
+  `length` menjadi `number` serta koreksi normalisasi sudut dan persen pada
+  line `0.5.x`. Klasifikasi `owner-approved-api-refinement` memerlukan
+  keputusan tertulis, catatan migrasi, dan konformansi consumer terdampak.
+  Pengecualian ini hanya berlaku untuk lingkup [Decision 13](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
+  Perubahan API dan pengukuran lainnya mengikuti aturan umum di atas.
 - Dependency internal `@relgeo/*` pada line sekarang memakai range `^0.5.0`, sehingga patch release kompatibel tetap dapat diambil tanpa mencampur line `0.6`.
 - Jika sebuah package membutuhkan API patch tertentu, minimum dapat dinyatakan
   per pasangan consumer/dependency di `policy.internalDependencyMinimums`.

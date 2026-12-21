@@ -1611,7 +1611,7 @@
     },
     {
       "expression": "min(1,2mm)",
-      "error": "INVALID_EXPRESSION"
+      "expected": 1
     },
     {
       "expression": "concat(P)",
@@ -1658,27 +1658,27 @@
     {
       "expression": "width(R)",
       "expected": 10,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "distance(P,P)",
       "expected": 0,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "length(L)",
       "expected": 10,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "perimeter(R)",
       "expected": 60,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "min(width(R),2px)",
       "expected": 2,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "tangentAt(L,0)",
@@ -1719,12 +1719,12 @@
     {
       "expression": "min(1px+1px,3px)",
       "expected": 2,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "abs(-2px)",
       "expected": 2,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "6px/2px",
@@ -1734,12 +1734,12 @@
     {
       "expression": "6px/2",
       "expected": 3,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "2*3px",
       "expected": 6,
-      "type": "length"
+      "type": "number"
     },
     {
       "expression": "min(factor,3)",
@@ -1969,7 +1969,10 @@
     },
     {
       "expression": "polar(P,2,1px)",
-      "error": "INVALID_EXPRESSION"
+      "expected": {
+        "x": 6.0806046117362795,
+        "y": 8.682941969615793
+      }
     },
     {
       "expression": "pointAt(L,true)",
@@ -1977,7 +1980,10 @@
     },
     {
       "expression": "pointAt(L,0.5px)",
-      "error": "INVALID_EXPRESSION"
+      "expected": {
+        "x": 5,
+        "y": 0
+      }
     },
     {
       "expression": "tAtLength(L,true)",

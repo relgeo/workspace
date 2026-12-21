@@ -178,16 +178,16 @@ check(structuredContract.bbox2d?.required?.join(",") === "minX,maxX,minY,maxY,wi
 check(structuredContract.collection?.typeField === "collection", "collection contract fixes its runtime type tag");
 check(structuredContract.objectRef?.shape === "non-empty-reference-string", "objectRef contract fixes a non-empty reference string");
 check(structuredContract.pathRef?.shape === "non-empty-reference-string", "pathRef contract fixes a non-empty reference string");
-check(typeSystem.includes("length * length` tidak sah"), "normative type spec rejects length multiplied by length");
-check(typeSystem.includes("length / number` sah"), "normative type spec allows length divided by number");
+check(typeSystem.includes("menghasilkan\n   `number`") && typeSystem.includes("dinormalisasi ke satuan resolusi"), "normative type spec defines normalized numeric arithmetic");
 check(typeSystem.includes("coercion implisit ke `string`"), "normative type spec bounds implicit string coercion");
 check(
   validator.includes('case "frame2d"') && validator.includes('case "bbox2d"') && validator.includes('case "collection"') && validator.includes('case "pathRef"'),
   "core validator checks every structured type boundary",
 );
-check(evaluator.includes('result.type === "length" && factor.type === "length"'), "core evaluator rejects length multiplied by length");
-check(evaluator.includes('result.type === "number" && factor.type === "length"'), "core evaluator rejects number divided by length");
-check(evaluator.includes('result.type === "length" || term.type === "length"'), "core evaluator preserves contextual length addition semantics");
+const arithmeticCases = JSON.parse(await readFile(new URL("../fixtures/normalized-arithmetic/cases.json", import.meta.url), "utf8")).cases;
+check(arithmeticCases.some(c => c.expression === "W * D" && c.type === "number"), "arithmetic fixtures cover length multiplication");
+check(arithmeticCases.some(c => c.expression === "1 / 2mm" && c.type === "number"), "arithmetic fixtures cover number divided by length");
+check(evaluator.includes('type: "number", value: rVal / fVal'), "core evaluator returns numeric division results");
 check(aliasParityTest.includes("semantically equivalent") && aliasParityTest.includes("metaPresets") && aliasParityTest.includes("styles"), "core regression test covers canonical and compatibility metadata aliases");
 check(editorialGuide.includes("Label status adalah vocabulary editorial yang diperiksa"), "editorial guide makes status labels checked vocabulary");
 check(/tidak\s+boleh memperkenalkan field, type, atau semantics/.test(editorialGuide), "editorial guide forbids informative docs from extending DSL vocabulary");
@@ -197,8 +197,8 @@ check(structuredFixture?.coreContract?.path === "parameters.placementFrame.defau
 for (const [name, values] of Object.entries(catalog.coercionContract ?? {})) {
   check(Array.isArray(values) && values.length > 0, `coercion contract ${name} is non-empty`);
 }
-check((catalog.coercionContract?.rejected ?? []).includes("length*length"), "coercion catalog retains the length*length negative boundary");
-check((catalog.coercionContract?.rejected ?? []).includes("number/length"), "coercion catalog retains the number/length negative boundary");
+check((catalog.coercionContract?.multiplicative ?? []).includes("normalized-length*normalized-length"), "coercion catalog permits normalized length multiplication");
+check((catalog.coercionContract?.divisive ?? []).includes("number/normalized-length"), "coercion catalog permits normalized length division");
 
 for (const { alias, canonical } of catalog.aliases) {
   check(parser.includes(`"${alias}"`), `core parser contains compatibility alias ${alias} for ${canonical}`);

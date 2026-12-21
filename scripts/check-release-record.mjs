@@ -78,7 +78,7 @@ function releasePackagePlanMatches(actual, expected, baseExpected, contractChang
     if (isRetained && entry.status !== "retained") return false;
     if (!isRetained && !["planned", "published", "failed", "skipped"].includes(entry.status)) return false;
     if (contractChange === "none") return isRetained;
-    if (contractChange === "patch-compatible") {
+    if (contractChange === "patch-compatible" || contractChange === "owner-approved-api-refinement") {
       return isRetained || (
         bumpPolicy?.[contractChange]?.sameCompatibilityLine === true &&
         bumpPolicy?.[contractChange]?.targetPatchMustIncrease === true &&
@@ -133,6 +133,7 @@ if (matrix && record) {
   check(
     Array.isArray(releaseDecision?.requiredWhen) &&
       releaseDecision.requiredWhen.includes("breaking") &&
+      releaseDecision.requiredWhen.includes("owner-approved-api-refinement") &&
       releaseDecision.requiredWhen.includes("partial"),
     "matrix declares when a release decision record is required",
   );
@@ -149,6 +150,21 @@ if (matrix && record) {
     ["approved", "rejected", "deferred"].includes(record.decision?.approvalStatus),
     "record contains an explicit approval status",
   );
+  if (record.decision?.contractChange === "owner-approved-api-refinement") {
+    const authorization = matrix.pendingContractChanges?.find(
+      (entry) => entry.id === record.decision.contractChangeId &&
+        entry.policyRevision === record.decision.policyRevision &&
+        entry.classification === "owner-approved-api-refinement" &&
+        entry.ownerApproval === "approved" &&
+        entry.targetCompatibilityLine === matrix.compatibilityLine,
+    );
+    const policy = matrix.policy?.bumpPolicy?.["owner-approved-api-refinement"];
+    check(
+      Boolean(authorization) && record.decision.approvalStatus === "approved" &&
+        policy?.requiresDecisionRecord === true && policy?.requiresCrossConsumerConformance === true,
+      "API refinement is authorized by the matching owner decision and requires consumer conformance",
+    );
+  }
   check(
     record.status !== "completed" || record.decision?.approvalStatus === "approved",
     "completed release record has approval",

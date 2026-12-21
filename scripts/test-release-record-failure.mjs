@@ -93,7 +93,60 @@ try {
     throw new Error("Recovery planner did not produce a read-only plan for the partial boundary");
   }
 
-  console.log("Release record failure injection passed: unsafe recovery, reordered package plans, and read-only recovery planning are covered.");
+  const authorization = matrix.pendingContractChanges.find(
+    (entry) => entry.id === "plan-22-normalized-numeric-arithmetic",
+  );
+  const refinement = JSON.parse(fs.readFileSync(sourceRecord, "utf8"));
+  refinement.releaseVersion = "0.5.7";
+  refinement.status = "planned";
+  refinement.baseReleaseVersion = "0.5.0";
+  refinement.baseMatrixSnapshot = {
+    packages: matrix.packages.map((entry) => ({
+      ...entry, version: entry.path === "core" ? "0.5.6" : entry.version,
+    })),
+  };
+  refinement.packagePlan = matrix.packages.map((entry) => ({
+    path: entry.path,
+    name: entry.name,
+    fromVersion: entry.path === "core" ? "0.5.6" : entry.version,
+    targetVersion: entry.version,
+    status: entry.path === "core" ? "planned" : "retained",
+  }));
+  refinement.consumers = matrix.consumers.map((entry) => ({ ...entry, status: "pending" }));
+  refinement.decision = {
+    contractChange: "owner-approved-api-refinement",
+    contractChangeId: authorization.id,
+    policyRevision: authorization.policyRevision,
+    approvalStatus: "approved",
+    rationale: "Synthetic test of the scoped owner decision.",
+    specRevision: matrix.contract.specRevision,
+  };
+  const refinementPath = path.join(temporaryRoot, "0.5.7-refinement.json");
+  const checkRefinement = () => {
+    fs.writeFileSync(refinementPath, JSON.stringify(refinement));
+    const result = spawnSync(
+      process.execPath,
+      ["scripts/check-release-record.mjs", "0.5.7", `--record-file=${refinementPath}`, "--json"],
+      { cwd: root, encoding: "utf8" },
+    );
+    return { status: result.status, report: JSON.parse(result.stdout) };
+  };
+  const accepted = checkRefinement();
+  if (accepted.status !== 0) throw new Error(`Authorized refinement rejected: ${JSON.stringify(accepted.report.failures)}`);
+  refinement.decision.policyRevision = "unapproved-revision";
+  const rejected = checkRefinement();
+  if (rejected.status === 0 || !rejected.report.failures.some((failure) => failure.includes("authorized by the matching owner decision"))) {
+    throw new Error("Unapproved API refinement was not rejected");
+  }
+  refinement.decision.policyRevision = authorization.policyRevision;
+  refinement.baseMatrixSnapshot.packages.find((entry) => entry.path === "core").version = "0.5.8";
+  refinement.packagePlan.find((entry) => entry.path === "core").fromVersion = "0.5.8";
+  const downgrade = checkRefinement();
+  if (downgrade.status === 0 || !downgrade.report.failures.some((failure) => failure.includes("package order and bump policy"))) {
+    throw new Error("API refinement accepted a non-increasing patch version");
+  }
+
+  console.log("Release record checks passed for recovery, package order, and scoped API refinement.");
 } finally {
   fs.rmSync(temporaryRoot, { recursive: true, force: true });
 }

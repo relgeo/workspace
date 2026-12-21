@@ -77,6 +77,10 @@ if (!outputArg) {
     }
 
     copyFixtureFile("expression-functions/cases.json", outputRoot);
+    copyFixtureFile("normalized-arithmetic/cases.json", outputRoot);
+    copyFixtureFile("normalized-arithmetic/resolver-cases.json", outputRoot);
+    copyFixtureFile("normalized-arithmetic/resolver-audit-cases.json", outputRoot);
+    copyFixtureFile("path-join-point/cases.json", outputRoot);
 
     // Component effect tests also run in standalone Flutter checkouts, where
     // the workspace fixtures are only available through this staging directory.

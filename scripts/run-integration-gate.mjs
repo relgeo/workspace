@@ -747,6 +747,18 @@ if (localMode) {
   runStage("workspace: expression contract", process.execPath, [
     "scripts/run-expression-conformance.mjs",
   ]);
+  runStage("workspace: normalized arithmetic", process.execPath, [
+    "scripts/run-normalized-arithmetic.mjs",
+  ]);
+  runStage("workspace: normalized resolver", process.execPath, [
+    "scripts/run-normalized-resolver.mjs",
+  ]);
+  runStage("workspace: path join and point attributes", process.execPath, [
+    "scripts/run-path-join-point.mjs",
+  ]);
+  runStage("workspace: normalized arithmetic consumers", process.execPath, [
+    "scripts/check-normalized-arithmetic-consumers.mjs",
+  ]);
   runStage("workspace: shared conformance fixtures", process.execPath, [
     "scripts/run-conformance-fixtures.mjs",
   ]);

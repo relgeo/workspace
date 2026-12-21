@@ -97,6 +97,20 @@ check(
   "internal dependency policy has an explicit current-line lower bound",
 );
 const versionAcceptance = matrix.policy.versionAcceptance;
+const numericApiAuthorization = matrix.pendingContractChanges?.find(
+  (entry) => entry.id === "plan-22-normalized-numeric-arithmetic",
+);
+check(
+  numericApiAuthorization?.classification === "owner-approved-api-refinement" &&
+    numericApiAuthorization.ownerApproval === "approved" &&
+    numericApiAuthorization.currentCompatibilityLine === matrix.compatibilityLine &&
+    numericApiAuthorization.targetCompatibilityLine === matrix.compatibilityLine &&
+    numericApiAuthorization.migration?.required === true &&
+    numericApiAuthorization.releaseBoundary?.requiresCrossConsumerConformance === true &&
+    numericApiAuthorization.sourcePaths?.every((path) => existsSync(resolve(root, path))) === true &&
+    matrix.policy.bumpPolicy?.["owner-approved-api-refinement"]?.sameCompatibilityLine === true,
+  "Plan 22 records its scoped owner-approved API refinement and migration",
+);
 check(versionAcceptance?.active === matrix.compatibilityLine, "version policy identifies the active compatibility line");
 check(
   Array.isArray(versionAcceptance?.supportedLegacy) && versionAcceptance.supportedLegacy.length > 0,

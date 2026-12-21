@@ -15,6 +15,8 @@ Record tidak mengaktifkan publish otomatis. Ia menjadi bukti keputusan dan ledge
 
 ## Baseline yang sudah dicatat
 
+- [Kandidat 0.5.8](./0.5.8.md) dan [record](./0.5.8.json) menyiapkan normalisasi aritmetika dan pembaruan tampilan. Publikasi npm masih manual.
+
 - [Kandidat 0.5.7](./0.5.7.md) dan [record](./0.5.7.json) menyiapkan patch kontrak fungsi ekspresi. Publikasi npm masih manual.
 
 - [`0.5.6.json`](./0.5.6.json) dan [`0.5.6.md`](./0.5.6.md) — Rencana 18 selesai.

@@ -7,7 +7,7 @@
     "version": "0.5",
     "specPath": "spec",
     "normativePath": "spec/id",
-    "specRevision": "e1b6484f6d34358ff788ba7f2bee5f746820cebe",
+    "specRevision": "221ec704b93008239b4258ab649172a4aa7b5274",
     "rendererSemanticProjection": {
       "schema": "relgeo.svg-semantic",
       "schemaVersion": 1,
@@ -30,19 +30,23 @@
       },
       "renderer-svg": {
         "@relgeo/geometry": "^0.5.4",
-        "@relgeo/core": "^0.5.6"
+        "@relgeo/core": "^0.5.8"
       },
       "language-service": {
-        "@relgeo/core": "^0.5.7"
+        "@relgeo/core": "^0.5.8"
       },
       "cli": {
-        "@relgeo/core": "^0.5.7",
-        "@relgeo/renderer-svg": "^0.5.5"
+        "@relgeo/core": "^0.5.8",
+        "@relgeo/renderer-svg": "^0.5.6"
       },
       "playground": {
         "@relgeo/core": "^0.5.6",
         "@relgeo/language-service": "^0.5.4",
         "@relgeo/renderer-svg": "^0.5.5"
+      },
+      "remark-relgeo": {
+        "@relgeo/core": "^0.5.8",
+        "@relgeo/renderer-svg": "^0.5.6"
       }
     },
     "versionAcceptance": {
@@ -87,6 +91,13 @@
         "sameCompatibilityLine": true,
         "requiresCrossConsumerConformance": true
       },
+      "owner-approved-api-refinement": {
+        "allowedChange": "patch-only",
+        "targetPatchMustIncrease": true,
+        "sameCompatibilityLine": true,
+        "requiresDecisionRecord": true,
+        "requiresCrossConsumerConformance": true
+      },
       "breaking": {
         "allowedChange": "next-compatibility-line",
         "requiresDecisionRecord": true,
@@ -98,12 +109,14 @@
       "requiredWhen": [
         "breaking",
         "pre-adoption-default-refinement",
+        "owner-approved-api-refinement",
         "partial"
       ],
       "allowedContractChanges": [
         "none",
         "patch-compatible",
         "pre-adoption-default-refinement",
+        "owner-approved-api-refinement",
         "breaking"
       ],
       "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
@@ -174,6 +187,34 @@
         "releaseDecisionRequired": true,
         "noPartialPublish": true
       }
+    },
+    {
+      "id": "plan-22-normalized-numeric-arithmetic",
+      "status": "implementation-verified-release-pending",
+      "classification": "owner-approved-api-refinement",
+      "currentCompatibilityLine": "0.5",
+      "targetCompatibilityLine": "0.5",
+      "policyRevision": "plan-22-numeric-api-owner-acceptance-r1",
+      "ownerApproval": "approved",
+      "sourcePaths": [
+        "docs/decisions/13-normalized-numeric-arithmetic-compatibility.md",
+        "docs/plans/22-normalized-numeric-arithmetic.md",
+        "docs/plans/02-contract-versioning.md"
+      ],
+      "rationale": "The owner accepts the numeric API result tag change from length to number and corrected angle/percent normalization on 0.5.x. New arithmetic operations are additive. Existing typed API callers may need migration. This exception is limited to Plan 22.",
+      "migration": {
+        "required": true,
+        "actions": [
+          "Update callers of evaluateExpressionTyped and Evaluator.evaluateTyped that inspect the length result tag.",
+          "Review documents using angle or percent values for corrected geometry output.",
+          "Conform affected consumers and shared fixtures before publication."
+        ]
+      },
+      "releaseBoundary": {
+        "releaseDecisionRequired": true,
+        "noPartialPublish": true,
+        "requiresCrossConsumerConformance": true
+      }
     }
   ],
   "repositoryBoundaries": {
@@ -203,7 +244,7 @@
     {
       "path": "core",
       "name": "@relgeo/core",
-      "version": "0.5.7",
+      "version": "0.5.8",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -211,7 +252,7 @@
     {
       "path": "renderer-svg",
       "name": "@relgeo/renderer-svg",
-      "version": "0.5.5",
+      "version": "0.5.6",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -219,7 +260,7 @@
     {
       "path": "language-service",
       "name": "@relgeo/language-service",
-      "version": "0.5.5",
+      "version": "0.5.6",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -235,7 +276,7 @@
     {
       "path": "remark-relgeo",
       "name": "@relgeo/remark-relgeo",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"
@@ -243,7 +284,7 @@
     {
       "path": "cli",
       "name": "@relgeo/cli",
-      "version": "0.5.5",
+      "version": "0.5.6",
       "compatibilityLine": "0.5",
       "publishable": true,
       "versionPolicy": "same-line"

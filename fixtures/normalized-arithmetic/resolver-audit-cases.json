@@ -1944,5 +1944,233 @@
     "expected": {
       "out": 10
     }
+  },
+  {
+    "name": "structured parameter text is not a dependency False",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "cfg": {
+              "type": "object",
+              "properties": {
+                "tag": "string",
+                "tags": {
+                  "type": "array",
+                  "items": "string"
+                }
+              },
+              "default": {
+                "tag": "panel",
+                "tags": [
+                  "panel"
+                ]
+              }
+            }
+          },
+          "objects": {
+            "part": {
+              "type": "rect",
+              "size": [
+                2,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "inst": {
+          "type": "component",
+          "use": "c"
+        },
+        "panel": {
+          "type": "rect",
+          "size": [
+            "width(inst.part)+1",
+            1
+          ]
+        }
+      },
+      "derived": {
+        "out": "width(panel)"
+      }
+    },
+    "expected": {
+      "out": 3
+    }
+  },
+  {
+    "name": "structured parameter text is not a dependency True",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "cfg": {
+              "type": "object",
+              "properties": {
+                "tag": "string",
+                "tags": {
+                  "type": "array",
+                  "items": "string"
+                }
+              },
+              "default": {
+                "tag": "panel",
+                "tags": [
+                  "panel"
+                ]
+              }
+            }
+          },
+          "objects": {
+            "part": {
+              "type": "rect",
+              "size": [
+                2,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "inst": {
+          "type": "component",
+          "use": "c",
+          "params": {
+            "cfg": {
+              "tag": "panel",
+              "tags": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "panel": {
+          "type": "rect",
+          "size": [
+            "width(inst.part)+1",
+            1
+          ]
+        }
+      },
+      "derived": {
+        "out": "width(panel)"
+      }
+    },
+    "expected": {
+      "out": 3
+    }
+  },
+  {
+    "name": "component override resolves local parameter before global derived",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "a": {
+              "type": "length",
+              "default": "2mm"
+            },
+            "b": {
+              "type": "length",
+              "default": "1mm"
+            }
+          },
+          "objects": {
+            "part": {
+              "type": "rect",
+              "size": [
+                "b",
+                1
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "inst": {
+          "type": "component",
+          "use": "c",
+          "params": {
+            "b": "a"
+          }
+        }
+      },
+      "derived": {
+        "out": "width(inst.part)",
+        "a": "width(inst.part) + 1"
+      }
+    },
+    "expected": {
+      "out": 2
+    }
+  },
+  {
+    "name": "component override resolves local parameter before global object",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "a": {
+              "type": "length",
+              "default": "2mm"
+            },
+            "b": {
+              "type": "length",
+              "default": "1mm"
+            }
+          },
+          "objects": {
+            "part": {
+              "type": "rect",
+              "size": [
+                "b",
+                1
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "inst": {
+          "type": "component",
+          "use": "c",
+          "params": {
+            "b": "a"
+          }
+        },
+        "a": {
+          "type": "rect",
+          "size": [
+            "width(inst.part) + 1",
+            1
+          ]
+        }
+      },
+      "derived": {
+        "out": "width(inst.part)"
+      }
+    },
+    "expected": {
+      "out": 2
+    }
   }
 ]

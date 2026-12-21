@@ -176,3 +176,8 @@ literal numerik bersatuan yang valid.
 mencakup urutan deklarasi, shadowing, default yang dioverride, siklus nyata,
 dan shorthand. Dua temuan di luar aritmetika dicatat dalam
 [audit terpisah](./path-join-and-point-attributes.md).
+
+Pemindaian parameter component membedakan referensi parameter lokal dari
+nama global dan mempertahankan teks di nilai object atau array sebagai literal.
+Fixture mencakup default serta override dengan nama yang sama dengan objek
+global untuk mencegah siklus palsu.

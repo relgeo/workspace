@@ -226,5 +226,45 @@
       "status": "pending"
     }
   ],
-  "evidence": {}
+  "evidence": {
+    "localIntegration": {
+      "command": "pnpm run integration:gate -- --local",
+      "status": "passed",
+      "passed": 45,
+      "failed": 0,
+      "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa"
+    },
+    "compatibilityCheck": {
+      "command": "pnpm run compatibility:check",
+      "status": "passed",
+      "passed": 331,
+      "failed": 0,
+      "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa"
+    },
+    "releaseAudit": {
+      "command": "pnpm run release:audit",
+      "status": "passed",
+      "passed": 106,
+      "failed": 0,
+      "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa"
+    },
+    "candidateAudit": {
+      "command": "pnpm run release:candidate:audit -- --version=0.5.8",
+      "status": "passed",
+      "passed": 39,
+      "failed": 0,
+      "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa"
+    },
+    "packDryRun": {
+      "status": "passed",
+      "testedRootRevision": "1a4d1cb23b0781893f5d340d68656f0d065131fa",
+      "packages": [
+        { "name": "@relgeo/core", "version": "0.5.8" },
+        { "name": "@relgeo/renderer-svg", "version": "0.5.6" },
+        { "name": "@relgeo/language-service", "version": "0.5.6" },
+        { "name": "@relgeo/remark-relgeo", "version": "0.5.2" },
+        { "name": "@relgeo/cli", "version": "0.5.6" }
+      ]
+    }
+  }
 }

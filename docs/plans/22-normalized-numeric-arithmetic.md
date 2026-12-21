@@ -1,7 +1,9 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi dan CI hosted lulus pada revisi `b621d8b`. Publikasi
-dan promosi capability masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
+**Status** Implementasi awal dan CI hosted lulus pada revisi `b621d8b`. Audit
+lanjutan menemukan perbaikan resolver yang kini diuji secara lokal. Bukti CI
+revisi perbaikan dicatat setelah verifikasi. Publikasi dan promosi capability
+masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
 **Target DSL** `0.5`
@@ -353,6 +355,14 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
   run/PR/record rilis yang relevan. Pisahkan bukti lokal, CI, registry, dan Pages.
 
 #### Bukti verifikasi
+
+- Audit lanjutan memperbaiki konstanta terstruktur Flutter, index bertingkat
+  Core, dan validasi tipe numerik component pada kedua runtime. Regresi
+  resolver bersama lulus 50/50 pada masing-masing runtime. Core lulus 630 tes
+  dan Flutter lulus 876 tes.
+- Konversi panjang langsung menghindari pembulatan tambahan melalui piksel.
+  Perbandingan tetap numerik, dengan keterbatasan floating-point umum yang
+  dijelaskan dalam audit.
 
 - Gate lokal lulus 42/42. Core 630 tes, Flutter 826 tes, dan 76 kasus
   aritmetika bersama lulus. Detail perintah ada di [audit](../audits/22-normalized-numeric-arithmetic.md).

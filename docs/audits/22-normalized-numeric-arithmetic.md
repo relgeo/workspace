@@ -41,14 +41,39 @@ Kontrak lama yang masih didukung diperiksa melalui fixture legacy dan suite
 konformansi. API menerima tag `length` dari hook lama sebagai input numerik.
 Pemanggil yang bergantung pada tag keluaran lama perlu menyesuaikan diri.
 
+## Audit lanjutan resolver
+
+Audit lanjutan menemukan tiga jalur yang belum tercakup oleh tes awal.
+
+- Flutter kini menormalisasi konstanta object dan array secara rekursif,
+  termasuk pembungkus `value`, sebelum member dan index dievaluasi.
+- Core mempertahankan tipe nilai saat membaca member dan index. Array
+  bertingkat dan boolean tetap memiliki tipe aslinya.
+- Parameter numerik component memvalidasi literal sesuai tipe deklarasi,
+  termasuk nilai yang tidak dipakai oleh geometri. `number` menolak suffix
+  satuan, boolean, array, dan object pada input langsung. Hasil ekspresi
+  numerik tetap dapat digunakan sesuai kontrak aritmetika.
+
+Konversi panjang kini langsung melalui milimeter untuk menghindari pembulatan
+tambahan pada perjalanan melalui piksel. Perbandingan tetap memakai nilai
+numerik hasil normalisasi secara langsung. Aritmetika floating-point umum
+masih memiliki keterbatasan presisi, misalnya `0.1 + 0.2 == 0.3`.
+
+[Fixture resolver bersama](../../fixtures/normalized-arithmetic/resolver-cases.json)
+mencakup 50 pemeriksaan per runtime, termasuk lima satuan scene, dan dijalankan
+oleh [runner Core](../../scripts/run-normalized-resolver.mjs) serta tes Flutter.
+Jalankan `pnpm run flutter:conformance` untuk menyiapkan fixture dan menguji
+Flutter.
+
 ## Bukti lokal
 
 - [Kasus bersama](../../fixtures/normalized-arithmetic/cases.json) memuat 76
   kasus nilai, tipe, unit, profile, override, component, dan error. Jalankan
   `pnpm run arithmetic:conformance` setelah build Core serta
   `pnpm run flutter:conformance` dengan SDK Flutter tersedia.
-- Core lulus 630 tes. Flutter lulus 826 tes, termasuk fixture bersama dan
-  ekspor. Suite Language Service lulus 108 tes.
+- Core lulus 630 tes. Pada audit lanjutan Flutter lulus 876 tes, termasuk
+  50 pemeriksaan resolver baru, fixture bersama, dan ekspor. Suite Language
+  Service sebelumnya lulus 108 tes.
 - `pnpm run expression:conformance` lulus 269 pemeriksaan dan
   `pnpm run conformance:fixtures` lulus 1.250 pemeriksaan pada 54 fixture.
 - `pnpm run spec:snapshot:check`, `pnpm run language-spec:check`, dan

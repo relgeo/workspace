@@ -750,6 +750,9 @@ if (localMode) {
   runStage("workspace: normalized arithmetic", process.execPath, [
     "scripts/run-normalized-arithmetic.mjs",
   ]);
+  runStage("workspace: normalized resolver", process.execPath, [
+    "scripts/run-normalized-resolver.mjs",
+  ]);
   runStage("workspace: normalized arithmetic consumers", process.execPath, [
     "scripts/check-normalized-arithmetic-consumers.mjs",
   ]);

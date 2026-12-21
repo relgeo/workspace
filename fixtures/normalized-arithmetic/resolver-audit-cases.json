@@ -1,0 +1,890 @@
+[
+  {
+    "name": "member is not an independent dependency",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "constants": {
+        "cfg": {
+          "b": "2mm"
+        }
+      },
+      "derived": {
+        "a": "cfg.b",
+        "b": "a + 1mm"
+      }
+    },
+    "expected": {
+      "a": 2,
+      "b": 3
+    }
+  },
+  {
+    "name": "quoted text is not a dependency",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "concat(\"b\")",
+        "b": "concat(a, \"!\")"
+      }
+    },
+    "expected": {
+      "a": "b",
+      "b": "b!"
+    }
+  },
+  {
+    "name": "unit suffix is not a dependency",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "1m",
+        "m": "a + 1mm"
+      }
+    },
+    "expected": {
+      "a": 1000,
+      "m": 1001
+    }
+  },
+  {
+    "name": "function name can be a variable",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "width + 1",
+        "width": 3
+      }
+    },
+    "expected": {
+      "a": 4,
+      "width": 3
+    }
+  },
+  {
+    "name": "metadata is not a dependency",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {
+        "box": {
+          "type": "rect",
+          "size": [
+            10,
+            20
+          ],
+          "meta": {
+            "label": "next"
+          }
+        }
+      },
+      "derived": {
+        "next": "box.width + 1"
+      }
+    },
+    "expected": {
+      "next": 11
+    }
+  },
+  {
+    "name": "self cycle",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "a + 1"
+      }
+    },
+    "error": {
+      "code": "CIRCULAR_DEPENDENCY",
+      "path": "derived.a",
+      "phase": "resolve"
+    }
+  },
+  {
+    "name": "constant alias and forward reference",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "p": {
+          "type": "number",
+          "default": 10
+        }
+      },
+      "constants": {
+        "alias": "next",
+        "next": "p",
+        "literal": {
+          "value": "p"
+        }
+      },
+      "derived": {
+        "result": "alias",
+        "text": "concat(literal, \"!\")"
+      }
+    },
+    "expected": {
+      "result": 10,
+      "text": "p!"
+    }
+  },
+  {
+    "name": "constant cycle",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "constants": {
+        "a": "b",
+        "b": "a"
+      }
+    },
+    "error": {
+      "code": "CIRCULAR_DEPENDENCY",
+      "path": "constants.a",
+      "phase": "resolve"
+    }
+  },
+  {
+    "name": "data with geometry-like fields",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "constants": {
+        "cfg": {
+          "type": "layout",
+          "holes": 3
+        },
+        "other": {
+          "type": "component",
+          "width": "20mm",
+          "anchors": {
+            "width": 5
+          }
+        }
+      },
+      "derived": {
+        "n": "cfg.holes",
+        "w": "other.width"
+      }
+    },
+    "expected": {
+      "n": 3,
+      "w": 20
+    }
+  },
+  {
+    "name": "typed string stays string",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "label": {
+          "type": "string",
+          "default": "10mm"
+        }
+      },
+      "derived": {
+        "result": "concat(label, \"!\")"
+      }
+    },
+    "expected": {
+      "result": "10mm!"
+    }
+  },
+  {
+    "name": "boolean string true and false",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "a": {
+          "type": "boolean",
+          "default": "true"
+        },
+        "b": {
+          "type": "boolean",
+          "default": "false"
+        }
+      },
+      "derived": {
+        "result": "a ? (b ? 0 : 1) : 2"
+      }
+    },
+    "expected": {
+      "result": 1
+    }
+  },
+  {
+    "name": "structured typed defaults",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "dims": {
+          "type": "object",
+          "properties": {
+            "w": "length",
+            "h": "length",
+            "default": "string"
+          },
+          "default": {
+            "w": "1m",
+            "h": "2m",
+            "default": "10mm"
+          }
+        }
+      },
+      "derived": {
+        "area": "dims.w * dims.h",
+        "label": "concat(dims.default, \"!\")"
+      }
+    },
+    "expected": {
+      "area": 2000000,
+      "label": "10mm!"
+    }
+  },
+  {
+    "name": "partial structured override",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "dims": {
+          "type": "object",
+          "properties": {
+            "w": "length",
+            "h": "length",
+            "default": "string"
+          },
+          "default": {
+            "w": "1m",
+            "h": "2m",
+            "default": "10mm"
+          }
+        }
+      },
+      "derived": {
+        "area": "dims.w * dims.h"
+      }
+    },
+    "expected": {
+      "area": 6000000
+    },
+    "options": {
+      "overrides": {
+        "dims.w": "3m"
+      }
+    }
+  },
+  {
+    "name": "whole structured override",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "dims": {
+          "type": "object",
+          "properties": {
+            "w": "length",
+            "h": "length",
+            "default": "string"
+          },
+          "default": {
+            "w": "1m",
+            "h": "2m",
+            "default": "10mm"
+          }
+        }
+      },
+      "derived": {
+        "area": "dims.w * dims.h"
+      }
+    },
+    "expected": {
+      "area": 6000000
+    },
+    "options": {
+      "overrides": {
+        "dims": {
+          "w": "3m",
+          "h": "2m",
+          "default": "x"
+        }
+      }
+    }
+  },
+  {
+    "name": "point and array normalize",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "pts": {
+          "type": "array",
+          "items": "point",
+          "default": [
+            [
+              "1m",
+              "2m"
+            ],
+            [
+              "3m",
+              "4m"
+            ]
+          ]
+        }
+      },
+      "derived": {
+        "result": "pts[0][0] * pts[1][1]"
+      }
+    },
+    "expected": {
+      "result": 8000000
+    },
+    "options": {
+      "overrides": {
+        "pts[0][0]": "2m"
+      }
+    }
+  },
+  {
+    "name": "component structured and expression defaults",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {
+        "instance": {
+          "type": "component",
+          "use": "c"
+        }
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "base": {
+              "type": "length",
+              "default": "10mm"
+            },
+            "twice": {
+              "type": "length",
+              "default": "base * 2"
+            },
+            "dims": {
+              "type": "object",
+              "properties": {
+                "w": "length",
+                "h": "length",
+                "default": "string"
+              },
+              "default": {
+                "w": "1m",
+                "h": "2m",
+                "default": "10mm"
+              }
+            }
+          },
+          "objects": {
+            "panel": {
+              "type": "rect",
+              "size": [
+                "twice",
+                "dims.h"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "componentWidth": [
+      20,
+      2000
+    ]
+  },
+  {
+    "name": "unselected invalid profile type",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "p": {
+          "type": "number",
+          "default": 1
+        }
+      },
+      "profiles": {
+        "bad": {
+          "p": "1m"
+        }
+      }
+    },
+    "error": {
+      "code": "TYPE_MISMATCH",
+      "path": "profiles.bad.p",
+      "phase": "validate"
+    }
+  },
+  {
+    "name": "unselected unknown profile key",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "p": {
+          "type": "number",
+          "default": 1
+        }
+      },
+      "profiles": {
+        "bad": {
+          "q": 2
+        }
+      }
+    },
+    "error": {
+      "code": "UNKNOWN_FIELD",
+      "path": "profiles.bad.q",
+      "phase": "validate"
+    }
+  },
+  {
+    "name": "invalid profile shape",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "profiles": {
+        "bad": 3
+      }
+    },
+    "error": {
+      "code": "TYPE_MISMATCH",
+      "path": "profiles.bad",
+      "phase": "validate"
+    }
+  },
+  {
+    "name": "unknown selected profile",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {}
+    },
+    "error": {
+      "code": "UNKNOWN_REFERENCE",
+      "path": "profile",
+      "phase": "validate"
+    },
+    "options": {
+      "profile": "missing"
+    }
+  },
+  {
+    "name": "invalid typed nested field",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "dims": {
+          "type": "object",
+          "properties": {
+            "w": "length",
+            "h": "length",
+            "default": "string"
+          },
+          "default": {
+            "w": "1m",
+            "h": "2m",
+            "default": "10mm"
+          }
+        }
+      },
+      "profiles": {
+        "bad": {
+          "dims": {
+            "w": "90deg",
+            "h": "1m"
+          }
+        }
+      }
+    },
+    "error": {
+      "code": "TYPE_MISMATCH",
+      "path": "profiles.bad.dims.w",
+      "phase": "validate"
+    }
+  },
+  {
+    "name": "internal inch enum is not DSL unit",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "p": {
+          "type": "length",
+          "default": "1ip"
+        }
+      }
+    },
+    "error": {
+      "code": "TYPE_MISMATCH",
+      "path": "parameters.p.default",
+      "phase": "validate"
+    }
+  },
+  {
+    "name": "ellipse waits for derived radius",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {
+        "shape": {
+          "type": "ellipse",
+          "center": [
+            0,
+            0
+          ],
+          "rx": "r",
+          "ry": 5
+        }
+      },
+      "derived": {
+        "r": "10mm",
+        "result": "shape.rx"
+      }
+    },
+    "expected": {
+      "result": 10
+    }
+  },
+  {
+    "name": "component waits for global derived",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {
+        "instance": {
+          "type": "component",
+          "use": "c"
+        }
+      },
+      "components": {
+        "c": {
+          "objects": {
+            "panel": {
+              "type": "rect",
+              "size": [
+                "span",
+                5
+              ]
+            }
+          }
+        }
+      },
+      "derived": {
+        "span": "12mm"
+      }
+    },
+    "componentWidth": [
+      12,
+      5
+    ]
+  },
+  {
+    "name": "division diagnostic",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "1 / 0"
+      }
+    },
+    "error": {
+      "code": "DIVISION_BY_ZERO",
+      "path": "derived.a",
+      "phase": "resolve"
+    }
+  },
+  {
+    "name": "unknown diagnostic",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "unknown + 1"
+      }
+    },
+    "error": {
+      "code": "UNKNOWN_IDENTIFIER",
+      "path": "derived.a",
+      "phase": "resolve"
+    }
+  },
+  {
+    "name": "type diagnostic",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "derived": {
+        "a": "1 + true"
+      }
+    },
+    "error": {
+      "code": "TYPE_MISMATCH",
+      "path": "derived.a",
+      "phase": "resolve"
+    }
+  },
+  {
+    "name": "legacy default wrapper",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {},
+      "parameters": {
+        "p": {
+          "default": "12mm",
+          "label": "Width"
+        }
+      },
+      "derived": {
+        "result": "p * 2"
+      }
+    },
+    "expected": {
+      "result": 24
+    }
+  },
+  {
+    "name": "transform waits for derived value",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "objects": {
+        "box": {
+          "type": "rect",
+          "size": [
+            10,
+            10
+          ],
+          "transform": [
+            {
+              "translate": [
+                "delta",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "derived": {
+        "delta": "20mm",
+        "result": "box.centerX"
+      }
+    },
+    "expected": {
+      "result": 25
+    }
+  },
+  {
+    "name": "component structured instance override",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "dims": {
+              "type": "object",
+              "properties": {
+                "w": "length",
+                "h": "length"
+              },
+              "default": {
+                "w": "1m",
+                "h": "2m"
+              }
+            }
+          },
+          "objects": {
+            "panel": {
+              "type": "rect",
+              "size": [
+                "dims.w",
+                "dims.h"
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "instance": {
+          "type": "component",
+          "use": "c",
+          "params": {
+            "dims": {
+              "w": "3m",
+              "h": "4m"
+            }
+          }
+        }
+      }
+    },
+    "componentWidth": [
+      3000,
+      4000
+    ]
+  },
+  {
+    "name": "nested legacy parameter declarations",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "parameters": {
+        "grid": {
+          "rows": {
+            "default": 3,
+            "min": 1,
+            "label": "Rows"
+          },
+          "cols": {
+            "default": 4,
+            "max": 8
+          }
+        }
+      },
+      "objects": {},
+      "derived": {
+        "result": "grid.rows * grid.cols"
+      }
+    },
+    "expected": {
+      "result": 12
+    }
+  },
+  {
+    "name": "legacy component parameter metadata",
+    "document": {
+      "version": "0.5",
+      "scene": {
+        "unit": "mm"
+      },
+      "components": {
+        "c": {
+          "parameters": {
+            "n": {
+              "default": 10,
+              "label": "Width"
+            }
+          },
+          "objects": {
+            "panel": {
+              "type": "rect",
+              "size": [
+                "n",
+                5
+              ]
+            }
+          }
+        }
+      },
+      "objects": {
+        "instance": {
+          "type": "component",
+          "use": "c"
+        }
+      }
+    },
+    "componentWidth": [
+      10,
+      5
+    ]
+  }
+]

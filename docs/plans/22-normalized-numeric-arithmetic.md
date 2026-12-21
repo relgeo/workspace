@@ -1,6 +1,6 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
-**Status** Implementasi dan audit kedua lulus CI hosted pada revisi
+**Status** Implementasi sebelumnya dan audit kedua lulus CI hosted pada revisi
 `a65b938`. Publikasi dan promosi capability
 masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
@@ -391,6 +391,15 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
   Gate public registry membuktikan kompatibilitas terhadap paket terbit saat
   pengujian. Perubahan API baru belum dipublikasikan ke npm. Pages tidak
   dipromosikan dari draft PR ini.
+
+#### Audit integrasi lanjutan
+
+- [x] Perbaiki graf dependensi, normalisasi terstruktur, tipe scalar,
+  validasi profile, referensi konstanta, dan diagnostik pada Core serta Flutter.
+- [x] Selaraskan default ekspresi component dan satuan `in` dengan spec.
+- [x] Tambahkan [fixture regresi bersama](../../fixtures/normalized-arithmetic/resolver-audit-cases.json)
+  dan catat cakupannya dalam [audit](../audits/22-normalized-numeric-arithmetic.md).
+- [ ] Catat hasil gate integrasi dan CI hosted pada revisi perubahan ini.
 
 ## 7. Kriteria selesai
 

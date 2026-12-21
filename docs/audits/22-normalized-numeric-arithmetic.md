@@ -121,3 +121,29 @@ tersebut. Publikasi npm dan promosi capability belum dilakukan untuk perbaikan.
 Bukti di atas adalah hasil lokal. CI hosted, registry npm, dan deployment
 memerlukan bukti masing-masing. Hasil historis publikasi tetap berlaku untuk
 revisi yang tercatat pada rilis tersebut.
+
+## Audit integrasi lanjutan
+
+Audit independen menemukan siklus palsu dalam graf, normalisasi parameter
+terstruktur, pembacaan data sebagai geometri, tipe string dan boolean, validasi
+profile Flutter, referensi konstanta, serta diagnostik yang belum konsisten.
+Default numerik component dan satuan inci juga diselaraskan dengan kontrak.
+
+- Graf memakai token ekspresi, mempertahankan referensi member dan ID turunan
+  yang sah, serta mengabaikan literal dan metadata.
+- Parameter object, point, dan array dinormalisasi secara rekursif. Override
+  parsial memakai jalur seperti `dims.w` dan `pts[0][0]`.
+- String bertipe dipertahankan, boolean string dikonversi, dan seluruh profile
+  diperiksa dalam mode ketat.
+- Deklarasi parameter lama dengan `default` dan metadata tetap didukung,
+  termasuk di namespace bertingkat yang tidak memakai tipe eksplisit.
+- Referensi konstanta tunggal diselesaikan menurut dependensi. Pembungkus
+  `{value: p}` mempertahankan literal teks jika `p` adalah nama deklarasi.
+- Diagnostik siklus dan ekspresi membawa kode, fase, serta jalur deklarasi.
+  Default numerik component dapat berupa ekspresi. Sufiks DSL untuk inci adalah
+  `in`, sedangkan `ip` tetap menjadi nama enum internal Flutter.
+
+Reproduksi bersama ada di [fixture audit](../../fixtures/normalized-arithmetic/resolver-audit-cases.json).
+Jalankan `node scripts/run-normalized-resolver.mjs` dan `pnpm run flutter:conformance`
+untuk memeriksa kedua runtime. Kebijakan toleransi floating-point dan provenance
+historis Flutter tetap berada di luar perubahan ini.

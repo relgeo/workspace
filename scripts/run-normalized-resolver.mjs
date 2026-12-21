@@ -58,3 +58,28 @@ for (const targetUnit of fixture.units) for (const test of fixture.comparisons) 
 }
 console.log(`Normalized resolver: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;
+
+const auditCases = JSON.parse(readFileSync(resolve(root, "fixtures/normalized-arithmetic/resolver-audit-cases.json"), "utf8"));
+for (const test of auditCases) {
+  check(`audit: ${test.name}`, () => {
+    if (test.error) {
+      assert.throws(() => resolveGeometry(test.document, test.options ?? {}), error => {
+        for (const [key, expected] of Object.entries(test.error)) assert.equal(error[key], expected, key);
+        return true;
+      });
+      return;
+    }
+    const scene = resolveGeometry(test.document, test.options ?? {});
+    for (const [key, expected] of Object.entries(test.expected ?? {})) {
+      const actual = scene.values[key];
+      if (typeof expected === "number") assert.ok(Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected)), `${key}: ${actual}`);
+      else assert.equal(actual, expected, key);
+    }
+    if (test.componentWidth) {
+      const panel = scene.objects["instance.panel"];
+      assert.deepEqual([panel.width, panel.height], test.componentWidth);
+    }
+  });
+}
+console.log(`Normalized resolver including audit: ${passed} passed, ${failed} failed`);
+if (failed) process.exitCode = 1;

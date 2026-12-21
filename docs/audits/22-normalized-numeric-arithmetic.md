@@ -36,6 +36,11 @@ Hasil yang dahulu bertag length sekarang bertag number. Normalisasi angle dan
 percent sebelumnya dapat dipengaruhi satuan panjang scene. Pengaruh pada
 pemanggil dan kebijakan rilis dicatat di
 [Decision 13](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
+Pemilik menerima perubahan tag API dan koreksi normalisasi pada line `0.5.x`.
+Uji langsung terhadap sumber Core terbit dan implementasi baru menunjukkan
+`10mm * 2` berubah dari `length: 20` menjadi `number: 20`. Parameter
+`percent: 50%` yang dikalikan 100 untuk lebar pada scene mm menghasilkan
+sekitar 13,229 mm pada versi lama dan 50 mm pada versi baru.
 
 Kontrak lama yang masih didukung diperiksa melalui fixture legacy dan suite
 konformansi. API menerima tag `length` dari hook lama sebagai input numerik.

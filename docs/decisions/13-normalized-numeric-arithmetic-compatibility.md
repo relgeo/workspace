@@ -1,6 +1,6 @@
 # Decision 13 — Compatibility aritmetika numerik
 
-**Status** Kontrak implementasi v0.5 disetujui melalui Rencana 22. Publikasi belum dilakukan.
+**Status** Kontrak implementasi v0.5 dan jalur rilis `0.5.x` disetujui pemilik melalui Rencana 22. Publikasi belum dilakukan.
 
 ## Dampak
 
@@ -13,16 +13,24 @@ yang sebelumnya bergantung pada konversi satuan panjang yang keliru.
 
 ## Klasifikasi dan batas rilis
 
-Perubahan tag API publik diklasifikasikan `breaking`. Perbaikan nilai sudut dan
-persen perlu diperiksa pada dokumen yang memakai hasil tersebut untuk geometri.
 Ekspresi panjang yang dahulu ditolak kini dapat dievaluasi sebagai angka.
+Pemilik menerima perubahan tag hasil API `length` menjadi `number` sebagai
+bagian dari pematangan kontrak numerik pada `0.5.x`. Pemanggil yang memeriksa
+tag lama perlu menyesuaikan diri. Perubahan ini dicatat sebagai
+`owner-approved-api-refinement` untuk Rencana 22.
 
-Rencana 22 menetapkan DSL aktif `0.5` untuk implementasi ini. Sebelum publikasi,
-ikuti [Rencana 02](../plans/02-contract-versioning.md) untuk keputusan line
-package yang terdampak dan dampak kontrak pengukuran. Perubahan breaking tidak
-boleh diterbitkan sebagai patch kompatibel tanpa jalur kompatibilitas yang
-disetujui dan diuji. Record ini tidak menaikkan versi package, menerbitkan npm,
-atau mempromosikan capability.
+Koreksi normalisasi sudut dan persen dapat mengubah hasil geometri dokumen
+lama. Misalnya, parameter `50%` dikalikan 100 pada scene mm kini menghasilkan
+50, sedangkan hasil lama sekitar 13,229 akibat konversi yang keliru. Pemilik
+menerima koreksi tersebut sebagai perbaikan bug. Uji dokumen yang memakai
+nilai tersebut untuk geometri dan catat perubahan hasilnya.
+
+DSL tetap `0.5`. Pengecualian ini berlaku untuk perubahan numerik Rencana 22
+yang dirinci di sini. Perubahan API atau kontrak lain tetap mengikuti
+[Rencana 02](../plans/02-contract-versioning.md). Rilis patch memerlukan
+record yang merujuk keputusan ini serta konformansi consumer terdampak.
+Record ini tidak menaikkan versi package, menerbitkan npm, atau
+mempromosikan capability.
 
 ## Migrasi pemanggil
 

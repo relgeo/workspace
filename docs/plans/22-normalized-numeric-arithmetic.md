@@ -1,8 +1,8 @@
 # Rencana 22 — Aritmetika numerik setelah normalisasi satuan
 
 **Status** Implementasi dan perbaikan audit cakupan lulus CI hosted pada
-revisi `bb3f89b`. Publikasi dan promosi capability
-masih mengikuti keputusan rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
+revisi `bb3f89b`. Pemilik menyetujui jalur `0.5.x` untuk perubahan API numerik.
+Publikasi dan promosi capability masih menunggu bukti rilis. Lihat [audit](../audits/22-normalized-numeric-arithmetic.md)
 dan [keputusan kompatibilitas](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
 
 **Target DSL** `0.5`
@@ -209,21 +209,17 @@ Targetnya DSL v0.5. Perubahan numerik hasil dari perbaikan percent/angle dan
 perubahan tag API perlu diaudit terpisah dari perluasan operasi yang dahulu
 gagal. Rekam hasil sebelum/sesudah pada fixture. Periksa kontrak v0.4 dan
 consumer API eksternal. Pertahankan perilaku versi lama yang dijanjikan.
-Jika tag API lama perlu dipertahankan, sediakan jalur kompatibilitas yang
-teruji dan terdokumentasi untuk pemakai tag tersebut.
-
 `evaluateExpressionTyped` diekspor oleh Core dan tag hasilnya adalah bagian
-API yang dapat diamati. Perlakukan perubahan tag `length` menjadi `number`
-sebagai perubahan API yang breaking bagi pemakai yang membaca tag. Pada Tahap
-0 inventarisasi pemakai dan pada Tahap 5 uji dampaknya. Jika tag lama
-dipertahankan melalui adapter kompatibilitas, uji kontrak adapter secara terpisah
-dan dokumentasikan cara migrasinya. Hasil evaluator baru tetap `number`.
+API yang dapat diamati. Pemilik menerima perubahan tag `length` menjadi
+`number` pada line `0.5.x` melalui [Decision 13](../decisions/13-normalized-numeric-arithmetic-compatibility.md).
+Pemakai yang membaca tag lama perlu bermigrasi. Pada Tahap 0 inventarisasi
+pemakai dan pada Tahap 5 uji dampaknya. Hasil evaluator baru tetap `number`.
 
-Klasifikasi rilis mengikuti Rencana 02 dan matriks kompatibilitas. Jangan
-menandai `patch-compatible` hanya karena angka lama sama. Bila kontrak API
-publik tetap berubah secara breaking, gunakan jalur keputusan dan versioning
-yang berlaku sebelum publikasi. Target DSL rencana ini tetap v0.5. Rencana
-ini tidak menerbitkan paket atau mengubah record rilis historis.
+Klasifikasi rilis mengikuti Rencana 02 dan matriks kompatibilitas. Rencana ini
+memakai pengecualian `owner-approved-api-refinement` untuk perubahan yang
+dirinci di Decision 13. Record rilis harus merujuk keputusan dan hasil
+konformansi consumer. Target DSL tetap v0.5. Rencana ini tidak menerbitkan
+paket atau mengubah record rilis historis.
 
 ## 5. Matriks pengujian wajib
 
@@ -405,7 +401,7 @@ galat konversi floating-point tidak menjadi kegagalan palsu.
   [Core](https://github.com/relgeo/core/actions/runs/50776132954),
   [Flutter](https://github.com/relgeo/flutter/actions/runs/50776135207), dan
   [spec](https://github.com/relgeo/spec/actions/runs/50773951671) juga lulus CI.
-  Publikasi npm dan promosi capability tetap menunggu keputusan rilis.
+  Publikasi npm dan promosi capability menunggu pelaksanaan serta bukti rilis.
 
 #### Audit cakupan component
 

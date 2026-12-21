@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.5.8",
+  "baseReleaseVersion": "0.5.0",
+  "compatibilityLine": "0.5",
+  "status": "planned",
+  "recordedAt": "2026-12-21",
+  "publicationMode": "manual-2fa",
+  "decision": {
+    "kind": "owner-approved-api-refinement",
+    "contractChange": "owner-approved-api-refinement",
+    "contractChangeId": "plan-22-normalized-numeric-arithmetic",
+    "policyRevision": "plan-22-numeric-api-owner-acceptance-r1",
+    "rationale": "The owner accepts normalized numeric expression results on the 0.5 package line. Previously rejected arithmetic now evaluates and lengths are normalized to scene units. Consumers must be checked for the changed public typed API and corrected display behavior.",
+    "approvalStatus": "approved",
+    "specRevision": "221ec704b93008239b4258ab649172a4aa7b5274",
+    "partialReleasePolicy": "stop-and-record-then-forward-fix-next-patch"
+  },
+  "releaseOrder": [
+    "spec",
+    "geometry",
+    "core",
+    "renderer-svg",
+    "language-service",
+    "remark-relgeo-hl",
+    "remark-relgeo",
+    "cli",
+    "playground",
+    "relgeo.github.io"
+  ],
+  "baseMatrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "221ec704b93008239b4258ab649172a4aa7b5274",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.4"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.7"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.5"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.5"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.1"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.5"
+      }
+    ],
+    "consumers": [
+      {
+        "path": "playground",
+        "name": "relgeo-playground",
+        "version": "0.4.0"
+      },
+      {
+        "path": "relgeo.github.io",
+        "name": "relgeo-docs-site",
+        "version": "0.5.0"
+      }
+    ]
+  },
+  "matrixSnapshot": {
+    "compatibilityLine": "0.5",
+    "specRevision": "221ec704b93008239b4258ab649172a4aa7b5274",
+    "packages": [
+      {
+        "path": "geometry",
+        "name": "@relgeo/geometry",
+        "version": "0.5.4"
+      },
+      {
+        "path": "core",
+        "name": "@relgeo/core",
+        "version": "0.5.8"
+      },
+      {
+        "path": "renderer-svg",
+        "name": "@relgeo/renderer-svg",
+        "version": "0.5.6"
+      },
+      {
+        "path": "language-service",
+        "name": "@relgeo/language-service",
+        "version": "0.5.6"
+      },
+      {
+        "path": "remark-relgeo-hl",
+        "name": "@relgeo/remark-relgeo-hl",
+        "version": "0.5.1"
+      },
+      {
+        "path": "remark-relgeo",
+        "name": "@relgeo/remark-relgeo",
+        "version": "0.5.2"
+      },
+      {
+        "path": "cli",
+        "name": "@relgeo/cli",
+        "version": "0.5.6"
+      }
+    ],
+    "consumers": [
+      {
+        "path": "playground",
+        "name": "relgeo-playground",
+        "version": "0.4.0"
+      },
+      {
+        "path": "relgeo.github.io",
+        "name": "relgeo-docs-site",
+        "version": "0.5.0"
+      }
+    ]
+  },
+  "packagePlan": [
+    {
+      "path": "geometry",
+      "name": "@relgeo/geometry",
+      "fromVersion": "0.5.4",
+      "targetVersion": "0.5.4",
+      "status": "retained"
+    },
+    {
+      "path": "core",
+      "name": "@relgeo/core",
+      "fromVersion": "0.5.7",
+      "targetVersion": "0.5.8",
+      "status": "planned"
+    },
+    {
+      "path": "renderer-svg",
+      "name": "@relgeo/renderer-svg",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.6",
+      "status": "planned"
+    },
+    {
+      "path": "language-service",
+      "name": "@relgeo/language-service",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.6",
+      "status": "planned"
+    },
+    {
+      "path": "remark-relgeo-hl",
+      "name": "@relgeo/remark-relgeo-hl",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.1",
+      "status": "retained"
+    },
+    {
+      "path": "remark-relgeo",
+      "name": "@relgeo/remark-relgeo",
+      "fromVersion": "0.5.1",
+      "targetVersion": "0.5.2",
+      "status": "planned"
+    },
+    {
+      "path": "cli",
+      "name": "@relgeo/cli",
+      "fromVersion": "0.5.5",
+      "targetVersion": "0.5.6",
+      "status": "planned"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "core",
+      "revision": "75274fa425799b56e2b33abe81964c30b264585b",
+      "summary": "Normalized numeric arithmetic and evaluation fixes, including geometry resolution."
+    },
+    {
+      "path": "renderer-svg",
+      "revision": "7a32315f4e117537207dc143c918cd74fe59901d",
+      "summary": "Consistent physical stroke widths across scene scale and updated preview rendering."
+    },
+    {
+      "path": "language-service",
+      "revision": "1b9c2bd11d30ececa1fd8213751c96b4e1379b82",
+      "summary": "Require the updated Core API for language intelligence."
+    },
+    {
+      "path": "remark-relgeo",
+      "revision": "73c8e4b64bfc09a673e366b37e70f0365c1c10c0",
+      "summary": "ShadedView default and updated Core and SVG renderer integration."
+    },
+    {
+      "path": "cli",
+      "revision": "480d8ebf6dca8678a3e592d3945faecfc9777cd1",
+      "summary": "Require the updated Core and SVG renderer for the CLI."
+    }
+  ],
+  "consumers": [
+    {
+      "path": "playground",
+      "name": "relgeo-playground",
+      "version": "0.4.0",
+      "status": "pending"
+    },
+    {
+      "path": "relgeo.github.io",
+      "name": "relgeo-docs-site",
+      "version": "0.5.0",
+      "status": "pending"
+    }
+  ],
+  "evidence": {}
+}

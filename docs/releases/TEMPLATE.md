@@ -13,7 +13,8 @@ auditable when the active compatibility matrix advances later.
 
 ## 1. Decision
 
-- Contract change: none / patch-compatible / breaking.
+- Contract change: none / patch-compatible / pre-adoption-default-refinement / owner-approved-api-refinement / breaking.
+- For owner-approved API refinement, include the matching `contractChangeId` and `policyRevision` from the compatibility matrix.
 - Rationale and compatibility impact: `<short explanation>`.
 - Approval status: approved / rejected / deferred.
 - Spec revision: `<commit>`.

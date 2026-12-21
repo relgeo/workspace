@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-21",
-  "rootRevision": "0e462f9ff6c5a9b6adef1be63bfa7fc2c1898c4f",
+  "rootRevision": "22c13147b89842f1fa26e31365ecbd317c0ce6d5",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -27,7 +27,7 @@
   "submodules": [
     {
       "path": "relgeo.github.io",
-      "revision": "9b388cd5c03c1b582f8c6393a62e2694d028657c",
+      "revision": "938cb8278d617ba823294667d5ca571f84334da5",
       "package": {
         "name": "relgeo-docs-site",
         "version": "0.5.0"

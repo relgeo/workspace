@@ -4,7 +4,7 @@
   "baselineId": "relgeo-public-0.5-staging",
   "baselineName": "relgeo-public-0.5-staging",
   "capturedAt": "2026-12-22",
-  "rootRevision": "3edcd0df507f1fc684b307ff40ed17928e8ffd79",
+  "rootRevision": "2812a4c4798225138c3519b4b032bb3eef398354",
   "compatibilityLine": "0.5",
   "toolchain": {
     "node": "24.21.0",
@@ -103,7 +103,7 @@
     },
     {
       "path": "flutter",
-      "revision": "c24eb3185d24e34516d2f7929c4c40e138fa9512"
+      "revision": "1f3c56405797d48ca199e809d6d8a6232f3e6d7d"
     },
     {
       "path": "mcp",

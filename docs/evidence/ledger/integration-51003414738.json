@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "recordType": "relgeo-workflow-evidence/v3",
+  "proofIdentity": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "51003414738",
+    "headSha": "e5f5e8435e89f6c8445a5161a63cb32cd795aa9a",
+    "scope": "root-integration:e5f5e8435e89f6c8445a5161a63cb32cd795aa9a"
+  },
+  "proofId": "sha256:4245ff295d0c3027460aad4fc17cd7752d45876739e69ec46beccefcf627b414",
+  "correlationId": "relgeo-root-integration-51003414738",
+  "recordedAt": "2026-12-22T07:47:02.000Z",
+  "source": {
+    "repository": "relgeo/workspace",
+    "workflowPath": ".github/workflows/integration.yml",
+    "runId": "51003414738",
+    "runUrl": "https://github.com/relgeo/workspace/actions/runs/51003414738",
+    "event": "push",
+    "branch": "main",
+    "headSha": "e5f5e8435e89f6c8445a5161a63cb32cd795aa9a",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "acceptedRootRevision": "e5f5e8435e89f6c8445a5161a63cb32cd795aa9a",
+  "relatedRevisions": [],
+  "scope": "Planning-only Root Integration; static contracts passed, while product, public, and platform gates were skipped.",
+  "evidenceClass": "canonical-ci",
+  "artifacts": [
+    {
+      "repository": "relgeo/workspace",
+      "runId": "51003414738",
+      "artifactId": "17524290221",
+      "name": "relgeo-evidence-artifact-retention-51003414738-1",
+      "digest": "sha256:129d48f12f72534093673a12fb9a4b2b00bbb22e84474c2f7652664da5b69c59",
+      "expiresAt": "2027-03-22T07:45:55.000Z"
+    },
+    {
+      "repository": "relgeo/workspace",
+      "runId": "51003414738",
+      "artifactId": "17523532207",
+      "name": "relgeo-root-pages-stage-summary-51003414738-1",
+      "digest": "sha256:83f66232f7f1715c47fe02f84a0866c194816dc760eac66040df4f60ffc5e091",
+      "expiresAt": "2027-03-22T07:45:55.000Z"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Classify changed paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "Close synchronization PRs already accepted by main",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    },
+    {
+      "name": "flutter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-windows",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "public",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-linux",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "flutter-macos",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Refresh Pages from accepted baseline",
+      "conclusion": "success"
+    }
+  ],
+  "supersedes": null,
+  "claimLimit": "Proves this Root Integration run and its recorded gate outcomes at the accepted main revision. Artifact metadata lists only provider artifacts actually produced; an empty list means that scope produced none. It does not prove a later deployment, public smoke, release publication, or that artifact bytes remain available after expiry."
+}
